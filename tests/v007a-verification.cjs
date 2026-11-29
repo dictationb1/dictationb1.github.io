@@ -34,16 +34,16 @@ const config = readJSON('data/config.json');
 const pack = readJSON('data/elevenlabs-audio.json');
 
 /* ── A6 static pins ────────────────────────────────────────────────────── */
-check('A6a version.json pins ver/schema 43/43, settingsRev 76, syncRev 1797000000035, 0.0.7.g',
-  version.ver === 50 && version.schema === 50 && version.appVersion === '0.0.7.j' && version.version === '0.0.7.j' && version.settingsRev === 86 && version.syncRev === 1797000000035,
+check('A6a version.json pins ver/schema 43/43, settingsRev 76, syncRev 1797000000036, 0.0.7.g',
+  version.ver === 51 && version.schema === 51 && version.appVersion === '0.1.0.a' && version.version === '0.1.0.a' && version.settingsRev === 87 && version.syncRev === 1797000000036,
   JSON.stringify({ ver: version.ver, schema: version.schema, appVersion: version.appVersion, settingsRev: version.settingsRev, syncRev: version.syncRev }));
 check('A6b config.json + session.json pins (ver 42/66, settingsRev 76, syncRev 0021, 0.0.7.g)',
-  config.ver === 50 && config.appVersion === '0.0.7.j' && session.ver === 70 && session.settingsRev === 86 && session.syncRev === 1797000000035 && session.appVersion === '0.0.7.j',
+  config.ver === 51 && config.appVersion === '0.1.0.a' && session.ver === 70 && session.settingsRev === 87 && session.syncRev === 1797000000036 && session.appVersion === '0.1.0.a',
   JSON.stringify({ cfgVer: config.ver, sesVer: session.ver, sesRev: session.settingsRev, sync: session.syncRev }));
 check('A6c sw.js pins the s43 shell + s41 release + 0.0.7.g',
-  /sdp-v0\.0\.7\.j-s49-shell/.test(sw) && /SW_RELEASE = '0\.0\.7\.j'/.test(sw));
+  /sdp-v0\.1\.0\.a-s50-shell/.test(sw) && /SW_RELEASE = '0\.1\.0\.a'/.test(sw));
 check('A6d index.html boots at the 0.0.7.g target and every data module moved off 0.0.7.g functionally',
-  /var TARGET = '0\.0\.7\.j'/.test(indexHtml) && !/var APP_VERSION = '0\.0\.7\.a'/.test(syncSrc));
+  /var TARGET = '0\.1\.0\.a'/.test(indexHtml) && !/var APP_VERSION = '0\.0\.7\.a'/.test(syncSrc));
 check('A6e attribution credits preserved verbatim (Hansana / Ms. Sumodya Sewmini / Ayya01 Lesandu)',
   /Hansana/.test(readText('index.html')) && /Sumodya/.test(readText('index.html')),
   'attribution strings in index.html');

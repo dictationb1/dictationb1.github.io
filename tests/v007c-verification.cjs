@@ -47,24 +47,24 @@ const config = readJSON('data/config.json');
 const pack = readJSON('data/elevenlabs-audio.json');
 
 /* ── C0 · unified lockstep pins ─────────────────────────────────────────── */
-check('C0a version.json pins 0.0.7.g / 43 / 76 / 1797000000035 / Session 14',
-  version.ver === 50 && version.schema === 50 && version.appVersion === '0.0.7.j' && version.version === '0.0.7.j' &&
-  version.settingsRev === 86 && Number(version.syncRev) === 1797000000035 && version.session === '14' && version.buildDate === '2026-11-22',
+check('C0a version.json pins 0.0.7.g / 43 / 76 / 1797000000036 / Session 14',
+  version.ver === 51 && version.schema === 51 && version.appVersion === '0.1.0.a' && version.version === '0.1.0.a' &&
+  version.settingsRev === 87 && Number(version.syncRev) === 1797000000036 && version.session === '14' && version.buildDate === '2026-11-29',
   JSON.stringify({ ver: version.ver, appVersion: version.appVersion, settingsRev: version.settingsRev, syncRev: version.syncRev }));
 check('C0b session.json pins ver 66 / 0.0.7.g / 76 / …025 / 31 words',
-  session.ver === 70 && session.appVersion === '0.0.7.j' && session.settingsRev === 86 &&
-  Number(session.syncRev) === 1797000000035 && Number(session.wordsRev) === 1797000000035 && session.wordCount === 31,
+  session.ver === 70 && session.appVersion === '0.1.0.a' && session.settingsRev === 87 &&
+  Number(session.syncRev) === 1797000000036 && Number(session.wordsRev) === 1797000000036 && session.wordCount === 31,
   JSON.stringify({ ver: session.ver, appVersion: session.appVersion, settingsRev: session.settingsRev, syncRev: session.syncRev, wordsRev: session.wordsRev }));
 check('C0c config.json + pack headers pin 43 / 0.0.7.g / 76 / …025 (+ pack wordsRev …025)',
-  config.ver === 50 && config.appVersion === '0.0.7.j' && config.settingsRev === 86 && Number(config.syncRev) === 1797000000035 &&
-  pack.ver === 50 && pack.appVersion === '0.0.7.j' && pack.settingsRev === 86 && Number(pack.syncRev) === 1797000000035 && Number(pack.wordsRev) === 1797000000035,
+  config.ver === 51 && config.appVersion === '0.1.0.a' && config.settingsRev === 87 && Number(config.syncRev) === 1797000000036 &&
+  pack.ver === 51 && pack.appVersion === '0.1.0.a' && pack.settingsRev === 87 && Number(pack.syncRev) === 1797000000036 && Number(pack.wordsRev) === 1797000000036,
   JSON.stringify({ cfg: [config.ver, config.appVersion, config.settingsRev, config.syncRev], pack: [pack.ver, pack.appVersion, pack.settingsRev, pack.syncRev, pack.wordsRev] }));
 check('C0d sw.js pins the s43 shell (sdp-v0.0.7.g-s44) + release 0.0.7.g',
-  /SW_VERSION = 'sdp-v0\.0\.7\.j-s49'/.test(sw) && /SHELL_CACHE = 'sdp-v0\.0\.7\.j-s49-shell'/.test(sw) && /SW_RELEASE = '0\.0\.7\.j'/.test(sw));
+  /SW_VERSION = 'sdp-v0\.1\.0\.a-s50'/.test(sw) && /SHELL_CACHE = 'sdp-v0\.1\.0\.a-s50-shell'/.test(sw) && /SW_RELEASE = '0\.1\.0\.a'/.test(sw));
 check('C0e index.html boots at 0.0.7.g and data.html + the meter follow the same release',
-  /var TARGET = '0\.0\.7\.j'/.test(indexHtml) &&
-  readText('data.html').indexOf("var TARGET = '0.0.7.j'") > 0 &&
-  readText('data/data-meter.js').indexOf("CACHE_VERSION = 'sdp-v0.0.7.j'") > 0);
+  /var TARGET = '0\.1\.0\.a'/.test(indexHtml) &&
+  readText('data.html').indexOf("var TARGET = '0.1.0.a'") > 0 &&
+  readText('data/data-meter.js').indexOf("CACHE_VERSION = 'sdp-v0.1.0.a'") > 0);
 check('C0f zero stale 0.0.7.b live pins anywhere in the app or the tests',
   (function () {
     const files = ['index.html', 'lab.html', 'sw.js', 'manifest.webmanifest', 'data/version.json', 'data/config.json', 'data/session.json', 'data/elevenlabs-audio.json', 'data.html', 'data/index.html'];
@@ -182,11 +182,11 @@ check('C5f every screen clears the sticky header (scroll-margin + tab-switch scr
 
 /* ── C6 · BUG-06 unified Live Lab ───────────────────────────────────────── */
 check('C6a lab.html carries NO independent version (no v4.0) and paints the unified pill from data/version.json',
-  labHtml.indexOf('v4.0') < 0 && /id="labVerPill">0\.0\.7\.j</.test(labHtml) && /\.\/data\/version\.json\?t='/.test(labHtml));
+  labHtml.indexOf('v4.0') < 0 && /id="labVerPill">0\.1\.0\.a</.test(labHtml) && /\.\/data\/version\.json\?t='/.test(labHtml));
 check('C6b SDP.LiveLab.version joins the ONE progressive version + the report follows',
-  /version: '0\.0\.7\.j',/.test(liveLab) && /labVersion: '0\.0\.7\.j',/.test(liveLab) && !/'4\.0\.0'/.test(liveLab));
+  /version: '0\.1\.0\.a',/.test(liveLab) && /labVersion: '0\.1\.0\.a',/.test(liveLab) && !/'4\.0\.0'/.test(liveLab));
 check('C6c Station 7 ships the five v0.0.7.g release probes + joins the full suite',
-  /STATION 7<\/span>v0\.0\.7\.j Unified Release Verification/.test(labHtml) && /btnLabRunStation7/.test(labHtml) &&
+  /STATION 7<\/span>v0\.1\.0\.a Unified Release Verification/.test(labHtml) && /btnLabRunStation7/.test(labHtml) &&
   /function station7\(\)/.test(liveLab) && /bindBtn\('btnLabRunStation7', station7\)/.test(liveLab) && /try \{ station7\(\); \} catch \(e7\)/.test(liveLab));
 
 /* ── C7 · attribution invariants (verbatim) ─────────────────────────────── */
@@ -214,7 +214,7 @@ check('C7 the credit pill + both bilingual credit lines stay verbatim everywhere
       const page = await ctx.newPage();
       const errors = [];
       page.on('pageerror', (e) => errors.push(String(e).slice(0, 160)));
-      await page.addInitScript(() => { try { localStorage.setItem('sdp.guide_seen', '0.0.7.j'); localStorage.setItem('sdp.settings', JSON.stringify({ briefingSeen: '0.0.7.j', guideAutoPlay: false })); } catch (e) {} });
+      await page.addInitScript(() => { try { localStorage.setItem('sdp.guide_seen', '0.1.0.a'); localStorage.setItem('sdp.settings', JSON.stringify({ briefingSeen: '0.1.0.a', guideAutoPlay: false })); } catch (e) {} });
       await page.goto(server.origin + '/', { waitUntil: 'load' });
       await page.waitForTimeout(2600);
 
@@ -383,7 +383,7 @@ check('C7 the credit pill + both bilingual credit lines stay verbatim everywhere
       const mpage = await mctx.newPage();
       const merrors = [];
       mpage.on('pageerror', (e) => merrors.push(String(e).slice(0, 140)));
-      await mpage.addInitScript(() => { try { localStorage.setItem('sdp.guide_seen', '0.0.7.j'); localStorage.setItem('sdp.settings', JSON.stringify({ briefingSeen: '0.0.7.j', guideAutoPlay: false })); } catch (e) {} });
+      await mpage.addInitScript(() => { try { localStorage.setItem('sdp.guide_seen', '0.1.0.a'); localStorage.setItem('sdp.settings', JSON.stringify({ briefingSeen: '0.1.0.a', guideAutoPlay: false })); } catch (e) {} });
       await mpage.goto(server.origin + '/', { waitUntil: 'load' });
       await mpage.waitForTimeout(2200);
       await mpage.evaluate(() => { document.getElementById('tab-settings').click(); });
@@ -420,7 +420,7 @@ check('C7 the credit pill + both bilingual credit lines stay verbatim everywhere
         station7: !!document.getElementById('btnLabRunStation7'),
       }));
       check('L1 the Live Lab boots on the unified version (pill 0.0.7.g, zero v4.0, Station 7 present)',
-        labBoot.pill === '0.0.7.j' && labBoot.title.indexOf('v4.0') < 0 && labBoot.h1.indexOf('v4.0') < 0 && labBoot.station7 === true,
+        labBoot.pill === '0.1.0.a' && labBoot.title.indexOf('v4.0') < 0 && labBoot.h1.indexOf('v4.0') < 0 && labBoot.station7 === true,
         JSON.stringify(labBoot));
       await lpage.evaluate(() => { const b = document.getElementById('btnLabRunAll'); if (b) b.click(); });
       await lpage.waitForTimeout(26000);

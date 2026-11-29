@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 'use strict';
-/* G30 — tests/v007j-telegram-ux-dedupe.cjs — the v0.0.7.j Telegram
+/* G30 — tests/v007j-telegram-ux-dedupe.cjs — the v0.1.0.a Telegram
  * Zero-Spam Command Center gate.
- * contract: docs/CHANGELOG_LEDGER.md §Release ledger — v0.0.7.j
+ * contract: docs/CHANGELOG_LEDGER.md §Release ledger — v0.1.0.a
  * Executes the exact shipped data/gas-source.txt inside a standalone VM
  * plus REAL headless Chromium against index.html wired to that VM over local
  * HTTP, and asserts the four J-series laws the owner proved live:
@@ -333,7 +333,7 @@ async function visitorFlow() {
     const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, serviceWorkers: 'block' });
     await ctx.addInitScript((relayUrl) => {
       window.__SDP_NO_LIVE__ = true;
-      try { localStorage.setItem('sdp.guide_seen', '0.0.7.j'); } catch (e) {}
+      try { localStorage.setItem('sdp.guide_seen', '0.1.0.a'); } catch (e) {}
       const origFetch = window.fetch.bind(window);
       window.fetch = function (url, opts) {
         const u = String(url);

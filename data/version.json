@@ -1,14 +1,14 @@
 {
-  "ver": 50,
-  "appVersion": "0.0.7.j",
-  "version": "0.0.7.j",
-  "buildDate": "2026-11-22",
-  "schema": 50,
-  "settingsRev": 86,
+  "ver": 51,
+  "appVersion": "0.1.0.a",
+  "version": "0.1.0.a",
+  "buildDate": "2026-11-29",
+  "schema": 51,
+  "settingsRev": 87,
   "session": "14",
   "title": "Session 14 - Communications & Technology",
-  "updatedAt": "2026-11-22T09:50:47.424Z",
-  "syncRev": 1797000000035,
+  "updatedAt": "2026-11-29T09:50:47.424Z",
+  "syncRev": 1797000000036,
   "payloadFiles": [
     "data/config.json",
     "data/version.json"
