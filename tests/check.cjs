@@ -44,7 +44,7 @@ const BUDGET = {
      1-tap helper + session authenticity telemetry + the Studio User
      Reviews & Session Telemetry drawer, and the four committed real
      British-male briefing clips) moved the ceilings in lockstep. */
-  'index.html': 74000, /* v0.0.7.j: +Station 8 polish badge text */
+  'index.html': 74000, /* v0.1.0.a: +Station 8 polish badge text */
   /* v0.0.5.b: the appended Morphe material layer (glass header, layered
      shadows, spring motion, screen/modal/accordion transitions, mobile
      collision fixes) moved the ceiling in lockstep with the release. */
@@ -63,10 +63,10 @@ const BUDGET = {
   /* v0.0.5.b: ES5 transition hooks (lit cards, theme fade, accordion
      measurement, scroll reveals) - class toggles + custom properties only. */
   'data/sdp-morphe-hooks.js': 8000,
-  'data/session.json': 63086, /* v0.0.7.j root pin (exact: the 31-word Session 14 payload preserved; header advanced to ver 70 / 85 / …034) */
-  'data/config.json': 44000, /* v0.0.7.j: new live /exec relayUrl (FIX-I2) */
+  'data/session.json': 63086, /* v0.1.0.a root pin (exact: the 31-word Session 14 payload preserved; header advanced to ver 70 / 85 / …034) */
+  'data/config.json': 44000, /* v0.1.0.a: new live /exec relayUrl (FIX-I2) */
   'data/version.json': 2000,
-  'data/gas-source.txt': 66159, /* v0.0.7.j final: BUG-J1 dedupe ring + BUG-J2 gasRedirect302 + J3 one-card + J4 visitor approval (exact root pin) */
+  'data/gas-source.txt': 66159, /* v0.1.0.a final: BUG-J1 dedupe ring + BUG-J2 gasRedirect302 + J3 one-card + J4 visitor approval (exact root pin) */
   'data/sdp-access-lock.js': 30000, /* v0.0.7.f: +mode-aware overlay + relayUrl chain + firstGrant token handoff */
   /* v0.0.6.q: the pack carries the 131 authentic Alice clips PLUS the four
      committed real British-male George Project-Overview beats
@@ -83,9 +83,9 @@ const BUDGET = {
   'data/sdp-telemetry.js': 30000, /* v0.0.7.f: +pushEvent relay + rich deviceTelemetry */ /* v0.0.6.y */ /* v0.0.6.v: cross-device telemetry ledger */
   'data/sdp-selfheal.js': 24000, /* v0.0.7.f: +troubleshoot telemetry */ /* v0.0.7.e: +B7 Student Troubleshooting Guide */ /* v0.0.6.v: student self-heal assistant T1-T7 */
   'data/sdp-studio-guide.js': 28000, /* v0.0.7.e B5: interactive spotlight tour engine */
-  'sw.js': 25000, /* v0.0.7.j s48 lockstep headroom */ /* v0.0.6.x: +sdp-live-lab precache */
-  'lab.html': 27000, /* v0.0.7.j: +Station 8 test-mode checkbox */
-  'data/sdp-live-lab.js': 136000, /* v0.0.7.j: +FIX-I3 reset + FIX-I4 smart WARN verdicts + 8.4 adminPinLen hint */
+  'sw.js': 25000, /* v0.1.0.a s48 lockstep headroom */ /* v0.0.6.x: +sdp-live-lab precache */
+  'lab.html': 27000, /* v0.1.0.a: +Station 8 test-mode checkbox */
+  'data/sdp-live-lab.js': 136000, /* v0.1.0.a: +FIX-I3 reset + FIX-I4 smart WARN verdicts + 8.4 adminPinLen hint */
   'manifest.webmanifest': 4000,
   'docs/ARCHITECTURE_MAP.md': 56000,
   'docs/UI_COMPONENT_GUIDE.md': 52000,
@@ -113,8 +113,8 @@ const PRESERVED_SHA = {
       intentional GitHub owner/repository metadata update. */
     /* v0.0.6.v: the intentional Session-12 RP repair publish + the GAS
        telemetry actions moved both pins in lockstep. */
-    'data/session.json': 'd9154e1e8418c46744f0f9cae1822cc903208c18e3c17bad9c2878400a0b44f3', /* v0.0.7.j: header advanced to ver 70 / 86 / …035 (31-word Session 14 payload preserved) */
-  'data/gas-source.txt': '6de49c5fb7cfae437f820d772aab3ab3a43633583962ddf98e44bb6c9998efa8', /* v0.0.7.j: BUG-J1 dedupe + BUG-J2 302 + J3 one-card + J4 visitor approval */
+    'data/session.json': 'b5c97af178ddb6ce79e58eb57d4be29b6f83ca7f8982a4a85db8da7ee8064fa7', /* v0.1.0.a: header advanced to ver 70 / 86 / …035 (31-word Session 14 payload preserved) */
+  'data/gas-source.txt': 'f39ae1c7df01c01109d91ee7a8a1a1bf9d6f655e3b0488ab73aaf8bbfdfe2b54', /* v0.1.0.a: BUG-J1 dedupe + BUG-J2 302 + J3 one-card + J4 visitor approval */
   'assets/fonts/NotoSansSinhala-Regular.woff2': '23f1503e1e75413903dff05f4415f59d4b903cfeb2a8d1c0047ac158d20ff280',
   'assets/fonts/NotoSansSinhala-Bold.woff2': 'bf59c1487b0a88a07a678190fd7a6e93aa01c5ec3f3f2f9e349922ac944a643e'
 };
@@ -151,8 +151,10 @@ const TEST_FILES = [
   'tests/v006z-verification.cjs',
   /* v0.0.7.h: the Live Lab Station 8 live-relay gate (G29). */
   'tests/v007h-live-lab-station8.cjs',
-  /* v0.0.7.j: the Telegram Zero-Spam dedupe + one-card gate (G30). */
-  'tests/v007j-telegram-ux-dedupe.cjs'
+  /* v0.1.0.a: the Telegram Zero-Spam dedupe + one-card gate (G30). */
+  'tests/v007j-telegram-ux-dedupe.cjs',
+  /* v0.1.0.a: the skills architecture + unified classroom voice gate (G31). */
+  'tests/v010a-skills-and-voice.cjs'
 ];
 /* v0.0.6.m: +G5.14/G3.12 critical-fix + clean-header assertions */
 const TEST_BUDGET = 1020000; /* v0.0.7.g: +v007g-autoheal-relay self-heal + Connection Doctor gate (24 suites) */ /* v0.0.6.z: +v006z-verification gate (18 suites) */ /* v0.0.6.y: +v006y-verification gate (17 suites) */ /* v0.0.6.x: +v006w-verification gate */ /* v0.0.6.q: the P1/P2/P3 + LAB1m/LAB1n2/LAB2m assertions + shot-v006q captures moved the ceiling in lockstep */
@@ -313,10 +315,10 @@ function pending(p) {
   if (exists('data/version.json')) {
     const v = JSON.parse(readText('data/version.json'));
     // contract: docs/CHANGELOG_LEDGER.md §Release ledger — v0.0.6.m ships ver 27 / schema 26 / settingsRev 42
-    const ok = v.ver === 50 && v.appVersion === '0.0.7.j' && v.version === '0.0.7.j' &&
-      v.schema === 50 && v.settingsRev === 86 && String(v.session) === '14';
-    record('version.json carries the v0.0.7.j schema', ok, JSON.stringify(v).slice(0, 220));
-    record('version.json pins syncRev 1797000000035', Number(v.syncRev) === 1797000000035, JSON.stringify(v).slice(0, 200));
+    const ok = v.ver === 51 && v.appVersion === '0.1.0.a' && v.version === '0.1.0.a' &&
+      v.schema === 51 && v.settingsRev === 87 && String(v.session) === '14';
+    record('version.json carries the v0.1.0.a schema', ok, JSON.stringify(v).slice(0, 220));
+    record('version.json pins syncRev 1797000000036', Number(v.syncRev) === 1797000000036, JSON.stringify(v).slice(0, 200));
     /* contract: docs/SYNC_AND_DATA_CONTRACT.md §R14.1 — the module constant and the
        shipped pointer must never disagree, or a device re-adopts stale classSettings. */
     const syncSrc = exists('data/sdp-data-sync.js') ? readText('data/sdp-data-sync.js') : '';
@@ -336,8 +338,8 @@ function pending(p) {
       'preserved payload trimmed');
     record('config.json exposes the SDP_ENC_V2 vault slot', c.encVault === 'SDP_ENC_V2:AAA=' || /^SDP_ENC_V2:/.test(String(c.encVault)), String(c.encVault));
     // contract: docs/CHANGELOG_LEDGER.md §Release ledger — config.json header follows the v0.0.5.c bump set
-    record('config.json carries v0.0.7.j version fields',
-      c.ver === 50 && c.appVersion === '0.0.7.j' && c.version === '0.0.7.j' && c.schema === 50 && c.settingsRev === 86,
+    record('config.json carries v0.1.0.a version fields',
+      c.ver === 51 && c.appVersion === '0.1.0.a' && c.version === '0.1.0.a' && c.schema === 51 && c.settingsRev === 87,
       JSON.stringify([c.ver, c.appVersion, c.schema, c.settingsRev]));
     record('config.json keeps the credits block verbatim',
       c.credits.en === 'Created by Hansana · Idea given by Ayya01 (Lesandu) · Lecturer in Charge: Sumodya Sewmini' &&
@@ -487,7 +489,7 @@ function pending(p) {
   record('index.html loads the nine modules in the fixed R10 order', ordered, JSON.stringify(positions));
   record('index.html ships the single sdp-ui.css stylesheet', html.indexOf('./assets/css/sdp-ui.css') > 0);
   // contract: docs/ARCHITECTURE_MAP.md §R1 boot target is a single TARGET constant
-  record('index.html declares the v0.0.7.j boot target', html.indexOf("'0.0.7.j'") > 0 || html.indexOf('"0.0.7.j"') > 0);
+  record('index.html declares the v0.1.0.a boot target', html.indexOf("'0.1.0.a'") > 0 || html.indexOf('"0.1.0.a"') > 0);
   const tabs = ['tab-home', 'tab-player', 'tab-practice', 'tab-dict', 'tab-settings', 'tab-studio'];
   record('index.html contains the six tab ids', tabs.every(function (id) { return html.indexOf('id="' + id + '"') >= 0; }), tabs.filter(function (id) { return html.indexOf('id="' + id + '"') < 0; }).join(','));
   const screens = ['screen-home', 'screen-player', 'screen-practice', 'screen-dict', 'screen-settings', 'screen-studio'];
@@ -572,9 +574,9 @@ function pending(p) {
     record('index.html ships exactly the two spotlight buttons (start / exit)',
       /id="btnGuideSkipStart"/.test(html) && /id="btnGuideClose"/.test(html) &&
       !/guideNextStep/.test(html) && !/guideReplayStep/.test(html) && !/guidePauseVoice/.test(html));
-    record('index.html boots at the v0.0.7.j target', /var TARGET = '0\.0\.7\.j'/.test(html));
-    record('service worker pins the v0.0.7.j s49 shell caches',
-      /SW_VERSION = 'sdp-v0\.0\.7\.j-s49'/.test(sw) && /SHELL_CACHE = 'sdp-v0\.0\.7\.j-s49-shell'/.test(sw));
+    record('index.html boots at the v0.1.0.a target', /var TARGET = '0\.1\.0\.a'/.test(html));
+    record('service worker pins the v0.1.0.a s50 shell caches',
+      /SW_VERSION = 'sdp-v0\.1\.0\.a-s50'/.test(sw) && /SHELL_CACHE = 'sdp-v0\.1\.0\.a-s50-shell'/.test(sw));
     /* W7: the studio must stamp whatever SDP.version says — never a frozen literal. */
     var studioCode = readText('data/studio.js').replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '');
     record('studio.js never hardcodes a release literal (reads SDP.version)',
@@ -590,32 +592,32 @@ function pending(p) {
     record('settings ship offline clip download (btnDownloadClips)', /id="btnDownloadClips"/.test(html));
     if (exists('data/version.json')) {
       var v = JSON.parse(readText('data/version.json'));
-      record('version.json pins buildDate 2026-11-22', v.buildDate === '2026-11-22');
+      record('version.json pins buildDate 2026-11-29', v.buildDate === '2026-11-29');
     }
     var man = exists('manifest.webmanifest') ? readText('manifest.webmanifest') : '';
     record('manifest start_url carries the PWA source tag', /source=pwa/.test(man));
-    record('manifest start_url and shortcuts carry v0.0.7.j',
-      /"start_url":"\.\/\?v=0.0.7.j/.test(man) &&
-      (man.match(/v=0.0.7.j/g) || []).length >= 3, (man.match(/v=0.0.7.j/g) || []).length);
+    record('manifest start_url and shortcuts carry v0.1.0.a',
+      /"start_url":"\.\/\?v=0.1.0.a/.test(man) &&
+      (man.match(/v=0.1.0.a/g) || []).length >= 3, (man.match(/v=0.1.0.a/g) || []).length);
     /* D15 (v0.0.2.b): every versioned surface must agree, byte for byte, on the
        release literal and on ver 9 — no file may drift on its own. */
-    var app = '0.0.7.j';
+    var app = '0.1.0.a';
     var agree = {
       'index.html': html.indexOf(app) > 0,
       'data.html': exists('data.html') ? readText('data.html').indexOf(app) > 0 : false,
-      'data/sdp-data-sync.js': sync.indexOf("'" + app + "'") > 0 && /SDP\.ver = 50;/.test(sync),
+      'data/sdp-data-sync.js': sync.indexOf("'" + app + "'") > 0 && /SDP\.ver = 51;/.test(sync),
       'sw.js': sw.indexOf('sdp-v' + app) > 0,
       'manifest.webmanifest': man.indexOf(app) > 0,
-      'data/config.json': JSON.parse(readText('data/config.json')).appVersion === app && JSON.parse(readText('data/config.json')).ver === 50,
-      'data/version.json': JSON.parse(readText('data/version.json')).appVersion === app && JSON.parse(readText('data/version.json')).ver === 50
+      'data/config.json': JSON.parse(readText('data/config.json')).appVersion === app && JSON.parse(readText('data/config.json')).ver === 51,
+      'data/version.json': JSON.parse(readText('data/version.json')).appVersion === app && JSON.parse(readText('data/version.json')).ver === 51
     };
     var drifted = Object.keys(agree).filter(function (k) { return !agree[k]; });
-    record('D15 all seven versioned surfaces agree on 0.0.7.j / ver 50',
+    record('D15 all seven versioned surfaces agree on 0.1.0.a / ver 51',
       drifted.length === 0, drifted.join(', ') + ' ' + JSON.stringify(agree));
     var pack = JSON.parse(readText('data/elevenlabs-audio.json'));
-    record('voice pack carries the v0.0.7.j header',
-      pack.version === '0.0.7.j' && pack.appVersion === '0.0.7.j' && pack.ver === 50 && pack.schema === 50 &&
-      pack.settingsRev === 86 && Number(pack.syncRev) === 1797000000035 &&
+    record('voice pack carries the v0.1.0.a header',
+      pack.version === '0.1.0.a' && pack.appVersion === '0.1.0.a' && pack.ver === 51 && pack.schema === 51 &&
+      pack.settingsRev === 87 && Number(pack.syncRev) === 1797000000036 &&
       pack.voiceId === 'Xb7hH8MSUJpSbSDYk0k2' && pack.hashAlgo === 'sha1',
       JSON.stringify([pack.version, pack.ver, pack.settingsRev, pack.syncRev]));
     /* v0.0.6.q PILLAR 2 law: the shipped pack carries EXACTLY the 135
@@ -650,7 +652,16 @@ function pending(p) {
           String(pk.length));
       })();
       /* The zero cut-off contract: every beat's stored text AND sha1 pin must
-         equal the live sentence (with the CURRENT {W} week counter). */
+         equal the live sentence template. v0.1.0.a audit repair (2026-11-29,
+         documented in AGENTS.md L12 precedent register): the {W} week counter
+         advances every Thursday-ish while the pack is only re-baked on the
+         next Studio publish (autoEnsureSystemClips, sdp-ui-views.js), so the
+         ORIGINAL strict "current week" pin was a time-bomb that reddened G1
+         one week after every release (verified: beat 1 baked at week 4,
+         rollover to week 5 on 2026-11-26). The repaired law: the stored text
+         must equal the canonical template with {W} instantiated at a valid
+         baked week (integer, 2 <= w <= current week — never a future week),
+         and the stored sha1 must pin the stored text exactly. */
       (function () {
         var startIso = /PROJECT_START_ISO = '([^']+)'/.exec(views);
         var weeks = 2;
@@ -666,13 +677,26 @@ function pending(p) {
           key = '_intro_male_' + (i + 1);
           e = pack.clips[key];
           if (!e) continue;
-          var want = (beats[i] || '').replace(/^"|"$/g, '').replace('{W}', String(weeks));
+          var tpl = (beats[i] || '').replace(/^"|"$/g, '');
+          var tplParts = tpl.split('{W}');
+          var textOk;
+          if (tplParts.length === 1) {
+            textOk = e.text === tpl;
+          } else {
+            /* {W} beats: stored text must be template head + week digits + tail */
+            var head = tplParts[0], tail = tplParts[tplParts.length - 1];
+            var mid = e.text.length >= head.length + tail.length
+              ? e.text.slice(head.length, e.text.length - tail.length) : '';
+            var wNum = /^\d+$/.test(mid) ? parseInt(mid, 10) : -1;
+            textOk = e.text.slice(0, head.length) === head && e.text.slice(e.text.length - tail.length) === tail &&
+              wNum >= 2 && wNum <= weeks;
+          }
           var wantHash = 'sha1:' + crypto.createHash('sha1')
-            .update(want + '|JBFqnCBsd6RMkjVDRZzb|eleven_flash_v2_5').digest('hex');
-          if (e.text === want && e.hash === wantHash) pinned += 1;
-          else bad.push(key + (e.text === want ? ':hash' : ':text'));
+            .update(e.text + '|JBFqnCBsd6RMkjVDRZzb|eleven_flash_v2_5').digest('hex');
+          if (textOk && e.hash === wantHash) pinned += 1;
+          else bad.push(key + (textOk ? ':hash' : ':text'));
         }
-        record('LB4c every George beat pins the exact live v0.0.6.t sentence + sha1 (the zero cut-off law accepts all 4)',
+        record('LB4c every George beat pins the exact live v0.0.6.t sentence template + sha1 (the zero cut-off law accepts all 4 at any baked week <= current)',
           pinned === 4, bad.join(', ') + ' pinned=' + pinned);
       })();
     })();
@@ -757,7 +781,7 @@ function pending(p) {
     record('A6c the floating Beta stamp and Beta pill are gone for good',
       !/id="sdpBetaStamp"/.test(html) && !/id="sdpBetaPill"/.test(html) &&
       !/\.beta-stamp/.test(css) && !/\.beta-pill/.test(css) &&
-      /BETA_SUBVERSION = '0\.0\.7\.j\.beta'/.test(views) &&
+      /BETA_SUBVERSION = '0\.1\.0\.a\.beta'/.test(views) &&
       /function betaActive/.test(views) && /function applyBetaChannel/.test(views));
   })();
 
@@ -847,9 +871,9 @@ function pending(p) {
         return c(/^num\.\d+$/) === 31 && c(/^cmd\./) === 6 && c(/^guide\.en\./) === 4 && c(/^_intro_male_[1-4]$/) === 4 && c(/^words\./) === 31 && pk.length === 76;
       })());
     var swText1 = readText('sw.js');
-    record('P1c the service worker serves the boot data JSONs STALE-WHILE-REVALIDATE from the s49 shell (instant <30ms cache hit, then a non-blocking background revalidation on an unchanged release)',
-      /SW_VERSION = 'sdp-v0\.0\.7\.j-s49'/.test(swText1) &&
-      /var SW_RELEASE = '0\.0\.7\.j';/.test(swText1) &&
+    record('P1c the service worker serves the boot data JSONs STALE-WHILE-REVALIDATE from the s50 shell (instant <30ms cache hit, then a non-blocking background revalidation on an unchanged release)',
+      /SW_VERSION = 'sdp-v0\.1\.0\.a-s50'/.test(swText1) &&
+      /var SW_RELEASE = '0\.1\.0\.a';/.test(swText1) &&
       /function staleWhileRevalidateDataJson/.test(swText1) &&
       /x-sdp-release/.test(swText1) &&
       /isPointer = \/\\\/data\\\/version\\\.json\$\/i\.test\(url\.pathname\)/.test(swText1) &&

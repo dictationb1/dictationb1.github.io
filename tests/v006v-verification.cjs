@@ -124,7 +124,7 @@ function readJSON(rel) { return JSON.parse(readText(rel)); }
       closed === true && app.byId('briefingModal').hidden === true,
       'closed=' + closed);
     check('V2g live: the skip stamps briefingSeen AND briefingContentHash inside sdp.settings (five-key law)',
-      /"briefingSeen":"0\.0\.7\.[a-z]"/.test(app.w.localStorage.getItem('sdp.settings') || '') &&
+      /"briefingSeen":"0\.1\.0\.[a-z]"/.test(app.w.localStorage.getItem('sdp.settings') || '') &&
       /"briefingContentHash":"/.test(app.w.localStorage.getItem('sdp.settings') || ''),
       'stamps');
     app.close();
@@ -139,8 +139,8 @@ function readJSON(rel) { return JSON.parse(readText(rel)); }
       keys.length === 76 && count(/^words\./) === 31 && count(/^num\.\d+$/) === 31 &&
       count(/^cmd\./) === 6 && count(/^guide\.en\./) === 4 && count(/^_intro_male_[1-4]$/) === 4,
       String(keys.length));
-    check('V3b the pack header stamps the unified v0.0.7.g family (ver 46 / syncRev+wordsRev 1797000000035)',
-      pack.version === '0.0.7.j' && pack.ver === 50 && Number(pack.syncRev) === 1797000000035 && Number(pack.wordsRev) === 1797000000035,
+    check('V3b the pack header stamps the unified v0.0.7.g family (ver 46 / syncRev+wordsRev 1797000000036)',
+      pack.version === '0.1.0.a' && pack.ver === 51 && Number(pack.syncRev) === 1797000000036 && Number(pack.wordsRev) === 1797000000036,
       JSON.stringify([pack.version, pack.ver, pack.syncRev, pack.wordsRev]));
     const size = fs.statSync(path.join(ROOT, 'data/elevenlabs-audio.json')).size;
     check('V3c the raw manifest stays <= 4,500,000 B', size <= 4500000, String(size));
