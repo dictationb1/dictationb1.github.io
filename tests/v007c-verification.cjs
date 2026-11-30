@@ -211,6 +211,21 @@ check('C7 the credit pill + both bilingual credit lines stay verbatim everywhere
     try {
       /* ═══ DESKTOP ═══ */
       const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+      /* v0.1.0.b — HERMETIC GATE. A release gate must not depend on the
+         runner's internet access: every browser gate in this repo (G5, G8,
+         G20, the Lab gate) intercepts the network and lets ONLY the local
+         origin through, so the same tree behaves the same on a laptop, in
+         this sandbox and on a GitHub runner. This gate did NOT, so the Live
+         Lab's full 7-station run (L2) read the LIVE internet: a provider
+         probe that answers with a 401 (or a raw.githubusercontent.com payload)
+         on a networked runner reported a hard FAIL where the same probe on an
+         offline machine reported a WARN. Every non-origin request is now
+         aborted here too. */
+      await ctx.route('**/*', (route) => {
+        const u = route.request().url();
+        if (u.startsWith(server.origin) || u.startsWith('data:') || u.startsWith('blob:')) return route.continue();
+        return route.abort();
+      });
       const page = await ctx.newPage();
       const errors = [];
       page.on('pageerror', (e) => errors.push(String(e).slice(0, 160)));
@@ -235,6 +250,39 @@ check('C7 the credit pill + both bilingual credit lines stay verbatim everywhere
         boot.ready === true && boot.sessionNo === '14' && boot.words === 31 && /31 words/.test(boot.badge) &&
         boot.bankEmptyHidden === true && boot.bannerHidden === true && boot.studioBlinded === false && errors.length === 0,
         JSON.stringify(boot) + ' | ' + errors.slice(0, 2).join(','));
+
+      /* D1b — v0.1.0.b: the committed George beat is ACCEPTED again. The zero
+         cut-off law compares the committed clip's text with the live briefing
+         sentence; while the sentence took its week from the WALL CLOCK, every
+         week flip made the app REJECT the committed clip and drop the student
+         silently onto the robotic device voice. The caption now reads the
+         committed clip's OWN week (its weekStamp), so the real British-male
+         narrator plays and the caption matches the pre-baked audio. */
+      for (let i = 0; i < 30; i++) {
+        const ready = await page.evaluate(() => !!(window.SDP && SDP.Speech && SDP.Speech.clipManifest && SDP.Speech.clipManifest().clips && SDP.Speech.clipManifest().clips._intro_male_1));
+        if (ready) break;
+        await page.waitForTimeout(500);
+      }
+      const brief = await page.evaluate(() => {
+        const pack = SDP.Speech.clipManifest();
+        const c = pack && pack.clips ? pack.clips._intro_male_1 : null;
+        const sents = SDP.Views.briefingSentences();
+        let url = '';
+        try { url = SDP.Speech.briefingClipUrl(0); } catch (e) { url = ''; }
+        return {
+          clipText: c ? c.text : '',
+          weekStamp: c ? Number(c.weekStamp || 0) : 0,
+          liveWeek: SDP.Views.weeksSinceStart(),
+          effectiveWeek: SDP.Views.briefingWeek ? SDP.Views.briefingWeek() : -1,
+          sentence: sents[0] || '',
+          accepted: typeof url === 'string' && url.length > 0,
+          hashOk: !!(c && c.hash === 'sha1:' + SDP.Studio.sha1Hex(c.text + '|' + c.voiceId + '|' + c.modelId))
+        };
+      });
+      check('D1b the committed George beat is ACCEPTED by the zero cut-off law (real MP3 accepted, caption == the pre-baked week, sha1 pin intact)',
+        brief.accepted === true && brief.sentence === brief.clipText && brief.hashOk === true &&
+        brief.weekStamp >= 2 && brief.weekStamp <= brief.liveWeek && brief.effectiveWeek === brief.weekStamp,
+        JSON.stringify(brief));
 
       /* D2 — Check for session update is deterministic (≤ 9 s) */
       await page.evaluate(() => { document.getElementById('tab-settings').click(); });
@@ -380,6 +428,11 @@ check('C7 the credit pill + both bilingual credit lines stay verbatim everywhere
 
       /* ═══ MOBILE 375×812 ═══ */
       const mctx = await browser.newContext({ viewport: { width: 375, height: 812 }, isMobile: true, hasTouch: true, userAgent: 'Mozilla/5.0 (Linux; Android 13; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/138.0.0.0 Mobile Safari/537.36' });
+      await mctx.route('**/*', (route) => {
+        const u = route.request().url();
+        if (u.startsWith(server.origin) || u.startsWith('data:') || u.startsWith('blob:')) return route.continue();
+        return route.abort();
+      });
       const mpage = await mctx.newPage();
       const merrors = [];
       mpage.on('pageerror', (e) => merrors.push(String(e).slice(0, 140)));
@@ -408,6 +461,11 @@ check('C7 the credit pill + both bilingual credit lines stay verbatim everywhere
 
       /* ═══ THE LIVE LAB ═══ */
       const lctx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+      await lctx.route('**/*', (route) => {
+        const u = route.request().url();
+        if (u.startsWith(server.origin) || u.startsWith('data:') || u.startsWith('blob:')) return route.continue();
+        return route.abort();
+      });
       const lpage = await lctx.newPage();
       const lerrors = [];
       lpage.on('pageerror', (e) => lerrors.push(String(e).slice(0, 140)));

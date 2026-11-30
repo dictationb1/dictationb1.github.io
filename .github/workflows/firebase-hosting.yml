@@ -10,6 +10,15 @@ name: Deploy to Firebase Hosting (dictationb1.web.app)
 # Hosting is NOT used for deploys — this workflow is manual opt-in only so it
 # can never run red on PRs/pushes. Keep firebase.json/.firebaserc valid for
 # any prior gate checks that read them.
+#
+# v0.1.0.b — the file was INVALID. The `secrets` context is not available
+# inside an `if:` conditional, so GitHub rejected the whole workflow file:
+# every push produced a red run with no jobs at all (55 of them since
+# 2026-11-20), and the workflow even lost its display name. The secret is
+# now lifted into a job-level env var and the step tests THAT — the
+# documented way round. The deploy step also refuses to run on anything but
+# a manual dispatch, so the file stays harmless even if the platform ever
+# fires a manual-only workflow on a push.
 on:
   workflow_dispatch:
 
@@ -23,6 +32,8 @@ concurrency:
 jobs:
   build_and_deploy:
     runs-on: ubuntu-latest
+    env:
+      HAS_FIREBASE_KEY: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_DICTATIONB1 != '' }}
     steps:
       - uses: actions/checkout@v4
       - name: Build the public tree (strip tests/docs/CI from the upload)
@@ -48,4 +59,4 @@ jobs:
           projectId: dictationb1
           target: apply
         continue-on-error: true
-        if: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_DICTATIONB1 != '' }}
+        if: env.HAS_FIREBASE_KEY == 'true' && github.event_name == 'workflow_dispatch'
