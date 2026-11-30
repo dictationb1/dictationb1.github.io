@@ -388,7 +388,16 @@ async function visitorFlow() {
     const deviceId = (rt.tables.Access._rows.find((r) => String(r[2]) === 'Amaya Fernando') || [])[4] || '';
     const sendBefore = sends(rt).length;
     const editBefore = edits(rt).length;
-    rt.setNow(Date.now() + 12 * 1000); /* past the 10 s arq gap */
+    /* v0.1.0.b — advance the MOCKED runtime clock by 12 s (the "past the
+       10 s arq gap" the scenario needs), NOT by the real wall clock. The
+       runtime's clock is frozen at 2026-11-22T12:00Z; feeding it the real
+       Date.now() jumped the simulated date ~39 days forward, across the
+       Colombo midnight that scopes the per-visitor card cache key
+       ("tgcard:<dayKey>:<deviceId>"), so the backend correctly read the
+       refined request as a NEW visitor card on a NEW day and sent a second
+       message — the very spam J4 exists to forbid. The neighbouring J2/J3
+       blocks already advance this same frozen base; this one now matches. */
+    rt.setNow(rt.getNow() + 12 * 1000); /* past the 10 s arq gap */
     rt.context.doPost({ postData: { contents: JSON.stringify({ action: 'access_request', name: 'Amaya Fernando', classId: 'B1-IPET015-TUE', deviceId: deviceId, fp: 'fp-j4' }) } });
     check('J4d a refined re-request UPDATES the same pending card in place (zero second message)',
       sends(rt).length - sendBefore === 0 && edits(rt).length - editBefore === 1,

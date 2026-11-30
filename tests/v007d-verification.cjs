@@ -257,6 +257,34 @@ check('M4i attribution invariants stay verbatim (credit pill + EN + SI lines)',
       }));
       check('L1 the Live Lab boots unified at 0.0.7.g (zero v4.0) with Station 7 present',
         labBoot.pill === '0.0.7.j' && labBoot.title.indexOf('v4.0') < 0 && labBoot.station7 === true, JSON.stringify(labBoot));
+      /* v0.1.0.b — the Live Lab MOBILE overflow law. The Lab's `main` is a CSS grid
+         and a grid item's default `min-width:auto` let the wide clip table stretch
+         every station card to 1126px inside a 390px phone, so the whole Lab had to
+         be dragged sideways. The grid now carries `minmax(0,1fr)` and the cards
+         `min-width:0`, so the table scrolls INSIDE its own .tablewrap and the page
+         itself never overflows. No gate covered the Lab at a phone width before. */
+      const lmctx = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+      const lmpage = await lmctx.newPage();
+      const lmerrors = [];
+      lmpage.on('pageerror', (e) => lmerrors.push(String(e).slice(0, 140)));
+      await lmpage.goto(server.origin + '/lab.html', { waitUntil: 'load' });
+      await lmpage.waitForTimeout(1800);
+      const labMobile = await lmpage.evaluate(() => ({
+        scrollWidth: document.documentElement.scrollWidth,
+        innerWidth: window.innerWidth,
+        overflow: document.documentElement.scrollWidth > window.innerWidth + 1,
+        tableScrolls: (function () {
+          const w = document.querySelector('.tablewrap');
+          return w ? w.scrollWidth >= w.clientWidth : false;
+        })(),
+        cards: document.querySelectorAll('section.card').length,
+        buttons: document.querySelectorAll('button.lab-btn').length
+      }));
+      check('L1b the Live Lab has ZERO horizontal page overflow at 390×844 (the clip table scrolls inside its own .tablewrap)',
+        labMobile.overflow === false && labMobile.scrollWidth <= labMobile.innerWidth + 1 &&
+        labMobile.cards >= 8 && labMobile.buttons >= 8 && lmerrors.length === 0,
+        JSON.stringify(labMobile) + ' | ' + lmerrors.join(','));
+      await lmctx.close();
       await lpage.evaluate(() => { const b = document.getElementById('btnLabRunAll'); if (b) b.click(); });
       await lpage.waitForTimeout(26000);
       const labRun = await lpage.evaluate(() => {

@@ -3316,6 +3316,27 @@
     if (!(t0 > 0)) return 2;
     return Math.max(2, Math.floor((Date.now() - t0) / (7 * 86400000)));
   }
+  /* v0.1.0.b — THE BRIEFING WEEK LAW. Beat 1 is a PRE-BAKED recording: the week
+     number is frozen inside the committed George clip's own text, so comparing
+     it against a wall-clock week made the app REJECT the committed clip every
+     seventh day (the zero cut-off law) and dropped the student onto the robotic
+     device voice — and made the release gates go red on the same schedule. The
+     committed clip's weekStamp is now the single source of truth for the
+     briefing's week: the caption describes the audio that actually plays, and
+     the clip is accepted. The LIVE counter still drives the Studio's weekly
+     re-bake (briefingVoiceDelta compares weekStamp !== currentWeeksSinceStart),
+     so the freshness loop is untouched. Without a committed clip (or with a
+     future-dated stamp) the live counter is used. */
+  function briefingWeek() {
+    var live = weeksSinceStart();
+    try {
+      var pack = SDP.Speech && SDP.Speech.clipManifest ? SDP.Speech.clipManifest() : null;
+      var e = pack && pack.clips ? pack.clips['_intro_male_1'] : null;
+      var w = e ? Number(e.weekStamp || 0) : 0;
+      if (w >= 2 && w <= live) return w;
+    } catch (eW) {}
+    return live;
+  }
   /* v0.0.6.q Pillar 2 — the PARAGRAPH-1 COMPLETION GATE STATE: beat1Done is
      false until Paragraph 1 (Beat 1, idx === 0) has genuinely finished
      speaking its FINAL word; gateLeft is the 10-second minimum-listen gate
@@ -3356,7 +3377,7 @@
   function briefingSentence(i) {
     var n = Number(i);
     if (!(n >= 0) || n >= BRIEFING_SENTENCES.length) return '';
-    return BRIEFING_SENTENCES[n].replace('{W}', String(weeksSinceStart()));
+    return BRIEFING_SENTENCES[n].replace('{W}', String(briefingWeek()));
   }
   function briefingSentences() {
     var out = [], i;
@@ -3364,7 +3385,9 @@
     return out;
   }
   function briefingWeekLabel() {
-    var w = weeksSinceStart();
+    /* v0.1.0.b — the label must agree with the narration it sits next to: both
+       read the committed clip's own week (briefingWeek), never the wall clock. */
+    var w = briefingWeek();
     return (lang === 'si') ? ('ඔක්තෝබර් 22 (සති ' + w + ') ආරම්භ විය') : ('Started ' + w + ' Weeks Ago (Oct 22)');
   }
   function paintBriefingPersona() {
@@ -5162,6 +5185,10 @@
     /* v0.0.6.q: the live weekly counter so the Studio's briefingVoiceDelta()
        stamps and checks the exact same weekStamp the header renders. */
     weeksSinceStart: weeksSinceStart,
+    /* v0.1.0.b: the EFFECTIVE briefing week — the committed clip's own weekStamp
+       (the pre-baked audio's week) so the caption and the narration agree and
+       the committed George beat is accepted by the zero cut-off law. */
+    briefingWeek: briefingWeek,
     /* v0.0.6.o: the live karaoke clock mode ('estimate' until the first real
        onTick/onBoundary, then 'clock') so the lab can wait for the documented
        estimate→clock handoff instead of guessing with a fixed sleep. */

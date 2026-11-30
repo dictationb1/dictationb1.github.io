@@ -211,15 +211,34 @@ check('Y6f session.json carries the unified v0.0.7.g pins (ver 66 / settingsRev 
         });
         check('Y1k/Y3h the Voice Sample Studio + Lecturer Alert Inbox + Coverage Pill render in unlocked Studio',
           studio1.missing.length === 0 && studio1.rows >= 1, studio1.missing.join(',') + ' rows=' + studio1.rows);
+        /* v0.1.0.b — the coverage pill reads the UNION of the Studio's live pack
+           and the committed manifest (the "honest coverage" law introduced in
+           the v0.0.7 "b" release: a clip counts as READY when it is playable
+           from EITHER source, because playback can use either). The old
+           expectation wiped only the Studio copy and then demanded 0/31,
+           which the union law made impossible — so this gate had been RED on
+           main since that release. Y4f now wipes BOTH sources (which is what
+           actually proves the reactive repaint happens in the same tick) and
+           Y4g pins the union law itself. */
         const cov = await page.evaluate(() => {
+          const pill = document.getElementById('studioVoiceCoveragePill');
+          const before = pill.textContent;
           const kill = [];
           for (const k in SDP.Studio.state.voicePack.clips) if (/^words\./.test(k)) kill.push(k);
           for (const k of kill) delete SDP.Studio.state.voicePack.clips[k];
           SDP.Sync.emitChange('voice_pack_updated', {});
-          return document.getElementById('studioVoiceCoveragePill').textContent;
+          const studioOnly = pill.textContent;
+          const mc = SDP.Speech.state.manifest.clips;
+          const kill2 = [];
+          for (const k in mc) if (/^words\./.test(k)) kill2.push(k);
+          for (const k of kill2) delete mc[k];
+          SDP.Sync.emitChange('voice_pack_updated', {});
+          return { before, studioOnly, both: pill.textContent };
         });
-        check('Y4f emitChange repaints the coverage pill within the same tick (0/31 Words after wipe)',
-          /0\/31 Words/.test(cov), cov);
+        check('Y4f emitChange repaints the coverage pill within the same tick (0/31 Words after wiping BOTH the Studio pack and the committed manifest)',
+          /0\/31 Words/.test(cov.both), JSON.stringify(cov));
+        check('Y4g the honest coverage law: a word clip that is still playable from the committed manifest counts as READY (the pill never lies about what can play)',
+          /31\/31 Words/.test(cov.before) && /31\/31 Words/.test(cov.studioOnly), JSON.stringify(cov));
         await ctx.close();
       }
       /* lab boot + full diagnostics ALL PASS */

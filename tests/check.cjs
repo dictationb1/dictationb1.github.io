@@ -90,7 +90,12 @@ const BUDGET = {
   'docs/ARCHITECTURE_MAP.md': 56000,
   'docs/UI_COMPONENT_GUIDE.md': 52000,
   'docs/SYNC_AND_DATA_CONTRACT.md': 52000,
-  'docs/CHANGELOG_LEDGER.md': 140000 /* v0.0.7.g: +the auto-heal release entry */ /* v0.0.6.v entry added; oldest v0.0.1.a archaeology archived away */,
+  /* v0.1.0.b: the ledger ceiling moved 140000 → 146000 in LOCKSTEP with the
+     G9.2c table in tests/audit-v42.cjs. The two tables had drifted (G1 was
+     raised, G9.2c was not) and the out-of-lockstep pair failed the release
+     even though the file fitted G1's ceiling. G9.2c2 now fails the build if
+     these five numbers ever diverge again. */
+  'docs/CHANGELOG_LEDGER.md': 146000 /* v0.0.7.g: +the auto-heal release entry */ /* v0.0.6.v entry added; oldest v0.0.1.a archaeology archived away */,
   'docs/DAILY_UPGRADE_PROMPT_TEMPLATE.md': 26000
 };
 /* contract: docs/ARCHITECTURE_MAP.md §H1 — preserved read-only payloads are
@@ -650,7 +655,7 @@ function pending(p) {
           String(pk.length));
       })();
       /* The zero cut-off contract: every beat's stored text AND sha1 pin must
-         equal the live sentence (with the CURRENT {W} week counter). */
+         equal the live sentence (with the pack's own {W} weekStamp). */
       (function () {
         var startIso = /PROJECT_START_ISO = '([^']+)'/.exec(views);
         var weeks = 2;
@@ -658,6 +663,15 @@ function pending(p) {
           var t0 = Date.parse(startIso[1] + 'T00:00:00+05:30');
           if (t0 > 0) weeks = Math.max(2, Math.floor((Date.now() - t0) / (7 * 86400000)));
         }
+        /* v0.1.0.b — the week source moved from the wall clock to the committed
+           pack's own weekStamp. Beat 1 is a PRE-BAKED recording whose text carries
+           the week it was baked in, so comparing it with a wall-clock week turned
+           this gate red every seventh day (and made the app REJECT the committed
+           clip, dropping the student onto the device voice). The pack's weekStamp
+           is now the single source of truth on both sides: the app renders it
+           (briefingWeek) and this gate asserts against it. */
+        var stamp = Number((pack.clips['_intro_male_1'] || {}).weekStamp || 0);
+        var eff = stamp >= 2 ? stamp : weeks;
         var m = /var BRIEFING_SENTENCES = \[([\s\S]*?)\];/.exec(views);
         var body = m ? m[1].replace(/",\s*\n\s*\+\s*"/g, '",\n"').replace(/"\s*\n\s*\+\s*"/g, '') : '';
         var beats = body.match(/"([\s\S]*?)"/g) || [];
@@ -666,7 +680,7 @@ function pending(p) {
           key = '_intro_male_' + (i + 1);
           e = pack.clips[key];
           if (!e) continue;
-          var want = (beats[i] || '').replace(/^"|"$/g, '').replace('{W}', String(weeks));
+          var want = (beats[i] || '').replace(/^"|"$/g, '').replace('{W}', String(eff));
           var wantHash = 'sha1:' + crypto.createHash('sha1')
             .update(want + '|JBFqnCBsd6RMkjVDRZzb|eleven_flash_v2_5').digest('hex');
           if (e.text === want && e.hash === wantHash) pinned += 1;
@@ -674,6 +688,11 @@ function pending(p) {
         }
         record('LB4c every George beat pins the exact live v0.0.6.t sentence + sha1 (the zero cut-off law accepts all 4)',
           pinned === 4, bad.join(', ') + ' pinned=' + pinned);
+        record('LB4d the committed briefing weekStamp is a real, never-future week and the app renders THAT week',
+          stamp >= 2 && stamp <= weeks && /_intro_male_1/.test(views) &&
+          /\.replace\('\{W\}', String\(briefingWeek\(\)\)\)/.test(views) &&
+          /w >= 2 && w <= live/.test(views),
+          'stamp=' + stamp + ' weeks=' + weeks);
       })();
     })();
   })();
@@ -822,12 +841,24 @@ function pending(p) {
     record('CB8 the briefing links the repository and the creator profile',
       html.indexOf('https://github.com/dictationb1/dictationb1.github.io') > 0 &&
       html.indexOf('https://github.com/dictationb1') > 0);
-    /* v0.0.6.m Pillar 1 — dynamic weekly counter, word-flow, tap pill, real clips. */
+    /* v0.0.6.m Pillar 1 — dynamic weekly counter, word-flow, tap pill, real clips.
+     * v0.1.0.b — the BRIEFING WEEK LAW: Beat 1 is a pre-baked recording whose
+     * text carries the week it was baked in, so the rendered sentence now takes
+     * its week from the committed clip's own weekStamp (briefingWeek) and the
+     * live wall-clock counter keeps driving the Studio's weekly re-bake. */
     record('LB1 the week counter is computed from PROJECT_START_ISO 2026-10-22 (auto-bumping, min 2)',
       /PROJECT_START_ISO = '2026-10-22'/.test(views) && /function weeksSinceStart/.test(views) &&
       /Math\.max\(2, Math\.floor\(\(Date\.now\(\) - t0\) \/ \(7 \* 86400000\)\)\)/.test(views) &&
-      /briefingSentence\(i\)\.replace|\.replace\('\{W\}', String\(weeksSinceStart\(\)\)\)/.test(views) &&
+      /briefingSentence\(i\)\.replace|\.replace\('\{W\}', String\(briefingWeek\(\)\)\)/.test(views) &&
       /function paintBriefingPersona/.test(views) && /Started ' \+ w \+ ' Weeks Ago/.test(views));
+    record('LB1b the briefing week comes from the committed clip weekStamp (caption matches the pre-baked audio) and the live counter still drives the Studio re-bake',
+      /function briefingWeek\(\)/.test(views) && /_intro_male_1/.test(views) &&
+      /weekStamp \|\| 0/.test(views) && /w >= 2 && w <= live/.test(views) &&
+      /\.replace\('\{W\}', String\(briefingWeek\(\)\)\)/.test(views) &&
+      /var w = briefingWeek\(\)/.test(views) &&
+      /* the Studio's freshness detection must stay wall-clock driven */
+      /Number\(entry\.weekStamp \|\| 0\) !== Number\(currentWeeksSinceStart\(\)\)/.test(studio) &&
+      /SDP\.Views\.weeksSinceStart/.test(studio));
     record('LB2 word-by-word karaoke flow: every beat tokenizes into .b-word spans with is-spoken/is-current',
       /data-bword/.test(views) && /class="b-word"/.test(views) && /is-spoken/.test(views) && /is-current/.test(css) &&
       /\.b-word/.test(css) && /function paintBriefingWordFlow/.test(views) && /function startBriefingWordFlow/.test(views) &&

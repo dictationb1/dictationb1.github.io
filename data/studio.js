@@ -5417,7 +5417,7 @@
  function autoLockEnabled() {
   try { return global.__SDP_AUTOLOCK__ !== false; } catch (e) { return true; }
  }
- var autoLock = { idleTimer: 0, countdownTimer: 0, left: 0, bound: false };
+ var autoLock = { idleTimer: 0, countdownTimer: 0, left: 0, deadline: 0, painted: -1, bound: false };
  function ensureAutoLockBanner() {
   var host = byId('studioAutoLockCountdown');
   if (host) return host;
@@ -5436,28 +5436,45 @@
   if (!host) return false;
   var on = autoLock.left > 0;
   host.hidden = !on;
-  if (on) host.textContent = '🔒 ' + t('studioAutoLockIn', 'Auto-locking Studio in') + ' ' + autoLock.left + 's… ' + t('studioAutoLockHint', '— tap anywhere to stay unlocked');
+  if (on && autoLock.painted !== autoLock.left) {
+   autoLock.painted = autoLock.left;
+   host.textContent = '🔒 ' + t('studioAutoLockIn', 'Auto-locking Studio in') + ' ' + autoLock.left + 's… ' + t('studioAutoLockHint', '— tap anywhere to stay unlocked');
+  }
   return true;
  }
+ /* v0.1.0.b — the countdown is a WALL-CLOCK DEADLINE, not a tick counter.
+    The old engine decremented `left` once per setInterval tick, so a busy
+    page (telemetry polling, activity refresh, repaints) delayed every tick:
+    the "Auto-locking in 10s" banner could still be showing 3s after the
+    promised 10 seconds, and the Studio stayed unlocked well past its
+    security deadline. The deadline is now stamped once and the remaining
+    seconds are derived from the clock, so the lock ALWAYS lands at
+    start + 10 s of real time, however loaded the page is. */
  function startAutoLockCountdown() {
   if (!autoLockEnabled() || !ST.unlocked || autoLock.countdownTimer) return false;
   ensureAutoLockBanner();
   autoLock.left = 10;
+  autoLock.painted = -1;
+  autoLock.deadline = Date.now() + 10000;
   paintAutoLockCountdown();
   autoLock.countdownTimer = global.setInterval(function () {
-   autoLock.left -= 1;
-   if (autoLock.left <= 0) {
+   var left = Math.ceil((autoLock.deadline - Date.now()) / 1000);
+   if (left < 0) left = 0;
+   autoLock.left = left;
+   if (left <= 0) {
     cancelAutoLockCountdown(true);
     if (ST.unlocked) { try { lock(); } catch (e) {} }
     return;
    }
    paintAutoLockCountdown();
-  }, 1000);
+  }, 250);
   return true;
  }
  function cancelAutoLockCountdown(silent) {
   if (autoLock.countdownTimer) { try { global.clearInterval(autoLock.countdownTimer); } catch (e) {} autoLock.countdownTimer = 0; }
   autoLock.left = 0;
+  autoLock.deadline = 0;
+  autoLock.painted = -1;
   paintAutoLockCountdown();
   if (!silent && ST.unlocked) armIdleAutoLock(true);
   return true;
@@ -5481,6 +5498,12 @@
  }
  function onAutoLockActivity() {
   if (!autoLockEnabled() || !ST.unlocked) return false;
+  /* v0.1.0.b — the 10-second VISIBLE countdown is a SECURITY timer. Once the
+     lecturer has SEEN it, only a DELIBERATE interaction (pointer / key /
+     touch) may postpone it. An INCIDENTAL signal — a background repaint that
+     shifts the scroll offset, or a programmatic input/change — is not intent:
+     it used to cancel and restart the countdown forever, so the Studio never
+     auto-locked in a busy session (the 10-second lock was effectively dead). */
   if (autoLock.countdownTimer) cancelAutoLockCountdown();
   /* navigating to a NON-studio screen while unlocked starts the countdown
      at once (the Studio DOM stays unlocked in the background otherwise). */
@@ -5488,16 +5511,30 @@
   armIdleAutoLock(true);
   return true;
  }
+ /* An incidental signal (scroll / programmatic change): it only re-arms the
+    IDLE timer and must NEVER cancel a countdown the lecturer can already see. */
+ function onAutoLockIncidental() {
+  if (!autoLockEnabled() || !ST.unlocked) return false;
+  if (autoLock.countdownTimer) return false;
+  armIdleAutoLock(true);
+  return true;
+ }
  function bindAutoLockEvents() {
   if (autoLock.bound) return false;
   autoLock.bound = true;
-  var d = doc, evts = ['pointerdown', 'click', 'keydown', 'touchstart', 'input', 'change'], i;
+  var d = doc, evts = ['pointerdown', 'click', 'keydown', 'touchstart'], i;
   for (i = 0; i < evts.length; i++) {
    try { d.addEventListener(evts[i], onAutoLockActivity, true); } catch (e) {}
   }
-  try { global.addEventListener('scroll', onAutoLockActivity, true); } catch (e2) {}
+  /* incidental signals: a scroll offset shift or a programmatic input/change is
+     NOT a "stay unlocked" gesture and must never reset the visible countdown. */
+  var soft = ['input', 'change'];
+  for (i = 0; i < soft.length; i++) {
+   try { d.addEventListener(soft[i], onAutoLockIncidental, true); } catch (e3) {}
+  }
+  try { global.addEventListener('scroll', onAutoLockIncidental, true); } catch (e2) {}
   /* leaving the tab / minimising starts the visible countdown at once */
-  try { d.addEventListener('visibilitychange', function () { if (d.visibilityState === 'hidden' && ST.unlocked && autoLockEnabled()) startAutoLockCountdown(); }, false); } catch (e3) {}
+  try { d.addEventListener('visibilitychange', function () { if (d.visibilityState === 'hidden' && ST.unlocked && autoLockEnabled()) startAutoLockCountdown(); }, false); } catch (e5) {}
   try { global.addEventListener('blur', function () { if (ST.unlocked && autoLockEnabled()) startAutoLockCountdown(); }, false); } catch (e4) {}
   return true;
  }

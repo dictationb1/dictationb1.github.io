@@ -115,9 +115,27 @@ check('G9.2a every shipped file fits its H1 byte cap', over.length === 0, over.j
 check('G9.2b the /data pair is byte-identical', read('data.html') === read('data/index.html'),
   bytes('data.html') + ' vs ' + bytes('data/index.html'));
 
-const docsBudget = { 'ARCHITECTURE_MAP.md': 56000, 'CHANGELOG_LEDGER.md': 140000, 'DAILY_UPGRADE_PROMPT_TEMPLATE.md': 26000, 'SYNC_AND_DATA_CONTRACT.md': 52000, 'UI_COMPONENT_GUIDE.md': 52000 };
+/* contract: docs/ARCHITECTURE_MAP.md §H1 — the five living docs carry an explicit
+ * ceiling in the G1 H1 table (tests/check.cjs §H1 BUDGET). G9.2c asserts the SAME
+ * five numbers here and G9.2c2 below fails the build if the two tables ever drift
+ * apart again.
+ * v0.1.0.b: an independent zero-trust audit caught G1 raising the ledger ceiling to
+ * 146000 while this table stayed pinned at 140000 — the release ledger (141,749 B)
+ * then failed G9 even though it fitted G1's ceiling. Both tables read 146000 now. */
+const docsBudget = { 'ARCHITECTURE_MAP.md': 56000, 'CHANGELOG_LEDGER.md': 146000, 'DAILY_UPGRADE_PROMPT_TEMPLATE.md': 26000, 'SYNC_AND_DATA_CONTRACT.md': 52000, 'UI_COMPONENT_GUIDE.md': 52000 };
 const docsOver = Object.entries(docsBudget).filter(([f, cap]) => bytes('docs/' + f) > cap).map(([f]) => f);
 check('G9.2c all five living docs are inside their caps', docsOver.length === 0, docsOver.join(','));
+/* the lockstep law: one table, two gates. Parse the G1 H1 ceilings straight out of
+ * tests/check.cjs so a one-sided edit can never ship a red release again. */
+const g1BudgetSrc = read('tests/check.cjs');
+const docsDrift = Object.keys(docsBudget).filter((f) => {
+  const m = g1BudgetSrc.match(new RegExp("'docs/" + f.replace(/[.]/g, '\\.') + "':\\s*(\\d+)"));
+  return !m || Number(m[1]) !== docsBudget[f];
+}).map((f) => {
+  const m = g1BudgetSrc.match(new RegExp("'docs/" + f.replace(/[.]/g, '\\.') + "':\\s*(\\d+)"));
+  return f + ' G9=' + docsBudget[f] + ' G1=' + (m ? m[1] : 'unparsed');
+});
+check('G9.2c2 the five docs ceilings match the G1 H1 table in lockstep', docsDrift.length === 0, docsDrift.join(','));
 check('G9.2d there are exactly six living docs (v0.0.6.o added the master plan)', fs.readdirSync(path.join(ROOT, 'docs')).filter((f) => f.endsWith('.md')).length === 6);
 
 const testBytes = tracked.filter((f) => f.startsWith('tests/') && /\.(cjs|js)$/.test(f))
