@@ -117,6 +117,12 @@ new law in a check that is at least as strong as the old one.
   job can fail with *"No artifacts named 'github-pages'"* even though the
   artifact exists. Split them into two jobs (`needs: build`); a job boundary
   is the only guaranteed sync point.
+- **A gate that reads the LIVE internet is not a gate** — a browser gate must
+  intercept the network and let only the local origin through, or it will
+  pass on an offline laptop and fail on a networked runner (a provider probe
+  answers 401 on one and WARN on the other). Every browser gate here does it.
+- **A CI log you cannot read is not a diagnosis** — publish the failing
+  transcript somewhere readable (a PR comment), not only in the job log.
 
 *Every gate this playbook adds must be cited by its contract line, stay
 strict ES5, respect every byte budget and never reference a billing endpoint.*
