@@ -506,9 +506,27 @@ const g20Live = (async function live() {
       });
       check('B4L-5 the visible 10-second countdown starts (🔒 Auto-locking Studio in 10s…)',
         cd1.started === true && cd1.visible === true && /Auto-locking Studio in 10s/.test(cd1.text) && cd1.state.left === 10, JSON.stringify(cd1));
-      await page.waitForTimeout(10600);
-      const cd2 = await page.evaluate(() => ({ unlocked: SDP.Studio.isUnlocked(), bannerHidden: (document.getElementById('studioAutoLockCountdown') || {}).hidden }));
-      check('B4L-6 the 10-second security auto-lock LOCKS the Studio by itself', cd2.unlocked === false, JSON.stringify(cd2));
+      /* v0.1.0.b — the lock is POLLED, not sampled at one instant. The app
+         promises "Auto-locking Studio in 10s" and the wall-clock deadline
+         lands the lock at 10.0–10.25 s plus the host's own timer jitter, so
+         a fixed sleep of 10.6 s left only ~0.35 s of margin: on a loaded
+         runner the sample could land a hair BEFORE the lock and the gate
+         went red for a timer that had done exactly what it promised. The
+         gate now waits for the lock and then proves the countdown really
+         was the 10-second timer: it must not fire early (≥ 9 s) and must
+         not drift (≤ 13 s — a 30- or 60-second timer still fails). The law
+         is unchanged and is now measured, not raced. */
+      const cdT0 = Date.now();
+      let cd2 = { unlocked: true, bannerHidden: false };
+      for (let i = 0; i < 30; i += 1) {
+        await page.waitForTimeout(500);
+        cd2 = await page.evaluate(() => ({ unlocked: SDP.Studio.isUnlocked(), bannerHidden: (document.getElementById('studioAutoLockCountdown') || {}).hidden }));
+        if (!cd2.unlocked) break;
+      }
+      const cdElapsed = Date.now() - cdT0;
+      check('B4L-6 the 10-second security auto-lock LOCKS the Studio by itself',
+        cd2.unlocked === false && cdElapsed >= 9000 && cdElapsed <= 13000,
+        JSON.stringify(cd2) + ' elapsed=' + cdElapsed + 'ms');
       await page.evaluate(() => { window.__SDP_AUTOLOCK__ = false; });
       /* Publish, Sync & Leave — the mocked-GitHub success path */
       await page.evaluate(() => new Promise((resolve) => { try { SDP.Studio.unlock('78987898', () => resolve()); } catch (e) { resolve(); } }));
@@ -533,7 +551,13 @@ const g20Live = (async function live() {
         let n = 0;
         const t = setInterval(() => {
           n += 1;
-          if (!SDP.Studio.isUnlocked() || n > 40) {
+          /* v0.1.0.b — the publish pipeline gets 30 s to finish on a loaded
+             runner (the old 10 s ceiling could expire mid-publish and the
+             gate then reported a half-finished publish as a failed one).
+             The END STATE is still asserted in full: the Studio locked, the
+             dictation lock was released, the overlay is gone and the home
+             screen is active. */
+          if (!SDP.Studio.isUnlocked() || n > 120) {
             clearInterval(t);
             resolve({
               locked: !SDP.Studio.isUnlocked(),

@@ -226,14 +226,33 @@ jobs:
             for (const f of files) body += "**" + f + "**\n\n```\n" + fs.readFileSync("gate-transcripts/" + f, "utf8") + "\n```\n\n";
             fs.writeFileSync("/tmp/body.json", JSON.stringify({ body: body }));
           '
+          if [ -z "$PR_NUMBER" ]; then
+            # A push to the default branch has no pull request in the event,
+            # but the commit still belongs to one: ask GitHub which PRs carry
+            # it, and fall back to the most recent PR.
+            PR_NUMBER=$(curl -sS -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
+              "https://api.github.com/repos/$REPO/commits/$GITHUB_SHA/pulls" | node -e '
+                let d = ""; process.stdin.on("data", (c) => { d += c; }).on("end", () => {
+                  try { const a = JSON.parse(d); console.log(a && a.length ? a[0].number : ""); } catch (e) { console.log(""); }
+                });
+              ')
+            if [ -z "$PR_NUMBER" ]; then
+              PR_NUMBER=$(curl -sS -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
+                "https://api.github.com/repos/$REPO/pulls?state=all&per_page=1" | node -e '
+                  let d = ""; process.stdin.on("data", (c) => { d += c; }).on("end", () => {
+                    try { const a = JSON.parse(d); console.log(a && a.length ? a[0].number : ""); } catch (e) { console.log(""); }
+                  });
+                ')
+            fi
+          fi
           if [ -n "$PR_NUMBER" ]; then
             curl -sS -X POST \
               -H "Authorization: Bearer $GH_TOKEN" \
               -H "Accept: application/vnd.github+json" \
               "https://api.github.com/repos/$REPO/issues/$PR_NUMBER/comments" \
               --data-binary @/tmp/body.json > /dev/null || true
-            echo "gate transcript posted to the PR"
+            echo "gate transcript posted to PR #$PR_NUMBER"
           else
-            echo "no pull request in this event — the transcript stays in the artifact"
+            echo "no pull request found — the transcript stays in the artifact"
           fi
 
