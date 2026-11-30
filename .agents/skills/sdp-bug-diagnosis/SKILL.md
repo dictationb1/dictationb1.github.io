@@ -107,6 +107,16 @@ new law in a check that is at least as strong as the old one.
 - **Stale-pin scanners read comments too** — a release-string scanner cannot
   tell a live version pin from a historical note in a comment, so never spell
   an old release version literally inside a test file; say it in words.
+- **An invalid workflow file fails with NO jobs** — a red, job-less Actions
+  run and a workflow that shows its PATH instead of its name mean GitHub
+  rejected the FILE, not the step. The usual cause: the `secrets` context is
+  not available inside an `if:` conditional — lift the secret into a job-level
+  `env:` and test `env.FLAG == 'true'`.
+- **The Pages deploy must not race its own upload** — `deploy-pages` looks the
+  artifact up through an eventually-consistent API, so upload+deploy in one
+  job can fail with *"No artifacts named 'github-pages'"* even though the
+  artifact exists. Split them into two jobs (`needs: build`); a job boundary
+  is the only guaranteed sync point.
 
 *Every gate this playbook adds must be cited by its contract line, stay
 strict ES5, respect every byte budget and never reference a billing endpoint.*
