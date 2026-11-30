@@ -471,7 +471,7 @@ function gitHubStub(opts) {
     check('G11.14c the retry is deferred, not lost', !!result && result.deferredSession === true,
       JSON.stringify(result && result.deferredSession));
     check('G11.14d the previous session words survive the deferred pull',
-      app.SDP.Sync.wordCount() === before && before === 31, app.SDP.Sync.wordCount());
+      app.SDP.Sync.wordCount() === before && before === 30, app.SDP.Sync.wordCount());
     app.close();
   }
 

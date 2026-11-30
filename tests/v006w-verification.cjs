@@ -169,8 +169,8 @@ function readJSON(rel) { return JSON.parse(readText(rel)); }
   /* ── W4 — the Real-Time Live Lab ════════════════════════════════════════ */
   const labHtml = readText('lab.html');
   const labJs = readText('data/sdp-live-lab.js');
-  check('W4a lab.html ships at the repo root (≤ 26000 B, unified Live Lab) with the 9 station sections',
-    labHtml.length <= 26000 && (labHtml.match(/<section class="card">/g) || []).length === 10,
+  check('W4a lab.html ships at the repo root (≤ 26000 B, unified Live Lab) with the 9 station sections + the v0.1.0.b Constitution inspector card (11 card sections)',
+    labHtml.length <= 26000 && (labHtml.match(/<section class="card">/g) || []).length === 11,
     String(labHtml.length));
   check('W4b data/sdp-live-lab.js ships (≤ 132000 B, unified 0.0.7.g Live Lab + Station 7) and parses as strict ES5 (acorn ecmaVersion 5)',
     labJs.length <= 132000 && (function () { try { acorn.parse(labJs, { ecmaVersion: 5, sourceType: 'script' }); return true; } catch (e) { return false; } })(),
@@ -196,12 +196,12 @@ function readJSON(rel) { return JSON.parse(readText(rel)); }
     /forcePurgeAndResync/.test(labJs), 'station5');
   check('W4i Station 6 runs the full suite + .json/.zip exports',
     /Run Full Live Diagnostic Suite/.test(labHtml) && /Download Full Live Lab Report/.test(labHtml), 'station6');
-  check('W4j sw.js precaches the lab files and pins the sdp-v0.0.6.z-s39 shell',
+  check('W4j sw.js precaches the lab files and pins the sdp-v0.1.0.b-s51 shell',
     /'\.\/data\/sdp-live-lab\.js'/.test(readText('sw.js')) &&
-    /SW_VERSION = 'sdp-v0\.0\.7\.j-s49'/.test(readText('sw.js')), 'sw precache');
-  check('W4k the pack header carries the unified v0.0.7.g / ver 43 / schema 43 / settingsRev 76 / syncRev 1797000000035',
-    pack.version === '0.0.7.j' && pack.ver === 50 && pack.schema === 50 &&
-    pack.settingsRev === 86 && Number(pack.syncRev) === 1797000000035,
+    /SW_VERSION = 'sdp-v0\.1\.0\.b-s51'/.test(readText('sw.js')), 'sw precache');
+  check('W4k the pack header carries the unified v0.1.0.b / ver 52 / schema 52 / settingsRev 88 / syncRev 1797000000037',
+    pack.version === '0.1.0.b' && pack.ver === 52 && pack.schema === 52 &&
+    pack.settingsRev === 88 && Number(pack.syncRev) === 1797000000037,
     JSON.stringify([pack.version, pack.ver, pack.schema, pack.settingsRev, pack.syncRev]));
 
   /* ── report ───────────────────────────────────────────────────────────── */

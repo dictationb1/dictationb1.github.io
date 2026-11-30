@@ -1079,7 +1079,7 @@
          tick + no-store bust so a proven publish can never be masked by a
          stale cache. */
       var fresh = force === true;
-      var url = './data/elevenlabs-audio.json?v=0.0.7.j' + (fresh ? '&t=' + nowMs() : '');
+      var url = './data/elevenlabs-audio.json?v=0.1.0.b' + (fresh ? '&t=' + nowMs() : '');
       global.fetch(url, { cache: fresh ? 'no-store' : 'default' })
         .then(function (res) { return res && res.ok ? res.json() : null; })
         .then(function (data) {
@@ -1509,7 +1509,7 @@
     'cmd.preparing': 'Preparing lesson. Listen carefully.',
     'cmd.paused': 'Session paused.',
     'cmd.resumed': 'Session resumed.',
-    'cmd.hint': 'Hint shown.',
+    'cmd.hint': 'Here is a hint.',
     'cmd.complete': "Dictation complete. Let's check your thirty words.",
     'cmd.sample': 'British female lecturer voice ready.'
   };
@@ -1788,10 +1788,10 @@
   function lastTierName() {
     var names = {
       lecturer: 'Lecturer clip',
-      eleven: 'Alice (ElevenLabs)',
+      eleven: 'Ms. Sumodya Sewmini (classroom pack)',
       neural_tts: 'Professor neural voice (UK female)',
       dictionary: 'British human audio',
-      guide_clip: 'Alice guide clip',
+      guide_clip: 'Classroom guide clip',
       guide_audio: 'British guide audio',
       intro_male_clip: 'British male briefing clip',
       tts: 'Professor voice',

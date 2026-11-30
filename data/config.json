@@ -6,11 +6,11 @@
     "Thursday"
   ],
   "session": {
-    "no": "14",
+    "no": "15",
     "day": "Thursday",
-    "date": "2026-10-29",
-    "display": "SESSION 14 · 29/10/2026 ● CCBE GALLE BRANCH",
-    "title": "Session 14 - Communications & Technology",
+    "date": "2026-11-26",
+    "display": "SESSION 15 · 26/11/2026 ● CCBE GALLE BRANCH",
+    "title": "Session 15 - Communications & Technology",
     "listId": "list_session_8_feelings",
     "classInfo": "CCBE Galle Branch • TUE/THU/IPET015 • Ms. Sumodya Sewmini (Lecturer in Charge)",
     "branch": "CCBE Galle Branch",
@@ -56,9 +56,9 @@
     "defaultsResetV001f": true,
     "appliedSettingsRev": 6
   },
-  "ver": 50,
-  "version": "0.0.7.j",
-  "buildDate": "2026-11-22",
+  "ver": 52,
+  "version": "0.1.0.b",
+  "buildDate": "2026-11-29",
   "credits": {
     "createdBy": "Hansana",
     "ideaBy": "Ayya01 (Lesandu)",
@@ -91,8 +91,8 @@
     "community": "https://ntfy.sh/sdp_dictationb1_comm_v8",
     "inbox": "https://ntfy.sh/sdp_dictationb1_inbox_v8"
   },
-  "appVersion": "0.0.7.j",
-  "settingsRev": 86,
+  "appVersion": "0.1.0.b",
+  "settingsRev": 88,
   "performance": {
     "mode": "paper",
     "lite": {},
@@ -417,13 +417,13 @@
       "credit": "One 3.2s intro followed by one 8s spotlight cycle"
     }
   },
-  "updatedAt": "2026-11-22T09:50:47.424Z",
+  "updatedAt": "2026-11-29T12:00:00.000Z",
   "updatedAtMs": 1793448000000,
-  "schema": 50,
+  "schema": 52,
   "classInfo": "CCBE Galle Branch • TUE/THU/IPET015 • Ms. Sumodya Sewmini (Lecturer in Charge)",
-  "sessionTitle": "Session 14 - Communications & Technology",
-  "sessionCode": "Session 14",
-  "sessionDate": "2026-10-29",
+  "sessionTitle": "Session 15 - Communications & Technology",
+  "sessionCode": "Session 15",
+  "sessionDate": "2026-11-26",
   "pastSessions": [
     {
       "no": "7",
@@ -710,7 +710,7 @@
   ],
   "perf": "auto",
   "features": {
-    "elevenlabs": "v52: one-time ElevenLabs British woman professor studio voice (Alice Xb7hH8MSUJpSbSDYk0k2) with a 3-tier permanent vault (data/elevenlabs-audio.json, IndexedDB sdp_elevenlabs_vault_v1 + Cache API sdp-elevenlabs-v52, memory) so every clip is generated only once and replays for 0 credits.",
+    "elevenlabs": "v52: Ms. Sumodya Sewmini unified classroom voice - her voice cloned once at build time with open-source zero-shot Coqui XTTS-v2 from the owner clean 35.29 s sample (free tier: can_use_instant_voice_cloning false, so no ElevenLabs IVC and no paid API is used at all); students replay the pre-baked static pack only, 0 credits per playback",
     "adminAutoComplete": "v52: Admin PIN  -> type only words -> IPA, English definition, Sinhala meaning, example sentence and the published session are completed automatically.",
     "visual": "v52: true backdrop-filter blur(14px) saturate(1.6) brightness(1.03) Apple Liquid Glass with the Hooded Red Eyes 1080p loop as the default wallpaper.",
     "passwordPopup": "none - #ansInput is type=text with autocomplete=off, never a password field",
@@ -764,7 +764,7 @@
     "zeroWaste": "A four-element prebuffer prepares countdown cues and a rolling word window; actual network costs vary.",
     "spelling": "favourite/favorite and tyre/tire are both accepted",
     "sinhalaGuideVoice": "Sinhala stream or si-LK speechSynthesis; if unavailable the written guide remains accessible.",
-    "creditLock": "v53: student playback only replays clips saved in data/elevenlabs-audio.json, IndexedDB or Cloud. api.elevenlabs.io/v1/text-to-speech is called ONLY from the admin Generate button (ElevenVault.adminGenerateMissing) and never regenerates an existing clip.",
+    "creditLock": "v53: student playback only replays clips saved in data/elevenlabs-audio.json, IndexedDB or Cloud; no live synthesis endpoint is ever billed - the pack is baked by the open-source pipeline offline",
     "crossDevice": "v54: saving the API key, voice settings, wallpaper, session or words in Lecturer Mode on one PC appears on every other phone, tablet and laptop within a second.",
     "studio": "v53: the admin panel is a 3-step studio (word list + auto-complete + publish, permanent voice vault, one-time keys) with all legacy tools inside a collapsed Advanced section.",
     "encryptedVault": "v55: the ElevenLabs API key, the GitHub token, the voice settings, the session and the word list are encrypted as SDP_ENC_V1 URL-safe Base64 ciphertext keyed by the lecturer PIN ( + salt). No raw API key or GitHub token is ever committed, so GitHub secret scanning stays quiet.",
@@ -775,16 +775,16 @@
     "wordsRelay": "v55: the compact word array ({ w, p, d, m, s }) travels on https://ntfy.sh/dictationb1_sdp_words_v55 chunked under 3,500 bytes per POST, again with zero custom headers.",
     "instantGithubRead": "v55: UniversalSync.pullAll() reads https://api.github.com/repos/dictationb1/dictationb1.github.io/contents/data/*.json?ref=main (0.05 s after the commit, 5,000 req/h with the token) so a second device never waits 60-90 s for the GitHub Pages CDN to rebuild.",
     "preEditWarning": "v55: Lecturer Mode opens with #adminSyncWarningCard - an amber \"Action Required Before Editing\" banner and a bilingual (English / Sinhala) 3-step setup guide with the pre-filled github.com/settings/tokens/new?...&scopes=repo link, turning emerald-green once both keys are encrypted and synced.",
-    "crossDeviceVoice": "v55: ElevenVault.playOrFetchOnce() replays every permanent clip for 0 credits and, when a clip is missing on a new device, generates it exactly once with the PIN-decrypted key, stores it in IndexedDB, and commits data/elevenlabs-audio.json so no second device ever pays again."
+    "crossDeviceVoice": "v55: ElevenVault.playOrFetchOnce() replays every permanent clip for 0 credits and, when a clip is missing on a new device, refetches the same pre-baked static pack - never a paid API call"
   },
-  "voiceId": "Xb7hH8MSUJpSbSDYk0k2",
-  "voiceModel": "eleven_flash_v2_5",
+  "voiceId": "ms_sumodya_sewmini_clone_v1",
+  "voiceModel": "coqui-xtts-v2",
   "creditLock": "student playback replays saved clips only",
-  "voiceName": "Alice",
-  "modelId": "eleven_flash_v2_5",
+  "voiceName": "Ms. Sumodya Sewmini",
+  "modelId": "coqui-xtts-v2",
   "repoOwner": "dictationb1",
   "repoName": "dictationb1.github.io",
-  "syncRev": 1797000000035,
+  "syncRev": 1797000000037,
   "versionFamily": "10.0.0",
   "encVault": "SDP_ENC_V2:fOBE3/KSQ9HneYCRFSYQpf4d9goUY9UPO1LzraGGVszc74QAeFr+fRh7lnFZOE3Ha3EOm0Q3uAhDIX4KnYrcLfTII8AHiBRTPF/7PFqZehfeCUJzRGmieol0cl9amNkrjV05MoDteO/HWo/e+zGFiiY2X9KTH9bxbSifjKeFYEWfpX75V8aNAhN7djvj8z7O48BpAjq3jhoXbFZuHiPlLGFXO+8jWzkHM/qCTsFYPh6wbwjGFJ/VyUIf6rDBEt3j41hP3cxAg7PK8vGVzpkYjkUZGQV1kqX/z4nuUomlMwjzXA1qSh200/+MWpJkn10E4lPYO2PQ3SKqBqKTmg76Sf7++fnVZgcyQGjo0rQsrpTksdZx++PPPWOl/V2XwsyCVSUNnkcxyf9H9usnxa7LpnMjkA4i6BQ6UIahmwApVgW9sxG50jfzzzoASzO+voFRDuh494DLp6rhQUsnNpH+QVskuBZKN240NvKmSQaBSFXQmLzIqnohgHU0oYloNktpRQoRv9OBOK9IhaYL15ECKmgKsF2Ng1d7TDvcpBzSOxdme8n7UER5SGuBumXD+YMILqVQGYk7Xt0d/HFbHeGJ4rztmunI/AiQn5XG+2xLVuSrA8tQIbkOWTGn9GrV5YLwOdMMOrvkZCIfsAimxbsEC+22qnoCdCX36S4BXIRqV/g6xviV2WTw6JTiwQzqfuvRgtyRgRMZLnqWs/RMq/zbMKtHgiwHW0Ee3hektdsRzwkV0ty17G+sIrBupdXsDtbIPb+GGEqh5VNHJvhb2+sYntWHqWP1bHOfKHmQjTEil6Acj7CFRvRK+wcMKkNsLqgstI9Z7ju4HbfLXIbs/UrexKJalgqZtEsQHvzFzPHeTNAXvs2Tp5g2lWswO+ik+5tReJxZoo/ljvuCrEX+OKD+MkYH2ORy0D9AuRTfhLnzvyHap1xDsNfSZVf6iBcwvb5MQ9lgBx9vFOW14enwjIVojmAZA8ihDlEqxbpaeTtxURCiNioq0bAckm0LKbKz8qdvaHbc57ofUhXlpcagkxRkevqTIfpRLamoc5bZn7sVmXWc7uKqWPMkKDvkGlyTPMcpPkmAMEeOQ4AvZsxqtyMWu1e8KK2GYCSJ6SbkTyAd477QgtsElavaetwKt77vTiw0UxLFp1ZNhH3abU5MdW0+8xbMA8b97eIC3LU9Fc3ZhBOi/CI=",
   "classSettings": {
@@ -806,8 +806,8 @@
     "salt": "ISzHPhxESOW/5ZOl5hO4Gg==",
     "hash": "VlIxxCOF1uxtFMz5C1hPwqoe5gp5Tn/uUetPH2xCKsY="
   },
-  "voicePersona": "British English female educator (Alice-class)",
-  "wordsRev": 1797000000035,
+  "voicePersona": "Ms. Sumodya Sewmini (open-source zero-shot clone, Coqui XTTS-v2)",
+  "wordsRev": 1797000000037,
   "accessLock": {
     "on": false,
     "mode": "approval+code",

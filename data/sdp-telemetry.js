@@ -208,7 +208,7 @@
     try { pushTelemetryEnvelope(function () {}); } catch (ePB) {}
     /* v0.0.7.f Pillar 3: the SESSION END Telegram event (words, score, exact
        dwell time, mode + full device summary for the Lecturer's feed). */
-    /* v0.0.7.j FEATURE-J3: name/classId ride the session_end event so the
+    /* v0.1.0.a FEATURE-J3: name/classId ride the session_end event so the
        ONE daily 👤 User #N card (server-side tgCardUpdate) always shows the
        student's identity — the card replaces the old per-session spam. */
     var _alName = '', _alClass = '';

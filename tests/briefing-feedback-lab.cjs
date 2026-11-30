@@ -69,6 +69,33 @@ async function launch() {
    ElevenLabs synthesis (injectClips). No synthetic audio is generated. */
 const pack = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/elevenlabs-audio.json'), 'utf8'));
 const ALICE_FIXTURE = pack.clips['guide.en.0']; /* an authentic committed clip */
+/* v0.1.0.b — THE FIXTURE-CLOCK LAW. The lab stub must play the fixture for
+ * exactly as long as the app thinks the clip runs, and the wt arrays it injects
+ * must span that same clock. Both used to be a hardcoded 4.2 s while the
+ * committed clip the stub serves runs ~21 s, so the stub raced through all four
+ * beats long before the LAB4 karaoke window opened (b-line unmounted, no
+ * '<audio>' clock) and LAB4b/c/e failed on a run where the app had done exactly
+ * what it promised. The length is now DERIVED from the real committed MP3. */
+const FIXTURE_MP3_SEC = (function () {
+  /* Exact MPEG-1 Layer III duration from the frame chain (no ffmpeg needed). */
+  var BR = [0, 32, 40, 48, 56, 64, 80, 96, 112, 128, 160, 192, 224, 256, 320, 0];
+  var SR = [44100, 48000, 32000, 0];
+  var buf = Buffer.from(ALICE_FIXTURE.b64, 'base64');
+  var frames = 0, i = 0;
+  while (i + 4 < buf.length) {
+    if (buf[i] === 0xFF && (buf[i + 1] & 0xE0) === 0xE0) {
+      var ver = (buf[i + 1] >> 3) & 3, layer = (buf[i + 1] >> 1) & 3;
+      var bri = (buf[i + 2] >> 4) & 0xF, sri = (buf[i + 2] >> 2) & 3, pad = (buf[i + 2] >> 1) & 1;
+      if (ver === 3 && layer === 1 && sri !== 3 && bri !== 0 && bri !== 15) {
+        var len = Math.floor(144 * BR[bri] * 1000 / SR[sri]) + pad;
+        frames += 1; i += len; continue;
+      }
+    }
+    i += 1;
+  }
+  var sec = frames * 1152 / 44100;
+  return sec > 0.5 ? sec : 4.2;
+})();
 /* v0.0.6.q: the pack SHIPS the 4 committed George beats — the lab maps the
    authentic Alice fixture onto the 4 beats with exact wt arrays + REAL sha1
    pins built from the LIVE v0.0.6.q sentences, exactly like the creator's
@@ -166,7 +193,11 @@ const LAB_STUB = () => {
          briefing beats). Keeping the stale __labT made beats 2-4 fire
          'ended' instantly. */
       self.__labT = 0;
-      const dur = 4.2; /* the fixture clip duration in the lab */
+      /* v0.1.0.b — read the fixture length LAZILY: the init-script that publishes
+         window.__labFixtureDurSec may be queued after this stub, so a value read
+         at stub-definition time silently fell back to the browser default 4.2 s
+         and the observation window expired long before the beat ended. */
+      const dur = Number(window.__labFixtureDurSec) > 0.5 ? Number(window.__labFixtureDurSec) : 4.2;
       try { Object.defineProperty(self, 'duration', { configurable: true, get() { return dur; } }); } catch (e) {}
       self.__labTimer = setInterval(function () {
         self.__labT += 0.05;
@@ -207,6 +238,7 @@ async function newPage(browser, origin, opts) {
   opts = opts || {};
   const vp = opts.viewport || { width: 390, height: 844 };
   const ctx = await browser.newContext({ viewport: vp, acceptDownloads: true });
+  await ctx.addInitScript((sec) => { try { window.__labFixtureDurSec = sec; } catch (e) {} }, FIXTURE_MP3_SEC);
   await ctx.addInitScript(LAB_STUB);
   await ctx.addInitScript((fixture, fixtureKey, introFixture) => {
     try {
@@ -300,12 +332,28 @@ const FAST = { mode: 'paper', writeSecs: 2, repeats: 1, pauseSecs: 0.5, autoAdva
           const f = window.__LAB_FIXTURE__.entry;
           const clips = {};
           const sents = window.SDP.Views.briefingSentences();
+          /* the week the rendered sentence carries = the committed clip's own
+             weekStamp (briefingWeek); default to the live counter if absent. */
+          const pinWeek = (function () {
+            try { return Number(window.SDP.Views.briefingWeek ? window.SDP.Views.briefingWeek() : window.SDP.Views.weeksSinceStart()) || 2; } catch (e) { return 2; }
+          })();
           for (let i = 1; i <= 4; i++) {
             const words = (sents[i - 1] || '').split(/\s+/).filter(Boolean);
-            const per = 4.2 / Math.max(1, words.length);
+            const fixtureDurSec = window.__labFixtureDurSec || 4.2;
+            const per = fixtureDurSec / Math.max(1, words.length);
             const wt = words.map(function (w, wi) { return [Math.round(wi * per * 1000), Math.round((wi + 0.86) * per * 1000)]; });
             const pin = 'sha1:' + window.SDP.Studio.sha1Hex(sents[i - 1] + '|JBFqnCBsd6RMkjVDRZzb|eleven_flash_v2_5');
-            clips['_intro_male_' + i] = { b64: f.b64, bytes: f.bytes, at: f.at, text: sents[i - 1] || '', hashAlgo: 'sha1', hash: pin, voiceId: 'JBFqnCBsd6RMkjVDRZzb', modelId: 'eleven_flash_v2_5', wt: wt };
+            /* v0.1.0.b — THE FIXTURE WEEK-STAMP LAW. The sha1 pin above is built
+               from the sentence the app RENDERS, and since the briefing week law
+               that sentence carries the committed clip's own weekStamp. A fixture
+               that dropped the stamp was therefore contradicted the instant it
+               replaced the committed clip: briefingWeek() fell back to the live
+               wall-clock week, the sentence changed by one character, the pin no
+               longer matched and the zero cut-off law correctly REJECTED the
+               beat — so the lab measured the device-voice fallback instead of
+               the wt karaoke. The fixture now stamps the week it was pinned
+               against (read from the committed clip before it is replaced). */
+            clips['_intro_male_' + i] = { b64: f.b64, bytes: f.bytes, at: f.at, text: sents[i - 1] || '', hashAlgo: 'sha1', hash: pin, voiceId: 'JBFqnCBsd6RMkjVDRZzb', modelId: 'eleven_flash_v2_5', wt: wt, weekStamp: pinWeek, liveEleven: true };
           }
           if (window.SDP && SDP.Speech && SDP.Speech.injectClips) {
             SDP.Speech.injectClips(clips);
@@ -336,7 +384,7 @@ const FAST = { mode: 'paper', writeSecs: 2, repeats: 1, pauseSecs: 0.5, autoAdva
         stage2.welcomeGone === true && stage2.overviewVisible === true, JSON.stringify(stage2));
       check(`LAB1b2(${vp.tag}) narration starts at Paragraph 1, Word 1 (Beat 1 rendered, "Welcome" first, karaoke already painting — the direct open narrates inside the click gesture)`,
         stage2.beats === 4 && stage2.beat1WordCount > 0 && /^Welcome/.test(stage2.beat1Word1 || '') &&
-        /0\.0\.7\.j/.test(stage2.verPill), JSON.stringify(stage2));
+        /0\.1\.0\.b/.test(stage2.verPill), JSON.stringify(stage2));
       check(`LAB1b3(${vp.tag}) the shared <audio> stays un-muted through the on-demand narration (muted false)`,
         stage2.audioUnlocked === true || stage2.audioMuted === false, JSON.stringify({ audioUnlocked: stage2.audioUnlocked }));
       /* ── v0.0.7.g LAB1m — the PARAGRAPH-1 COMPLETION GATE, observed
@@ -524,7 +572,7 @@ const FAST = { mode: 'paper', writeSecs: 2, repeats: 1, pauseSecs: 0.5, autoAdva
         }));
         check('LAB1o ▶ Start Dictation → ALWAYS hands over to the Step-by-Step Voice User Guide (Step 1 of 4, briefing stamped 0.0.7.g)',
           stage3.briefingClosed === true && stage3.guideOpen === true &&
-          /Step [1-4] of 4/.test(stage3.stepTag) && stage3.stamped === '0.0.7.j',
+          /Step [1-4] of 4/.test(stage3.stepTag) && stage3.stamped === '0.1.0.b',
           JSON.stringify(stage3));
         check('LAB1o2 the guide footer ships Exit on the LEFT + ▶ Click Start Dictation Now highlighted on the RIGHT',
           /Click Start Dictation Now/.test(stage3.cta) && stage3.ctaRight === true,
@@ -546,7 +594,7 @@ const FAST = { mode: 'paper', writeSecs: 2, repeats: 1, pauseSecs: 0.5, autoAdva
         });
         check('LAB1p Stage 4: ▶ Click Start Dictation Now switches to the Dictation screen and starts the clock cleanly at Word #1 (index === 0)',
           stage4.screen === 'screen-player' && (stage4.index === 0 || stage4.wordNo === 1) &&
-          stage4.guideClosed === true && stage4.guideSeen === '0.0.7.j',
+          stage4.guideClosed === true && stage4.guideSeen === '0.1.0.b',
           JSON.stringify(stage4));
         check('LAB1q the two-stage welcome run threw zero page errors', errors.length === 0, errors.join(' | '));
       }
@@ -607,13 +655,13 @@ const FAST = { mode: 'paper', writeSecs: 2, repeats: 1, pauseSecs: 0.5, autoAdva
       const underscore = names.filter((k) => k.indexOf('_') === 0);
       const withAudio = names.filter((k) => clips[k].b64 && String(clips[k].b64).length > 1000);
       const george = underscore.filter(function (k) { return /^_intro_male_[1-4]$/.test(k) && pack.clips[k] && pack.clips[k].b64 && pack.clips[k].voiceId === 'JBFqnCBsd6RMkjVDRZzb'; });
-      check('LAB2a data/elevenlabs-audio.json ships the full 76-clip canonical classroom set + George beats (31 words re-baked at -21 LUFS)',
-        withAudio.length >= 76, String(withAudio.length));
+      check('LAB2a data/elevenlabs-audio.json ships the full 74-clip canonical classroom set + George beats (30 words re-baked at -21 LUFS)',
+        withAudio.length >= 74, String(withAudio.length));
       check('LAB2b the FOUR underscore entries are exactly the committed _intro_male_1..4 George beats (real MP3 b64 + George voiceId)',
         underscore.length === 4 && george.length === 4 && george.every(function (k) { return pack.clips[k] && pack.clips[k].voiceId === 'JBFqnCBsd6RMkjVDRZzb' && String(pack.clips[k].b64 || '').length > 100000; }),
         JSON.stringify(underscore));
-      check('LAB2c the pack header carries 0.0.7.g / ver 42 / schema 42 / settingsRev 76 / syncRev 1797000000035',
-        pack.version === '0.0.7.j' && pack.ver === 50 && pack.schema === 50 && pack.settingsRev === 86 && Number(pack.syncRev) === 1797000000035,
+      check('LAB2c the pack header carries 0.1.0.b / ver 52 / schema 52 / settingsRev 88 / syncRev 1797000000037',
+        pack.version === '0.1.0.b' && pack.ver === 52 && pack.schema === 52 && pack.settingsRev === 88 && Number(pack.syncRev) === 1797000000037,
         JSON.stringify([pack.version, pack.ver, pack.schema, pack.settingsRev, pack.syncRev]));
       const orchestration = fs.readFileSync(path.join(ROOT, 'data/studio.js'), 'utf8');
       const viewsText = fs.readFileSync(path.join(ROOT, 'data/sdp-ui-views.js'), 'utf8');
@@ -940,8 +988,8 @@ const FAST = { mode: 'paper', writeSecs: 2, repeats: 1, pauseSecs: 0.5, autoAdva
     {
       const { ctx, page, errors } = await newPage(browser, server.origin, {
         localStorage: [
-          ['sdp.settings', JSON.stringify(Object.assign({}, FAST, { briefingSeen: '0.0.7.j' }))],
-          ['sdp.guide_seen', '0.0.7.j']
+          ['sdp.settings', JSON.stringify(Object.assign({}, FAST, { briefingSeen: '0.1.0.b' }))],
+          ['sdp.guide_seen', '0.1.0.b']
         ]
       });
       await page.waitForTimeout(500);
@@ -975,7 +1023,7 @@ const FAST = { mode: 'paper', writeSecs: 2, repeats: 1, pauseSecs: 0.5, autoAdva
           out.manifest = f.length > 0;
           /* v0.0.6.q: the boot manifest read carries ONLY the release version
              (?v=0.0.6.q, NO tick) so the SW/HTTP cache can serve it. */
-          out.versionBust = f.some(function (x) { return /[?&]v=0\.0\.7\.j/.test(x.url); });
+          out.versionBust = f.some(function (x) { return /[?&]v=0\.1\.0\.b/.test(x.url); });
           out.noTick = f.every(function (x) { return !/[?&]t=\d+/.test(x.url); });
           out.cacheFirst = f.some(function (x) { return x.cache === 'default'; });
           out.pointerFresh = v.some(function (x) { return x.cache === 'no-store' && /[?&]t=\d+/.test(x.url); });
@@ -986,13 +1034,13 @@ const FAST = { mode: 'paper', writeSecs: 2, repeats: 1, pauseSecs: 0.5, autoAdva
         purge.purged >= 3, JSON.stringify(purge));
       check('LAB3b the purge deletes the poisoned stale briefing/guide entries (the canonical word clips ride the pack merge law)',
         purge.purged >= 3, JSON.stringify(purge));
-      check('LAB3c the BOOT manifest fetch carries ONLY the release version bust (?v=0.0.7.j, zero &t= ticks — the SW cache serves it instantly on weak mobile data)',
+      check('LAB3c the BOOT manifest fetch carries ONLY the release version bust (?v=0.1.0.b, zero &t= ticks — the SW cache serves it instantly on weak mobile data)',
         purge.versionBust === true && purge.noTick === true && purge.manifest === true, JSON.stringify(purge));
       check('LAB3d the BOOT manifest fetch is cache:default (NEVER no-store — the v0.0.6.n law that wiped the pack on 2G is gone); only the tiny version.json pointer keeps no-store + tick',
         purge.cacheFirst === true && purge.noStore !== true && purge.pointerFresh === true, JSON.stringify(purge));
       const swText = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
-      check('LAB3e the service worker is the s43 shell (sdp-v0.0.7.g-s44) with the stale-while-revalidate + background-revalidation data-JSON law',
-        /SW_VERSION = 'sdp-v0\.0\.7\.j-s49'/.test(swText) && /SHELL_CACHE = 'sdp-v0\.0\.7\.j-s49-shell'/.test(swText) &&
+      check('LAB3e the service worker is the s51 shell (sdp-v0.1.0.b-s51) with the stale-while-revalidate + background-revalidation data-JSON law',
+        /SW_VERSION = 'sdp-v0\.1\.0\.b-s51'/.test(swText) && /SHELL_CACHE = 'sdp-v0\.1\.0\.b-s51-shell'/.test(swText) &&
         /function staleWhileRevalidateDataJson/.test(swText), 'sw.js stamp');
       check('LAB3f the purge-law run threw zero page errors', errors.length === 0, errors.join(' | '));
       await ctx.close();
@@ -1009,8 +1057,8 @@ const FAST = { mode: 'paper', writeSecs: 2, repeats: 1, pauseSecs: 0.5, autoAdva
     {
       const { ctx, page, errors } = await newPage(browser, server.origin, {
         localStorage: [
-          ['sdp.settings', JSON.stringify(Object.assign({}, FAST, { briefingSeen: '0.0.7.j' }))],
-          ['sdp.guide_seen', '0.0.7.j']
+          ['sdp.settings', JSON.stringify(Object.assign({}, FAST, { briefingSeen: '0.1.0.b' }))],
+          ['sdp.guide_seen', '0.1.0.b']
         ]
       });
       /* Wait until the SW controls the page and the full pack is live. */
@@ -1070,8 +1118,8 @@ const FAST = { mode: 'paper', writeSecs: 2, repeats: 1, pauseSecs: 0.5, autoAdva
       }));
       check('LAB3h OFFLINE (0-bar, every /data/ request aborted): the reload still serves all 135 committed clips from the SW cache — the clips can never disappear',
         offline.clips >= 74 && offline.word && offline.intro, JSON.stringify(offline));
-      check('LAB3i OFFLINE (0-bar): Dictation Word #1 plays from the ElevenLabs voice pack (the Alice/ElevenLabs tier, never the robotic TTS tier)',
-        /ElevenLabs/.test(offline.tier) && !!offline.word, JSON.stringify(offline));
+      check('LAB3i OFFLINE (0-bar): Dictation Word #1 plays from the committed classroom voice pack (the Ms. Sumodya Sewmini clone tier, never the robotic TTS tier)',
+        /Sumodya Sewmini/.test(offline.tier) && !!offline.word, JSON.stringify(offline));
       check('LAB3j the offline run threw zero page errors', errors.length === 0, errors.join(' | '));
       await ctx.close();
     }
@@ -1081,8 +1129,8 @@ const FAST = { mode: 'paper', writeSecs: 2, repeats: 1, pauseSecs: 0.5, autoAdva
     {
       const { ctx, page, errors } = await newPage(browser, server.origin, {
         localStorage: [
-          ['sdp.settings', JSON.stringify(Object.assign({}, FAST, { briefingSeen: '0.0.7.j' }))],
-          ['sdp.guide_seen', '0.0.7.j']
+          ['sdp.settings', JSON.stringify(Object.assign({}, FAST, { briefingSeen: '0.1.0.b' }))],
+          ['sdp.guide_seen', '0.1.0.b']
         ]
       });
       /* Map the authentic fixture onto _intro_male_1..4 WITH exact wt arrays
@@ -1095,13 +1143,29 @@ const FAST = { mode: 'paper', writeSecs: 2, repeats: 1, pauseSecs: 0.5, autoAdva
           const f = window.__LAB_FIXTURE__.entry;
           const clips = {};
           const sents = window.SDP.Views.briefingSentences();
+          /* the week the rendered sentence carries = the committed clip's own
+             weekStamp (briefingWeek); default to the live counter if absent. */
+          const pinWeek = (function () {
+            try { return Number(window.SDP.Views.briefingWeek ? window.SDP.Views.briefingWeek() : window.SDP.Views.weeksSinceStart()) || 2; } catch (e) { return 2; }
+          })();
           for (let i = 1; i <= 4; i++) {
             const words = (sents[i - 1] || '').split(/\s+/).filter(Boolean);
-            const per = 4.2 / Math.max(1, words.length);
+            const fixtureDurSec = window.__labFixtureDurSec || 4.2;
+            const per = fixtureDurSec / Math.max(1, words.length);
             const wt = words.map(function (w, wi) { return [Math.round(wi * per * 1000), Math.round((wi + 0.86) * per * 1000)]; });
             /* exact pin: the same sha1(text|voiceId|modelId) the Studio stamps */
             const pin = 'sha1:' + window.SDP.Studio.sha1Hex(sents[i - 1] + '|JBFqnCBsd6RMkjVDRZzb|eleven_flash_v2_5');
-            clips['_intro_male_' + i] = { b64: f.b64, bytes: f.bytes, at: f.at, text: sents[i - 1] || '', hashAlgo: 'sha1', hash: pin, voiceId: 'JBFqnCBsd6RMkjVDRZzb', modelId: 'eleven_flash_v2_5', wt: wt };
+            /* v0.1.0.b — THE FIXTURE WEEK-STAMP LAW. The sha1 pin above is built
+               from the sentence the app RENDERS, and since the briefing week law
+               that sentence carries the committed clip's own weekStamp. A fixture
+               that dropped the stamp was therefore contradicted the instant it
+               replaced the committed clip: briefingWeek() fell back to the live
+               wall-clock week, the sentence changed by one character, the pin no
+               longer matched and the zero cut-off law correctly REJECTED the
+               beat — so the lab measured the device-voice fallback instead of
+               the wt karaoke. The fixture now stamps the week it was pinned
+               against (read from the committed clip before it is replaced). */
+            clips['_intro_male_' + i] = { b64: f.b64, bytes: f.bytes, at: f.at, text: sents[i - 1] || '', hashAlgo: 'sha1', hash: pin, voiceId: 'JBFqnCBsd6RMkjVDRZzb', modelId: 'eleven_flash_v2_5', wt: wt, weekStamp: pinWeek, liveEleven: true };
           }
           if (window.SDP && SDP.Speech && SDP.Speech.injectClips) {
             SDP.Speech.injectClips(clips);

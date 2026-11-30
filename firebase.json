@@ -16,7 +16,10 @@
       "*.tar.gz",
       "core",
       "core.*",
-      "*.core"
+      "*.core",
+      ".agents/**",
+      "AGENTS.md",
+      "DESIGN.md"
     ],
     "headers": [
       {

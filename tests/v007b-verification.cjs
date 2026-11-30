@@ -50,24 +50,24 @@ const config = readJSON('data/config.json');
 const pack = readJSON('data/elevenlabs-audio.json');
 
 /* ── V0 static version pins ───────────────────────────────────────────── */
-check('V0a version.json pins 0.0.7.g / 43 / 76 / 1797000000035',
-  version.ver === 50 && version.schema === 50 && version.appVersion === '0.0.7.j' && version.version === '0.0.7.j' && version.settingsRev === 86 && Number(version.syncRev) === 1797000000035,
+check('V0a version.json pins 0.1.0.b / 52 / 88 / 1797000000037',
+  version.ver === 52 && version.schema === 52 && version.appVersion === '0.1.0.b' && version.version === '0.1.0.b' && version.settingsRev === 88 && Number(version.syncRev) === 1797000000037,
   JSON.stringify({ ver: version.ver, appVersion: version.appVersion, settingsRev: version.settingsRev, syncRev: version.syncRev, wordsRev: version.wordsRev }));
-check('V0b session.json pins ver 66 / 0.0.7.g / 72 / …0021 + wordCount 31',
-  session.ver === 70 && session.appVersion === '0.0.7.j' && session.settingsRev === 86 && Number(session.syncRev) === 1797000000035 && Number(session.wordsRev) === 1797000000035 && session.wordCount === 31,
+check('V0b session.json pins ver 70 / 0.1.0.b / 88 / …0037 + wordCount 30',
+  session.ver === 70 && session.appVersion === '0.1.0.b' && session.settingsRev === 88 && Number(session.syncRev) === 1797000000037 && Number(session.wordsRev) === 1797000000037 && session.wordCount === 30,
   JSON.stringify({ ver: session.ver, appVersion: session.appVersion, settingsRev: session.settingsRev, syncRev: session.syncRev }));
-check('V0c config.json + pack headers pin 42 / 0.0.7.g / 72 / …0021',
-  config.ver === 50 && config.appVersion === '0.0.7.j' && config.settingsRev === 86 && Number(config.syncRev) === 1797000000035 &&
-  pack.ver === 50 && pack.appVersion === '0.0.7.j' && pack.settingsRev === 86 && Number(pack.syncRev) === 1797000000035 && Number(pack.wordsRev) === 1797000000035,
+check('V0c config.json + pack headers pin 52 / 0.1.0.b / 88 / …0037',
+  config.ver === 52 && config.appVersion === '0.1.0.b' && config.settingsRev === 88 && Number(config.syncRev) === 1797000000037 &&
+  pack.ver === 52 && pack.appVersion === '0.1.0.b' && pack.settingsRev === 88 && Number(pack.syncRev) === 1797000000037 && Number(pack.wordsRev) === 1797000000037,
   JSON.stringify({ cfg: [config.ver, config.appVersion, config.settingsRev, config.syncRev], pack: [pack.ver, pack.appVersion, pack.settingsRev, pack.syncRev, pack.wordsRev] }));
-check('V0d sw.js pins the s43 shell + s41 release + 0.0.7.g',
-  /sdp-v0\.0\.7\.j-s49-shell/.test(sw) && /SW_VERSION = 'sdp-v0\.0\.7\.j-s49'/.test(sw) && /SW_RELEASE = '0\.0\.7\.j'/.test(sw));
+check('V0d sw.js pins the s51 shell + 0.1.0.b release',
+  /sdp-v0\.1\.0\.b-s51-shell/.test(sw) && /SW_VERSION = 'sdp-v0\.1\.0\.b-s51'/.test(sw) && /SW_RELEASE = '0\.1\.0\.b'/.test(sw));
 check('V0e the app boots at 0.0.7.g and the guide module ships in the load order + SW shell',
-  /var TARGET = '0\.0\.7\.j'/.test(indexHtml) &&
+  /var TARGET = '0\.1\.0\.b'/.test(indexHtml) &&
   indexHtml.indexOf('./data/sdp-studio-guide.js') > 0 &&
   sw.indexOf('./data/sdp-studio-guide.js') > 0);
-check('V0f the repaired session.json preserved-SHA lock (CI-13 prefix b579a74d)',
-  crypto.createHash('sha256').update(fs.readFileSync(path.join(ROOT, 'data/session.json'))).digest('hex').startsWith('d9154e1e'));
+check('V0f the Session-15 session.json preserved-SHA lock (CI-13 prefix f5a77768)',
+  crypto.createHash('sha256').update(fs.readFileSync(path.join(ROOT, 'data/session.json'))).digest('hex').startsWith('f5a77768'));
 
 /* ── B1 static: the zero-byte law ─────────────────────────────────────── */
 check('B1a isValidClipEntry rejects recorded bytes < 512 (the live bytes:0 bug)',
@@ -82,7 +82,7 @@ check('B1c voiceCoverageCounts counts READY only through the validity law (valid
 check('B1d the unified Default Voice ID is pre-filled and visible in the Voice card',
   /Default Voice ID \(unified\): <code>' \+ VOICE_ID \+ '<\/code>/.test(studio) && /value="' \+ esc\(chosenClassroomVoiceId\(\) \|\| VOICE_ID\) \+ '"/.test(studio));
 check('B1e the pack itself carries the unified Alice voice + the 4 George briefing beats untouched',
-  pack.voiceId === 'Xb7hH8MSUJpSbSDYk0k2' && (function () {
+  pack.voiceId === 'ms_sumodya_sewmini_clone_v1' && (function () {
     const want = { _intro_male_1: 'df414b60aad0eeab', _intro_male_2: 'b95edc911775985b', _intro_male_3: 'aa09dc4efd98b570', _intro_male_4: 'b515ab0232dccd21' };
     for (const k in want) {
       const e = pack.clips[k];
@@ -97,16 +97,15 @@ check('B1f the key-pool diagnostic law: an all-keys-failed batch names the pool 
 /* ── B2 static + data ─────────────────────────────────────────────────── */
 const wordsByName = {};
 for (const w of session.words) wordsByName[String(w.w).toLowerCase()] = w;
-check('B2a mobile phone carries the repaired British RP IPA /ˌməʊ.baɪl ˈfəʊn/ + variants + a natural example',
-  wordsByName['mobile phone'].p === '/ˌməʊ.baɪl ˈfəʊn/' &&
-  Array.isArray(wordsByName['mobile phone'].pronunciationVariants) && wordsByName['mobile phone'].pronunciationVariants.length === 2 &&
-  wordsByName['mobile phone'].s.indexOf('mobile phone') >= 0,
-  JSON.stringify(wordsByName['mobile phone']));
-check('B2b internet meaning is clean (no "(An intranet.)") and keyboard has no "(etc.)" prefix',
-  wordsByName.internet.m.indexOf('(An intranet.)') < 0 && wordsByName.internet.m.indexOf('worldwide') >= 0 &&
-  wordsByName.keyboard.m.indexOf('(etc.)') !== 0 && wordsByName.keyboard.m.indexOf('keys') >= 0,
-  JSON.stringify([wordsByName.internet.m, wordsByName.keyboard.m]));
-check('B2c every one of the 31 words has a full clean record and an example CONTAINING the exact word',
+check('B2a MP3 player carries the full Cambridge B1 RP IPA /ˌem.piːˈθriː ˌpleɪ.ə/ + a natural example containing the word',
+  wordsByName['mp3 player'].p === '/ˌem.piːˈθriː ˌpleɪ.ə/' &&
+  wordsByName['mp3 player'].s.indexOf('MP3 player') >= 0,
+  JSON.stringify(wordsByName['mp3 player']));
+check('B2b online and software meanings are clean, complete B1 definitions (no junk prefixes)',
+  wordsByName.online.m.indexOf('internet') >= 0 && wordsByName.online.m.indexOf('(An ') < 0 &&
+  wordsByName.software.m.indexOf('(etc.)') !== 0 && wordsByName.software.m.indexOf('programs') >= 0,
+  JSON.stringify([wordsByName.online.m, wordsByName.software.m]));
+check('B2c every one of the 30 words has a full clean record and an example CONTAINING the exact word',
   (function () {
     for (const w of session.words) {
       if (!w.p || !w.pos || !w.m || !w.si || !w.s) return 'empty field on ' + w.w;
@@ -212,22 +211,22 @@ const g20Live = (async function live() {
       const b2 = await page.evaluate(() => {
         const words = SDP.Sync.words() || [];
         const by = {}; words.forEach((w) => { by[String(w.w).toLowerCase()] = w; });
-        const mp = by['mobile phone'] || {};
+        const mp = by['mp3 player'] || {};
         SDP.Views.showScreen('dict');
         const badge = document.querySelector('.d-pron-variants');
         return {
           n: words.length,
           mpP: mp.p || '', mpV: (mp.pronunciationVariants || []).join('|'),
-          net: (by.internet || {}).m || '', kb: (by.keyboard || {}).m || '',
+          net: (by.online || {}).m || '', kb: (by.software || {}).m || '',
           badgeText: badge ? badge.textContent : ''
         };
       });
-      check('B2L-1 the live session carries the repaired mobile phone RP IPA + 31 words',
-        b2.n === 31 && b2.mpP === '/ˌməʊ.baɪl ˈfəʊn/', JSON.stringify(b2));
-      check('B2L-2 internet/keyboard meanings are clean in the LIVE session',
-        b2.net.indexOf('(An intranet.)') < 0 && b2.kb.indexOf('(etc.)') !== 0, JSON.stringify({ net: b2.net, kb: b2.kb }));
-      check('B2L-3 the 🔊 2 UK pronunciations badge renders on the Words screen',
-        /2 UK pronunciations accepted/.test(b2.badgeText) && b2.mpV.split('|').length === 2, b2.badgeText + ' | ' + b2.mpV);
+      check('B2L-1 the live session carries the Session-15 MP3 player Cambridge IPA + 30 words',
+        b2.n === 30 && b2.mpP === '/ˌem.piːˈθriː ˌpleɪ.ə/', JSON.stringify(b2));
+      check('B2L-2 online/software meanings are clean in the LIVE session',
+        b2.net.indexOf('(An ') < 0 && b2.kb.indexOf('(etc.)') !== 0, JSON.stringify({ net: b2.net, kb: b2.kb }));
+      check('B2L-3 no stale 🔊 variant badge renders on Session-15 words (the badge law stays dormant until a variant word returns)',
+        b2.badgeText === '' && b2.mpV === '', b2.badgeText + ' | ' + b2.mpV);
 
       /* ── B3 live: every player button, both modes ── */
       await page.evaluate(() => { document.getElementById('tab-home').click(); });
@@ -239,8 +238,8 @@ const g20Live = (async function live() {
         started: SDP.Engine.items().length,
         overlay: document.getElementById('dictationStudioLockOverlay').hidden
       }));
-      check('B3L-1 the session starts in Paper mode with 31 items and no lock overlay',
-        b3a.mode === 'paper' && b3a.started === 31 && b3a.overlay === true, JSON.stringify(b3a));
+      check('B3L-1 the session starts in Paper mode with 30 items and no lock overlay',
+        b3a.mode === 'paper' && b3a.started === 30 && b3a.overlay === true, JSON.stringify(b3a));
       /* Hint stage 1: meaning panel */
       await page.click('#btnHint');
       await page.waitForTimeout(250);
@@ -325,8 +324,8 @@ const g20Live = (async function live() {
         const pv = document.getElementById('revealPronVariants');
         return { visible: !!pv && !pv.hidden, text: pv ? pv.textContent : '', idx: SDP.Engine.config().index };
       });
-      check('B3L-8 the Player reveal card shows the 🔊 variant badge on the mobile-phone word',
-        badgeReveal.visible === true && /2 UK pronunciations accepted/.test(badgeReveal.text) && /ˈməʊ\.baɪl/.test(badgeReveal.text), badgeReveal.text);
+      check('B3L-8 the Player reveal card stays clean on Session-15 words (no stale variant badge without variants)',
+        badgeReveal.visible === false, badgeReveal.text);
 
       /* ── B4 live: chips gone, lock laws ── */
       await page.evaluate(() => { document.getElementById('rail-studio').click(); });
@@ -342,19 +341,19 @@ const g20Live = (async function live() {
       }));
       check('B4L-1 the Studio unlocks with ZERO topic chips and the 📘 Guide button present',
         b4.unlocked === true && b4.chips === 0 && b4.chipsHost === false && b4.guideBtn === true, JSON.stringify(b4));
-      check('B4L-2 the Voice ID field is pre-filled with the canonical default Xb7hH8MSUJpSbSDYk0k2 (B1)',
-        b4.voiceIdField === 'Xb7hH8MSUJpSbSDYk0k2', b4.voiceIdField);
+      check('B4L-2 the Voice ID field is pre-filled with the unified clone default ms_sumodya_sewmini_clone_v1 (B1)',
+        b4.voiceIdField === 'ms_sumodya_sewmini_clone_v1', b4.voiceIdField);
       /* B1 live: the zero-byte law */
       const b1 = await page.evaluate(() => {
         const host = document.getElementById('studioReuseCounter');
-        const k = 'words.mobile phone';
+        const k = 'words.mp3 player';
         const backup = SDP.Studio.state.voicePack.clips[k];
         /* 1. a long, non-WAV b64 entry counts as READY */
-        SDP.Studio.state.voicePack.clips[k] = { b64: new Array(2001).join('A'), bytes: 1500, text: 'mobile phone' };
+        SDP.Studio.state.voicePack.clips[k] = { b64: new Array(2001).join('A'), bytes: 1500, text: 'MP3 player' };
         SDP.Studio.paintReuseCounter();
         const tValid = host.textContent;
         /* 2. the live bytes:0 shape is MISSING — never Ready */
-        SDP.Studio.state.voicePack.clips[k] = { b64: '', bytes: 0, text: 'mobile phone' };
+        SDP.Studio.state.voicePack.clips[k] = { b64: '', bytes: 0, text: 'MP3 player' };
         SDP.Studio.paintReuseCounter();
         const tZero = host.textContent;
         const missingZero = host.getAttribute('data-missing');
@@ -364,9 +363,9 @@ const g20Live = (async function live() {
         return { tValid, tZero, missingZero };
       });
       check('B4L-3/B1L a valid clip counts Ready but the SAME word at bytes:0 flips to MISSING — never Ready',
-        /* v0.0.7.g: the live 31-word bank — a valid clip keeps ALL-READY,
+        /* v0.1.0.b: the live 30-word bank — a valid clip keeps ALL-READY,
            the SAME word at bytes:0 flips exactly that word to MISSING. */
-        /Reused 31/.test(b1.tValid) && /Missing 0/.test(b1.tValid) && /Missing 1/.test(b1.tZero) && b1.missingZero === '1', JSON.stringify(b1));
+        /Reused 30/.test(b1.tValid) && /Missing 0/.test(b1.tValid) && /Missing 1/.test(b1.tZero) && b1.missingZero === '1', JSON.stringify(b1));
 
       /* ── B5 live: the interactive guide ── */
       const b5a = await page.evaluate(() => new Promise((resolve) => {
@@ -405,7 +404,7 @@ const g20Live = (async function live() {
         step();
       }));
       check('B5L-3 stepping Continue walks every Simple step and seals studioGuideSeenVersion',
-        b5c.open === false && b5c.guard >= 7 && b5c.seen === '0.0.7.j', JSON.stringify(b5c));
+        b5c.open === false && b5c.guard >= 7 && b5c.seen === '0.1.0.b', JSON.stringify(b5c));
       const b5d = await page.evaluate(() => new Promise((resolve) => {
         document.getElementById('btnStudioGuide').click();
         setTimeout(() => {
@@ -627,10 +626,10 @@ const g20Live = (async function live() {
       const mb2 = await mpage.evaluate(() => {
         const words = SDP.Sync.words() || [];
         const by = {}; words.forEach((w) => { by[String(w.w).toLowerCase()] = w; });
-        return { n: words.length, mp: (by['mobile phone'] || {}).p || '' };
+        return { n: words.length, mp: (by['mp3 player'] || {}).p || '' };
       });
-      check('B2M-1 the repaired 31-word session + mobile phone RP IPA load on the phone',
-        mb2.n === 31 && mb2.mp === '/ˌməʊ.baɪl ˈfəʊn/', JSON.stringify(mb2));
+      check('B2M-1 the Session-15 30-word session + MP3 player Cambridge IPA load on the phone',
+        mb2.n === 30 && mb2.mp === '/ˌem.piːˈθriː ˌpleɪ.ə/', JSON.stringify(mb2));
       await mpage.evaluate(() => { document.getElementById('tab-home').click(); });
       await mpage.waitForTimeout(200);
       await mpage.click('#btnStart');

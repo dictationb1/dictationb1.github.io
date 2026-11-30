@@ -117,9 +117,21 @@ jobs:
       - name: G29 · v0.0.7.i Live Lab Station 8 relay, lock & Telegram gate
         run: node tests/v007h-live-lab-station8.cjs
 
-      # v0.0.7.j: the Telegram Zero-Spam Command Center gate.
-      - name: G30 · v0.0.7.j Telegram update_id dedupe, one-card dashboard, visitor approval
+      # v0.1.0.a: the Telegram Zero-Spam Command Center gate.
+      - name: G30 · v0.1.0.a Telegram update_id dedupe, one-card dashboard, visitor approval
         run: node tests/v007j-telegram-ux-dedupe.cjs
+      - name: G31 · v0.1.0.a Skills architecture + unified classroom voice gate
+        run: node tests/v010a-skills-and-voice.cjs
+      - name: G32 · v0.1.0.b Session-15 clone + frozen-studio-fix gate
+        run: node tests/v010b-clone-session15-studio-fix.cjs
+
+      # v0.0.6.v: the six-domain release verification gate — V1 the visitor
+      # journey + zero cut-off briefing, V2 the 74-clip voice pack +
+      # immutable George beats, V3 the pack header + clip provenance,
+      # V4 the studio clone control center, V5 the unlimited-words law,
+      # V6 the unified Live Lab + mobile.
+      - name: G17 · v0.0.6.v six-domain release verification gate
+        run: node tests/v006v-verification.cjs
 
       # v0.0.7.a: the studio-UX / unlimited-words / key-pool / reuse gate —
       # clean Words-First studio layout, 5-to-infinity word counts with full
@@ -153,7 +165,7 @@ jobs:
           node -e '
             const fs=require("fs"),c=require("crypto");
             const want={
-              "data/session.json":"d9154e1e","data/gas-source.txt":"6de49c5f",
+              "data/session.json":"f5a77768","data/gas-source.txt":"38cbff0b",
               "assets/fonts/NotoSansSinhala-Regular.woff2":"23f1503e",
               "assets/fonts/NotoSansSinhala-Bold.woff2":"bf59c148"};
             let bad=0;

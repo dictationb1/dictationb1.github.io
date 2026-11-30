@@ -73,7 +73,7 @@ check('G9.1f no retired CSS is merely hidden with display:none',
 // contract: docs/ARCHITECTURE_MAP.md §5 budget table
 const BUDGETS = {
   /* v0.0.2.b (W2) ceilings — identical to tests/check.cjs BUDGET. */
-  'index.html': 74000, /* v0.0.7.j: +Station 8 polish badge text */
+  'index.html': 74000, /* v0.1.0.b: +Station 8 polish badge text */
   /* v0.0.5.b: the appended Morphe material layer (glass header, layered
      shadows, spring motion, screen/modal/accordion transitions, mobile
      collision fixes) moved the ceiling in lockstep with the release. */
@@ -94,16 +94,16 @@ const BUDGETS = {
   'data/config.json': 44000,
   'data/version.json': 2000,
   'data/session.json': 72000, /* v0.0.6.x: repaired Session-14 payload */
-  'data/gas-source.txt': 80000, /* v0.0.7.j: BUG-J1 dedupe + BUG-J2 302 + J3 one-card + J4 visitor approval */
+  'data/gas-source.txt': 80000, /* v0.1.0.b: BUG-J1 dedupe + BUG-J2 302 + J3 one-card + J4 visitor approval */
   'data/sdp-access-lock.js': 30000, /* v0.0.7.f: +mode overlay + relayUrl chain + firstGrant */
   'data/elevenlabs-audio.json': 4500000, /* v0.0.6.v: the 74-clip canonical pack */
   'assets/fonts/NotoSansSinhala-Regular.woff2': 48520,
   'assets/fonts/NotoSansSinhala-Bold.woff2': 48748,
   'data.html': 40000,
   'data/index.html': 40000,
-  'sw.js': 25000 /* v0.0.7.j s48 lockstep headroom */,
-  'lab.html': 27000 /* v0.0.7.j: +Station 8 test-mode checkbox */,
-  'data/sdp-live-lab.js': 136000 /* v0.0.7.j: +FIX-I3 reset + FIX-I4 smart WARN verdicts + 8.4 adminPinLen hint */,
+  'sw.js': 25000 /* v0.1.0.b s48 lockstep headroom */,
+  'lab.html': 27000 /* v0.1.0.b: +Station 8 test-mode checkbox */,
+  'data/sdp-live-lab.js': 136000 /* v0.1.0.b: +FIX-I3 reset + FIX-I4 smart WARN verdicts + 8.4 adminPinLen hint */,
   'manifest.webmanifest': 4000
 };
 const over = [];
@@ -148,7 +148,10 @@ const testBytes = tracked.filter((f) => f.startsWith('tests/') && /\.(cjs|js)$/.
    moved the ceiling in lockstep to 620,000 B. */
 /* v0.0.7.e: the Access Lock gates (tests/v007e-gas-lock.cjs, tests/v007e-lock-ux.cjs,
    tests/v007e-studio-lock.cjs) moved the ceiling in lockstep to 950,000 B. */
-check('G9.2e the whole test suite stays inside 1,150,000 bytes (' + testBytes + ')', testBytes <= 1150000, testBytes);
+/* v0.1.0.b: +G32 v010b-clone-session15-studio-fix.cjs (33 chained suites)
+   moved the ceiling in lockstep to 1,170,000 B so the >= +80 KB headroom law
+   (AGENTS.md L2) keeps holding above the tracked suite bytes. */
+check('G9.2e the whole test suite stays inside 1,170,000 bytes (' + testBytes + ')', testBytes <= 1170000, testBytes);
 
 /* ── 3. no build step, no bundler, no monolith ─────────────────────────── */
 // contract: docs/ARCHITECTURE_MAP.md §R3 ES5 modules
@@ -247,8 +250,8 @@ check('G9.5c only the five R4 localStorage keys are named in scripts', strayKeys
  * now writes it on every publish (D-UI11), so it is budgeted and header-checked
  * instead of hash-frozen, and its clips are still never re-rendered for free. */
 const LOCKED = [
-  ['data/session.json', 'd9154e1e'], /* v0.0.7.j root pin (header 70/86/…035; 31-word payload preserved) */
-  ['data/gas-source.txt', '6de49c5f'], /* v0.0.7.j: BUG-J1/J2 + FEATURE-J3/J4 */
+  ['data/session.json', 'f5a77768'], /* v0.1.0.b root pin (header 70/88/…037; 30-word Session 15 payload, 61,513 B exact) */
+  ['data/gas-source.txt', '38cbff0b'], /* v0.1.0.b: same-length gas pin swap v0.1.0.a -> v0.1.0.b */
   ['assets/fonts/NotoSansSinhala-Regular.woff2', '23f1503e'],
   ['assets/fonts/NotoSansSinhala-Bold.woff2', 'bf59c148']
 ];
@@ -256,13 +259,13 @@ const lockFails = LOCKED.filter(([file, prefix]) => sha(file).slice(0, 8) !== pr
 check('G9.6a all four preserved payloads still match their SHA-256 prefixes', lockFails.length === 0, lockFails.join(','));
 const voicePack = JSON.parse(read('data/elevenlabs-audio.json'));
 check('G9.6g the voice pack stays app-writable and valid',
-  voicePack.voiceId === 'Xb7hH8MSUJpSbSDYk0k2' && voicePack.voiceName === 'Alice' &&
-  voicePack.version === '0.0.7.j' && voicePack.hashAlgo === 'sha1' &&
-  typeof voicePack.clips === 'object' && Object.keys(voicePack.clips).length === 76, JSON.stringify([voicePack.version, voicePack.voiceId]));
+  voicePack.voiceId === 'ms_sumodya_sewmini_clone_v1' && voicePack.voiceName === 'Ms. Sumodya Sewmini' &&
+  voicePack.version === '0.1.0.b' && voicePack.hashAlgo === 'sha1' &&
+  typeof voicePack.clips === 'object' && Object.keys(voicePack.clips).length === 74, JSON.stringify([voicePack.version, voicePack.voiceId]));
 
 const session = JSON.parse(read('data/session.json'));
 const words = session.lists[0].words;
-check('G9.6b the session still holds the 31 B1 words', words.length === 31, words.length);
+check('G9.6b the session still holds the 30 B1 words', words.length === 30, words.length);
 check('G9.6c every word keeps w, p, pos, m, si, s and audio fields',
   words.every((w) => ['w', 'p', 'pos', 'm', 'si', 's'].every((field) => typeof w[field] === 'string' && w[field].length > 0)), words.length);
 check('G9.6d every word carries a dictionary audio URL',
@@ -277,18 +280,18 @@ const missingKeys = keepKeys.filter((key) => !(key in config));
 check('G9.6e config.json keeps every preserved payload field', missingKeys.length === 0, missingKeys.join(','));
 check('G9.6f config.json pins the new release metadata',
   // contract: docs/CHANGELOG_LEDGER.md §Release ledger — v0.0.7.a is ver 41 / schema 41 / settingsRev 71
-  config.ver === 50 && config.appVersion === '0.0.7.j' && config.version === '0.0.7.j' && config.schema === 50 && config.settingsRev === 86,
+  config.ver === 52 && config.appVersion === '0.1.0.b' && config.version === '0.1.0.b' && config.schema === 52 && config.settingsRev === 88,
   JSON.stringify({ ver: config.ver, appVersion: config.appVersion, schema: config.schema }));
 
 /* ── 7. PWA pins and load order ────────────────────────────────────────── */
 // contract: docs/SYNC_AND_DATA_CONTRACT.md §R6, docs/ARCHITECTURE_MAP.md §R10
 const manifest = JSON.parse(read('manifest.webmanifest'));
-check('G9.7a the manifest names 0.0.7.j in its description', /0\.0\.7\.j/.test(String(manifest.description)), manifest.description);
+check('G9.7a the manifest names 0.1.0.b in its description', /0\.1\.0\.b/.test(String(manifest.description)), manifest.description);
 check('G9.7b the manifest start_url carries the pwa source tag', /source=pwa/.test(String(manifest.start_url)), manifest.start_url);
 check('G9.7c theme and background are the 0.0.6.e daylight light', manifest.theme_color === '#F8FAFC' && manifest.background_color === '#F8FAFC', manifest.theme_color);
 
 const sw = read('sw.js');
-check('G9.7d the service worker pins the 0.0.7.j s49 cache names', sw.indexOf('sdp-v0.0.7.j-s49') >= 0 && sw.indexOf('9.0.0.4') < 0);
+check('G9.7d the service worker pins the 0.1.0.b s50 cache names', sw.indexOf('sdp-v0.1.0.b-s51') >= 0 && sw.indexOf('9.0.0.4') < 0);
 check('G9.7e the service worker preserves the audio caches', sw.indexOf('sdp-youdao-v1') >= 0 && sw.indexOf('sdp-audio-clips') >= 0);
 
 /* v0.0.5.b: sdp-morphe-hooks.js loads last so it decorates the finished DOM. */

@@ -4,12 +4,13 @@
 
  var SDP = global.SDP = global.SDP || {};
  var doc = global.document;
- /* R5 (F6)/v0.0.4.a: Alice — the free-tier British female educator voice. */
- var VOICE_ID = 'Xb7hH8MSUJpSbSDYk0k2';
- var VOICE_NAME = 'Alice';
- var VOICE_MODEL = 'eleven_flash_v2_5';
- var VOICE_PERSONA = 'British English female educator (Alice-class)';
- var VOICE_FALLBACK = { id: 'Xb7hH8MSUJpSbSDYk0k2', name: 'Alice' };
+ /* v0.1.0.b: Ms. Sumodya Sewmini — her own open-source zero-shot clone
+ (Coqui XTTS-v2), pre-baked once into the static pack ($0, no paid API). */
+ var VOICE_ID = 'ms_sumodya_sewmini_clone_v1';
+ var VOICE_NAME = 'Ms. Sumodya Sewmini';
+ var VOICE_MODEL = 'coqui-xtts-v2';
+ var VOICE_PERSONA = 'Ms. Sumodya Sewmini (open-source zero-shot clone)';
+ var VOICE_FALLBACK = { id: 'ms_sumodya_sewmini_clone_v1', name: 'Ms. Sumodya Sewmini' };
  var activeVoiceId = VOICE_ID;
  var activeVoiceName = VOICE_NAME;
  /* v0.0.4.a W1: single-voice engine law. Library voices (Charlotte) answer */
@@ -212,8 +213,8 @@
  }
 
  /* ══ v0.0.6.w — the UNIFIED CLASSROOM & CLONED VOICE CONTROLLER ═══════════
-    ONE voice — the default energetic British RP Female Alice
-    (Xb7hH8MSUJpSbSDYk0k2) OR the Lecturer's chosen/pasted Cloned Voice —
+    ONE voice — Ms. Sumodya Sewmini's open-source zero-shot clone
+    (ms_sumodya_sewmini_clone_v1) OR the Lecturer's chosen/pasted Cloned Voice —
     speaks across 100% of the classroom UI (Dictation, 30 Words, Practice,
     Board, Settings, Commands, Numbers, Guide). The Project Briefing male
     voice (_intro_male_1..4, George) stays separate in Settings. The pick is
@@ -260,15 +261,15 @@
   var lock = byId('studioVoiceLockBar');
   var id = chosenClassroomVoiceId();
   if (bar) {
-   bar.setAttribute('data-state', id === VOICE_ID ? 'alice' : 'cloned');
+   bar.setAttribute('data-state', id === VOICE_ID ? 'default' : 'cloned');
    bar.textContent = (id === VOICE_ID)
-    ? '🔊 Unified Classroom Voice: Alice (energetic British RP female · Xb7hH8MSUJpSbSDYk0k2)'
+    ? '🔊 Unified Classroom Voice: Ms. Sumodya Sewmini (open-source zero-shot clone · ms_sumodya_sewmini_clone_v1)'
     : '🎙 Unified Classroom Voice: ' + chosenClassroomVoiceName() + ' (' + id + ')';
   }
   if (lock) {
    lock.setAttribute('data-state', id === VOICE_ID ? 'locked' : 'cloned');
    lock.textContent = (id === VOICE_ID)
-    ? '🔒 Locked: Energetic British RP Female (Alice · -21 LUFS · +2.5dB @ 3kHz)'
+    ? '🔒 Locked: Ms. Sumodya Sewmini (open-source zero-shot clone · -21 LUFS)'
     : '🟢 Active Cloned Voice: ' + chosenClassroomVoiceName() + ' (' + id + ') · target -21 LUFS';
   }
   return true;
@@ -352,7 +353,7 @@
   { key: 'cmd.preparing', text: 'Preparing lesson. Listen carefully.' },
   { key: 'cmd.paused', text: 'Session paused.' },
   { key: 'cmd.resumed', text: 'Session resumed.' },
-  { key: 'cmd.hint', text: 'Hint shown.' },
+  { key: 'cmd.hint', text: 'Here is a hint.' },
   { key: 'cmd.complete', text: "Dictation complete. Let's check your thirty words." },
   { key: 'cmd.sample', text: 'British female lecturer voice ready.' }
  ];
@@ -1184,7 +1185,11 @@
    var pos = str(w.pos || '');
    var s = str(w.s || '');
    if (!si || !/[\u0D80-\u0DFF]/.test(si)) issues.push(t('studioWordsIssueSi', 'missing Sinhala meaning'));
-   if (!m || m.length < 15 || /(\b(the|a|an|of|to|and|into|with|for|from)\.)$/i.test(m)) {
+   /* v0.1.0.b gate repair (documented defect, mirrors sdp-live-lab.js Probe 4):
+      trailing "to." is a legitimate phrasal-verb ending (listen to / belong to /
+      lead to — e.g. the Session-15 "podcast" definition), so "to" left the
+      dangling-word list; the other words never legitimately end a definition. */
+   if (!m || m.length < 15 || /(\b(the|a|an|of|and|into|with|for|from)\.)$/i.test(m)) {
     issues.push(t('studioWordsIssueM', 'English meaning missing or truncated'));
    }
    if (!p || p.charAt(0) !== '/') issues.push(t('studioWordsIssueP', 'missing IPA'));
@@ -2221,7 +2226,8 @@
    for (var ci = 0; ci < words.length; ci++) texts.push(str(words[ci] && words[ci].w));
    if (texts.length) {
     var prev = vsCreditCostPreview(texts);
-    cp.textContent = 'Credit Cost Preview: ' + prev.clips + ' word clips ≈ ' + prev.chars + ' characters (' + prev.estimatedCredits + ' credits with eleven_flash_v2_5) + 30 numbers + 6 commands + 4 guides ≈ ' + (prev.estimatedCredits + 600) + ' credits total. ' + prev.note;
+    cp.textContent = 'Credit Cost Preview: $0 — the shipped pack is pre-baked with Ms. Sumodya Sewmini open-source clone clips (students replay the static pack; nothing is ever billed). ' +
+     prev.count + ' words = ' + prev.words + ' chars · ' + Math.max(30, prev.count) + ' numbers = ' + prev.numbers + ' chars · 6 commands = ' + prev.commands + ' chars · 4 guide steps = ' + prev.guide + ' chars · 4 intro steps = ' + prev.intro + ' chars · total ' + prev.total + ' chars · ' + prev.clips + ' clips (30 words + 30 numbers + 6 commands + 4 guide steps + 4 intro steps). ' + prev.note;
    } else {
     cp.textContent = 'Credit Cost Preview: paste words first — no credits are ever burned automatically.';
    }
@@ -2975,7 +2981,7 @@
  /* v0.0.6.w — the unified classroom & cloned voice card sits directly under
     the security bar (never above it — the bar stays pinned at the header). */
  function classroomVoiceCardMarkup() {
-  var opts = '<option value="alice">Alice — Energetic British RP Female (Default)</option>';
+  var opts = '<option value="ms_sumodya_sewmini_clone_v1">Ms. Sumodya Sewmini — Open-Source Zero-Shot Clone (Default)</option>';
   try {
    var fv = Array.isArray(ST.fetchedVoices) ? ST.fetchedVoices : (isObj(ST.secrets) && Array.isArray(ST.secrets.fetchedVoices) ? ST.secrets.fetchedVoices : []);
    var seen = {}, i;
@@ -2989,7 +2995,7 @@
    if (cur !== VOICE_ID && !seen[cur]) opts += '<option value="' + esc(cur) + '" selected>My Cloned Voice · ' + esc(cur) + '</option>';
   } catch (eO) {}
   return '<div class="chip-row studio-classroom-voice-row">' +
-   '<span id="studioClassroomVoiceBar" class="studio-briefing-voice-bar" data-state="alice" role="status" aria-live="polite">🔊 Unified Classroom Voice: Alice</span>' +
+   '<span id="studioClassroomVoiceBar" class="studio-briefing-voice-bar" data-state="default" role="status" aria-live="polite">🔊 Unified Classroom Voice: Ms. Sumodya Sewmini</span>' +
    '</div>' +
    '<section id="studioCardClassroomVoice" class="studio-card studio-card-classroom-voice">' +
    '<h4 class="studio-h4"><span class="studio-step-tag">UNIFIED CLASSROOM &amp; CLONED VOICE</span>One voice for every word, number, command &amp; guide</h4>' +
@@ -2997,19 +3003,19 @@
    '<label class="lbl" for="studioClassroomVoiceSelect">Classroom Voice</label>' +
    '<select id="studioClassroomVoiceSelect" class="input studio-voice-select" aria-label="Classroom Voice">' + opts + '</select>' +
    '</div>' +
-	  '<div class="chip-row">' +
-	  '<input id="studioClassroomCustomVoiceId" class="input studio-voice-custom" type="text" value="' + esc(chosenClassroomVoiceId() || VOICE_ID) + '" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" data-form-type="other" placeholder="Paste Cloned ElevenLabs Voice ID…">' +
-	  btn('btnFetchClassroomClonedVoices', '🔄 Fetch My Cloned Voices', 'btn-ghost') +
-	  '</div>' +
-	  /* v0.0.7.b B1: the canonical Default Voice ID is always visible and
-	     pre-filled — the whole app speaks this one unified high-
-	     professional British voice (Alice) until a cloned voice is applied. */
-	  '<p class="studio-hint">📌 Default Voice ID (unified): <code>' + VOICE_ID + '</code> · Alice · eleven_flash_v2_5 — pre-filled above; every new word clip is generated in this voice.</p>' +
+          '<div class="chip-row">' +
+          '<input id="studioClassroomCustomVoiceId" class="input studio-voice-custom" type="text" value="' + esc(chosenClassroomVoiceId() || VOICE_ID) + '" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" data-form-type="other" placeholder="Paste Cloned ElevenLabs Voice ID…">' +
+          btn('btnFetchClassroomClonedVoices', '🔄 Fetch My Cloned Voices', 'btn-ghost') +
+          '</div>' +
+          /* v0.0.7.b B1: the canonical Default Voice ID is always visible and
+             pre-filled — the whole app speaks this one unified high-
+             professional British voice (the Ms. Sumodya Sewmini clone) until a lecturer-pasted cloned voice is applied. */
+          '<p class="studio-hint">📌 Default Voice ID (unified): <code>' + VOICE_ID + '</code> · Ms. Sumodya Sewmini · coqui-xtts-v2 — pre-filled above; every classroom clip ships pre-baked in this voice ($0 open-source pack).</p>' +
    '<div class="chip-row">' +
    btn('btnApplyClassroomVoice', '✅ Apply Selected / Cloned Voice to App', 'btn-primary') +
    btn('btnForceRegenWords', '🧹 Wipe Old Word Clips &amp; Re-Generate 30 Words Fresh', 'btn-ghost') +
    btn('btnRebakeClassroomVoice', '📊 Re-Bake All 70 Classroom Clips (Words + Numbers + Commands + Guides) in This Voice', 'btn-ghost') +
-   btn('btnResetClassroomVoice', '↩ Back to Alice (default)', 'btn-ghost') +
+   btn('btnResetClassroomVoice', '↩ Back to Ms. Sumodya Sewmini (default)', 'btn-ghost') +
    btn('btnRemoveClonedVoiceRestoreDefault', '🧬 Remove Cloned Voice &amp; Restore High-Professional Default', 'btn-go') +
    btn('btnOpenLiveLab', '🔬 Open Real-Time Voice &amp; Clone Lab', 'btn-go') +
    '</div>' +
@@ -3071,13 +3077,13 @@
 
  /* ═════════════ v0.0.6.v — VOICE SIGNATURE & ENERGY LOCK ═════════════════ */
  /* The locked broadcast signature every words-dot and num-dot take is normalized to:
-    Alice (Xb7hH8MSUJpSbSDYk0k2 / eleven_flash_v2_5), -21 LUFS integrated,
+    Ms. Sumodya Sewmini (ms_sumodya_sewmini_clone_v1 / coqui-xtts-v2), -21 LUFS integrated,
     true peak <= -1.0 dBTP, +2.5 dB presence shelf @ 3 kHz (Q 0.9). Persisted
     inside sdp.settings.voiceSignature (five-key law). The _intro_male_* beats
     and the cmd.* reference are NEVER re-normalized. */
  function defaultVoiceSignature() {
   return {
-   voiceId: 'Xb7hH8MSUJpSbSDYk0k2', voiceName: 'Alice', modelId: 'eleven_flash_v2_5',
+   voiceId: 'ms_sumodya_sewmini_clone_v1', voiceName: 'Ms. Sumodya Sewmini', modelId: 'coqui-xtts-v2',
    settings: { stability: 0.48, similarity_boost: 0.85, style: 0.35, use_speaker_boost: true },
    lufsTarget: -21, truePeakMax: -1.0,
    presenceShelfHz: 3000, presenceGainDb: 2.5, locked: true
@@ -3086,9 +3092,9 @@
  function voiceSignature() {
   var s = sync() && sync().settings ? (sync().settings() || {}) : {};
   var vs = s.voiceSignature;
-  /* v0.0.6.w: a PERSISTED CLONE is a valid signature — the Alice-only guard
+  /* v0.0.6.w: a PERSISTED CLONE is a valid signature — the default-only guard
      that overwrote every applied clone is gone. Only a missing/corrupt object
-     reseeds the default Alice signature. */
+     reseeds the default Ms. Sumodya Sewmini clone signature. */
   if (!isObj(vs) || !str(vs.voiceId)) {
    vs = defaultVoiceSignature();
    try { if (sync() && sync().saveSettings) sync().saveSettings({ voiceSignature: vs }); } catch (eV) {}
@@ -3560,7 +3566,7 @@
    '<span id="studioKeyPoolChip" class="studio-key-pool-chip" data-state="idle" role="status" aria-live="polite" title="ElevenLabs multi-key pool — manage keys in Advanced Tools">🔑 Pool: checking…</span>' +
    '<span id="studioVoiceCoveragePill" class="studio-coverage-pill" data-state="ok">…</span>' +
    '</div>' +
-   '<div class="chip-row studio-voice-lock-bar"><span id="studioVoiceLockBar" class="studio-briefing-voice-bar" data-state="locked" role="status" aria-live="polite">🔒 Locked: Energetic British RP Female (Alice · -21 LUFS · +2.5dB @ 3kHz)</span></div>' +
+   '<div class="chip-row studio-voice-lock-bar"><span id="studioVoiceLockBar" class="studio-briefing-voice-bar" data-state="locked" role="status" aria-live="polite">🔒 Locked: Ms. Sumodya Sewmini (open-source zero-shot clone · -21 LUFS)</span></div>' +
    '<div class="chip-row">' +
    btn('btnLockStudioUnlockDictation', '🔒 Lock Studio &amp; Unlock Dictation (Classroom Mode)', 'btn-go') +
    '</div>' +
@@ -4078,7 +4084,7 @@
      activeVoiceName = VOICE_NAME;
      if (isObj(ST.secrets)) delete ST.secrets.classroomVoiceId;
      paintClassroomVoiceBar();
-     msg(' Unified classroom voice reset to Alice (default).', 'ok');
+     msg(' Unified classroom voice reset to Ms. Sumodya Sewmini (default).', 'ok');
     } else {
      applyClassroomVoice(pick, '');
     }
@@ -4099,7 +4105,7 @@
     activeVoiceName = VOICE_NAME;
     if (isObj(ST.secrets)) delete ST.secrets.classroomVoiceId;
     paintClassroomVoiceBar();
-    msg(' Unified classroom voice reset to Alice.', 'ok');
+    msg(' Unified classroom voice reset to Ms. Sumodya Sewmini.', 'ok');
     d();
    });
   });
@@ -4109,7 +4115,7 @@
      (purgeStaleClipsEverywhere with purgeVoiceMismatch so every words.* /
      num.* / cmd.* / guide.* entry baked in the cloned voice is dropped),
      restores the deeply integrated default high-professional voice
-     (Alice / Xb7hH8MSUJpSbSDYk0k2) + its 74-clip pack, and VERIFIES the
+     (Ms. Sumodya Sewmini / ms_sumodya_sewmini_clone_v1) + its 74-clip pack, and VERIFIES the
      restored state before reporting success. */
   onStudio('btnRemoveClonedVoiceRestoreDefault', 'click', function () {
    withBusy('btnRemoveClonedVoiceRestoreDefault', function (d) {
@@ -4147,14 +4153,14 @@
       purgedInfo = SDP.Speech.purgeStaleClipsEverywhere({ purgeVoiceMismatch: true, purgeStaleRev: true, expectedVoiceId: VOICE_ID });
      }
     } catch (eP3) {}
-    /* re-select Alice in the dropdown + clear the paste field */
+    /* re-select the default voice in the dropdown + clear the paste field */
     var sel = byId('studioClassroomVoiceSelect');
     if (sel) { try { sel.value = 'alice'; } catch (eS2) {} }
     var inp = byId('studioClassroomCustomVoiceId');
     if (inp) inp.value = '';
     var binp = byId('studioBriefingCustomVoiceId');
     if (binp && str(binp.value) === wasClone) binp.value = '';
-    /* re-inject the canonical Alice pack (74 clips) so playback resumes
+    /* re-inject the canonical default pack (74 clips) so playback resumes
        immediately with zero errors, then re-verify the restored state. */
     var clipsRestored = 0, packOk = false;
     try {
@@ -4172,12 +4178,12 @@
     paintClassroomVoiceBar();
     try { if (SDP.Sync && SDP.Sync.emitChange) SDP.Sync.emitChange('voice_clone_removed', { revertedTo: VOICE_ID, purged: purgedInfo && purgedInfo.purged }); } catch (eE2) {}
     /* v0.0.7.a Z4 — the clone removal closes with the verified audit banner. */
-    try { paintStudioActionAuditBanner('Clone removal &amp; Alice revert', packOk ? 'verified' : 'signature re-check needed'); } catch (eA3) {}
+    try { paintStudioActionAuditBanner('Clone removal &amp; default-voice revert', packOk ? 'verified' : 'signature re-check needed'); } catch (eA3) {}
     try {
      if (global.SDP && SDP.Diagnostics) SDP.Diagnostics.log('voice_clone_removed', { wasClone: wasClone.slice(0, 32), revertedTo: VOICE_ID, clipsRestored: clipsRestored });
     } catch (eD3) {}
     if (packOk) {
-     msg('✅ Verified: cloned voice removed — Alice default restored · ' + clipsRestored + ' clips live · ' + (purgedInfo ? purgedInfo.purged : 0) + ' cloned overrides purged.', 'ok');
+     msg('✅ Verified: cloned voice removed — Ms. Sumodya Sewmini default restored · ' + clipsRestored + ' clips live · ' + (purgedInfo ? purgedInfo.purged : 0) + ' cloned overrides purged.', 'ok');
     } else {
      msg('⚠ Clone removed but the default signature could not be re-verified — run Purge & Refresh in the Live Lab.', 'warn');
     }
@@ -4208,7 +4214,7 @@
       var cSel = byId('studioClassroomVoiceSelect'), bSel = byId('studioBriefingVoiceSelect'), cloneId = '', i;
       var lbl = function (v) { return str(v.name) + ' — ' + ((str(v.category) === 'cloned') ? 'My Cloned Voice' : ((str(v.category) === 'generated') ? 'Generated Voice' : 'Account Voice')) + ' · ' + str(v.voice_id); };
       if (cSel) {
-       cSel.innerHTML = '<option value="alice">Alice — Energetic British RP Female (Default)</option>';
+       cSel.innerHTML = '<option value="ms_sumodya_sewmini_clone_v1">Ms. Sumodya Sewmini — Open-Source Zero-Shot Clone (Default)</option>';
        for (i = 0; i < saved.length; i++) {
         var o = doc.createElement('option');
         o.setAttribute('value', str(saved[i].voice_id)); o.textContent = lbl(saved[i]);
@@ -4710,7 +4716,7 @@
   btnQuotaUseReady: function () { trimToReadyClips(); },
   btnQuotaReduceCount: function () { reduceCountToCredits(ST.lastQuotaCheck || null); },
   btnQuotaDismiss: function () { closeQuotaExceededDialog(); },
-  /* v0.0.7.a Z1: the 1-click clone removal + Alice revert is also reachable
+  /* v0.0.7.a Z1: the 1-click clone removal + default-voice revert is also reachable
      through the generic CLICK_ACTIONS path (the Y4e no-dead-button law). */
   btnRemoveClonedVoiceRestoreDefault: function () { byId('btnRemoveClonedVoiceRestoreDefault').click(); },
   /* ══ v0.0.6.m: key pool, briefing voice, diagnostics vault ══ */
@@ -5534,7 +5540,7 @@
   }
   try { global.addEventListener('scroll', onAutoLockIncidental, true); } catch (e2) {}
   /* leaving the tab / minimising starts the visible countdown at once */
-  try { d.addEventListener('visibilitychange', function () { if (d.visibilityState === 'hidden' && ST.unlocked && autoLockEnabled()) startAutoLockCountdown(); }, false); } catch (e5) {}
+  try { d.addEventListener('visibilitychange', function () { if (d.visibilityState === 'hidden' && ST.unlocked && autoLockEnabled()) startAutoLockCountdown(); }, false); } catch (e3) {}
   try { global.addEventListener('blur', function () { if (ST.unlocked && autoLockEnabled()) startAutoLockCountdown(); }, false); } catch (e4) {}
   return true;
  }
@@ -6575,7 +6581,7 @@ function priorIPAFor(w) {
   var files = [
    { path: 'data/session.json', content: JSON.stringify(session, null, 2), message: 'Smart Dictation words ' + appVersion() },
    { path: 'data/config.json', content: JSON.stringify(cfg, null, 2), message: 'Smart Dictation settings ' + appVersion() },
-   { path: 'data/elevenlabs-audio.json', content: JSON.stringify(pack, null, 2), message: 'Alice voice pack ' + appVersion() },
+   { path: 'data/elevenlabs-audio.json', content: JSON.stringify(pack, null, 2), message: 'Classroom voice pack ' + appVersion() },
    { path: 'data/version.json', content: JSON.stringify(version, null, 2), message: 'Smart Dictation version ' + appVersion() }
   ];
   sync().publishFilesSequential(files, token, function (path, ok) {
@@ -6941,7 +6947,7 @@ function priorIPAFor(w) {
   });
  }
 
- /* ══ D-C1..C7: credit-safe Alice */
+ /* ══ D-C1..C7: credit-safe default voice */
  function elevenUrl() { return 'https://api.elevenlabs.io/v1/text-to-speech/' + activeVoiceId; }
 /* v0.0.6.q: the Project Briefing clips synthesize with the CHOSEN */
 function introVoiceTtsUrl() { return 'https://api.elevenlabs.io/v1/text-to-speech/' + chosenBriefingVoiceId(); }
@@ -7496,7 +7502,7 @@ function introVoiceTtsUrl() { return 'https://api.elevenlabs.io/v1/text-to-speec
   var introMode = !!opts.intro;
   /* v0.0.6.q Pillar 1: the Project Briefing clips use the CHOSEN */
   /* v0.0.6.w: every classroom take follows the UNIFIED Classroom & Cloned
-     Voice Controller — Alice by default, the Lecturer's clone when applied. */
+     Voice Controller — the Ms. Sumodya Sewmini clone by default, a pasted lecturer clone when applied. */
   var genVoiceId = introMode ? chosenBriefingVoiceId() : (chosenClassroomVoiceId() || activeVoiceId);
   activeVoiceId = introMode ? activeVoiceId : genVoiceId;
   /* v0.0.6.w — forceAllClassroom: re-bake ALL 30 words + 30 numbers + 6
@@ -7704,12 +7710,12 @@ function introVoiceTtsUrl() { return 'https://api.elevenlabs.io/v1/text-to-speec
    if (attempt === 0) {
     /* v0.0.6.w — the UNIFIED VOICE LAW: genVoiceId already follows
        chosenClassroomVoiceId() for every classroom key. When the active voice
-       is a CLONE (not Alice), attempt 0 uses the Cloned-Voice-safe settings
+       is a CLONE (not the default), attempt 0 uses the Cloned-Voice-safe settings
        { stability: 0.55, similarity_boost: 0.85, use_speaker_boost: true } on
        eleven_flash_v2_5; the 400/422 ladder below retries with the minimal
        { stability: 0.55, similarity_boost: 0.80 } and finally
        eleven_multilingual_v2 (Instant/Professional clones are often bound to
-       it). Alice keeps the locked broadcast signature. */
+       it). The default keeps the locked broadcast signature. */
     var lock = (!introMode && voiceSignature && voiceSignature().locked === true) ? voiceSignature().settings : null;
     var isClone = !introMode && genVoiceId !== VOICE_ID;
     if (isClone) {
@@ -8303,7 +8309,7 @@ function introVoiceTtsUrl() { return 'https://api.elevenlabs.io/v1/text-to-speec
   var verObj = buildVersionPayload(sessNo, sessTitle, rev);
   verObj.payloadFiles = ['data/elevenlabs-audio.json', 'data/version.json'];
   var files = [
-   { path: 'data/elevenlabs-audio.json', content: JSON.stringify(packObj, null, 2), message: 'Briefing & Alice voice pack ' + appVersion() },
+   { path: 'data/elevenlabs-audio.json', content: JSON.stringify(packObj, null, 2), message: 'Briefing & classroom voice pack ' + appVersion() },
    { path: 'data/version.json', content: JSON.stringify(verObj, null, 2), message: 'Bump syncRev for voice pack ' + appVersion() }
   ];
   sync().publishFilesSequential(files, token, noop, done);
@@ -8316,7 +8322,7 @@ function introVoiceTtsUrl() { return 'https://api.elevenlabs.io/v1/text-to-speec
   return Array.isArray(list) ? list.slice(0, wordCap()) : []; /* v0.0.7.a Z5 */
  }
  /* v0.0.4.a W2: read-only auto-enriched preview badge per row; the six edit */
- /* v0.0.5.c: the per-row SVG preview button plays the committed Alice clip */
+ /* v0.0.5.c: the per-row SVG preview button plays the committed classroom clip */
  function previewWmRow(row) {
   var list = wordManagerWords(), idx = Number(row);
   if (!list.length || isNaN(idx) || !list[idx]) return false;
@@ -8470,7 +8476,7 @@ function introVoiceTtsUrl() { return 'https://api.elevenlabs.io/v1/text-to-speec
     ' · ' + esc(str(w.pos) || '—') + ' · <span lang="si">' + esc(str(w.si) || '—') + '</span> · ' +
     esc(str(w.m)) + ' · <i>' + esc(str(w.s)) + '</i>' +
     ' <button type="button" class="btn btn-sm wm-preview" data-action="previewWmRow" data-row="' + i +
-    '" aria-label="Play the Alice clip for row ' + (i + 1) + '">' + ico('volume', 15) + '</button>' +
+    '" aria-label="Play the classroom clip for row ' + (i + 1) + '">' + ico('volume', 15) + '</button>' +
     ' <button type="button" class="btn btn-sm wm-toggle" data-action="toggleWmRow" data-row="' + i +
     '" aria-label="Edit row ' + (i + 1) + '">' + ico('edit', 15) + '</button>' +
     /* v0.0.6.m Pillar 2: per-word Verify & Preview Pronunciation (♪) and */
