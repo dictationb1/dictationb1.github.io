@@ -2,11 +2,11 @@
   "ok": true,
   "ver": 70,
   "session": {
-    "no": "14",
+    "no": "15",
     "day": "Thursday",
-    "date": "2026-10-29",
-    "display": "SESSION 14 · 29/10/2026 ● CCBE GALLE BRANCH",
-    "title": "Session 14 - Communications & Technology",
+    "date": "2026-11-26",
+    "display": "SESSION 15 · 26/11/2026 ● CCBE GALLE BRANCH",
+    "title": "Session 15 - Communications & Technology",
     "listId": "list_session_8_feelings",
     "classInfo": "CCBE Galle Branch • TUE/THU/IPET015 • Ms. Sumodya Sewmini (Lecturer in Charge)",
     "branch": "CCBE Galle Branch",
@@ -21,584 +21,558 @@
     "wallpaperVideo": false,
     "words": [
       {
-        "w": "communications",
-        "p": "/kəˌmjuːnɪˈkeɪʃənz/",
+        "w": "mouse mat",
+        "p": "/ˈmaʊs mæt/",
         "pos": "noun.",
-        "m": "The act or fact of communicating anything; transmission.",
-        "si": "සන්නිවේදන",
-        "s": "Modern communications like email and video calls make life faster.",
-        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=communications"
+        "m": "A small flat piece of material on which you move a computer mouse.",
+        "si": "මවුස් පෑඩය",
+        "s": "My mouse moves more smoothly on the mouse mat.",
+        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=mouse%20mat"
       },
       {
-        "w": "technology",
-        "p": "/tɛkˈnɒlədʒi/",
+        "w": "MP3 player",
+        "p": "/ˌem.piːˈθriː ˌpleɪ.ə/",
         "pos": "noun.",
-        "m": "The organization of knowledge for practical purposes.",
-        "si": "තාක්ෂණය",
-        "s": "Technology has changed the way we study English.",
-        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=technology"
+        "m": "A small piece of electronic equipment used for storing and playing music or sound files.",
+        "si": "එම්පීත්‍රී වාදකය",
+        "s": "She listens to English songs on her MP3 player on the bus.",
+        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=MP3%20player"
       },
       {
-        "w": "access",
-        "p": "/ˈæksɛs/",
-        "pos": "noun.",
-        "m": "A way or means of approaching or entering; an entrance; a passage.",
-        "si": "ප්රවේශය",
-        "s": "You need a password to get access to the website.",
-        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=access"
-      },
-      {
-        "w": "blogger",
-        "p": "/ˈblɒ.ɡə(ɹ)/",
-        "pos": "noun.",
-        "m": "A contributor to a blog (from weblog) or online journal.",
-        "si": "බ්ලොග්කරු",
-        "s": "She is a famous food blogger with thousands of readers.",
-        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=blogger"
-      },
-      {
-        "w": "calculator",
-        "p": "/kæl.kjə.leɪ.təɹ/",
-        "pos": "noun.",
-        "m": "A mechanical or electronic device that performs mathematical calculations.",
-        "si": "කැල්කියුලේටරය",
-        "s": "Can I use a calculator in the maths exam?",
-        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=calculator"
-      },
-      {
-        "w": "cell phone",
-        "p": "/ˈsel ˌfəʊn/",
-        "pos": "noun.",
-        "m": "A portable telephone that you can carry with you to make and receive calls anywhere.",
-        "si": "ජංගම දුරකථනය",
-        "s": "Call me on my cell phone when you arrive at the bus station.",
-        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=cell%20phone"
-      },
-      {
-        "w": "computer",
-        "p": "/kəmˈpjuːtə/",
-        "pos": "noun.",
-        "m": "An electronic machine that stores information and runs programs.",
-        "si": "පරිගණකය",
-        "s": "He saves all his homework on the computer.",
-        "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/computer-uk.mp3"
-      },
-      {
-        "w": "connection",
-        "p": "/kəˈnɛkʃən/",
-        "pos": "noun.",
-        "m": "The act of connecting.",
-        "si": "සම්බන්ධතාවය",
-        "s": "My headache has no connection with me going out last night.",
-        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=connection"
-      },
-      {
-        "w": "delete",
-        "p": "/diˈliːt/",
-        "pos": "verb.",
-        "m": "To remove something, such as text or a file, from a computer or phone.",
-        "si": "මකා දමන්න",
-        "s": "Press this button to delete the wrong letter.",
-        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=delete"
-      },
-      {
-        "w": "dial up",
-        "p": "/ˌdaɪ.əl ˈʌp/",
-        "pos": "verb.",
-        "m": "To telephone, to call on the telephone.",
-        "si": "අමතන්න",
-        "s": "Pick up the phone and dial up the number for the school office.",
-        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=dial%20up"
-      },
-      {
-        "w": "digital",
-        "p": "/ˈdɪd͡ʒɪtəɫ/",
+        "w": "online",
+        "p": "/ˌɒnˈlaɪn/",
         "pos": "adjective.",
-        "m": "Using a system of electronic signals that represent numbers, especially in computers and phones.",
-        "si": "ඩිජිටල්",
-        "s": "He moved to digital for the first time, using a Sony camera.",
-        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=digital"
+        "m": "Connected to or available through the internet.",
+        "si": "මාර්ගස්ථ (අන්තර්ජාල සම්බන්ධ)",
+        "s": "You can buy train tickets online and save time.",
+        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=online"
       },
       {
-        "w": "camera",
-        "p": "/ˈkæməɹə/",
+        "w": "operator",
+        "p": "/ˈɒp.ər.ə.tə/",
         "pos": "noun.",
-        "m": "A device for taking still or moving pictures or photographs.",
-        "si": "කැමරාව",
-        "s": "She took a beautiful photo of the temple with her camera.",
-        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=camera"
+        "m": "A person whose job is to connect telephone calls or to control a machine.",
+        "si": "දුරකථන මෙහෙයුම්කරු",
+        "s": "If you do not know the number, the operator can help you.",
+        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=operator"
       },
       {
-        "w": "disc/disk",
-        "p": "/dɪsk/",
+        "w": "parcel",
+        "p": "/ˈpɑː.səl/",
         "pos": "noun.",
-        "m": "A flat round object that stores computer information, music or other data.",
-        "si": "තැටිය",
-        "s": "Save your work on a disc/disk before you turn off the computer.",
-        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=disc%2Fdisk"
+        "m": "Something wrapped in paper, especially so that it can be sent by post.",
+        "si": "පාර්සලය",
+        "s": "A parcel of new books arrived for our class library this morning.",
+        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=parcel"
       },
       {
-        "w": "download",
-        "p": "/ˈdaʊnˌləʊd/",
+        "w": "password",
+        "p": "/ˈpɑːs.wɜːd/",
+        "pos": "noun.",
+        "m": "A secret word or phrase that you must type to use a computer or enter a website.",
+        "si": "මුරපදය",
+        "s": "You must type a strong password to open your email account.",
+        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=password"
+      },
+      {
+        "w": "photograph",
+        "p": "/ˈfəʊ.tə.ɡrɑːf/",
+        "pos": "noun.",
+        "m": "A picture made using a camera.",
+        "si": "ඡායාරූපය",
+        "s": "We took a photograph of the whole class on the beach.",
+        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=photograph"
+      },
+      {
+        "w": "photography",
+        "p": "/fəˈtɒɡ.rə.fi/",
+        "pos": "noun.",
+        "m": "The skill or job of taking photographs.",
+        "si": "ඡායාරූපකරණය",
+        "s": "Photography is my hobby; I take pictures of birds every weekend.",
+        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=photography"
+      },
+      {
+        "w": "podcast",
+        "p": "/ˈpɒd.kɑːst/",
+        "pos": "noun.",
+        "m": "A radio programme that you can download from the internet and listen to.",
+        "si": "පොඩ්කාස්ටය",
+        "s": "I listen to an English-learning podcast on my way to school.",
+        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=podcast"
+      },
+      {
+        "w": "postcard",
+        "p": "/ˈpəʊst.kɑːd/",
+        "pos": "noun.",
+        "m": "A card with a picture on one side that you send by post, usually with a short message.",
+        "si": "තැපැල් පත්‍රය",
+        "s": "He sent us a postcard from his holiday in Kandy.",
+        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=postcard"
+      },
+      {
+        "w": "printer",
+        "p": "/ˈprɪn.tə/",
+        "pos": "noun.",
+        "m": "A machine that prints documents from a computer onto paper.",
+        "si": "මුද්‍රකය",
+        "s": "The printer in the office has run out of paper.",
+        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=printer"
+      },
+      {
+        "w": "programme",
+        "p": "/ˈprəʊ.ɡræm/",
+        "pos": "noun.",
+        "m": "A set of instructions that a computer uses to do a job, or a show on television or radio.",
+        "si": "වැඩසටහන",
+        "s": "We watched an interesting programme about wild elephants last night.",
+        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=programme"
+      },
+      {
+        "w": "reply",
+        "p": "/rɪˈplaɪ/",
         "pos": "verb.",
-        "m": "To copy a file from the internet onto your computer or phone.",
-        "si": "බාගත කරන්න",
-        "s": "You can download the app for free from the website.",
-        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=download"
+        "m": "To answer someone by speaking or writing.",
+        "si": "පිළිතුරු දෙනවා",
+        "s": "Please reply to my message as soon as possible.",
+        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=reply"
       },
       {
-        "w": "drag",
-        "p": "/dɹæɡ/",
-        "pos": "noun.",
-        "m": "To move something on a screen by holding it and pulling it with your finger or the mouse.",
-        "si": "ඇදගෙන යන්න",
-        "s": "Drag the file into the folder to move it.",
-        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=drag"
-      },
-      {
-        "w": "electronic",
-        "p": "/ɪˌlɛkˈtɹɒn.ɪk/",
-        "pos": "adjective.",
-        "m": "Of or pertaining to an electron or electrons.",
-        "si": "ඉලෙක්ට්රොනික",
-        "s": "My grandmother enjoys electronic music on the radio.",
-        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=electronic"
-      },
-      {
-        "w": "email",
-        "p": "/ˈiːmeɪl/",
-        "pos": "noun.",
-        "m": "A system for transferring messages from one computer to another, usually through a network.",
-        "si": "ඊමේල්",
-        "s": "He sent me his details via email.",
-        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=email"
-      },
-      {
-        "w": "engaged",
-        "p": "/ɛnˈɡeɪdʒd/",
-        "pos": "adjective.",
-        "m": "(of a telephone line) busy, because somebody is already making a call on it.",
-        "si": "යෙදී ඇත",
-        "s": "Sorry, the line is engaged — I will call again later.",
-        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=engaged"
-      },
-      {
-        "w": "envelope",
-        "p": "/ˈɒn.və.ləʊp/",
-        "pos": "noun.",
-        "m": "A paper or cardboard wrapper used to enclose small, flat items, especially letters, for mailing.",
-        "si": "ලියුම් කවරය",
-        "s": "Put the letter in an envelope before you post it.",
-        "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/envelope-1-uk.mp3"
-      },
-      {
-        "w": "equipment",
-        "p": "/ɪˈkwɪpmənt/",
-        "pos": "noun.",
-        "m": "The tools, machines or items that are needed for a particular purpose.",
-        "si": "උපකරණ",
-        "s": "Our new classroom has a lot of modern equipment.",
-        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=equipment"
-      },
-      {
-        "w": "file",
-        "p": "/faɪl/",
-        "pos": "noun.",
-        "m": "A collection of information stored on a computer under a particular name.",
-        "si": "ගොනුව",
-        "s": "I'm going to delete these unwanted files to free up some disk space.",
-        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=file"
-      },
-      {
-        "w": "hang up",
-        "p": "/ˌhæŋ ˈʌp/",
+        "w": "ring up",
+        "p": "/ˌrɪŋ ˈʌp/",
         "pos": "verb.",
-        "m": "To end a telephone call and put the phone down.",
-        "si": "දුරකථන ඇමතුම අවසන් කරන්න",
-        "s": "Don't hang up — I still need to tell you something!",
-        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=hang%20up"
+        "m": "To telephone someone.",
+        "si": "දුරකථනයෙන් අමතනවා",
+        "s": "I will ring up the station and ask about the train times.",
+        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=ring%20up"
       },
       {
-        "w": "hardware",
-        "p": "/ˈhɑːdˌwɛə/",
+        "w": "robot",
+        "p": "/ˈrəʊ.bɒt/",
         "pos": "noun.",
-        "m": "The physical parts of a computer, such as the screen, keyboard and printer.",
-        "si": "දෘඪාංග",
-        "s": "The shop sells computer hardware such as keyboards and printers.",
-        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=hardware"
+        "m": "A machine that can do work automatically, controlled by a computer.",
+        "si": "රොබෝවා",
+        "s": "Some factories use robots to build cars.",
+        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=robot"
       },
       {
-        "w": "headline",
-        "p": "/ˈhɛd.laɪn/",
+        "w": "screen",
+        "p": "/skriːn/",
         "pos": "noun.",
-        "m": "The heading or title of a magazine or newspaper article.",
-        "si": "ශීර්ෂ පාඨය",
-        "s": "The headline on today's newspaper reads \"John Doe Wins Wood-Splitting Competition.\"",
-        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=headline"
+        "m": "The flat surface of a computer, television or phone where words and pictures appear.",
+        "si": "තිරය",
+        "s": "The words on the screen are too small to read.",
+        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=screen"
       },
       {
-        "w": "homepage",
-        "p": "/ˈhəʊm.peɪdʒ/",
+        "w": "server",
+        "p": "/ˈsɜː.və/",
         "pos": "noun.",
-        "m": "The main or first page of a web site or set of hyperlinked documents.",
-        "si": "මුල් පිටුව",
-        "s": "The class homepage shows this week's vocabulary list.",
-        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=homepage"
+        "m": "A central computer that stores files and provides them to other computers on a network.",
+        "si": "සේවාදායකය",
+        "s": "The website was slow because the server was busy.",
+        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=server"
       },
       {
-        "w": "install",
-        "p": "/ɪnˈstɔːl/",
+        "w": "sign up",
+        "p": "/ˌsaɪn ˈʌp/",
         "pos": "verb.",
-        "m": "To put a program onto a computer so that it is ready to use.",
-        "si": "ස්ථාපනය කරන්න",
-        "s": "Click Next to install the program on your computer.",
-        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=install"
+        "m": "To join a club, course or website by giving your name and details.",
+        "si": "ලියාපදිංචි වනවා",
+        "s": "You can sign up for the free English course on the college website.",
+        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=sign%20up"
       },
       {
-        "w": "internet",
-        "p": "/ˈɪntəˌnɛt/",
+        "w": "smartphone",
+        "p": "/ˈsmɑːt.fəʊn/",
         "pos": "noun.",
-        "m": "A worldwide system of connected computers that communicate using the Internet Protocol.",
-        "si": "අන්තර්ජාලය",
-        "s": "Do you have internet at your place? My internet is down and I want to check my email.",
-        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=internet"
+        "m": "A mobile phone that can connect to the internet and run apps.",
+        "si": "ස්මාර්ට් දුරකථනය",
+        "s": "My grandfather learned to send photos from his smartphone.",
+        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=smartphone"
       },
       {
-        "w": "invention",
-        "p": "/ɪnˈvɛnʃən/",
+        "w": "social media",
+        "p": "/ˌsəʊ.ʃəl ˈmiː.di.ə/",
         "pos": "noun.",
-        "m": "A new thing or idea that someone has created for the first time.",
-        "si": "නව නිපැයුම්",
-        "s": "The mobile phone is a great invention that changed our lives.",
-        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=invention"
+        "m": "Websites and apps that people use to share messages, photos and videos with friends.",
+        "si": "සමාජ මාධ්‍ය",
+        "s": "She shares her artwork on social media every Friday.",
+        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=social%20media"
       },
       {
-        "w": "keyboard",
-        "p": "/ˈkiːbɔːd/",
+        "w": "software",
+        "p": "/ˈsɒft.weə/",
         "pos": "noun.",
-        "m": "A set of keys on a computer or typewriter that you press to write letters and numbers.",
-        "si": "යතුරු පුවරුව",
-        "s": "The 'E' key on my keyboard is broken.",
-        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=keyboard"
+        "m": "The programs and instructions that make a computer work.",
+        "si": "මෘදුකාංගය",
+        "s": "The new software makes the computer much faster.",
+        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=software"
       },
       {
-        "w": "machine",
-        "p": "/məˈʃin/",
-        "pos": "noun.",
-        "m": "A device that directs and controls energy, often in the form of movement or electricity, to produce a certain effect.",
-        "si": "යන්ත්රය",
-        "s": "I called you earlier, but all I got was the machine.",
-        "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/machine-uk.mp3"
+        "w": "switch off",
+        "p": "/ˌswɪtʃ ˈɒf/",
+        "pos": "verb.",
+        "m": "To turn off a machine, light or device using a switch or button.",
+        "si": "වසා දමනවා",
+        "s": "Please switch off your phone before the exam starts.",
+        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=switch%20off"
       },
       {
-        "w": "mobile phone",
-        "p": "/ˌməʊ.baɪl ˈfəʊn/",
+        "w": "telephone",
+        "p": "/ˈtel.ɪ.fəʊn/",
         "pos": "noun.",
-        "m": "A portable telephone that connects with the telephone network over radio wave transmission.",
-        "si": "ජංගම දුරකථනය",
-        "s": "I called you on my mobile phone, but you did not answer.",
-        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=mobile%20phone",
-        "pronunciationVariants": [
-          "/ˌməʊ.baɪl ˈfəʊn/",
-          "/ˈməʊ.baɪl ˈfəʊn/"
-        ]
+        "m": "A piece of equipment used for speaking to someone far away, or the system itself.",
+        "si": "දුරකථනය",
+        "s": "The telephone in the office rang all morning.",
+        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=telephone"
+      },
+      {
+        "w": "text message",
+        "p": "/ˈtekst ˌmes.ɪdʒ/",
+        "pos": "noun.",
+        "m": "A written message sent from one mobile phone to another.",
+        "si": "කෙටි පණිවිඩය",
+        "s": "I sent her a text message to say the class was cancelled.",
+        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=text%20message"
+      },
+      {
+        "w": "upload",
+        "p": "/ˌʌpˈləʊd/",
+        "pos": "verb.",
+        "m": "To send a file from your computer or phone to the internet or another device.",
+        "si": "උඩුගත කරනවා",
+        "s": "Students can upload their homework to the class website.",
+        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=upload"
+      },
+      {
+        "w": "video clip",
+        "p": "/ˈvɪd.i.əʊ ˌklɪp/",
+        "pos": "noun.",
+        "m": "A short piece of recorded video.",
+        "si": "වීඩියෝ ක්ලිපය",
+        "s": "We watched a short video clip about recycling in the lesson.",
+        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=video%20clip"
+      },
+      {
+        "w": "volume",
+        "p": "/ˈvɒl.juːm/",
+        "pos": "noun.",
+        "m": "How loud or quiet a sound from a radio, television or phone is.",
+        "si": "ශබ්ද මට්ටම",
+        "s": "Turn the volume down; the baby is sleeping.",
+        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=volume"
+      },
+      {
+        "w": "webcam",
+        "p": "/ˈweb.kæm/",
+        "pos": "noun.",
+        "m": "A small camera connected to a computer that sends pictures over the internet.",
+        "si": "වෙබ් කැමරාව",
+        "s": "The teacher spoke to us through her webcam during the online lesson.",
+        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=webcam"
+      },
+      {
+        "w": "web page",
+        "p": "/ˈweb ˌpeɪdʒ/",
+        "pos": "noun.",
+        "m": "One page of information on a website, shown in a browser.",
+        "si": "වෙබ් පිටුව",
+        "s": "This web page explains how to apply for the exam.",
+        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=web%20page"
+      },
+      {
+        "w": "website",
+        "p": "/ˈweb.saɪt/",
+        "pos": "noun.",
+        "m": "A place on the internet with pages of information about a person, company or subject.",
+        "si": "වෙබ් අඩවිය",
+        "s": "All the class notes are on the teacher's website.",
+        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=website"
       }
     ],
-    "wordCount": 31,
+    "wordCount": 30,
     "wordCountMode": "custom"
   },
   "lists": [
     {
       "id": "list_session_8_feelings",
-      "name": "Session 14 - Communications & Technology",
-      "version": "0.0.7.i",
+      "name": "Session 15 - Communications & Technology",
+      "version": "0.1.0.b",
       "published": true,
-      "session": "Session 14",
-      "date": "2026-10-29",
+      "session": "Session 15",
+      "date": "2026-11-26",
       "active": true,
       "words": [
         {
-          "w": "communications",
-          "p": "/kəˌmjuːnɪˈkeɪʃənz/",
+          "w": "mouse mat",
+          "p": "/ˈmaʊs mæt/",
           "pos": "noun.",
-          "m": "The act or fact of communicating anything; transmission.",
-          "si": "සන්නිවේදන",
-          "s": "Modern communications like email and video calls make life faster.",
-          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=communications"
+          "m": "A small flat piece of material on which you move a computer mouse.",
+          "si": "මවුස් පෑඩය",
+          "s": "My mouse moves more smoothly on the mouse mat.",
+          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=mouse%20mat"
         },
         {
-          "w": "technology",
-          "p": "/tɛkˈnɒlədʒi/",
+          "w": "MP3 player",
+          "p": "/ˌem.piːˈθriː ˌpleɪ.ə/",
           "pos": "noun.",
-          "m": "The organization of knowledge for practical purposes.",
-          "si": "තාක්ෂණය",
-          "s": "Technology has changed the way we study English.",
-          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=technology"
+          "m": "A small piece of electronic equipment used for storing and playing music or sound files.",
+          "si": "එම්පීත්‍රී වාදකය",
+          "s": "She listens to English songs on her MP3 player on the bus.",
+          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=MP3%20player"
         },
         {
-          "w": "access",
-          "p": "/ˈæksɛs/",
-          "pos": "noun.",
-          "m": "A way or means of approaching or entering; an entrance; a passage.",
-          "si": "ප්රවේශය",
-          "s": "You need a password to get access to the website.",
-          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=access"
-        },
-        {
-          "w": "blogger",
-          "p": "/ˈblɒ.ɡə(ɹ)/",
-          "pos": "noun.",
-          "m": "A contributor to a blog (from weblog) or online journal.",
-          "si": "බ්ලොග්කරු",
-          "s": "She is a famous food blogger with thousands of readers.",
-          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=blogger"
-        },
-        {
-          "w": "calculator",
-          "p": "/kæl.kjə.leɪ.təɹ/",
-          "pos": "noun.",
-          "m": "A mechanical or electronic device that performs mathematical calculations.",
-          "si": "කැල්කියුලේටරය",
-          "s": "Can I use a calculator in the maths exam?",
-          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=calculator"
-        },
-        {
-          "w": "cell phone",
-          "p": "/ˈsel ˌfəʊn/",
-          "pos": "noun.",
-          "m": "A portable telephone that you can carry with you to make and receive calls anywhere.",
-          "si": "ජංගම දුරකථනය",
-          "s": "Call me on my cell phone when you arrive at the bus station.",
-          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=cell%20phone"
-        },
-        {
-          "w": "computer",
-          "p": "/kəmˈpjuːtə/",
-          "pos": "noun.",
-          "m": "An electronic machine that stores information and runs programs.",
-          "si": "පරිගණකය",
-          "s": "He saves all his homework on the computer.",
-          "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/computer-uk.mp3"
-        },
-        {
-          "w": "connection",
-          "p": "/kəˈnɛkʃən/",
-          "pos": "noun.",
-          "m": "The act of connecting.",
-          "si": "සම්බන්ධතාවය",
-          "s": "My headache has no connection with me going out last night.",
-          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=connection"
-        },
-        {
-          "w": "delete",
-          "p": "/diˈliːt/",
-          "pos": "verb.",
-          "m": "To remove something, such as text or a file, from a computer or phone.",
-          "si": "මකා දමන්න",
-          "s": "Press this button to delete the wrong letter.",
-          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=delete"
-        },
-        {
-          "w": "dial up",
-          "p": "/ˌdaɪ.əl ˈʌp/",
-          "pos": "verb.",
-          "m": "To telephone, to call on the telephone.",
-          "si": "අමතන්න",
-          "s": "Pick up the phone and dial up the number for the school office.",
-          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=dial%20up"
-        },
-        {
-          "w": "digital",
-          "p": "/ˈdɪd͡ʒɪtəɫ/",
+          "w": "online",
+          "p": "/ˌɒnˈlaɪn/",
           "pos": "adjective.",
-          "m": "Using a system of electronic signals that represent numbers, especially in computers and phones.",
-          "si": "ඩිජිටල්",
-          "s": "He moved to digital for the first time, using a Sony camera.",
-          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=digital"
+          "m": "Connected to or available through the internet.",
+          "si": "මාර්ගස්ථ (අන්තර්ජාල සම්බන්ධ)",
+          "s": "You can buy train tickets online and save time.",
+          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=online"
         },
         {
-          "w": "camera",
-          "p": "/ˈkæməɹə/",
+          "w": "operator",
+          "p": "/ˈɒp.ər.ə.tə/",
           "pos": "noun.",
-          "m": "A device for taking still or moving pictures or photographs.",
-          "si": "කැමරාව",
-          "s": "She took a beautiful photo of the temple with her camera.",
-          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=camera"
+          "m": "A person whose job is to connect telephone calls or to control a machine.",
+          "si": "දුරකථන මෙහෙයුම්කරු",
+          "s": "If you do not know the number, the operator can help you.",
+          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=operator"
         },
         {
-          "w": "disc/disk",
-          "p": "/dɪsk/",
+          "w": "parcel",
+          "p": "/ˈpɑː.səl/",
           "pos": "noun.",
-          "m": "A flat round object that stores computer information, music or other data.",
-          "si": "තැටිය",
-          "s": "Save your work on a disc/disk before you turn off the computer.",
-          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=disc%2Fdisk"
+          "m": "Something wrapped in paper, especially so that it can be sent by post.",
+          "si": "පාර්සලය",
+          "s": "A parcel of new books arrived for our class library this morning.",
+          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=parcel"
         },
         {
-          "w": "download",
-          "p": "/ˈdaʊnˌləʊd/",
+          "w": "password",
+          "p": "/ˈpɑːs.wɜːd/",
+          "pos": "noun.",
+          "m": "A secret word or phrase that you must type to use a computer or enter a website.",
+          "si": "මුරපදය",
+          "s": "You must type a strong password to open your email account.",
+          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=password"
+        },
+        {
+          "w": "photograph",
+          "p": "/ˈfəʊ.tə.ɡrɑːf/",
+          "pos": "noun.",
+          "m": "A picture made using a camera.",
+          "si": "ඡායාරූපය",
+          "s": "We took a photograph of the whole class on the beach.",
+          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=photograph"
+        },
+        {
+          "w": "photography",
+          "p": "/fəˈtɒɡ.rə.fi/",
+          "pos": "noun.",
+          "m": "The skill or job of taking photographs.",
+          "si": "ඡායාරූපකරණය",
+          "s": "Photography is my hobby; I take pictures of birds every weekend.",
+          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=photography"
+        },
+        {
+          "w": "podcast",
+          "p": "/ˈpɒd.kɑːst/",
+          "pos": "noun.",
+          "m": "A radio programme that you can download from the internet and listen to.",
+          "si": "පොඩ්කාස්ටය",
+          "s": "I listen to an English-learning podcast on my way to school.",
+          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=podcast"
+        },
+        {
+          "w": "postcard",
+          "p": "/ˈpəʊst.kɑːd/",
+          "pos": "noun.",
+          "m": "A card with a picture on one side that you send by post, usually with a short message.",
+          "si": "තැපැල් පත්‍රය",
+          "s": "He sent us a postcard from his holiday in Kandy.",
+          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=postcard"
+        },
+        {
+          "w": "printer",
+          "p": "/ˈprɪn.tə/",
+          "pos": "noun.",
+          "m": "A machine that prints documents from a computer onto paper.",
+          "si": "මුද්‍රකය",
+          "s": "The printer in the office has run out of paper.",
+          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=printer"
+        },
+        {
+          "w": "programme",
+          "p": "/ˈprəʊ.ɡræm/",
+          "pos": "noun.",
+          "m": "A set of instructions that a computer uses to do a job, or a show on television or radio.",
+          "si": "වැඩසටහන",
+          "s": "We watched an interesting programme about wild elephants last night.",
+          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=programme"
+        },
+        {
+          "w": "reply",
+          "p": "/rɪˈplaɪ/",
           "pos": "verb.",
-          "m": "To copy a file from the internet onto your computer or phone.",
-          "si": "බාගත කරන්න",
-          "s": "You can download the app for free from the website.",
-          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=download"
+          "m": "To answer someone by speaking or writing.",
+          "si": "පිළිතුරු දෙනවා",
+          "s": "Please reply to my message as soon as possible.",
+          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=reply"
         },
         {
-          "w": "drag",
-          "p": "/dɹæɡ/",
-          "pos": "noun.",
-          "m": "To move something on a screen by holding it and pulling it with your finger or the mouse.",
-          "si": "ඇදගෙන යන්න",
-          "s": "Drag the file into the folder to move it.",
-          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=drag"
-        },
-        {
-          "w": "electronic",
-          "p": "/ɪˌlɛkˈtɹɒn.ɪk/",
-          "pos": "adjective.",
-          "m": "Of or pertaining to an electron or electrons.",
-          "si": "ඉලෙක්ට්රොනික",
-          "s": "My grandmother enjoys electronic music on the radio.",
-          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=electronic"
-        },
-        {
-          "w": "email",
-          "p": "/ˈiːmeɪl/",
-          "pos": "noun.",
-          "m": "A system for transferring messages from one computer to another, usually through a network.",
-          "si": "ඊමේල්",
-          "s": "He sent me his details via email.",
-          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=email"
-        },
-        {
-          "w": "engaged",
-          "p": "/ɛnˈɡeɪdʒd/",
-          "pos": "adjective.",
-          "m": "(of a telephone line) busy, because somebody is already making a call on it.",
-          "si": "යෙදී ඇත",
-          "s": "Sorry, the line is engaged — I will call again later.",
-          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=engaged"
-        },
-        {
-          "w": "envelope",
-          "p": "/ˈɒn.və.ləʊp/",
-          "pos": "noun.",
-          "m": "A paper or cardboard wrapper used to enclose small, flat items, especially letters, for mailing.",
-          "si": "ලියුම් කවරය",
-          "s": "Put the letter in an envelope before you post it.",
-          "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/envelope-1-uk.mp3"
-        },
-        {
-          "w": "equipment",
-          "p": "/ɪˈkwɪpmənt/",
-          "pos": "noun.",
-          "m": "The tools, machines or items that are needed for a particular purpose.",
-          "si": "උපකරණ",
-          "s": "Our new classroom has a lot of modern equipment.",
-          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=equipment"
-        },
-        {
-          "w": "file",
-          "p": "/faɪl/",
-          "pos": "noun.",
-          "m": "A collection of information stored on a computer under a particular name.",
-          "si": "ගොනුව",
-          "s": "I'm going to delete these unwanted files to free up some disk space.",
-          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=file"
-        },
-        {
-          "w": "hang up",
-          "p": "/ˌhæŋ ˈʌp/",
+          "w": "ring up",
+          "p": "/ˌrɪŋ ˈʌp/",
           "pos": "verb.",
-          "m": "To end a telephone call and put the phone down.",
-          "si": "දුරකථන ඇමතුම අවසන් කරන්න",
-          "s": "Don't hang up — I still need to tell you something!",
-          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=hang%20up"
+          "m": "To telephone someone.",
+          "si": "දුරකථනයෙන් අමතනවා",
+          "s": "I will ring up the station and ask about the train times.",
+          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=ring%20up"
         },
         {
-          "w": "hardware",
-          "p": "/ˈhɑːdˌwɛə/",
+          "w": "robot",
+          "p": "/ˈrəʊ.bɒt/",
           "pos": "noun.",
-          "m": "The physical parts of a computer, such as the screen, keyboard and printer.",
-          "si": "දෘඪාංග",
-          "s": "The shop sells computer hardware such as keyboards and printers.",
-          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=hardware"
+          "m": "A machine that can do work automatically, controlled by a computer.",
+          "si": "රොබෝවා",
+          "s": "Some factories use robots to build cars.",
+          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=robot"
         },
         {
-          "w": "headline",
-          "p": "/ˈhɛd.laɪn/",
+          "w": "screen",
+          "p": "/skriːn/",
           "pos": "noun.",
-          "m": "The heading or title of a magazine or newspaper article.",
-          "si": "ශීර්ෂ පාඨය",
-          "s": "The headline on today's newspaper reads \"John Doe Wins Wood-Splitting Competition.\"",
-          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=headline"
+          "m": "The flat surface of a computer, television or phone where words and pictures appear.",
+          "si": "තිරය",
+          "s": "The words on the screen are too small to read.",
+          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=screen"
         },
         {
-          "w": "homepage",
-          "p": "/ˈhəʊm.peɪdʒ/",
+          "w": "server",
+          "p": "/ˈsɜː.və/",
           "pos": "noun.",
-          "m": "The main or first page of a web site or set of hyperlinked documents.",
-          "si": "මුල් පිටුව",
-          "s": "The class homepage shows this week's vocabulary list.",
-          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=homepage"
+          "m": "A central computer that stores files and provides them to other computers on a network.",
+          "si": "සේවාදායකය",
+          "s": "The website was slow because the server was busy.",
+          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=server"
         },
         {
-          "w": "install",
-          "p": "/ɪnˈstɔːl/",
+          "w": "sign up",
+          "p": "/ˌsaɪn ˈʌp/",
           "pos": "verb.",
-          "m": "To put a program onto a computer so that it is ready to use.",
-          "si": "ස්ථාපනය කරන්න",
-          "s": "Click Next to install the program on your computer.",
-          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=install"
+          "m": "To join a club, course or website by giving your name and details.",
+          "si": "ලියාපදිංචි වනවා",
+          "s": "You can sign up for the free English course on the college website.",
+          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=sign%20up"
         },
         {
-          "w": "internet",
-          "p": "/ˈɪntəˌnɛt/",
+          "w": "smartphone",
+          "p": "/ˈsmɑːt.fəʊn/",
           "pos": "noun.",
-          "m": "A worldwide system of connected computers that communicate using the Internet Protocol.",
-          "si": "අන්තර්ජාලය",
-          "s": "Do you have internet at your place? My internet is down and I want to check my email.",
-          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=internet"
+          "m": "A mobile phone that can connect to the internet and run apps.",
+          "si": "ස්මාර්ට් දුරකථනය",
+          "s": "My grandfather learned to send photos from his smartphone.",
+          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=smartphone"
         },
         {
-          "w": "invention",
-          "p": "/ɪnˈvɛnʃən/",
+          "w": "social media",
+          "p": "/ˌsəʊ.ʃəl ˈmiː.di.ə/",
           "pos": "noun.",
-          "m": "A new thing or idea that someone has created for the first time.",
-          "si": "නව නිපැයුම්",
-          "s": "The mobile phone is a great invention that changed our lives.",
-          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=invention"
+          "m": "Websites and apps that people use to share messages, photos and videos with friends.",
+          "si": "සමාජ මාධ්‍ය",
+          "s": "She shares her artwork on social media every Friday.",
+          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=social%20media"
         },
         {
-          "w": "keyboard",
-          "p": "/ˈkiːbɔːd/",
+          "w": "software",
+          "p": "/ˈsɒft.weə/",
           "pos": "noun.",
-          "m": "A set of keys on a computer or typewriter that you press to write letters and numbers.",
-          "si": "යතුරු පුවරුව",
-          "s": "The 'E' key on my keyboard is broken.",
-          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=keyboard"
+          "m": "The programs and instructions that make a computer work.",
+          "si": "මෘදුකාංගය",
+          "s": "The new software makes the computer much faster.",
+          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=software"
         },
         {
-          "w": "machine",
-          "p": "/məˈʃin/",
-          "pos": "noun.",
-          "m": "A device that directs and controls energy, often in the form of movement or electricity, to produce a certain effect.",
-          "si": "යන්ත්රය",
-          "s": "I called you earlier, but all I got was the machine.",
-          "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/machine-uk.mp3"
+          "w": "switch off",
+          "p": "/ˌswɪtʃ ˈɒf/",
+          "pos": "verb.",
+          "m": "To turn off a machine, light or device using a switch or button.",
+          "si": "වසා දමනවා",
+          "s": "Please switch off your phone before the exam starts.",
+          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=switch%20off"
         },
         {
-          "w": "mobile phone",
-          "p": "/ˌməʊ.baɪl ˈfəʊn/",
+          "w": "telephone",
+          "p": "/ˈtel.ɪ.fəʊn/",
           "pos": "noun.",
-          "m": "A portable telephone that connects with the telephone network over radio wave transmission.",
-          "si": "ජංගම දුරකථනය",
-          "s": "I called you on my mobile phone, but you did not answer.",
-          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=mobile%20phone",
-          "pronunciationVariants": [
-            "/ˌməʊ.baɪl ˈfəʊn/",
-            "/ˈməʊ.baɪl ˈfəʊn/"
-          ]
+          "m": "A piece of equipment used for speaking to someone far away, or the system itself.",
+          "si": "දුරකථනය",
+          "s": "The telephone in the office rang all morning.",
+          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=telephone"
+        },
+        {
+          "w": "text message",
+          "p": "/ˈtekst ˌmes.ɪdʒ/",
+          "pos": "noun.",
+          "m": "A written message sent from one mobile phone to another.",
+          "si": "කෙටි පණිවිඩය",
+          "s": "I sent her a text message to say the class was cancelled.",
+          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=text%20message"
+        },
+        {
+          "w": "upload",
+          "p": "/ˌʌpˈləʊd/",
+          "pos": "verb.",
+          "m": "To send a file from your computer or phone to the internet or another device.",
+          "si": "උඩුගත කරනවා",
+          "s": "Students can upload their homework to the class website.",
+          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=upload"
+        },
+        {
+          "w": "video clip",
+          "p": "/ˈvɪd.i.əʊ ˌklɪp/",
+          "pos": "noun.",
+          "m": "A short piece of recorded video.",
+          "si": "වීඩියෝ ක්ලිපය",
+          "s": "We watched a short video clip about recycling in the lesson.",
+          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=video%20clip"
+        },
+        {
+          "w": "volume",
+          "p": "/ˈvɒl.juːm/",
+          "pos": "noun.",
+          "m": "How loud or quiet a sound from a radio, television or phone is.",
+          "si": "ශබ්ද මට්ටම",
+          "s": "Turn the volume down; the baby is sleeping.",
+          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=volume"
+        },
+        {
+          "w": "webcam",
+          "p": "/ˈweb.kæm/",
+          "pos": "noun.",
+          "m": "A small camera connected to a computer that sends pictures over the internet.",
+          "si": "වෙබ් කැමරාව",
+          "s": "The teacher spoke to us through her webcam during the online lesson.",
+          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=webcam"
+        },
+        {
+          "w": "web page",
+          "p": "/ˈweb ˌpeɪdʒ/",
+          "pos": "noun.",
+          "m": "One page of information on a website, shown in a browser.",
+          "si": "වෙබ් පිටුව",
+          "s": "This web page explains how to apply for the exam.",
+          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=web%20page"
+        },
+        {
+          "w": "website",
+          "p": "/ˈweb.saɪt/",
+          "pos": "noun.",
+          "m": "A place on the internet with pages of information about a person, company or subject.",
+          "si": "වෙබ් අඩවිය",
+          "s": "All the class notes are on the teacher's website.",
+          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=website"
         }
       ]
     },
@@ -904,11 +878,11 @@
   ],
   "announcement": null,
   "comments": [],
-  "appVersion": "0.0.7.j",
-  "updatedAt": "2026-11-22T05:30:00.000Z",
-  "version": "0.0.7.j",
-  "buildDate": "2026-11-22",
-  "settingsRev": 86,
+  "appVersion": "0.1.0.b",
+  "updatedAt": "2026-11-29T12:00:00.000Z",
+  "version": "0.1.0.b",
+  "buildDate": "2026-11-29",
+  "settingsRev": 88,
   "keyboard": {
     "engine": "native system keyboard only (type=text, single-space IME buffer reset)",
     "suggestions": "The single-space IME sentinel reduces suggestions; keyboard behavior varies by device",
@@ -1007,7 +981,7 @@
   "guideLang": "en",
   "voice": "Amy",
   "lockedVoice": "Amy",
-  "updatedAtMs": 1793448000000,
+  "updatedAtMs": 1794052800000,
   "schema": 65,
   "pastSessions": [
     {
@@ -1212,299 +1186,286 @@
   },
   "creditLock": "student playback replays saved clips only",
   "voicePackUrl": "./data/elevenlabs-audio.json",
-  "voiceId": "Xb7hH8MSUJpSbSDYk0k2",
-  "voiceName": "Alice",
-  "modelId": "eleven_flash_v2_5",
+  "voiceId": "ms_sumodya_sewmini_clone_v1",
+  "voiceName": "Ms. Sumodya Sewmini",
+  "modelId": "coqui-xtts-v2",
   "repoOwner": "dictationb1",
   "repoName": "dictationb1.github.io",
-  "syncRev": 1797000000035,
+  "syncRev": 1797000000037,
   "words": [
     {
-      "w": "communications",
-      "p": "/kəˌmjuːnɪˈkeɪʃənz/",
+      "w": "mouse mat",
+      "p": "/ˈmaʊs mæt/",
       "pos": "noun.",
-      "m": "The act or fact of communicating anything; transmission.",
-      "si": "සන්නිවේදන",
-      "s": "Modern communications like email and video calls make life faster.",
-      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=communications"
+      "m": "A small flat piece of material on which you move a computer mouse.",
+      "si": "මවුස් පෑඩය",
+      "s": "My mouse moves more smoothly on the mouse mat.",
+      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=mouse%20mat"
     },
     {
-      "w": "technology",
-      "p": "/tɛkˈnɒlədʒi/",
+      "w": "MP3 player",
+      "p": "/ˌem.piːˈθriː ˌpleɪ.ə/",
       "pos": "noun.",
-      "m": "The organization of knowledge for practical purposes.",
-      "si": "තාක්ෂණය",
-      "s": "Technology has changed the way we study English.",
-      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=technology"
+      "m": "A small piece of electronic equipment used for storing and playing music or sound files.",
+      "si": "එම්පීත්‍රී වාදකය",
+      "s": "She listens to English songs on her MP3 player on the bus.",
+      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=MP3%20player"
     },
     {
-      "w": "access",
-      "p": "/ˈæksɛs/",
-      "pos": "noun.",
-      "m": "A way or means of approaching or entering; an entrance; a passage.",
-      "si": "ප්රවේශය",
-      "s": "You need a password to get access to the website.",
-      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=access"
-    },
-    {
-      "w": "blogger",
-      "p": "/ˈblɒ.ɡə(ɹ)/",
-      "pos": "noun.",
-      "m": "A contributor to a blog (from weblog) or online journal.",
-      "si": "බ්ලොග්කරු",
-      "s": "She is a famous food blogger with thousands of readers.",
-      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=blogger"
-    },
-    {
-      "w": "calculator",
-      "p": "/kæl.kjə.leɪ.təɹ/",
-      "pos": "noun.",
-      "m": "A mechanical or electronic device that performs mathematical calculations.",
-      "si": "කැල්කියුලේටරය",
-      "s": "Can I use a calculator in the maths exam?",
-      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=calculator"
-    },
-    {
-      "w": "cell phone",
-      "p": "/ˈsel ˌfəʊn/",
-      "pos": "noun.",
-      "m": "A portable telephone that you can carry with you to make and receive calls anywhere.",
-      "si": "ජංගම දුරකථනය",
-      "s": "Call me on my cell phone when you arrive at the bus station.",
-      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=cell%20phone"
-    },
-    {
-      "w": "computer",
-      "p": "/kəmˈpjuːtə/",
-      "pos": "noun.",
-      "m": "An electronic machine that stores information and runs programs.",
-      "si": "පරිගණකය",
-      "s": "He saves all his homework on the computer.",
-      "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/computer-uk.mp3"
-    },
-    {
-      "w": "connection",
-      "p": "/kəˈnɛkʃən/",
-      "pos": "noun.",
-      "m": "The act of connecting.",
-      "si": "සම්බන්ධතාවය",
-      "s": "My headache has no connection with me going out last night.",
-      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=connection"
-    },
-    {
-      "w": "delete",
-      "p": "/diˈliːt/",
-      "pos": "verb.",
-      "m": "To remove something, such as text or a file, from a computer or phone.",
-      "si": "මකා දමන්න",
-      "s": "Press this button to delete the wrong letter.",
-      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=delete"
-    },
-    {
-      "w": "dial up",
-      "p": "/ˌdaɪ.əl ˈʌp/",
-      "pos": "verb.",
-      "m": "To telephone, to call on the telephone.",
-      "si": "අමතන්න",
-      "s": "Pick up the phone and dial up the number for the school office.",
-      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=dial%20up"
-    },
-    {
-      "w": "digital",
-      "p": "/ˈdɪd͡ʒɪtəɫ/",
+      "w": "online",
+      "p": "/ˌɒnˈlaɪn/",
       "pos": "adjective.",
-      "m": "Using a system of electronic signals that represent numbers, especially in computers and phones.",
-      "si": "ඩිජිටල්",
-      "s": "He moved to digital for the first time, using a Sony camera.",
-      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=digital"
+      "m": "Connected to or available through the internet.",
+      "si": "මාර්ගස්ථ (අන්තර්ජාල සම්බන්ධ)",
+      "s": "You can buy train tickets online and save time.",
+      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=online"
     },
     {
-      "w": "camera",
-      "p": "/ˈkæməɹə/",
+      "w": "operator",
+      "p": "/ˈɒp.ər.ə.tə/",
       "pos": "noun.",
-      "m": "A device for taking still or moving pictures or photographs.",
-      "si": "කැමරාව",
-      "s": "She took a beautiful photo of the temple with her camera.",
-      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=camera"
+      "m": "A person whose job is to connect telephone calls or to control a machine.",
+      "si": "දුරකථන මෙහෙයුම්කරු",
+      "s": "If you do not know the number, the operator can help you.",
+      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=operator"
     },
     {
-      "w": "disc/disk",
-      "p": "/dɪsk/",
+      "w": "parcel",
+      "p": "/ˈpɑː.səl/",
       "pos": "noun.",
-      "m": "A flat round object that stores computer information, music or other data.",
-      "si": "තැටිය",
-      "s": "Save your work on a disc/disk before you turn off the computer.",
-      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=disc%2Fdisk"
+      "m": "Something wrapped in paper, especially so that it can be sent by post.",
+      "si": "පාර්සලය",
+      "s": "A parcel of new books arrived for our class library this morning.",
+      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=parcel"
     },
     {
-      "w": "download",
-      "p": "/ˈdaʊnˌləʊd/",
+      "w": "password",
+      "p": "/ˈpɑːs.wɜːd/",
+      "pos": "noun.",
+      "m": "A secret word or phrase that you must type to use a computer or enter a website.",
+      "si": "මුරපදය",
+      "s": "You must type a strong password to open your email account.",
+      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=password"
+    },
+    {
+      "w": "photograph",
+      "p": "/ˈfəʊ.tə.ɡrɑːf/",
+      "pos": "noun.",
+      "m": "A picture made using a camera.",
+      "si": "ඡායාරූපය",
+      "s": "We took a photograph of the whole class on the beach.",
+      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=photograph"
+    },
+    {
+      "w": "photography",
+      "p": "/fəˈtɒɡ.rə.fi/",
+      "pos": "noun.",
+      "m": "The skill or job of taking photographs.",
+      "si": "ඡායාරූපකරණය",
+      "s": "Photography is my hobby; I take pictures of birds every weekend.",
+      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=photography"
+    },
+    {
+      "w": "podcast",
+      "p": "/ˈpɒd.kɑːst/",
+      "pos": "noun.",
+      "m": "A radio programme that you can download from the internet and listen to.",
+      "si": "පොඩ්කාස්ටය",
+      "s": "I listen to an English-learning podcast on my way to school.",
+      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=podcast"
+    },
+    {
+      "w": "postcard",
+      "p": "/ˈpəʊst.kɑːd/",
+      "pos": "noun.",
+      "m": "A card with a picture on one side that you send by post, usually with a short message.",
+      "si": "තැපැල් පත්‍රය",
+      "s": "He sent us a postcard from his holiday in Kandy.",
+      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=postcard"
+    },
+    {
+      "w": "printer",
+      "p": "/ˈprɪn.tə/",
+      "pos": "noun.",
+      "m": "A machine that prints documents from a computer onto paper.",
+      "si": "මුද්‍රකය",
+      "s": "The printer in the office has run out of paper.",
+      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=printer"
+    },
+    {
+      "w": "programme",
+      "p": "/ˈprəʊ.ɡræm/",
+      "pos": "noun.",
+      "m": "A set of instructions that a computer uses to do a job, or a show on television or radio.",
+      "si": "වැඩසටහන",
+      "s": "We watched an interesting programme about wild elephants last night.",
+      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=programme"
+    },
+    {
+      "w": "reply",
+      "p": "/rɪˈplaɪ/",
       "pos": "verb.",
-      "m": "To copy a file from the internet onto your computer or phone.",
-      "si": "බාගත කරන්න",
-      "s": "You can download the app for free from the website.",
-      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=download"
+      "m": "To answer someone by speaking or writing.",
+      "si": "පිළිතුරු දෙනවා",
+      "s": "Please reply to my message as soon as possible.",
+      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=reply"
     },
     {
-      "w": "drag",
-      "p": "/dɹæɡ/",
-      "pos": "noun.",
-      "m": "To move something on a screen by holding it and pulling it with your finger or the mouse.",
-      "si": "ඇදගෙන යන්න",
-      "s": "Drag the file into the folder to move it.",
-      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=drag"
-    },
-    {
-      "w": "electronic",
-      "p": "/ɪˌlɛkˈtɹɒn.ɪk/",
-      "pos": "adjective.",
-      "m": "Of or pertaining to an electron or electrons.",
-      "si": "ඉලෙක්ට්රොනික",
-      "s": "My grandmother enjoys electronic music on the radio.",
-      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=electronic"
-    },
-    {
-      "w": "email",
-      "p": "/ˈiːmeɪl/",
-      "pos": "noun.",
-      "m": "A system for transferring messages from one computer to another, usually through a network.",
-      "si": "ඊමේල්",
-      "s": "He sent me his details via email.",
-      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=email"
-    },
-    {
-      "w": "engaged",
-      "p": "/ɛnˈɡeɪdʒd/",
-      "pos": "adjective.",
-      "m": "(of a telephone line) busy, because somebody is already making a call on it.",
-      "si": "යෙදී ඇත",
-      "s": "Sorry, the line is engaged — I will call again later.",
-      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=engaged"
-    },
-    {
-      "w": "envelope",
-      "p": "/ˈɒn.və.ləʊp/",
-      "pos": "noun.",
-      "m": "A paper or cardboard wrapper used to enclose small, flat items, especially letters, for mailing.",
-      "si": "ලියුම් කවරය",
-      "s": "Put the letter in an envelope before you post it.",
-      "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/envelope-1-uk.mp3"
-    },
-    {
-      "w": "equipment",
-      "p": "/ɪˈkwɪpmənt/",
-      "pos": "noun.",
-      "m": "The tools, machines or items that are needed for a particular purpose.",
-      "si": "උපකරණ",
-      "s": "Our new classroom has a lot of modern equipment.",
-      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=equipment"
-    },
-    {
-      "w": "file",
-      "p": "/faɪl/",
-      "pos": "noun.",
-      "m": "A collection of information stored on a computer under a particular name.",
-      "si": "ගොනුව",
-      "s": "I'm going to delete these unwanted files to free up some disk space.",
-      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=file"
-    },
-    {
-      "w": "hang up",
-      "p": "/ˌhæŋ ˈʌp/",
+      "w": "ring up",
+      "p": "/ˌrɪŋ ˈʌp/",
       "pos": "verb.",
-      "m": "To end a telephone call and put the phone down.",
-      "si": "දුරකථන ඇමතුම අවසන් කරන්න",
-      "s": "Don't hang up — I still need to tell you something!",
-      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=hang%20up"
+      "m": "To telephone someone.",
+      "si": "දුරකථනයෙන් අමතනවා",
+      "s": "I will ring up the station and ask about the train times.",
+      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=ring%20up"
     },
     {
-      "w": "hardware",
-      "p": "/ˈhɑːdˌwɛə/",
+      "w": "robot",
+      "p": "/ˈrəʊ.bɒt/",
       "pos": "noun.",
-      "m": "The physical parts of a computer, such as the screen, keyboard and printer.",
-      "si": "දෘඪාංග",
-      "s": "The shop sells computer hardware such as keyboards and printers.",
-      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=hardware"
+      "m": "A machine that can do work automatically, controlled by a computer.",
+      "si": "රොබෝවා",
+      "s": "Some factories use robots to build cars.",
+      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=robot"
     },
     {
-      "w": "headline",
-      "p": "/ˈhɛd.laɪn/",
+      "w": "screen",
+      "p": "/skriːn/",
       "pos": "noun.",
-      "m": "The heading or title of a magazine or newspaper article.",
-      "si": "ශීර්ෂ පාඨය",
-      "s": "The headline on today's newspaper reads \"John Doe Wins Wood-Splitting Competition.\"",
-      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=headline"
+      "m": "The flat surface of a computer, television or phone where words and pictures appear.",
+      "si": "තිරය",
+      "s": "The words on the screen are too small to read.",
+      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=screen"
     },
     {
-      "w": "homepage",
-      "p": "/ˈhəʊm.peɪdʒ/",
+      "w": "server",
+      "p": "/ˈsɜː.və/",
       "pos": "noun.",
-      "m": "The main or first page of a web site or set of hyperlinked documents.",
-      "si": "මුල් පිටුව",
-      "s": "The class homepage shows this week's vocabulary list.",
-      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=homepage"
+      "m": "A central computer that stores files and provides them to other computers on a network.",
+      "si": "සේවාදායකය",
+      "s": "The website was slow because the server was busy.",
+      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=server"
     },
     {
-      "w": "install",
-      "p": "/ɪnˈstɔːl/",
+      "w": "sign up",
+      "p": "/ˌsaɪn ˈʌp/",
       "pos": "verb.",
-      "m": "To put a program onto a computer so that it is ready to use.",
-      "si": "ස්ථාපනය කරන්න",
-      "s": "Click Next to install the program on your computer.",
-      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=install"
+      "m": "To join a club, course or website by giving your name and details.",
+      "si": "ලියාපදිංචි වනවා",
+      "s": "You can sign up for the free English course on the college website.",
+      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=sign%20up"
     },
     {
-      "w": "internet",
-      "p": "/ˈɪntəˌnɛt/",
+      "w": "smartphone",
+      "p": "/ˈsmɑːt.fəʊn/",
       "pos": "noun.",
-      "m": "A worldwide system of connected computers that communicate using the Internet Protocol.",
-      "si": "අන්තර්ජාලය",
-      "s": "Do you have internet at your place? My internet is down and I want to check my email.",
-      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=internet"
+      "m": "A mobile phone that can connect to the internet and run apps.",
+      "si": "ස්මාර්ට් දුරකථනය",
+      "s": "My grandfather learned to send photos from his smartphone.",
+      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=smartphone"
     },
     {
-      "w": "invention",
-      "p": "/ɪnˈvɛnʃən/",
+      "w": "social media",
+      "p": "/ˌsəʊ.ʃəl ˈmiː.di.ə/",
       "pos": "noun.",
-      "m": "A new thing or idea that someone has created for the first time.",
-      "si": "නව නිපැයුම්",
-      "s": "The mobile phone is a great invention that changed our lives.",
-      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=invention"
+      "m": "Websites and apps that people use to share messages, photos and videos with friends.",
+      "si": "සමාජ මාධ්‍ය",
+      "s": "She shares her artwork on social media every Friday.",
+      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=social%20media"
     },
     {
-      "w": "keyboard",
-      "p": "/ˈkiːbɔːd/",
+      "w": "software",
+      "p": "/ˈsɒft.weə/",
       "pos": "noun.",
-      "m": "A set of keys on a computer or typewriter that you press to write letters and numbers.",
-      "si": "යතුරු පුවරුව",
-      "s": "The 'E' key on my keyboard is broken.",
-      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=keyboard"
+      "m": "The programs and instructions that make a computer work.",
+      "si": "මෘදුකාංගය",
+      "s": "The new software makes the computer much faster.",
+      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=software"
     },
     {
-      "w": "machine",
-      "p": "/məˈʃin/",
-      "pos": "noun.",
-      "m": "A device that directs and controls energy, often in the form of movement or electricity, to produce a certain effect.",
-      "si": "යන්ත්රය",
-      "s": "I called you earlier, but all I got was the machine.",
-      "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/machine-uk.mp3"
+      "w": "switch off",
+      "p": "/ˌswɪtʃ ˈɒf/",
+      "pos": "verb.",
+      "m": "To turn off a machine, light or device using a switch or button.",
+      "si": "වසා දමනවා",
+      "s": "Please switch off your phone before the exam starts.",
+      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=switch%20off"
     },
     {
-      "w": "mobile phone",
-      "p": "/ˌməʊ.baɪl ˈfəʊn/",
+      "w": "telephone",
+      "p": "/ˈtel.ɪ.fəʊn/",
       "pos": "noun.",
-      "m": "A portable telephone that connects with the telephone network over radio wave transmission.",
-      "si": "ජංගම දුරකථනය",
-      "s": "I called you on my mobile phone, but you did not answer.",
-      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=mobile%20phone",
-      "pronunciationVariants": [
-        "/ˌməʊ.baɪl ˈfəʊn/",
-        "/ˈməʊ.baɪl ˈfəʊn/"
-      ]
+      "m": "A piece of equipment used for speaking to someone far away, or the system itself.",
+      "si": "දුරකථනය",
+      "s": "The telephone in the office rang all morning.",
+      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=telephone"
+    },
+    {
+      "w": "text message",
+      "p": "/ˈtekst ˌmes.ɪdʒ/",
+      "pos": "noun.",
+      "m": "A written message sent from one mobile phone to another.",
+      "si": "කෙටි පණිවිඩය",
+      "s": "I sent her a text message to say the class was cancelled.",
+      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=text%20message"
+    },
+    {
+      "w": "upload",
+      "p": "/ˌʌpˈləʊd/",
+      "pos": "verb.",
+      "m": "To send a file from your computer or phone to the internet or another device.",
+      "si": "උඩුගත කරනවා",
+      "s": "Students can upload their homework to the class website.",
+      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=upload"
+    },
+    {
+      "w": "video clip",
+      "p": "/ˈvɪd.i.əʊ ˌklɪp/",
+      "pos": "noun.",
+      "m": "A short piece of recorded video.",
+      "si": "වීඩියෝ ක්ලිපය",
+      "s": "We watched a short video clip about recycling in the lesson.",
+      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=video%20clip"
+    },
+    {
+      "w": "volume",
+      "p": "/ˈvɒl.juːm/",
+      "pos": "noun.",
+      "m": "How loud or quiet a sound from a radio, television or phone is.",
+      "si": "ශබ්ද මට්ටම",
+      "s": "Turn the volume down; the baby is sleeping.",
+      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=volume"
+    },
+    {
+      "w": "webcam",
+      "p": "/ˈweb.kæm/",
+      "pos": "noun.",
+      "m": "A small camera connected to a computer that sends pictures over the internet.",
+      "si": "වෙබ් කැමරාව",
+      "s": "The teacher spoke to us through her webcam during the online lesson.",
+      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=webcam"
+    },
+    {
+      "w": "web page",
+      "p": "/ˈweb ˌpeɪdʒ/",
+      "pos": "noun.",
+      "m": "One page of information on a website, shown in a browser.",
+      "si": "වෙබ් පිටුව",
+      "s": "This web page explains how to apply for the exam.",
+      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=web%20page"
+    },
+    {
+      "w": "website",
+      "p": "/ˈweb.saɪt/",
+      "pos": "noun.",
+      "m": "A place on the internet with pages of information about a person, company or subject.",
+      "si": "වෙබ් අඩවිය",
+      "s": "All the class notes are on the teacher's website.",
+      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=website"
     }
   ],
   "versionFamily": "9.0.0",
-  "wordsRev": 1797000000035,
-  "wordCount": 31,
+  "wordsRev": 1797000000037,
+  "wordCount": 30,
   "wordCountMode": "custom"
 }

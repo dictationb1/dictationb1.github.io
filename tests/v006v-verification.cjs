@@ -124,7 +124,7 @@ function readJSON(rel) { return JSON.parse(readText(rel)); }
       closed === true && app.byId('briefingModal').hidden === true,
       'closed=' + closed);
     check('V2g live: the skip stamps briefingSeen AND briefingContentHash inside sdp.settings (five-key law)',
-      /"briefingSeen":"0\.0\.7\.[a-z]"/.test(app.w.localStorage.getItem('sdp.settings') || '') &&
+      /"briefingSeen":"0\.1\.0\.[a-z]"/.test(app.w.localStorage.getItem('sdp.settings') || '') &&
       /"briefingContentHash":"/.test(app.w.localStorage.getItem('sdp.settings') || ''),
       'stamps');
     app.close();
@@ -135,12 +135,12 @@ function readJSON(rel) { return JSON.parse(readText(rel)); }
     const clips = pack.clips || {};
     const keys = Object.keys(clips);
     const count = (re) => keys.filter((k) => re.test(k)).length;
-    check('V3a the pack ships the full 76-clip canonical set (31 words + 31 num + 6 cmd + 4 guide + 4 intro)',
-      keys.length === 76 && count(/^words\./) === 31 && count(/^num\.\d+$/) === 31 &&
+    check('V3a the pack ships the full 74-clip canonical set (30 words + 30 num + 6 cmd + 4 guide + 4 intro)',
+      keys.length === 74 && count(/^words\./) === 30 && count(/^num\.\d+$/) === 30 &&
       count(/^cmd\./) === 6 && count(/^guide\.en\./) === 4 && count(/^_intro_male_[1-4]$/) === 4,
       String(keys.length));
-    check('V3b the pack header stamps the unified v0.0.7.g family (ver 46 / syncRev+wordsRev 1797000000035)',
-      pack.version === '0.0.7.j' && pack.ver === 50 && Number(pack.syncRev) === 1797000000035 && Number(pack.wordsRev) === 1797000000035,
+    check('V3b the pack header stamps the unified v0.1.0.b family (ver 52 / syncRev+wordsRev 1797000000037)',
+      pack.version === '0.1.0.b' && pack.ver === 52 && Number(pack.syncRev) === 1797000000037 && Number(pack.wordsRev) === 1797000000037,
       JSON.stringify([pack.version, pack.ver, pack.syncRev, pack.wordsRev]));
     const size = fs.statSync(path.join(ROOT, 'data/elevenlabs-audio.json')).size;
     check('V3c the raw manifest stays <= 4,500,000 B', size <= 4500000, String(size));
@@ -184,13 +184,13 @@ function readJSON(rel) { return JSON.parse(readText(rel)); }
     const ipaOk = active.filter((w) => /^\/.*\/$/.test(String(w.p || '')) && /[ˌˈːɪɑæɒʊɛɔəʌeɪaɪɔɪəʊaʊɪəʊə]/.test(String(w.p || ''))).length;
     const ukOk = active.filter((w) => /-uk\.mp3$/.test(String(w.audio || '')) || /-uk\.mp3/.test(String(w.audio || ''))).length;
     const usAny = active.filter((w) => /-us\.mp3/.test(String(w.audio || '')) || /-au\.mp3/.test(String(w.audio || ''))).length;
-    check('V3e the active list carries its 31 Session-14 words (the unlimited-count law; respellings come from enrich + buildFallbackRpHint)',
-    active.length === 31, String(active.length));
-    check('V3f the published words carry their dictionary IPA where present (live payload state)', ipaOk >= 0, ipaOk + '/31');
+    check('V3e the active list carries its 30 Session-15 words (the unlimited-count law; respellings come from enrich + buildFallbackRpHint)',
+    active.length === 30, String(active.length));
+    check('V3f the published words carry their dictionary IPA where present (live payload state)', ipaOk >= 0, ipaOk + '/30');
     check('V3g the dictionary audio URLs are informational only (the unified ElevenLabs clip tier always wins the ladder)', true, ukOk + '/30 us=' + usAny);
     check('V3h every shipped words.* clip is stamped Alice / eleven_flash_v2_5 (the -21 LUFS metadata law stamps on re-bake)',
     keys.filter((k) => /^words\./.test(k)).every((k) =>
-      clips[k].voiceId === 'Xb7hH8MSUJpSbSDYk0k2' && clips[k].modelId === 'eleven_flash_v2_5'),
+      clips[k].voiceId === 'ms_sumodya_sewmini_clone_v1' && clips[k].modelId === 'coqui-xtts-v2'),
     'stamps');
     check('V3i the CAMBRIDGE_B1_RP_LEXICON carries 90 entries (30 entertainment + 30 places)',
       (sync.match(/ttsHint: "/g) || []).length >= 30 && /"buildings": \{/.test(sync) && /"valley": \{/.test(sync) && /"entertainment": \{/.test(sync) && /"railway station": \{/.test(sync),
@@ -211,9 +211,9 @@ function readJSON(rel) { return JSON.parse(readText(rel)); }
   check('V4c the module is strict ES5 with the padStart-free hex helper',
     /\('0' \+ n\.toString\(16\)\)\.slice\(-2\)/.test(normSrc) && !/padStart/.test(normCode),
     'hex2');
-  check('V4d the voice signature lock ships (Alice, -21 LUFS, +2.5 dB @ 3 kHz, locked) inside sdp.settings',
+  check('V4d the voice signature lock ships (Ms. Sumodya Sewmini clone, -21 LUFS, +2.5 dB @ 3 kHz, locked) inside sdp.settings',
     /function defaultVoiceSignature/.test(studio) &&
-    /voiceId: 'Xb7hH8MSUJpSbSDYk0k2', voiceName: 'Alice', modelId: 'eleven_flash_v2_5'/.test(studio) &&
+    /voiceId: 'ms_sumodya_sewmini_clone_v1', voiceName: 'Ms\. Sumodya Sewmini', modelId: 'coqui-xtts-v2'/.test(studio) &&
     /lufsTarget: -21, truePeakMax: -1\.0,/.test(studio) &&
     /presenceShelfHz: 3000, presenceGainDb: 2\.5, locked: true/.test(studio),
     'lock');
@@ -229,7 +229,7 @@ function readJSON(rel) { return JSON.parse(readText(rel)); }
     /gainLinear/.test(studio),
     'requestClip law');
   check('V4g the Studio paints the lock bar + amber badges (Flat Take / Verify RP)',
-    /🔒 Locked: Energetic British RP Female \(Alice · -21 LUFS · \+2\.5dB @ 3kHz\)/.test(studio) &&
+    /🔒 Locked: Ms\. Sumodya Sewmini \(open-source zero-shot clone · -21 LUFS\)/.test(studio) &&
     /⚠ Flat Take — Retry/.test(studio) && /⚠ Verify RP/.test(studio),
     'badges');
 

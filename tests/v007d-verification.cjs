@@ -152,9 +152,9 @@ check('M4g zero stale 0.0.7.d LIVE pins in the shipped surfaces (the v0.0.7.g sw
     if (ses.appVersion === '0.0.7.d' || ses.version === '0.0.7.d') bad.push('session.json(root)');
     return bad.length === 0;
   })(), 'live surface sweep');
-check('M4h the sync module pins 0.0.7.g / SDP.ver 44 / SETTINGS_REV 77',
-  /SDP\.version = '0\.0\.7\.j';/.test(syncSrc) && /SDP\.ver = 50;/.test(syncSrc) &&
-  /var APP_VERSION = '0\.0\.7\.j';/.test(syncSrc) && /var SETTINGS_REV = 86;/.test(syncSrc));
+check('M4h the sync module pins 0.1.0.b / SDP.ver 52 / SETTINGS_REV 88',
+  /SDP\.version = '0\.1\.0\.b';/.test(syncSrc) && /SDP\.ver = 52;/.test(syncSrc) &&
+  /var APP_VERSION = '0\.1\.0\.b';/.test(syncSrc) && /var SETTINGS_REV = 88;/.test(syncSrc));
 check('M4i attribution invariants stay verbatim (credit pill + EN + SI lines)',
   indexHtml.indexOf('CREDITS GOES TO Hansana') > 0 &&
   indexHtml.indexOf('Lecturer in Charge: Ms. Sumodya Sewmini · Creator: Hansana · Concept: Ayya01 (Lesandu)') > 0 &&
@@ -173,16 +173,16 @@ check('M4i attribution invariants stay verbatim (credit pill + EN + SI lines)',
     const want = 'sha1:' + crypto.createHash('sha1').update(`${e.text || ''}|${e.voiceId || ''}|${e.modelId || ''}`).digest('hex');
     if (want === e.hash) hashOk += 1;
   }
-  check('M5a the pack still ships the 76/76 clip family (31 words + 31 numbers + 6 commands + 4 guides + 4 briefing)',
-    keys.length === 76, String(keys.length));
-  check('M5b every clip keeps its byte law + provenance hash through the rename (76/76)',
-    bytesOk === 76 && hashOk === 76, bytesOk + '/' + hashOk);
+  check('M5a the pack still ships the 74/74 clip family (30 words + 30 numbers + 6 commands + 4 guides + 4 briefing)',
+    keys.length === 74, String(keys.length));
+  check('M5b every clip keeps its byte law + provenance hash through the rename (74/74)',
+    bytesOk === 74 && hashOk === 74, bytesOk + '/' + hashOk);
   const ws = session.words;
   const siOk = ws.filter((w) => /[\u0D80-\u0DFF]/.test(String(w.si || ''))).length;
-  check('M5c all 31 bilingual words keep real Sinhala meanings + complete English meanings',
-    ws.length === 31 && siOk === 31, siOk + '/' + ws.length);
+  check('M5c all 30 bilingual words keep real Sinhala meanings + complete English meanings',
+    ws.length === 30 && siOk === 30, siOk + '/' + ws.length);
   check('M5d the preserved session SHA lock moved in lockstep with the intentional rename publish',
-    crypto.createHash('sha256').update(fs.readFileSync(path.join(ROOT, 'data/session.json'))).digest('hex').startsWith('d9154e1e'));
+    crypto.createHash('sha256').update(fs.readFileSync(path.join(ROOT, 'data/session.json'))).digest('hex').startsWith('f5a77768'));
 })();
 
 /* ── live boot proof (headless Chromium, desktop + mobile) ───────────────── */
@@ -203,7 +203,7 @@ check('M4i attribution invariants stay verbatim (credit pill + EN + SI lines)',
       const page = await ctx.newPage();
       const errors = [];
       page.on('pageerror', (e) => errors.push(String(e).slice(0, 160)));
-      await page.addInitScript(() => { try { localStorage.setItem('sdp.guide_seen', '0.0.7.j'); localStorage.setItem('sdp.settings', JSON.stringify({ briefingSeen: '0.0.7.j', guideAutoPlay: false })); } catch (e) {} });
+      await page.addInitScript(() => { try { localStorage.setItem('sdp.guide_seen', '0.1.0.b'); localStorage.setItem('sdp.settings', JSON.stringify({ briefingSeen: '0.1.0.b', guideAutoPlay: false })); } catch (e) {} });
       await page.goto(server.origin + '/', { waitUntil: 'load' });
       await page.waitForTimeout(2600);
       const boot = await page.evaluate(() => ({
@@ -216,9 +216,9 @@ check('M4i attribution invariants stay verbatim (credit pill + EN + SI lines)',
         studioBlinded: document.getElementById('screen-studio').classList.contains('studio-is-offline'),
         githubLink: (document.querySelector('a[href="https://github.com/dictationb1/dictationb1.github.io"]') || {}).href || '',
       }));
-      check('D1 desktop boot: 0.0.7.g · Session 14 · 31 words · no offline banner · no Studio blind · zero console errors',
-        boot.ready === true && boot.version === '0.0.7.j' && boot.verPill === 'v0.0.7.j' && boot.sessionNo === '14' &&
-        boot.words === 31 && boot.bannerHidden === true && boot.studioBlinded === false && errors.length === 0 &&
+      check('D1 desktop boot: 0.1.0.b · Session 15 · 30 words · no offline banner · no Studio blind · zero console errors',
+        boot.ready === true && boot.version === '0.1.0.b' && boot.verPill === 'v0.1.0.b' && boot.sessionNo === '15' &&
+        boot.words === 30 && boot.bannerHidden === true && boot.studioBlinded === false && errors.length === 0 &&
         boot.githubLink === 'https://github.com/dictationb1/dictationb1.github.io',
         JSON.stringify(boot) + ' | ' + errors.slice(0, 2).join(','));
       await ctx.close();
@@ -228,7 +228,7 @@ check('M4i attribution invariants stay verbatim (credit pill + EN + SI lines)',
       const mpage = await mctx.newPage();
       const merrors = [];
       mpage.on('pageerror', (e) => merrors.push(String(e).slice(0, 140)));
-      await mpage.addInitScript(() => { try { localStorage.setItem('sdp.guide_seen', '0.0.7.j'); localStorage.setItem('sdp.settings', JSON.stringify({ briefingSeen: '0.0.7.j', guideAutoPlay: false })); } catch (e) {} });
+      await mpage.addInitScript(() => { try { localStorage.setItem('sdp.guide_seen', '0.1.0.b'); localStorage.setItem('sdp.settings', JSON.stringify({ briefingSeen: '0.1.0.b', guideAutoPlay: false })); } catch (e) {} });
       await mpage.goto(server.origin + '/', { waitUntil: 'load' });
       await mpage.waitForTimeout(2200);
       const mboot = await mpage.evaluate(() => ({
@@ -237,8 +237,8 @@ check('M4i attribution invariants stay verbatim (credit pill + EN + SI lines)',
         verPill: document.getElementById('sdpVerPill').textContent,
         overflow: document.documentElement.scrollWidth > window.innerWidth + 1,
       }));
-      check('D2 mobile 375×812 boot: 31 words · 0.0.7.g pill · zero overflow · zero console errors',
-        mboot.ready === true && mboot.words === 31 && mboot.verPill === 'v0.0.7.j' &&
+      check('D2 mobile 375×812 boot: 30 words · 0.1.0.b pill · zero overflow · zero console errors',
+        mboot.ready === true && mboot.words === 30 && mboot.verPill === 'v0.1.0.b' &&
         mboot.overflow === false && merrors.length === 0,
         JSON.stringify(mboot) + ' | ' + merrors.join(','));
       await mctx.close();
@@ -256,7 +256,7 @@ check('M4i attribution invariants stay verbatim (credit pill + EN + SI lines)',
         station7: !!document.getElementById('btnLabRunStation7'),
       }));
       check('L1 the Live Lab boots unified at 0.0.7.g (zero v4.0) with Station 7 present',
-        labBoot.pill === '0.0.7.j' && labBoot.title.indexOf('v4.0') < 0 && labBoot.station7 === true, JSON.stringify(labBoot));
+        labBoot.pill === '0.1.0.b' && labBoot.title.indexOf('v4.0') < 0 && labBoot.station7 === true, JSON.stringify(labBoot));
       /* v0.1.0.b — the Live Lab MOBILE overflow law. The Lab's `main` is a CSS grid
          and a grid item's default `min-width:auto` let the wide clip table stretch
          every station card to 1126px inside a 390px phone, so the whole Lab had to

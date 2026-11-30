@@ -29,9 +29,9 @@
  * masked by a stale cache. */
 'use strict';
 
-var SW_VERSION = 'sdp-v0.0.7.j-s49'; /* v0.0.7.j */
-var SHELL_CACHE = 'sdp-v0.0.7.j-s49-shell'; /* v0.0.7.j */
-var SW_RELEASE = '0.0.7.j';
+var SW_VERSION = 'sdp-v0.1.0.b-s51'; /* v0.1.0.b */
+var SHELL_CACHE = 'sdp-v0.1.0.b-s51-shell'; /* v0.1.0.b */
+var SW_RELEASE = '0.1.0.b';
 var PRESERVE_CACHES = ['sdp-audio-clips', 'sdp-youdao-v1'];
 var YOUDAO_CACHE = 'sdp-youdao-v1';
 var CLIP_CACHE = 'sdp-audio-clips';
@@ -342,13 +342,32 @@ function networkFirstShell(request, url) {
   });
 }
 
+/* v0.1.0.b BUG-K1 — THE ATOMIC SHELL INSTALL law: a half-cached shell is the
+ * frozen Studio. The pre-0.1.0-b install swallowed every precache failure
+ * (catch -> null), then skipWaiting() took over and activate() DELETED the
+ * old complete sdp-*-shell cache — so a weak-mobile-data install could leave
+ * the new shell missing data/studio.js entirely: index.html booted, the
+ * Studio module never loaded, and every Lecturer Studio / Live Lab button
+ * was dead ("frozen solid"). Now ANY failed SHELL precache fails the whole
+ * install, so the previous complete worker keeps serving until a FULLY
+ * cached release takes over (registerSW() retries on every boot). */
 self.addEventListener('install', function (event) {
   event.waitUntil(
     caches.open(SHELL_CACHE).then(function (cache) {
       return Promise.all(SHELL.map(function (path) {
-        return cache.add(new Request(path, { cache: 'reload' })).catch(function () { return null; });
-      }));
-    }).then(function () { return self.skipWaiting(); })
+        return cache.add(new Request(path, { cache: 'reload' })).then(function () {
+          return null;
+        }, function () {
+          return path;
+        });
+      })).then(function (failed) {
+        var missing = failed.filter(function (p) { return p !== null; });
+        if (missing.length) {
+          throw new Error('atomic shell install failed (' + missing.join(', ') + ')');
+        }
+        return self.skipWaiting();
+      });
+    })
   );
 });
 

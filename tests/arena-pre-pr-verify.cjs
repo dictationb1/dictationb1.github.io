@@ -124,29 +124,32 @@ async function coldBriefingRun(browser, origin, sampleMs) {
     const clips = pack.clips;
     const classroom = Object.keys(clips).filter((k) => k.indexOf('_') !== 0);
     const george = ['_intro_male_1', '_intro_male_2', '_intro_male_3', '_intro_male_4'];
-    check('T3a the pack carries the v0.0.7.g header (ver 42 / schema 42 / settingsRev 76 / syncRev 1797000000035)',
-      pack.version === '0.0.7.j' && pack.ver === 50 && pack.schema === 50 &&
-      pack.settingsRev === 86 && Number(pack.syncRev) === 1797000000035,
+    check('T3a the pack carries the v0.1.0.b header (ver 52 / schema 52 / settingsRev 88 / syncRev 1797000000037)',
+      pack.version === '0.1.0.b' && pack.ver === 52 && pack.schema === 52 &&
+      pack.settingsRev === 88 && Number(pack.syncRev) === 1797000000037,
       JSON.stringify([pack.version, pack.ver, pack.schema, pack.settingsRev, pack.syncRev]));
-    check('T3b the live v0.0.7.a pack ships the full 74-clip canonical set (30 words + 30 num + 6 cmd + 4 guide + 4 George beats)',
-      Object.keys(clips).length === 76 &&
-      classroom.filter((k) => k.indexOf('num.') === 0).length === 31 &&
+    check('T3b the live v0.1.0.b pack ships the full 74-clip canonical set (30 words + 30 num + 6 cmd + 4 guide + 4 George beats)',
+      Object.keys(clips).length === 74 &&
+      classroom.filter((k) => k.indexOf('num.') === 0).length === 30 &&
       classroom.filter((k) => k.indexOf('cmd.') === 0).length === 6 &&
       classroom.filter((k) => k.indexOf('guide.en.') === 0).length === 4 &&
       george.every((k) => clips[k]),
       classroom.length + ' classroom / ' + Object.keys(clips).length + ' total');
-    check('T3c the category split holds (31 num.* + 6 cmd.* + 4 guide.en.*; words.* ≥ 2 live)',
-      classroom.filter((k) => k.indexOf('words.') === 0).length >= 2 &&
-      classroom.filter((k) => k.indexOf('num.') === 0).length === 31 &&
+    check('T3c the category split holds (30 words.* + 30 num.* + 6 cmd.* + 4 guide.en.*)',
+      classroom.filter((k) => k.indexOf('words.') === 0).length === 30 &&
+      classroom.filter((k) => k.indexOf('num.') === 0).length === 30 &&
       classroom.filter((k) => k.indexOf('cmd.') === 0).length === 6 &&
       classroom.filter((k) => k.indexOf('guide.en.') === 0).length === 4,
-      '91/30/6/4 expected');
+      classroom.filter((k) => k.indexOf('words.') === 0).length + '/' +
+      classroom.filter((k) => k.indexOf('num.') === 0).length + '/' +
+      classroom.filter((k) => k.indexOf('cmd.') === 0).length + '/' +
+      classroom.filter((k) => k.indexOf('guide.en.') === 0).length + ' split');
     /* MP3 frame-header signature: one unified encoder/spectral voice stamp. */
     const signatures = {};
     let badPin = [], badAudio = [], badHash = [], badSig = [];
     for (const k of classroom) {
       const e = clips[k];
-      if (e.voiceId !== 'Xb7hH8MSUJpSbSDYk0k2') badPin.push(k);
+      if (e.voiceId !== 'ms_sumodya_sewmini_clone_v1') badPin.push(k);
       const buf = Buffer.from(String(e.b64 || ''), 'base64');
       if (buf.length <= 4000 || !String(e.text || '')) { badAudio.push(k + ':' + buf.length); continue; }
       const want = 'sha1:' + crypto.createHash('sha1').update(e.text + '|' + e.voiceId + '|' + e.modelId).digest('hex');
@@ -182,8 +185,8 @@ async function coldBriefingRun(browser, origin, sampleMs) {
       wtLens.every((n) => n > 0 || n === -1), wtLens.join('/'));
     const session = JSON.parse(read('data/session.json'));
     const missing = session.words.filter((w) => !clips['words.' + String(w.w).toLowerCase()]);
-    check('T3i the pack carries every active Session-14 word clip (town through tourist information — zero missing)',
-      Object.keys(clips).length === 76 && missing.length === 0,
+    check('T3i the pack carries every active Session-15 word clip (mouse mat through website — zero missing)',
+      Object.keys(clips).length === 74 && missing.length === 0,
       missing.length + ' missing: ' + missing.map((w) => w.w).slice(0, 6).join(',') + '…');
   }
 
@@ -244,9 +247,9 @@ async function coldBriefingRun(browser, origin, sampleMs) {
       await context.addInitScript(() => {
         window.__SDP_NO_LIVE__ = true;
         try {
-          localStorage.setItem('sdp.guide_seen', '0.0.7.j');
+          localStorage.setItem('sdp.guide_seen', '0.1.0.b');
           localStorage.setItem('sdp.settings', JSON.stringify({
-            briefingSeen: '0.0.7.j', guideAutoPlay: false, appliedSettingsRev: 99,
+            briefingSeen: '0.1.0.b', guideAutoPlay: false, appliedSettingsRev: 99,
             langResetV001e: true, defaultsResetV001f: true, mode: 'paper', lang: 'en'
           }));
         } catch (e) {}
@@ -280,7 +283,7 @@ async function coldBriefingRun(browser, origin, sampleMs) {
       };
       const tiers = {};
       const packWords = await page.evaluate(() => Object.keys((window.SDP.Speech.clipManifest() || { clips: {} }).clips).filter((k) => k.indexOf('words.') === 0).map((k) => k.slice(6)));
-      const probeWords = ['buildings', 'castle', 'library', 'harbour'].filter((w) => packWords.indexOf(w) >= 0);
+      const probeWords = ['photograph', 'programme', 'webcam', 'volume'].filter((w) => packWords.indexOf(w) >= 0);
       const fallbackWords = packWords.slice(0, Math.max(0, 4 - probeWords.length));
       for (const w of probeWords.concat(fallbackWords)) tiers[w] = await tierProbe(w);
       check('T4b 30 Words ▶ Play speaks the available pack words via the ELEVEN clip tier',
