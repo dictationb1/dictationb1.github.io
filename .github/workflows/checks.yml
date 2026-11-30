@@ -165,3 +165,25 @@ jobs:
             }
             process.exit(bad?1:0);
           '
+
+      # v0.1.0.b — CI DIAGNOSTICS. A browser gate that fails on the runner but
+      # not locally used to be unreadable: the job log lives on a host the
+      # release tooling cannot fetch. When any gate fails, the gate transcript
+      # is re-captured and uploaded as an artifact, so the exact failing
+      # assertion is always retrievable. The re-run never changes the job's
+      # verdict — the original failure stands.
+      - name: Capture the failing gate transcript (diagnostics)
+        if: failure()
+        run: |
+          mkdir -p gate-transcripts
+          for g in v007c-verification v007b-verification v007d-verification audit-v42 check; do
+            echo "=== $g ===" | tee "gate-transcripts/$g.txt"
+            node "tests/$g.cjs" 2>&1 | tail -80 | tee -a "gate-transcripts/$g.txt" || true
+          done
+      - name: Upload the gate transcripts
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gate-transcripts
+          path: gate-transcripts/
+          if-no-files-found: ignore
