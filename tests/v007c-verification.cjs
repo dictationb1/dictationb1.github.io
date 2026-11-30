@@ -211,6 +211,21 @@ check('C7 the credit pill + both bilingual credit lines stay verbatim everywhere
     try {
       /* ═══ DESKTOP ═══ */
       const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+      /* v0.1.0.b — HERMETIC GATE. A release gate must not depend on the
+         runner's internet access: every browser gate in this repo (G5, G8,
+         G20, the Lab gate) intercepts the network and lets ONLY the local
+         origin through, so the same tree behaves the same on a laptop, in
+         this sandbox and on a GitHub runner. This gate did NOT, so the Live
+         Lab's full 7-station run (L2) read the LIVE internet: a provider
+         probe that answers with a 401 (or a raw.githubusercontent.com payload)
+         on a networked runner reported a hard FAIL where the same probe on an
+         offline machine reported a WARN. Every non-origin request is now
+         aborted here too. */
+      await ctx.route('**/*', (route) => {
+        const u = route.request().url();
+        if (u.startsWith(server.origin) || u.startsWith('data:') || u.startsWith('blob:')) return route.continue();
+        return route.abort();
+      });
       const page = await ctx.newPage();
       const errors = [];
       page.on('pageerror', (e) => errors.push(String(e).slice(0, 160)));
@@ -413,6 +428,11 @@ check('C7 the credit pill + both bilingual credit lines stay verbatim everywhere
 
       /* ═══ MOBILE 375×812 ═══ */
       const mctx = await browser.newContext({ viewport: { width: 375, height: 812 }, isMobile: true, hasTouch: true, userAgent: 'Mozilla/5.0 (Linux; Android 13; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/138.0.0.0 Mobile Safari/537.36' });
+      await mctx.route('**/*', (route) => {
+        const u = route.request().url();
+        if (u.startsWith(server.origin) || u.startsWith('data:') || u.startsWith('blob:')) return route.continue();
+        return route.abort();
+      });
       const mpage = await mctx.newPage();
       const merrors = [];
       mpage.on('pageerror', (e) => merrors.push(String(e).slice(0, 140)));
@@ -441,6 +461,11 @@ check('C7 the credit pill + both bilingual credit lines stay verbatim everywhere
 
       /* ═══ THE LIVE LAB ═══ */
       const lctx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+      await lctx.route('**/*', (route) => {
+        const u = route.request().url();
+        if (u.startsWith(server.origin) || u.startsWith('data:') || u.startsWith('blob:')) return route.continue();
+        return route.abort();
+      });
       const lpage = await lctx.newPage();
       const lerrors = [];
       lpage.on('pageerror', (e) => lerrors.push(String(e).slice(0, 140)));

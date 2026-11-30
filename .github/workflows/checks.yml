@@ -168,8 +168,8 @@ jobs:
 
       # v0.1.0.b — CI DIAGNOSTICS. A browser gate that fails on the runner but
       # not locally used to be unreadable: the job log lives on a host the
-      # release tooling cannot fetch. When any gate fails, the gate transcript
-      # is re-captured and uploaded as an artifact, so the exact failing
+      # release tooling cannot fetch. When any gate fails, the transcript is
+      # re-captured and published as a PR comment, so the exact failing
       # assertion is always retrievable. The re-run never changes the job's
       # verdict — the original failure stands.
       - name: Capture the failing gate transcript (diagnostics)
@@ -187,3 +187,53 @@ jobs:
           name: gate-transcripts
           path: gate-transcripts/
           if-no-files-found: ignore
+
+  # The transcript has to be readable by the release tooling, and the job log
+  # (and the artifact blob) live on hosts it cannot fetch — so the same
+  # transcript is published as a PR comment, which IS readable through the API.
+  diagnostics:
+    name: Publish the failing gate transcript on the PR
+    if: failure()
+    needs: gates
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: tests/package-lock.json
+      - name: Install gate dependencies (dev-only, never shipped)
+        run: npm ci --prefix tests
+      - name: Re-run the gates and comment the transcript
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          REPO: ${{ github.repository }}
+        run: |
+          mkdir -p gate-transcripts
+          for g in v007c-verification v007b-verification v007d-verification audit-v42 check; do
+            echo "=== $g ===" | tee "gate-transcripts/$g.txt"
+            node "tests/$g.cjs" 2>&1 | tail -80 | tee -a "gate-transcripts/$g.txt" || true
+          done
+          node -e '
+            const fs = require("fs");
+            const files = fs.readdirSync("gate-transcripts").filter((f) => f.endsWith(".txt")).sort();
+            let body = "### Gate transcript (re-run on the runner)\n\n";
+            for (const f of files) body += "**" + f + "**\n\n```\n" + fs.readFileSync("gate-transcripts/" + f, "utf8") + "\n```\n\n";
+            fs.writeFileSync("/tmp/body.json", JSON.stringify({ body: body }));
+          '
+          if [ -n "$PR_NUMBER" ]; then
+            curl -sS -X POST \
+              -H "Authorization: Bearer $GH_TOKEN" \
+              -H "Accept: application/vnd.github+json" \
+              "https://api.github.com/repos/$REPO/issues/$PR_NUMBER/comments" \
+              --data-binary @/tmp/body.json > /dev/null || true
+            echo "gate transcript posted to the PR"
+          else
+            echo "no pull request in this event — the transcript stays in the artifact"
+          fi
+
