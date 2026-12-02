@@ -879,10 +879,10 @@
   "announcement": null,
   "comments": [],
   "appVersion": "0.1.0.c",
-  "updatedAt": "2026-12-02T09:57:47.000Z",
+  "updatedAt": "2026-12-02T11:56:06.660Z",
   "version": "0.1.0.c",
   "buildDate": "2026-12-02",
-  "settingsRev": 89,
+  "settingsRev": 90,
   "keyboard": {
     "engine": "native system keyboard only (type=text, single-space IME buffer reset)",
     "suggestions": "The single-space IME sentinel reduces suggestions; keyboard behavior varies by device",
@@ -1191,7 +1191,7 @@
   "modelId": "eleven_flash_v2_5",
   "repoOwner": "dictationb1",
   "repoName": "dictationb1.github.io",
-  "syncRev": 1797000000038,
+  "syncRev": 1797000000039,
   "words": [
     {
       "w": "mouse mat",
