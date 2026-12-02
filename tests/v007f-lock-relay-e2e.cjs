@@ -176,7 +176,7 @@ async function launch() {
         window.__SDP_NO_LIVE__ = true;
         window.__SDP_E2E_RELAY__ = relayUrl;
         try {
-          localStorage.setItem('sdp.guide_seen', '0.1.0.b');
+          localStorage.setItem('sdp.guide_seen', '0.1.0.c');
           /* NO sdp.settings.gasUrl — the student must find the relay via
              config.json accessLock.relayUrl (the BUG-F1 student-side law). */
         } catch (e) {}
@@ -276,7 +276,7 @@ async function launch() {
       /* v0.1.0.a FEATURE-J3: session_end no longer sends a separate SESSION
          message — it UPDATES the ONE daily 👤 User #N card (editMessageText). */
       const cardEdit = relayRt.urlFetchLog.filter((f) => f.url.indexOf('/editMessageText') >= 0);
-      check('E5a v0.1.0.b the session_end tg_event reached the relay AND folded into the ONE User card (no separate SESSION message)',
+      check('E5a v0.1.0.c the session_end tg_event reached the relay AND folded into the ONE User card (no separate SESSION message)',
         sawSession === true && (cardEdit.length >= 1 || sessionSent === true),
         'events=' + JSON.stringify(relayLog.events.filter((e) => e.kind === 'session_end').slice(-1)) + ' edits=' + cardEdit.length + ' sent=' + sessionSent);
       await page.evaluate(() => {
@@ -437,8 +437,8 @@ async function launch() {
       const sentRelay = [];
       const app = await createApp({
         before(w) {
-          w.localStorage.setItem('sdp.guide_seen', '0.1.0.b');
-          w.localStorage.setItem('sdp.settings', JSON.stringify({ briefingSeen: '0.1.0.b', gasUrl: 'https://script.google.com/macros/s/OLD/exec' }));
+          w.localStorage.setItem('sdp.guide_seen', '0.1.0.c');
+          w.localStorage.setItem('sdp.settings', JSON.stringify({ briefingSeen: '0.1.0.c', gasUrl: 'https://script.google.com/macros/s/OLD/exec' }));
         }
       });
       /* record every relay post the studio makes */

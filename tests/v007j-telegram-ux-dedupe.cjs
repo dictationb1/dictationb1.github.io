@@ -333,7 +333,7 @@ async function visitorFlow() {
     const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, serviceWorkers: 'block' });
     await ctx.addInitScript((relayUrl) => {
       window.__SDP_NO_LIVE__ = true;
-      try { localStorage.setItem('sdp.guide_seen', '0.1.0.b'); } catch (e) {}
+      try { localStorage.setItem('sdp.guide_seen', '0.1.0.c'); } catch (e) {}
       const origFetch = window.fetch.bind(window);
       window.fetch = function (url, opts) {
         const u = String(url);
@@ -388,7 +388,7 @@ async function visitorFlow() {
     const deviceId = (rt.tables.Access._rows.find((r) => String(r[2]) === 'Amaya Fernando') || [])[4] || '';
     const sendBefore = sends(rt).length;
     const editBefore = edits(rt).length;
-    /* v0.1.0.b harness clock repair (the documented "J4d edit race" root
+    /* v0.1.0.c harness clock repair (the documented "J4d edit race" root
        cause): advance from the harness's OWN frozen time base, never real
        Date.now(). The card is cached under tgcard:<dayKey>:<deviceId> —
        Date.now() jumped the mock clock ~7 days forward, flipped the

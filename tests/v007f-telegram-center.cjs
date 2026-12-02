@@ -277,7 +277,7 @@ function tgSent(rt) { return tgCalls(rt, 'sendMessage'); }
      message is gone by design. */
   const cardMsg = tgSent(rt).map((c) => c.options.payload).join('\n');
   const sessEdits = rt.urlFetchLog.filter((f) => f.url.indexOf('/editMessageText') >= 0);
-  check('C6c v0.1.0.b the session summary lands INSIDE the ONE daily User #N card (Last: 31/31 (87%) · paper) with editMessageText updates',
+  check('C6c v0.1.0.c the session summary lands INSIDE the ONE daily User #N card (Last: 31/31 (87%) · paper) with editMessageText updates',
     sessEdits.length >= 1 && (sessEdits[0].options.payload || '').indexOf('87%') >= 0 && (sessEdits[0].options.payload || '').indexOf('paper') >= 0,
     sessEdits.length ? sessEdits[0].options.payload.slice(0, 130) : 'no card edit fired');
   rt.setNow(Date.UTC(2026, 10, 21, 12) + 62 * 1000);
@@ -326,7 +326,7 @@ function tgSent(rt) { return tgCalls(rt, 'sendMessage'); }
   /* realistic classroom device ids — sdp_d_<8-hex> — unique in the first 10 chars */
   for (let d = 0; d < 8; d++) post(rt, { action: 'tg_event', deviceId: 'sdp_d_burst' + d.toString(16) + 'a1b2c3', kind: 'activity', data: { screen: 'dictation' } });
   const burstSent = tgSent(rt).length - sentBeforeBurst;
-  check('C7c v0.1.0.b an 8-student activity burst sends ZERO separate messages (silent card folds — FEATURE-J3)',
+  check('C7c v0.1.0.c an 8-student activity burst sends ZERO separate messages (silent card folds — FEATURE-J3)',
     burstSent === 0, 'sent=' + burstSent);
   /* the digest queue: >5 rapid events of a kind queue into the digest */
   const dig = post(rt, { action: 'tg_event', deviceId: 'dev-digest', kind: 'digest' });

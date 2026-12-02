@@ -1,7 +1,7 @@
 ---
 name: sdp-bug-diagnosis
 description: Evidence-first forensic root-cause debugging for Smart Dictation Player — reproduce every FAIL in a real Chromium/jsdom/server harness before patching, prove the root cause, then fix the smallest correct surface.
-sdp-release: 0.1.0.b
+sdp-release: 0.1.0.c
 ---
 
 # sdp-bug-diagnosis — Evidence-First Forensic Debugging
@@ -128,5 +128,5 @@ Fix: studio chip-row children get min-width:0, pills ellipsize, labels wrap.
   date/env law (L12).
 
 ---
-Release pin: v0.1.0.b · authority: AGENTS.md L1–L12 · gate: G31 validates
+Release pin: v0.1.0.c · authority: AGENTS.md L1–L12 · gate: G31 validates
 this file (YAML, zero secrets, zero external scripts, size cap).

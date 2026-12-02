@@ -67,8 +67,8 @@ check('Y2f the shipped pack has ZERO orphaned words.* keys (the 44-key live-repo
   Object.keys(pack.clips).filter((k) => /^words\./.test(k) && /^(num|cmd|guide)\./.test(k.replace(/^words\./, '')) && pack.clips['words.' + k.replace(/^words\./, '')] !== pack.clips[k.replace(/^words\./, '')]).length === 0);
 check('Y2g the shipped pack carries exactly the 74 canonical clips (30 words + 30 num + 6 cmd + 4 guide + 4 briefing)',
   Object.keys(pack.clips).length === 74);
-check('Y2h the pack header is the unified v0.1.0.b / ver 52 / schema 52 / settingsRev 88 / syncRev+wordsRev 1797000000037',
-  pack.version === '0.1.0.b' && pack.ver === 52 && pack.schema === 52 && pack.settingsRev === 88 && Number(pack.syncRev) === 1797000000037 && Number(pack.wordsRev) === 1797000000037);
+check('Y2h the pack header is the unified v0.1.0.c / ver 53 / schema 53 / settingsRev 89 / syncRev+wordsRev 1797000000038',
+  pack.version === '0.1.0.c' && pack.ver === 53 && pack.schema === 53 && pack.settingsRev === 89 && Number(pack.syncRev) === 1797000000038 && Number(pack.wordsRev) === 1797000000038);
 
 /* ── Y3: the student → lecturer alert channel ─────────────────────────── */
 check('Y3a sdp-telemetry.js ships sendLecturerAlert + pullLecturerAlerts + clearLecturerAlerts',
@@ -100,7 +100,7 @@ check('Y4e every new button id has a CLICK_ACTIONS or onStudio binding',
 check('Y5a lab.html ships Station 2B (Voice Sample AI Analyzer sandbox) and Station 3B (stale-clip simulator)',
   /STATION 2B/.test(labHtml) && /STATION 3B/.test(labHtml));
 check('Y5b sdp-live-lab.js carries the unified 0.0.7.g version with the low-credit verifier + reference simulation + stale simulator',
-  /version: '0\.1\.0\.b'/.test(liveLab) && /labSimulateSample/.test(liveLab) && /labStaleSimulator/.test(liveLab) && /lowCreditVerify/.test(liveLab));
+  /version: '0\.1\.0\.c'/.test(liveLab) && /labSimulateSample/.test(liveLab) && /labStaleSimulator/.test(liveLab) && /lowCreditVerify/.test(liveLab));
 check('Y5c the lab carries the guard banner host element',
   /id="sdpVoiceClipGuardBanner"/.test(labHtml));
 check('Y5d the lab ES5-parses (strict ES5 law)', (() => { try { require('acorn').parse(liveLab, { ecmaVersion: 5 }); return true; } catch (e) { return false; } })());
@@ -127,10 +127,10 @@ check('Y6d the four George briefing clips stay byte-for-byte identical to the v0
   }
   return true;
 })());
-check('Y6e the service worker pins the s51 shell caches',
-  /SW_VERSION = 'sdp-v0\.1\.0\.b-s51'/.test(sw) && /SHELL_CACHE = 'sdp-v0\.1\.0\.b-s51-shell'/.test(sw));
-check('Y6f session.json carries the unified v0.1.0.b pins (ver 70 / settingsRev 88 / syncRev 1797000000037)',
-  session.ver === 70 && session.settingsRev === 88 && Number(session.syncRev) === 1797000000037 && session.appVersion === '0.1.0.b');
+check('Y6e the service worker pins the s52 shell caches',
+  /SW_VERSION = 'sdp-v0\.1\.0\.c-s52'/.test(sw) && /SHELL_CACHE = 'sdp-v0\.1\.0\.c-s52-shell'/.test(sw));
+check('Y6f session.json carries the unified v0.1.0.c pins (ver 70 / settingsRev 88 / syncRev 1797000000038)',
+  session.ver === 70 && session.settingsRev === 89 && Number(session.syncRev) === 1797000000038 && session.appVersion === '0.1.0.c');
 
 /* ── Y2/Y3/Y5 live headless-Chromium verification (the boot law) ──────── */
 (async function live() {
@@ -170,8 +170,8 @@ check('Y6f session.json carries the unified v0.1.0.b pins (ver 70 / settingsRev 
           st.ready && st.words === 30 && st.guard && st.alerts && st.bus && st.bannerHidden && errors.length === 0, JSON.stringify(st) + ' | ' + errors.slice(0, 2).join(','));
         const purge = await page.evaluate(() => {
           const S = SDP.Speech, m = S.state.manifest.clips;
-          m['words.old_retired_word'] = { b64: 'AAAA', voiceId: 'ms_sumodya_sewmini_clone_v1', text: 'x', at: 1 };
-          m['words.num.1'] = { b64: 'AAAA', voiceId: 'ms_sumodya_sewmini_clone_v1', text: 'x', at: 1 };
+          m['words.old_retired_word'] = { b64: 'AAAA', voiceId: 'Xb7hH8MSUJpSbSDYk0k2', text: 'x', at: 1 };
+          m['words.num.1'] = { b64: 'AAAA', voiceId: 'Xb7hH8MSUJpSbSDYk0k2', text: 'x', at: 1 };
           S.state.clipBase['words.old_retired_word'] = { b64: 'AAAA' };
           S.state.injectedClips['words.old_retired_word'] = { b64: 'AAAA' };
           const res = S.purgeStaleClipsEverywhere({});
@@ -211,13 +211,13 @@ check('Y6f session.json carries the unified v0.1.0.b pins (ver 70 / settingsRev 
         });
         check('Y1k/Y3h the Voice Sample Studio + Lecturer Alert Inbox + Coverage Pill render in unlocked Studio',
           studio1.missing.length === 0 && studio1.rows >= 1, studio1.missing.join(',') + ' rows=' + studio1.rows);
-        /* v0.1.0.b — the coverage pill counts a word READY only when a REAL
+        /* v0.1.0.c — the coverage pill counts a word READY only when a REAL
            playable clip exists (the honest-coverage law). This gate used to
            demand "0/30 after wiping only the Studio copy", which froze red the
            moment the Studio pack and the committed manifest became one shared
            object. Y4f proves the synchronous repaint; Y4g now proves the law
            itself in both directions (remove one -> 29/30, re-inject -> 30/30). */
-        /* v0.1.0.b — the honest coverage law, asserted the way the app actually
+        /* v0.1.0.c — the honest coverage law, asserted the way the app actually
            implements it. The Studio pack and the Speech manifest are the SAME
            clip object (one cache, zero copies), so "wipe only the Studio copy and
            expect 30/30" can never hold: the wipe IS the manifest wipe. The union
@@ -286,7 +286,7 @@ check('Y6f session.json carries the unified v0.1.0.b pins (ver 70 / settingsRev 
           return { pass: c.pass, fail: c.fail, warn: c.warn, badge: document.getElementById('labScoreBadge').getAttribute('data-state'), ver: document.getElementById('labVerPill').textContent, s2b: document.getElementById('labSampleReport').innerHTML.length, s3b: document.getElementById('labStaleTrace').innerHTML.length };
         });
         check('Y5e Live Lab fresh-visit boot: simulators run, ALL PASS (0 FAIL), 74 clips decoded',
-          lab.fail === 0 && lab.warn === 0 && lab.badge === 'pass' && lab.ver === '0.1.0.b' && lab.s2b > 100 && lab.s3b > 100 && errors.length === 0,
+          lab.fail === 0 && lab.warn === 0 && lab.badge === 'pass' && lab.ver === '0.1.0.c' && lab.s2b > 100 && lab.s3b > 100 && errors.length === 0,
           JSON.stringify(lab) + ' | ' + errors.slice(0, 2).join(','));
         await ctx.close();
       }

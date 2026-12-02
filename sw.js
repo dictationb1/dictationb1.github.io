@@ -29,9 +29,9 @@
  * masked by a stale cache. */
 'use strict';
 
-var SW_VERSION = 'sdp-v0.1.0.b-s51'; /* v0.1.0.b */
-var SHELL_CACHE = 'sdp-v0.1.0.b-s51-shell'; /* v0.1.0.b */
-var SW_RELEASE = '0.1.0.b';
+var SW_VERSION = 'sdp-v0.1.0.c-s52'; /* v0.1.0.c */
+var SHELL_CACHE = 'sdp-v0.1.0.c-s52-shell'; /* v0.1.0.c */
+var SW_RELEASE = '0.1.0.c';
 var PRESERVE_CACHES = ['sdp-audio-clips', 'sdp-youdao-v1'];
 var YOUDAO_CACHE = 'sdp-youdao-v1';
 var CLIP_CACHE = 'sdp-audio-clips';
@@ -342,7 +342,7 @@ function networkFirstShell(request, url) {
   });
 }
 
-/* v0.1.0.b BUG-K1 — THE ATOMIC SHELL INSTALL law: a half-cached shell is the
+/* BUG-K1 (2026-11-29) — THE ATOMIC SHELL INSTALL law: a half-cached shell is the
  * frozen Studio. The pre-0.1.0-b install swallowed every precache failure
  * (catch -> null), then skipWaiting() took over and activate() DELETED the
  * old complete sdp-*-shell cache — so a weak-mobile-data install could leave

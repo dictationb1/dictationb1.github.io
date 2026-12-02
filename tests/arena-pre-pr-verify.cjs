@@ -124,11 +124,11 @@ async function coldBriefingRun(browser, origin, sampleMs) {
     const clips = pack.clips;
     const classroom = Object.keys(clips).filter((k) => k.indexOf('_') !== 0);
     const george = ['_intro_male_1', '_intro_male_2', '_intro_male_3', '_intro_male_4'];
-    check('T3a the pack carries the v0.1.0.b header (ver 52 / schema 52 / settingsRev 88 / syncRev 1797000000037)',
-      pack.version === '0.1.0.b' && pack.ver === 52 && pack.schema === 52 &&
-      pack.settingsRev === 88 && Number(pack.syncRev) === 1797000000037,
+    check('T3a the pack carries the v0.1.0.c header (ver 53 / schema 53 / settingsRev 89 / syncRev 1797000000038)',
+      pack.version === '0.1.0.c' && pack.ver === 53 && pack.schema === 53 &&
+      pack.settingsRev === 89 && Number(pack.syncRev) === 1797000000038,
       JSON.stringify([pack.version, pack.ver, pack.schema, pack.settingsRev, pack.syncRev]));
-    check('T3b the live v0.1.0.b pack ships the full 74-clip canonical set (30 words + 30 num + 6 cmd + 4 guide + 4 George beats)',
+    check('T3b the live v0.1.0.c pack ships the full 74-clip canonical set (30 words + 30 num + 6 cmd + 4 guide + 4 George beats)',
       Object.keys(clips).length === 74 &&
       classroom.filter((k) => k.indexOf('num.') === 0).length === 30 &&
       classroom.filter((k) => k.indexOf('cmd.') === 0).length === 6 &&
@@ -149,7 +149,7 @@ async function coldBriefingRun(browser, origin, sampleMs) {
     let badPin = [], badAudio = [], badHash = [], badSig = [];
     for (const k of classroom) {
       const e = clips[k];
-      if (e.voiceId !== 'ms_sumodya_sewmini_clone_v1') badPin.push(k);
+      if (e.voiceId !== 'Xb7hH8MSUJpSbSDYk0k2') badPin.push(k);
       const buf = Buffer.from(String(e.b64 || ''), 'base64');
       if (buf.length <= 4000 || !String(e.text || '')) { badAudio.push(k + ':' + buf.length); continue; }
       const want = 'sha1:' + crypto.createHash('sha1').update(e.text + '|' + e.voiceId + '|' + e.modelId).digest('hex');
@@ -247,9 +247,9 @@ async function coldBriefingRun(browser, origin, sampleMs) {
       await context.addInitScript(() => {
         window.__SDP_NO_LIVE__ = true;
         try {
-          localStorage.setItem('sdp.guide_seen', '0.1.0.b');
+          localStorage.setItem('sdp.guide_seen', '0.1.0.c');
           localStorage.setItem('sdp.settings', JSON.stringify({
-            briefingSeen: '0.1.0.b', guideAutoPlay: false, appliedSettingsRev: 99,
+            briefingSeen: '0.1.0.c', guideAutoPlay: false, appliedSettingsRev: 99,
             langResetV001e: true, defaultsResetV001f: true, mode: 'paper', lang: 'en'
           }));
         } catch (e) {}

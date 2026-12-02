@@ -50,24 +50,24 @@ const config = readJSON('data/config.json');
 const pack = readJSON('data/elevenlabs-audio.json');
 
 /* ── V0 static version pins ───────────────────────────────────────────── */
-check('V0a version.json pins 0.1.0.b / 52 / 88 / 1797000000037',
-  version.ver === 52 && version.schema === 52 && version.appVersion === '0.1.0.b' && version.version === '0.1.0.b' && version.settingsRev === 88 && Number(version.syncRev) === 1797000000037,
+check('V0a version.json pins 0.1.0.c / 52 / 88 / 1797000000038',
+  version.ver === 53 && version.schema === 53 && version.appVersion === '0.1.0.c' && version.version === '0.1.0.c' && version.settingsRev === 89 && Number(version.syncRev) === 1797000000038,
   JSON.stringify({ ver: version.ver, appVersion: version.appVersion, settingsRev: version.settingsRev, syncRev: version.syncRev, wordsRev: version.wordsRev }));
-check('V0b session.json pins ver 70 / 0.1.0.b / 88 / …0037 + wordCount 30',
-  session.ver === 70 && session.appVersion === '0.1.0.b' && session.settingsRev === 88 && Number(session.syncRev) === 1797000000037 && Number(session.wordsRev) === 1797000000037 && session.wordCount === 30,
+check('V0b session.json pins ver 70 / 0.1.0.c / 88 / …0037 + wordCount 30',
+  session.ver === 70 && session.appVersion === '0.1.0.c' && session.settingsRev === 89 && Number(session.syncRev) === 1797000000038 && Number(session.wordsRev) === 1797000000038 && session.wordCount === 30,
   JSON.stringify({ ver: session.ver, appVersion: session.appVersion, settingsRev: session.settingsRev, syncRev: session.syncRev }));
-check('V0c config.json + pack headers pin 52 / 0.1.0.b / 88 / …0037',
-  config.ver === 52 && config.appVersion === '0.1.0.b' && config.settingsRev === 88 && Number(config.syncRev) === 1797000000037 &&
-  pack.ver === 52 && pack.appVersion === '0.1.0.b' && pack.settingsRev === 88 && Number(pack.syncRev) === 1797000000037 && Number(pack.wordsRev) === 1797000000037,
+check('V0c config.json + pack headers pin 52 / 0.1.0.c / 88 / …0037',
+  config.ver === 53 && config.appVersion === '0.1.0.c' && config.settingsRev === 89 && Number(config.syncRev) === 1797000000038 &&
+  pack.ver === 53 && pack.appVersion === '0.1.0.c' && pack.settingsRev === 89 && Number(pack.syncRev) === 1797000000038 && Number(pack.wordsRev) === 1797000000038,
   JSON.stringify({ cfg: [config.ver, config.appVersion, config.settingsRev, config.syncRev], pack: [pack.ver, pack.appVersion, pack.settingsRev, pack.syncRev, pack.wordsRev] }));
-check('V0d sw.js pins the s51 shell + 0.1.0.b release',
-  /sdp-v0\.1\.0\.b-s51-shell/.test(sw) && /SW_VERSION = 'sdp-v0\.1\.0\.b-s51'/.test(sw) && /SW_RELEASE = '0\.1\.0\.b'/.test(sw));
+check('V0d sw.js pins the s52 shell + 0.1.0.c release',
+  /sdp-v0\.1\.0\.c-s52-shell/.test(sw) && /SW_VERSION = 'sdp-v0\.1\.0\.c-s52'/.test(sw) && /SW_RELEASE = '0\.1\.0\.c'/.test(sw));
 check('V0e the app boots at 0.0.7.g and the guide module ships in the load order + SW shell',
-  /var TARGET = '0\.1\.0\.b'/.test(indexHtml) &&
+  /var TARGET = '0\.1\.0\.c'/.test(indexHtml) &&
   indexHtml.indexOf('./data/sdp-studio-guide.js') > 0 &&
   sw.indexOf('./data/sdp-studio-guide.js') > 0);
-check('V0f the Session-15 session.json preserved-SHA lock (CI-13 prefix f5a77768)',
-  crypto.createHash('sha256').update(fs.readFileSync(path.join(ROOT, 'data/session.json'))).digest('hex').startsWith('f5a77768'));
+check('V0f the Session-15 session.json preserved-SHA lock (CI-13 prefix 993979ad)',
+  crypto.createHash('sha256').update(fs.readFileSync(path.join(ROOT, 'data/session.json'))).digest('hex').startsWith('993979ad'));
 
 /* ── B1 static: the zero-byte law ─────────────────────────────────────── */
 check('B1a isValidClipEntry rejects recorded bytes < 512 (the live bytes:0 bug)',
@@ -82,7 +82,7 @@ check('B1c voiceCoverageCounts counts READY only through the validity law (valid
 check('B1d the unified Default Voice ID is pre-filled and visible in the Voice card',
   /Default Voice ID \(unified\): <code>' \+ VOICE_ID \+ '<\/code>/.test(studio) && /value="' \+ esc\(chosenClassroomVoiceId\(\) \|\| VOICE_ID\) \+ '"/.test(studio));
 check('B1e the pack itself carries the unified Alice voice + the 4 George briefing beats untouched',
-  pack.voiceId === 'ms_sumodya_sewmini_clone_v1' && (function () {
+  pack.voiceId === 'Xb7hH8MSUJpSbSDYk0k2' && (function () {
     const want = { _intro_male_1: 'df414b60aad0eeab', _intro_male_2: 'b95edc911775985b', _intro_male_3: 'aa09dc4efd98b570', _intro_male_4: 'b515ab0232dccd21' };
     for (const k in want) {
       const e = pack.clips[k];
@@ -341,8 +341,8 @@ const g20Live = (async function live() {
       }));
       check('B4L-1 the Studio unlocks with ZERO topic chips and the 📘 Guide button present',
         b4.unlocked === true && b4.chips === 0 && b4.chipsHost === false && b4.guideBtn === true, JSON.stringify(b4));
-      check('B4L-2 the Voice ID field is pre-filled with the unified clone default ms_sumodya_sewmini_clone_v1 (B1)',
-        b4.voiceIdField === 'ms_sumodya_sewmini_clone_v1', b4.voiceIdField);
+      check('B4L-2 the Voice ID field is pre-filled with the unified Alice default Xb7hH8MSUJpSbSDYk0k2 (B1)',
+        b4.voiceIdField === 'Xb7hH8MSUJpSbSDYk0k2', b4.voiceIdField);
       /* B1 live: the zero-byte law */
       const b1 = await page.evaluate(() => {
         const host = document.getElementById('studioReuseCounter');
@@ -363,7 +363,7 @@ const g20Live = (async function live() {
         return { tValid, tZero, missingZero };
       });
       check('B4L-3/B1L a valid clip counts Ready but the SAME word at bytes:0 flips to MISSING — never Ready',
-        /* v0.1.0.b: the live 30-word bank — a valid clip keeps ALL-READY,
+        /* v0.1.0.c: the live 30-word bank — a valid clip keeps ALL-READY,
            the SAME word at bytes:0 flips exactly that word to MISSING. */
         /Reused 30/.test(b1.tValid) && /Missing 0/.test(b1.tValid) && /Missing 1/.test(b1.tZero) && b1.missingZero === '1', JSON.stringify(b1));
 
@@ -404,7 +404,7 @@ const g20Live = (async function live() {
         step();
       }));
       check('B5L-3 stepping Continue walks every Simple step and seals studioGuideSeenVersion',
-        b5c.open === false && b5c.guard >= 7 && b5c.seen === '0.1.0.b', JSON.stringify(b5c));
+        b5c.open === false && b5c.guard >= 7 && b5c.seen === '0.1.0.c', JSON.stringify(b5c));
       const b5d = await page.evaluate(() => new Promise((resolve) => {
         document.getElementById('btnStudioGuide').click();
         setTimeout(() => {
@@ -505,7 +505,7 @@ const g20Live = (async function live() {
       });
       check('B4L-5 the visible 10-second countdown starts (🔒 Auto-locking Studio in 10s…)',
         cd1.started === true && cd1.visible === true && /Auto-locking Studio in 10s/.test(cd1.text) && cd1.state.left === 10, JSON.stringify(cd1));
-      /* v0.1.0.b — the lock is POLLED, not sampled at one instant. The app
+      /* v0.1.0.c — the lock is POLLED, not sampled at one instant. The app
          promises "Auto-locking Studio in 10s" and the wall-clock deadline
          lands the lock at 10.0–10.25 s plus the host's own timer jitter, so
          a fixed sleep of 10.6 s left only ~0.35 s of margin: on a loaded
@@ -550,7 +550,7 @@ const g20Live = (async function live() {
         let n = 0;
         const t = setInterval(() => {
           n += 1;
-          /* v0.1.0.b — the publish pipeline gets 30 s to finish on a loaded
+          /* v0.1.0.c — the publish pipeline gets 30 s to finish on a loaded
              runner (the old 10 s ceiling could expire mid-publish and the
              gate then reported a half-finished publish as a failed one).
              The END STATE is still asserted in full: the Studio locked, the

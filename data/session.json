@@ -298,7 +298,7 @@
     {
       "id": "list_session_8_feelings",
       "name": "Session 15 - Communications & Technology",
-      "version": "0.1.0.b",
+      "version": "0.1.0.c",
       "published": true,
       "session": "Session 15",
       "date": "2026-11-26",
@@ -878,10 +878,10 @@
   ],
   "announcement": null,
   "comments": [],
-  "appVersion": "0.1.0.b",
-  "updatedAt": "2026-11-30T11:56:08.280Z",
-  "version": "0.1.0.b",
-  "buildDate": "2026-11-29",
+  "appVersion": "0.1.0.c",
+  "updatedAt": "2026-12-02T09:57:47.000Z",
+  "version": "0.1.0.c",
+  "buildDate": "2026-12-02",
   "settingsRev": 89,
   "keyboard": {
     "engine": "native system keyboard only (type=text, single-space IME buffer reset)",
@@ -1180,15 +1180,15 @@
   "key": "sdp.v56_audit_verified",
   "perf": "auto",
   "features": {
-    "elevenlabs": "v52: one-time ElevenLabs British woman professor studio voice (Alice Xb7hH8MSUJpSbSDYk0k2) with a 3-tier permanent vault (data/elevenlabs-audio.json, IndexedDB sdp_elevenlabs_vault_v1 + Cache API sdp-elevenlabs-v52, memory) so every clip is generated only once and replays for 0 credits.",
+    "elevenlabs": "v53: studio-grade ElevenLabs premade British female lecturer voice (Alice Xb7hH8MSUJpSbSDYk0k2, eleven_flash_v2_5) with a 3-tier permanent vault (data/elevenlabs-audio.json, IndexedDB sdp_elevenlabs_vault_v1 + Cache API sdp-elevenlabs-v52, memory) so every clip is generated only once and replays for 0 credits; the open-source XTTS clone experiment was permanently retired for classroom quality.",
     "adminAutoComplete": "v52: Admin PIN  -> type only words -> IPA, English definition, Sinhala meaning, example sentence and the published session are completed automatically.",
     "visual": "v52: true backdrop-filter blur(14px) saturate(1.6) brightness(1.03) Apple Liquid Glass with the Hooded Red Eyes 1080p loop as the default wallpaper."
   },
   "creditLock": "student playback replays saved clips only",
   "voicePackUrl": "./data/elevenlabs-audio.json",
-  "voiceId": "ms_sumodya_sewmini_clone_v1",
-  "voiceName": "Ms. Sumodya Sewmini",
-  "modelId": "coqui-xtts-v2",
+  "voiceId": "Xb7hH8MSUJpSbSDYk0k2",
+  "voiceName": "Alice",
+  "modelId": "eleven_flash_v2_5",
   "repoOwner": "dictationb1",
   "repoName": "dictationb1.github.io",
   "syncRev": 1797000000038,
@@ -1465,7 +1465,7 @@
     }
   ],
   "versionFamily": "9.0.0",
-  "wordsRev": 1797000000037,
+  "wordsRev": 1797000000038,
   "wordCount": 30,
   "wordCountMode": "custom"
 }

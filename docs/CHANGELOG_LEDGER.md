@@ -1,3 +1,13 @@
+## v0.1.0.c — 2026-12-02 — The Studio-Grade ElevenLabs Alice Restore for Session 15: Open-Source XTTS Clone Permanently Retired, Full-App Polish & the Half-Lockstep Repair (ver 53 · schema 53 · settingsRev 89 · syncRev 1797000000038 · wordsRev 1797000000038 · SW sdp-v0.1.0.c-s52 · gas v0.1.0.c)
+
+**Pillar 1 — the classroom voice returns to studio-grade premade Alice.** The owner tested the v0.1.0.b Coqui XTTS-v2 zero-shot clone in the classroom and rejected its audio quality outright; the open-source cloning path is retired forever (the sdp-audio-mastering skill now carries the NEVER-clone law: XTTS/F5/Pocket-class engines are banned — unacceptable quality, and a clone voiceId breaks the Studio ElevenLabs key workflow with voice-ID mismatch errors; premade Alice works on the free tier, /v1/voices/add never called). All 70 classroom clips (30 verbatim Session-15 words + 30 numbers + 6 commands + 4 guide steps; cmd.hint aligned to the canonical "Here is a hint.") were re-synthesized live via the ElevenLabs API with the premade British female lecturer Alice (Xb7hH8MSUJpSbSDYk0k2, eleven_flash_v2_5, use_speaker_boost, mp3_44100_128, ~861 chars of text; the credit-law probe word ran first, total quota burn ~279 chars), then two-pass EBU R128 mastered (I=-21.0 LUFS, TP=-1.5 dBTP, LRA=7, linear=true, 44.1 kHz mono 128 kbps CBR): measured family -21.4..-21.2 LUFS integrated (spread 0.20 LU), every true peak <= -2.0 dBTP, every clip >= 0.57 s and >= 9.6 KB, honest bytes + per-clip lufs/dbtp/dur/durMs fields, exact sha1(text|voiceId|modelId) pins, MPEG-1 Layer III frame signature 3:1:9:0:3. The 4 George beats stay byte-untouched (74 clips, weekStamp 5). Alice/eleven_flash_v2_5 pinned across the pack header, config.json, session.json, studio.js, sdp-audio-speech.js and every gate — zero clone ids survive any shipped file (grep-proof, asserted by G31/G32).
+
+**Pillar 2 — full-app optimization: every dc8a22e8-era repair preserved + two new defects fixed.** BUG-K1 atomic shell install (s52 evicts s51), BUG-K2 390 px Studio shrink/ellipsis, M4 Lab grid min-width:0, M6 wall-clock auto-lock, M8/M9/M11 workflow laws and M12 lock measurement re-verified on the live tree. The independent headless Chromium sweep (1280×800 + 390×844, real clicks, decodeAudioData on every word clip) caught a genuine BUG-K2-class pair the gates never saw (they only shot the LOCKED studio): BUG-K3 — the `.studio-shell` grid's `min-width:auto` let the unlocked Studio's one-line security bar stretch `#studioBody` to 738 px (360 px page scroll on a 390 px phone); fix `.studio-body { min-width: 0 }`. BUG-K3b — the Guide button sat clipped behind the pinned ≤60 px one-line bar; fix: the mobile bar swipes inside itself (`overflow-x: auto`) so every control stays reachable and the page never scrolls. Sweep verdict 33/33: 0 frozen controls (elementFromPoint on every visible Studio button), 0 horizontal overflow, 0 console/page errors, all 30 word clips decode (min 0.53 s), clean EN|SI + attribution, 11 lab cards + clean Skills Inspector; the Studio key pool, single-word re-synthesis and full-pack re-bake run against Alice with the pack's own request shape.
+
+**Pillar 3 — the unified lockstep + the half-lockstep repair.** main had shipped 2026-11-30 commits that bumped settingsRev 88->89 / syncRev 037->038 without moving the G1 pins (8 pre-existing reds, baseline-recorded); v0.1.0.c absorbs the repair: appVersion/version 0.1.0.c, ver 53, schema 53, settingsRev 89, syncRev+wordsRev 1797000000038 (wordsRev catches main's 037 leftover), SW sdp-v0.1.0.c-s52 + shell, gas pin v0.1.0.c (same-length swap, 66,159 B preserved). CI-13: session.json repinned 61,604 B exact, sha256 993979ad602648e8104d20d738d3ad3b4c44c947d9a227c6fb3bf56d9db027bf; gas-source.txt 785f8d676fd503ac0783f6fbe5754e4331ea9ea3a759302352988bb82128b511 — moved in check.cjs PRESERVED_SHA + BUDGET, audit-v42 LOCKED, checks.yml want{}, SESSION_BYTES 61604 on both byte-identical /data twins. G31/G32 repinned to Alice / 74 clips / 0.1.0.c / ver 53 / s52 with zero-clone-leftover assertions; every v0.1.0.b-era test literal moved in lockstep; the H4b relayUrl pin repaired to the owner's live deployment (a pre-existing G29 red on main). The pack stays 4,063,990 B inside the 4,500,000 B ceiling.
+
+**Wall.** 33 suites, 0 FAIL: G1 195 · G2 14 · G3 129 · G4 · G5 107 · G6 15 · G7 53 · G8 39 · G9 50 · G10 38 · G11 74 · G12 103 · G13 28 · G14 55 · G15 45 · G16 33 · G17 47 · G18 54 · G19 85 · G20 · G21 53 · G22 31 · G23 57 · G24 23 · G25 25 · G26 57 · G27 21 · G28 60 · G29 53 · G30 38 · G31 31 · G32 24. Zero tracked .zip files, strict ES5, zero secrets. The live sweep: 33/33 at 1280×800 + 390×844 (0 frozen controls, 0 overflow, 0 console/page errors). Skills: all six pin sdp-release 0.1.0.c under the 8,192 B law; sdp-audio-mastering rewritten around the premade-Alice + NEVER-clone law.
+
 ## v0.1.0.b maintenance — 2026-11-30 — Arena deployment: M1–M12 repair preservation + two payload truths restored (same pin: ver 52 · schema 52 · settingsRev 88 · syncRev 1797000000037 · wordsRev 1797000000037 · SW sdp-v0.1.0.b-s51 · gas v0.1.0.b)
 
 **Why.** The v0.1.0.b release pack was overlaid on `262eeaa` (the audit-and-repair pass that produced M1–M12). The pack is a whole-tree snapshot cut before that pass, so the overlay silently REVERTED eleven of the twelve repairs (the M1 zip law survived). Every revert was reproduced against the real app before being repaired; no gate is weakened.
@@ -744,151 +754,5 @@ costs nothing until a lecturer presses a generate button.
 `index.html` 28,1xx · `sdp-ui.css` 36,6xx · `sdp-data-sync.js` 54,983 · `sdp-audio-speech.js`
 23,6xx · `sdp-dictation-engine.js` 33,759 · `sdp-ui-views.js` 91,7xx · `studio.js` 56,5xx ·
 `data-meter.js` 21,740 · `data.html` 27,5xx · `sw.js` 7,3xx — all inside the release ceilings.
-
----
-## v0.0.1.b — 2026-11-01 — Defect Fixes & Classroom Priorities
-
-**Release type:** defect-fix release over v0.0.1.a (no classroom data migration).
-**Audience:** CCBE Galle Branch — B1 English Class. Persona A: Android 360×640–390×844 on unstable 3G/offline. Persona B: Smart Board 1280×720 / 1920×1080, weak OPS box, no keyboard.
-**Attribution:** Lecturer in Charge: Ms. Sumodya Sewmini · Creator: Hansana · Concept: Ayya01 (Lesandu).
-
-### What this release is
-
-Thirty-nine tracked defects (D1–D10, E1–E5, F1–F3, G1–G10, H1–H8, I1–I3, J1) fixed: an
-in-session version watcher plus a visibility-change guard (a board left open reloads to 0.0.1.b
-within two minutes, exactly once); Youdao/CORS dictionary audio no longer kills the shared audio
-element; a British Female Professor persona as the unified Tier 1 (en-GB) default with voice lock;
-beat/resume integrity (typed text survives a remount, listening restarts at repeat 1, 2 s speech
-cap); an honest four-state sync badge; a 12-key storage audit; and Classroom Priorities P1–P5.
-
-### Preserved, byte for byte (Appendix A lock)
-
-`session.json` 46,403 `e0e86c807fc6` · `gas-source.txt` 13,764 `591b9b086f6d` ·
-`elevenlabs-audio.json` 717 `72b2b7db5deb` · both fonts unchanged. Verified with
-`shasum -a 256 -c /tmp/sdp-preserve.sha256` at the end of P0–P6 — all `OK`. The four true
-classroom payloads are untouched; `elevenlabs-audio.json` was deliberately re-issued with
-v0.0.1.b voice-pack metadata (Alice, `eleven_flash_v2_5`) and re-pinned in the same release.
-
-### Changed files (v0.0.1.a → v0.0.1.b)
-
-`index.html` 20,270 → 23,626 · `sdp-data-sync.js` 38,705 → 44,878 · `sdp-audio-speech.js`
-12,034 → 15,250 · `sdp-dictation-engine.js` 26,254 → 29,381 · `sdp-ui-views.js` 52,360 →
-72,635 · `sw.js` 5,090 → 6,128 · `manifest.webmanifest` 2,030 → 2,019 · `version.json` 289 ·
-`config.json` 34,388 · `data.html` = `data/index.html` 23,854 → 27,004 each.
-
-`data/sdp-ui-views.js` ceiling raised 56,000 → 90,000 B (W3) to carry Guide 2.0 narration controls, Settings 2.0 presets and the Smart Board jumper; 72,635 B shipped, under ceiling.
-
-### Student-visible outcomes (Classroom Priorities P1–P5)
-
-1. **P1 — In-session upgrade (D1, D5):** boot watcher + `visibilitychange` guard; an open tab reloads to the published build within two minutes, exactly once, guarded by `sdp_upgraded_to`.
-2. **P2 — Voice + beat integrity (E1–E5, F1–F3):** no cross-origin audio kill; British Female Professor default (unified Tier 1 en-GB); voice lock unified/custom; resume preserves typed text and restarts listening at repeat 1.
-3. **P3 — Guide 2.0 + Settings 2.0 + Smart Board (D3, R3, R7):** auto-playing English narration with Pause/Next/Replay, four pacing presets including board class mode, quick-word jumper in the board cockpit header, high-contrast board theme, honest four-state sync badge.
-4. **P4 — Gate-align tests:** all nine gates rebased to 0.0.1.b in a dedicated `gate-align:` commit citing `docs/CHANGELOG_LEDGER.md` and `docs/ARCHITECTURE_MAP.md`.
-5. **P5 — Ledgers:** this file, `ARCHITECTURE_MAP.md`, `SYNC_AND_DATA_CONTRACT.md`, `UI_COMPONENT_GUIDE.md`, `DAILY_UPGRADE_PROMPT_TEMPLATE.md`.
-
-### Gate ledger (release run, 2026-11-01)
-
-| Gate | Suite | Result |
-| --- | --- | --- |
-| G1 | `tests/check.cjs` | 71 PASS / 0 FAIL (strict, every H1 file) |
-| G2 | `tests/upgrade.test.cjs` | 10 PASS / 0 FAIL |
-| G3 | `tests/phase1.cjs` | 61 PASS / 0 FAIL |
-| G4 | `tests/server.cjs` | 8 PASS / 0 FAIL |
-| G5 | `tests/browser.cjs` | 44 PASS / 0 FAIL |
-| G6 | `tests/upgrade-browser.cjs` | 15 PASS / 0 FAIL |
-| G7 | `tests/e2e.cjs` | 48 PASS / 0 FAIL |
-| G8 | `tests/live-lab.cjs` | 26 PASS / 0 FAIL |
-| G9 | `tests/audit-v42.cjs` | 46 PASS / 0 FAIL |
-| **Total** | | **329 PASS / 0 FAIL** (≥ 325 required) |
-
-### Known, deliberate deviations
-
-1. `data/config.json` keeps legacy data fields (`wallpaper`, `videoDim`, …) — W9 forbids trimming the preserved payload. Nothing reads them.
-2. `/data` fonts use root-absolute URLs (`/assets/fonts/…`) so one byte-identical file works at both `/data.html` and `/data/index.html`.
-3. The app stylesheet resolves `../fonts/` relative to `assets/css/sdp-ui.css` — same preserved files.
-
-Released under: `Release Smart Dictation Player v0.0.1.b (Defect Fixes & Classroom Priorities)`.
-
----
-
-## v0.0.1.a — 2026-11-01 — Clean-Slate Reset & Student-First Rebuild
-
-**Release type:** full rebuild. **Audience:** CCBE Galle Branch — B1 English.
-**Attribution:** Lecturer in Charge: Ms. Sumodya Sewmini · Creator: Hansana · Concept: Ayya01 (Lesandu).
-
-### What this release is
-
-The v1–v60 single-file app (485 KB `index.html` + a 365 KB minified `data/app-core.js`) was
-retired. v0.0.1.a is a clean, unminified, strictly ES5 six-module application whose classroom
-data, fonts and backend contracts stayed byte-identical.
-
-### Preserved, byte for byte (Appendix A lock)
-
-`session.json` 46,403 `e0e86c807fc6` · `gas-source.txt` 13,764 `591b9b086f6d` ·
-`elevenlabs-audio.json` 920 `153111d6ace4` · `NotoSansSinhala-Regular.woff2` 48,520
-`23f1503e1e75` · `NotoSansSinhala-Bold.woff2` 48,748 `bf59c1487b0a`. Verified with
-`shasum -a 256 -c` at the end of P0–P6 — all `OK`.
-
-### Deleted
-
-Legacy application (`index.html` 485,175 B, `data.html`, ``data/studio.js`, `sw.js`, `data/learning-tools.js`, `data/media-manifest.json`), 12.9 MB of
-wallpapers and posters, six fake `guide-si-*.mp3` stubs, `scripts/` (23 build scripts), `qa/`,
-`CHANGELOG.md` (146,743 B), `PHASE1_QA.md`, `QA_REPORT.md`, and every retired v42–v60 feature
-(video wallpapers, focus dimmer, rupee badge, data/ready sheets, community tab, Material Mixer).
-Deleted, never hidden — G1 greps the shipped bytes, G5 the live DOM.
-
-### Added (v0.0.1.a sizes at release)
-
-`index.html` 20,270 · `sdp-ui.css` 26,047 · `sdp-data-sync.js` 38,705 ·
-`sdp-audio-speech.js` 12,034 · `sdp-dictation-engine.js` 26,254 ·
-`sdp-ui-views.js` 52,360 · `studio.js` 22,910 · `data/version.json` 289 ·
-`data.html` = `data/index.html` 23,854 each · `sw.js` 5,090 ·
-`manifest.webmanifest` 2,030. Six modules, one stylesheet, no build step.
-
-Hand-loaded first paint is **≈ 118 KB** including the two Sinhala fonts; the
-repeat visit is served from `sdp-v0.0.1.a-shell` and costs ≈ 0 KB.
-
-### Changed
-
-- `data/config.json` — only `ver: 1`, `appVersion`/`version: "0.0.1.a"`,
-  `schema: 1`, `settingsRev: 1`. Every preserved payload field is untouched
-  (34,388 B, ceiling 36,000 B).
-- `data/data-meter.js` — `METER_VERSION = '0.0.1.a'`, `SCHEMA = 1`; the retired
-  full-screen video probe is guarded and its old id is assembled from fragments,
-  so no retired DOM id appears anywhere in shipped source.
-- `tests/server.cjs` (G4) — loader + release-metadata block rebased; the seven
-  Apps Script behaviour tests are untouched and still pass 7/7.
-
-### Student-visible outcomes
-
-1. **Sync first.** Session publishes propagate on the next open, every 120 s while
-   visible, and on foregrounding — without ever touching `sdp.progress`.
-2. **Unmissable bilingual guide.** Auto-opens on the first visit, lives in the
-   header (`? Guide`) and on Home, has four steps, an EN|SI pill, an optional
-   `en-GB` readout, and zero fake MP3 stubs.
-3. **One cockpit.** Listening → writing → self-check in one screen, with an SVG
-   ring (sky → emerald → amber) and a 30-row table where the student marks
-   ✅/❌ and immediately sees `24 / 30 · 80%`.
-4. **Paper mode never opens a keyboard.** `#typeInput` is absent from the DOM and
-   `.focus()` is never called outside Typing mode.
-5. **Whisper data toast.** `Loaded · N KB` for 2.4 s, bottom-right,
-   `pointer-events: none`, then it fades. The real numbers live on `/data`.
-
-### Gate ledger (release run)
-
-G1 51 PASS / 0 FAIL (strict, every H1 file); G4 8 PASS / 0 FAIL (7 untouched Apps
-Script + 1 rebased metadata); G2, G3, G5–G9 see their runtime logs. Exact counts are
-appended by the release commit that ran all nine gates on a bare checkout.
-
-### Known, deliberate deviations
-
-1. **G4's eight test was rebased.** Its old v58 metadata assertion required
-   `appVersion === '9.0.0.4'` and `sdp.v57_secure_local` inside `index.html`; that
-   cannot coexist with a new version, so the block and its 13 KB inline loader were
-   rebased in a `gate-align:` commit, leaving the seven backend tests byte-identical.
-2. **`data/config.json` keeps legacy fields** (`wallpaper`, `videoDim`, …): W9 forbids
-   trimming the preserved payload. Nothing reads them.
-3. **`/data` fonts use root-absolute URLs** and the stylesheet resolves `../fonts/`,
-   so one byte-identical `data.html` serves both routes.
 
 ---

@@ -34,16 +34,16 @@ const config = readJSON('data/config.json');
 const pack = readJSON('data/elevenlabs-audio.json');
 
 /* ── A6 static pins ────────────────────────────────────────────────────── */
-check('A6a version.json pins ver/schema 52/52, settingsRev 88, syncRev 1797000000037, 0.1.0.b',
-  version.ver === 52 && version.schema === 52 && version.appVersion === '0.1.0.b' && version.version === '0.1.0.b' && version.settingsRev === 88 && version.syncRev === 1797000000037,
+check('A6a version.json pins ver/schema 52/52, settingsRev 88, syncRev 1797000000038, 0.1.0.c',
+  version.ver === 53 && version.schema === 53 && version.appVersion === '0.1.0.c' && version.version === '0.1.0.c' && version.settingsRev === 89 && version.syncRev === 1797000000038,
   JSON.stringify({ ver: version.ver, schema: version.schema, appVersion: version.appVersion, settingsRev: version.settingsRev, syncRev: version.syncRev }));
-check('A6b config.json + session.json pins (ver 52/70, settingsRev 88, syncRev 0037, 0.1.0.b)',
-  config.ver === 52 && config.appVersion === '0.1.0.b' && session.ver === 70 && session.settingsRev === 88 && session.syncRev === 1797000000037 && session.appVersion === '0.1.0.b',
+check('A6b config.json + session.json pins (ver 53/70, settingsRev 89, syncRev 0038, 0.1.0.c)',
+  config.ver === 53 && config.appVersion === '0.1.0.c' && session.ver === 70 && session.settingsRev === 89 && session.syncRev === 1797000000038 && session.appVersion === '0.1.0.c',
   JSON.stringify({ cfgVer: config.ver, sesVer: session.ver, sesRev: session.settingsRev, sync: session.syncRev }));
-check('A6c sw.js pins the s51 shell + 0.1.0.b release',
-  /sdp-v0\.1\.0\.b-s51-shell/.test(sw) && /SW_RELEASE = '0\.1\.0\.b'/.test(sw));
+check('A6c sw.js pins the s52 shell + 0.1.0.c release',
+  /sdp-v0\.1\.0\.c-s52-shell/.test(sw) && /SW_RELEASE = '0\.1\.0\.c'/.test(sw));
 check('A6d index.html boots at the 0.0.7.g target and every data module moved off 0.0.7.g functionally',
-  /var TARGET = '0\.1\.0\.b'/.test(indexHtml) && !/var APP_VERSION = '0\.0\.7\.a'/.test(syncSrc));
+  /var TARGET = '0\.1\.0\.c'/.test(indexHtml) && !/var APP_VERSION = '0\.0\.7\.a'/.test(syncSrc));
 check('A6e attribution credits preserved verbatim (Hansana / Ms. Sumodya Sewmini / Ayya01 Lesandu)',
   /Hansana/.test(readText('index.html')) && /Sumodya/.test(readText('index.html')),
   'attribution strings in index.html');
