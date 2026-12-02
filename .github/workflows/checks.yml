@@ -120,9 +120,9 @@ jobs:
       # v0.1.0.a: the Telegram Zero-Spam Command Center gate.
       - name: G30 · v0.1.0.a Telegram update_id dedupe, one-card dashboard, visitor approval
         run: node tests/v007j-telegram-ux-dedupe.cjs
-      - name: G31 · v0.1.0.a Skills architecture + unified classroom voice gate
+      - name: G31 · Skills architecture + unified classroom voice gate
         run: node tests/v010a-skills-and-voice.cjs
-      - name: G32 · v0.1.0.b Session-15 clone + frozen-studio-fix gate
+      - name: G32 · v0.1.0.c Session-15 Alice restore + frozen-studio-fix gate
         run: node tests/v010b-clone-session15-studio-fix.cjs
 
       # v0.0.6.v: the six-domain release verification gate — V1 the visitor
@@ -165,7 +165,7 @@ jobs:
           node -e '
             const fs=require("fs"),c=require("crypto");
             const want={
-              "data/session.json":"f5a77768","data/gas-source.txt":"38cbff0b",
+              "data/session.json":"993979ad","data/gas-source.txt":"785f8d67",
               "assets/fonts/NotoSansSinhala-Regular.woff2":"23f1503e",
               "assets/fonts/NotoSansSinhala-Bold.woff2":"bf59c148"};
             let bad=0;
@@ -178,7 +178,7 @@ jobs:
             process.exit(bad?1:0);
           '
 
-      # v0.1.0.b — CI DIAGNOSTICS. A browser gate that fails on the runner but
+      # CI DIAGNOSTICS. A browser gate that fails on the runner but
       # not locally used to be unreadable: the job log lives on a host the
       # release tooling cannot fetch. When any gate fails, the transcript is
       # re-captured and published as a PR comment, so the exact failing

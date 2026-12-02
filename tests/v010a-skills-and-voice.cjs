@@ -24,7 +24,7 @@ const sha1 = (s) => crypto.createHash('sha1').update(s, 'utf8').digest('hex');
 const tracked = require('node:child_process').execSync('git ls-files', { cwd: ROOT }).toString().trim().split('\n');
 
 const GEORGE = 'JBFqnCBsd6RMkjVDRZzb';
-const CANONICAL = 'ms_sumodya_sewmini_clone_v1'; /* pack/config/studio default until the owner's IVC lands (v0.1.0.b) */
+const CANONICAL = 'Xb7hH8MSUJpSbSDYk0k2'; /* the v0.1.0.c unified studio-grade premade classroom voice */
 const ATTR_EN = 'Lecturer in Charge: Ms. Sumodya Sewmini · Creator: Hansana · Concept: Ayya01 (Lesandu)';
 const ATTR_SI = 'නිර්මාණය: Hansana · අදහස: Ayya01 (Lesandu) · භාරකාර කථිකාචාර්ය: Ms. Sumodya Sewmini';
 const SKILLS = ['sdp-bug-diagnosis', 'sdp-frontend-design', 'sdp-audio-mastering',
@@ -37,8 +37,8 @@ check('A1 the root constitution ships: AGENTS.md + DESIGN.md, both tracked',
   exists('AGENTS.md') && exists('DESIGN.md') && tracked.includes('AGENTS.md') && tracked.includes('DESIGN.md'));
 const agents = exists('AGENTS.md') ? read('AGENTS.md') : '';
 const design = exists('DESIGN.md') ? read('DESIGN.md') : '';
-check('A2 both constitutions pin release v0.1.0.b',
-  /v0\.1\.0\.b/.test(agents) && /v0\.1\.0\.b/.test(design));
+check('A2 both constitutions pin release v0.1.0.c',
+  /v0\.1\.0\.c/.test(agents) && /v0\.1\.0\.c/.test(design));
 check('A3 AGENTS.md carries the twelve laws (L1..L12)',
   ['L1', 'L2', 'L3', 'L4', 'L5', 'L6', 'L7', 'L8', 'L9', 'L10', 'L11', 'L12']
     .every((l) => agents.indexOf('### ' + l + ' ') >= 0 || agents.indexOf('### ' + l + ' —') >= 0));
@@ -54,9 +54,9 @@ for (const f of skillFiles) {
   if (!/^---\n[\s\S]*?\n---\n/.test(t)) { frontOk = false; frontBad.push(f + ':no-fence'); continue; }
   const fm = t.slice(4, t.indexOf('\n---', 4));
   if (!/^name: [a-z0-9-]+$/m.test(fm) || !/^description: .{40,}$/m.test(fm) ||
-      !/^sdp-release: 0\.1\.0\.b$/m.test(fm)) { frontOk = false; frontBad.push(f + ':frontmatter'); }
+      !/^sdp-release: 0\.1\.0\.c$/m.test(fm)) { frontOk = false; frontBad.push(f + ':frontmatter'); }
 }
-check('A6 every SKILL.md carries clean YAML frontmatter (name, 40+ char description, sdp-release 0.1.0.b)',
+check('A6 every SKILL.md carries clean YAML frontmatter (name, 40+ char description, sdp-release 0.1.0.c)',
   frontOk, frontBad.join(','));
 const secretRe = /(sk_|xi-api-key["':= ]+[A-Za-z0-9_-]{16,}|ELEVENLABS_API_KEY["':= ]*["'][A-Za-z0-9_-]{16,})/;
 const injectRe = /\b(curl|wget)\s+-|curl\s+https?:\/\/|wget\s+https?:\/\/|\|\s*bash|bash -c|eval\(|npx\s|npm i |pip install|fetch\(/i;
@@ -92,18 +92,18 @@ const pack = JSON.parse(read('data/elevenlabs-audio.json'));
 const clips = pack.clips || {};
 const ids = Object.keys(clips);
 const fam = (pre) => ids.filter((i) => i.indexOf(pre) === 0);
-check('B1 the pack header is the unified v0.1.0.b lockstep (ver 52 / schema 52 / settingsRev 88 / sync+words 1797000000037)',
-  pack.version === '0.1.0.b' && pack.appVersion === '0.1.0.b' && pack.ver === 52 && pack.schema === 52 &&
-  pack.settingsRev === 88 && Number(pack.syncRev) === 1797000000037 && Number(pack.wordsRev) === 1797000000037,
+check('B1 the pack header is the unified v0.1.0.c lockstep (ver 53 / schema 53 / settingsRev 89 / sync+words 1797000000038)',
+  pack.version === '0.1.0.c' && pack.appVersion === '0.1.0.c' && pack.ver === 53 && pack.schema === 53 &&
+  pack.settingsRev === 89 && Number(pack.syncRev) === 1797000000038 && Number(pack.wordsRev) === 1797000000038,
   [pack.version, pack.ver, pack.schema, pack.settingsRev, pack.syncRev].join('/'));
 check('B2 the canonical classroom set ships: 30 words + 30 numbers + 6 commands + 4 guides + 4 George beats',
   fam('words.').length === 30 && fam('num.').length === 30 && fam('cmd.').length === 6 &&
   fam('guide.').length === 4 && fam('_intro_male_').length === 4, ids.length);
 const classroom = ids.filter((i) => clips[i].voiceId !== GEORGE);
-check('B3 one unified classroom voice: all 70 classroom clips + pack header + config + studio pin the same canonical voiceId',
+check('B3 one unified classroom voice: all 70 classroom clips + pack header + config + studio pin the same canonical Alice voiceId',
   classroom.length === 70 && classroom.every((i) => clips[i].voiceId === pack.voiceId && clips[i].voiceId === CANONICAL) &&
-  /"voiceId": "ms_sumodya_sewmini_clone_v1"/.test(read('data/config.json')) &&
-  /var VOICE_ID = 'ms_sumodya_sewmini_clone_v1'/.test(read('data/studio.js')),
+  /"voiceId": "Xb7hH8MSUJpSbSDYk0k2"/.test(read('data/config.json')) &&
+  /var VOICE_ID = 'Xb7hH8MSUJpSbSDYk0k2'/.test(read('data/studio.js')),
   'classroom=' + classroom.length);
 check('B4 the 4 George executive beats stay untouched (George voiceId, no mastering fields baked onto them)',
   fam('_intro_male_').every((i) => clips[i].voiceId === GEORGE && clips[i].lufs === undefined && clips[i].dbtp === undefined));
@@ -133,19 +133,19 @@ check('B10 duration law: every classroom clip is a real utterance (>= 0.35 s)', 
 check('B11 the pack documents its mastering pass (masteredAt + EBU R128 target + per-clip measured fields)',
   typeof pack.masteredAt === 'string' && /EBU R128 two-pass/.test(pack.masterTarget || '') &&
   classroom.every((i) => typeof clips[i].lufs === 'number'));
-check('B12 the pack note honestly documents the $0 open-source clone (engine + sample + no paid API)',
-  /coqui-xtts-v2/.test(pack.note || '') && /open-source/.test(pack.note || '') && /no paid API/i.test(pack.note || '') && !/pending/.test(pack.note || ''));
+check('B12 the pack note honestly documents the studio-grade ElevenLabs premade Alice restore (voice + model + mastering + retired clone)',
+  /Xb7hH8MSUJpSbSDYk0k2/.test(pack.note || '') && /eleven_flash_v2_5/.test(pack.note || '') && /premade/.test(pack.note || '') && /two-pass EBU R128/.test(pack.note || '') && /retired/.test(pack.note || '') && !/pending/.test(pack.note || ''));
 
 /* ── C. lockstep + zero stale live pins ────────────────────────────────── */
 const D15 = ['index.html', 'data.html', 'data/index.html', 'sw.js', 'manifest.webmanifest',
   'data/version.json', 'data/config.json', 'data/sdp-data-sync.js', 'lab.html', 'data/sdp-live-lab.js'];
-const stalePins = D15.filter((f) => exists(f) && (read(f).indexOf('0.1.0.a') >= 0 || read(f).indexOf('1797000000036') >= 0));
-check('C1 zero stale 0.1.0.a / ...036 live pins across every shipped versioned surface',
+const stalePins = D15.filter((f) => exists(f) && (read(f).indexOf('0.1.0.a') >= 0 || read(f).indexOf('0.1.0.b') >= 0 || read(f).indexOf('1797000000036') >= 0 || read(f).indexOf('1797000000037') >= 0));
+check('C1 zero stale 0.1.0.a / 0.1.0.b / ...036 / ...037 live pins across every shipped versioned surface',
   stalePins.length === 0, stalePins.join(','));
 const v4bad = D15.filter((f) => exists(f) && /v?4\.0\b/.test(read(f)));
 check('C2 zero v4.0-family stale version pins on shipped surfaces', v4bad.length === 0, v4bad.join(','));
 const sw = exists('sw.js') ? read('sw.js') : '';
-check('C3 the service worker pins the v0.1.0.b s51 caches', /sdp-v0\.1\.0\.b-s51/.test(sw));
+check('C3 the service worker pins the v0.1.0.c s52 caches', /sdp-v0\.1\.0\.c-s52/.test(sw));
 
 /* ── D. gate registration (this gate is part of the wall) ───────────────── */
 const pkg = exists('tests/package.json') ? read('tests/package.json') : '';

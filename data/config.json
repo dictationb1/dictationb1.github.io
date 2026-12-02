@@ -56,8 +56,8 @@
     "defaultsResetV001f": true,
     "appliedSettingsRev": 6
   },
-  "ver": 52,
-  "version": "0.1.0.b",
+  "ver": 53,
+  "version": "0.1.0.c",
   "buildDate": "2026-11-29",
   "credits": {
     "createdBy": "Hansana",
@@ -91,7 +91,7 @@
     "community": "https://ntfy.sh/sdp_dictationb1_comm_v8",
     "inbox": "https://ntfy.sh/sdp_dictationb1_inbox_v8"
   },
-  "appVersion": "0.1.0.b",
+  "appVersion": "0.1.0.c",
   "settingsRev": 89,
   "performance": {
     "mode": "paper",
@@ -419,7 +419,7 @@
   },
   "updatedAt": "2026-11-30T11:56:08.281Z",
   "updatedAtMs": 1793448000000,
-  "schema": 52,
+  "schema": 53,
   "classInfo": "CCBE Galle Branch • TUE/THU/IPET015 • Ms. Sumodya Sewmini (Lecturer in Charge)",
   "sessionTitle": "Session 15 - Communications & Technology",
   "sessionCode": "Session 15",
@@ -710,7 +710,7 @@
   ],
   "perf": "auto",
   "features": {
-    "elevenlabs": "v52: Ms. Sumodya Sewmini unified classroom voice - her voice cloned once at build time with open-source zero-shot Coqui XTTS-v2 from the owner clean 35.29 s sample (free tier: can_use_instant_voice_cloning false, so no ElevenLabs IVC and no paid API is used at all); students replay the pre-baked static pack only, 0 credits per playback",
+    "elevenlabs": "v53: studio-grade unified classroom voice - the ElevenLabs premade British female lecturer Alice (Xb7hH8MSUJpSbSDYk0k2, eleven_flash_v2_5) synthesized live at build time (~861 chars) after the open-source XTTS voice-clone experiment was permanently retired for unacceptable classroom quality; students replay the pre-baked static pack only, 0 credits per playback",
     "adminAutoComplete": "v52: Admin PIN  -> type only words -> IPA, English definition, Sinhala meaning, example sentence and the published session are completed automatically.",
     "visual": "v52: true backdrop-filter blur(14px) saturate(1.6) brightness(1.03) Apple Liquid Glass with the Hooded Red Eyes 1080p loop as the default wallpaper.",
     "passwordPopup": "none - #ansInput is type=text with autocomplete=off, never a password field",
@@ -777,11 +777,11 @@
     "preEditWarning": "v55: Lecturer Mode opens with #adminSyncWarningCard - an amber \"Action Required Before Editing\" banner and a bilingual (English / Sinhala) 3-step setup guide with the pre-filled github.com/settings/tokens/new?...&scopes=repo link, turning emerald-green once both keys are encrypted and synced.",
     "crossDeviceVoice": "v55: ElevenVault.playOrFetchOnce() replays every permanent clip for 0 credits and, when a clip is missing on a new device, refetches the same pre-baked static pack - never a paid API call"
   },
-  "voiceId": "ms_sumodya_sewmini_clone_v1",
-  "voiceModel": "coqui-xtts-v2",
+  "voiceId": "Xb7hH8MSUJpSbSDYk0k2",
+  "voiceModel": "eleven_flash_v2_5",
   "creditLock": "student playback replays saved clips only",
-  "voiceName": "Ms. Sumodya Sewmini",
-  "modelId": "coqui-xtts-v2",
+  "voiceName": "Alice",
+  "modelId": "eleven_flash_v2_5",
   "repoOwner": "dictationb1",
   "repoName": "dictationb1.github.io",
   "syncRev": 1797000000038,
@@ -806,8 +806,8 @@
     "salt": "ISzHPhxESOW/5ZOl5hO4Gg==",
     "hash": "VlIxxCOF1uxtFMz5C1hPwqoe5gp5Tn/uUetPH2xCKsY="
   },
-  "voicePersona": "Ms. Sumodya Sewmini (open-source zero-shot clone, Coqui XTTS-v2)",
-  "wordsRev": 1797000000037,
+  "voicePersona": "Alice (ElevenLabs premade British female lecturer)",
+  "wordsRev": 1797000000038,
   "accessLock": {
     "on": false,
     "mode": "approval+code",

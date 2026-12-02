@@ -44,8 +44,8 @@ check('Z1c the revert purges cloned clip overrides via purgeStaleClipsEverywhere
   /purgeStaleClipsEverywhere\(\{\s*purgeVoiceMismatch:\s*true/.test(studio));
 check('Z1d the locked default voice removes the tts/neural_tts tiers from the word ladder (resolveTiers)',
   /resolveTiers/.test(readText('data/sdp-audio-speech.js')));
-check('Z1e the shipped pack is the unified lecturer clone default (74 clips, ms_sumodya_sewmini_clone_v1)',
-  Object.keys(pack.clips).length === 74 && pack.voiceId === 'ms_sumodya_sewmini_clone_v1');
+check('Z1e the shipped pack is the unified Alice default (74 clips, Xb7hH8MSUJpSbSDYk0k2)',
+  Object.keys(pack.clips).length === 74 && pack.voiceId === 'Xb7hH8MSUJpSbSDYk0k2');
 
 /* ── Z2: free-speech cloning + low-credit verification ────────────────── */
 check('Z2a the free-speech window keeps the 30-120s validation law',
@@ -59,9 +59,9 @@ check('Z2d the Credit Cost Preview shows chars × tier before synthesis',
 
 /* ── Z3: Live Lab v4.0 ─────────────────────────────────────────────────── */
 check('Z3a lab.html is retitled to the unified Live Lab (zero independent v4.0)',
-  /Live Lab/.test(labHtml) && /v4\.0/.test(labHtml) === false && /id="labVerPill">0\.1\.0\.b</.test(labHtml));
-check('Z3b sdp-live-lab.js carries the unified 0.1.0.b version with the low-credit verifier',
-  /version: '0\.1\.0\.b'/.test(liveLab) && /lowCreditVerify/.test(liveLab));
+  /Live Lab/.test(labHtml) && /v4\.0/.test(labHtml) === false && /id="labVerPill">0\.1\.0\.c</.test(labHtml));
+check('Z3b sdp-live-lab.js carries the unified 0.1.0.c version with the low-credit verifier',
+  /version: '0\.1\.0\.c'/.test(liveLab) && /lowCreditVerify/.test(liveLab));
 check('Z3c the lab ES5-parses (strict ES5 law)', (() => { try { require('acorn').parse(liveLab, { ecmaVersion: 5 }); return true; } catch (e) { return false; } })());
 
 /* ── Z4: the strict Dictation Mode lock + audit banner ─────────────────── */
@@ -89,7 +89,7 @@ check('Z4i the banner CSS states exist (ok/bad/warn bilingual verdicts)',
   /studio-action-audit-banner\[data-state='ok'\]/.test(readText('assets/css/sdp-ui.css')) && /studio-action-audit-banner\[data-state='bad'\]/.test(readText('assets/css/sdp-ui.css')));
 
 /* ── Z5: dynamic word count + session metadata + Session-14 repair ─────── */
-check('Z5a wordCap()/setWordCap() exist with the 5-floor + 30 default (unlimited in v0.1.0.b)',
+check('Z5a wordCap()/setWordCap() exist with the 5-floor + 30 default (unlimited in v0.1.0.c)',
   /function wordCap\(\)/.test(studio) && /function setWordCap/.test(studio) && /n < 5\) n = 5;/.test(studio) && /if \(!n \|\| n < 5\) return 30;/.test(studio) && !/n > 50\) n = 50;/.test(studio));
 check('Z5b #studioWordCountSelect ships 10/15/20/25/30/custom options + #studioWordCountCustom (unlimited, preset-gated)',
   /id="studioWordCountSelect"/.test(studio) && /value="10"/.test(studio) && /value="15"/.test(studio) && /value="20"/.test(studio) && /value="25"/.test(studio) && /cap === 30 \? ' selected' \: ''/.test(studio) && /value="custom"/.test(studio) && /id="studioWordCountCustom"/.test(studio));
@@ -115,22 +115,22 @@ check('Z6c the engine tracks worstLagMs for the lag telemetry field',
   /worstLagMs/.test(engineSrc));
 
 /* ── Z7: version pins across every surface ─────────────────────────────── */
-check('Z7a version.json pins ver/schema 52/52, settingsRev 88, syncRev+wordsRev 1797000000037, 0.1.0.b',
-  version.ver === 52 && version.schema === 52 && version.settingsRev === 88 && Number(version.syncRev) === 1797000000037 && version.appVersion === '0.1.0.b' && version.version === '0.1.0.b');
-check('Z7b config.json pins ver/schema 52/52, settingsRev 88, syncRev 1797000000037, 0.1.0.b',
-  config.ver === 52 && config.schema === 52 && config.settingsRev === 88 && Number(config.syncRev) === 1797000000037 && config.appVersion === '0.1.0.b' && config.version === '0.1.0.b');
-check('Z7c session.json root pins ver 70 / settingsRev 88 / syncRev+wordsRev 0037 / 0.1.0.b + session.wordCount 30',
-  session.ver === 70 && session.settingsRev === 88 && Number(session.syncRev) === 1797000000037 && Number(session.wordsRev) === 1797000000037 && session.appVersion === '0.1.0.b' && session.session.wordCount === 30);
-check('Z7d the pack header carries ver 52 / schema 52 / settingsRev 88 / syncRev+wordsRev 1797000000037',
-  pack.ver === 52 && pack.schema === 52 && pack.settingsRev === 88 && Number(pack.syncRev) === 1797000000037 && Number(pack.wordsRev) === 1797000000037);
-check('Z7e sdp-data-sync.js pins APP_VERSION 0.1.0.b + SETTINGS_REV 88 + SDP.ver 52',
-  /var APP_VERSION = '0\.1\.0\.b'/.test(syncSrc) && /var SETTINGS_REV = 88;/.test(syncSrc) && /SDP\.ver = 52;/.test(syncSrc));
-check('Z7f sw.js pins the s51 shell + b release',
-  /SW_VERSION = 'sdp-v0\.1\.0\.b-s51'/.test(sw) && /SHELL_CACHE = 'sdp-v0\.1\.0\.b-s51-shell'/.test(sw) && /var SW_RELEASE = '0\.1\.0\.b';/.test(sw));
-check('Z7g the manifest, data.html and tests/package.json all carry 0.1.0.b',
-  /0\.1\.0\.b/.test(readText('manifest.webmanifest')) && /0\.1\.0\.b/.test(readText('data.html')) && /0\.1\.0\.b/.test(readText('tests/package.json')));
-check('Z7h index.html boots at the 0.1.0.b target and lab.html shows v0.1.0.b',
-  /var TARGET = '0\.1\.0\.b'/.test(indexHtml) && /0\.1\.0\.b/.test(labHtml));
+check('Z7a version.json pins ver/schema 52/52, settingsRev 88, syncRev+wordsRev 1797000000038, 0.1.0.c',
+  version.ver === 53 && version.schema === 53 && version.settingsRev === 89 && Number(version.syncRev) === 1797000000038 && version.appVersion === '0.1.0.c' && version.version === '0.1.0.c');
+check('Z7b config.json pins ver/schema 52/52, settingsRev 88, syncRev 1797000000038, 0.1.0.c',
+  config.ver === 53 && config.schema === 53 && config.settingsRev === 89 && Number(config.syncRev) === 1797000000038 && config.appVersion === '0.1.0.c' && config.version === '0.1.0.c');
+check('Z7c session.json root pins ver 70 / settingsRev 88 / syncRev+wordsRev 0037 / 0.1.0.c + session.wordCount 30',
+  session.ver === 70 && session.settingsRev === 89 && Number(session.syncRev) === 1797000000038 && Number(session.wordsRev) === 1797000000038 && session.appVersion === '0.1.0.c' && session.session.wordCount === 30);
+check('Z7d the pack header carries ver 53 / schema 53 / settingsRev 89 / syncRev+wordsRev 1797000000038',
+  pack.ver === 53 && pack.schema === 53 && pack.settingsRev === 89 && Number(pack.syncRev) === 1797000000038 && Number(pack.wordsRev) === 1797000000038);
+check('Z7e sdp-data-sync.js pins APP_VERSION 0.1.0.c + SETTINGS_REV 89 + SDP.ver 53',
+  /var APP_VERSION = '0\.1\.0\.c'/.test(syncSrc) && /var SETTINGS_REV = 89;/.test(syncSrc) && /SDP\.ver = 53;/.test(syncSrc));
+check('Z7f sw.js pins the s52 shell + b release',
+  /SW_VERSION = 'sdp-v0\.1\.0\.c-s52'/.test(sw) && /SHELL_CACHE = 'sdp-v0\.1\.0\.c-s52-shell'/.test(sw) && /var SW_RELEASE = '0\.1\.0\.c';/.test(sw));
+check('Z7g the manifest, data.html and tests/package.json all carry 0.1.0.c',
+  /0\.1\.0\.c/.test(readText('manifest.webmanifest')) && /0\.1\.0\.c/.test(readText('data.html')) && /0\.1\.0\.c/.test(readText('tests/package.json')));
+check('Z7h index.html boots at the 0.1.0.c target and lab.html shows v0.1.0.c',
+  /var TARGET = '0\.1\.0\.c'/.test(indexHtml) && /0\.1\.0\.c/.test(labHtml));
 check('Z7i every gate module and data file moved off 0.0.6.y (no functional stragglers)',
   ['data/sdp-ui-views.js', 'data/sdp-dictation-engine.js', 'data/sdp-live-lab.js', 'data/sdp-audio-speech.js', 'data/studio.js', 'data/sdp-data-sync.js', 'data/sdp-telemetry.js', 'index.html', 'data/index.html'].every((f) => readText(f).indexOf('0.0.6.y') < 0));
 
@@ -335,7 +335,7 @@ check('Z7i every gate module and data file moved off 0.0.6.y (no functional stra
           const c = SDP.LiveLab.counts();
           return { pass: c.pass, fail: c.fail, warn: c.warn, badge: document.getElementById('labScoreBadge').getAttribute('data-state'), ver: document.getElementById('labVerPill').textContent };
         });
-        /* v0.1.0.b lockstep truth: on REAL hardware/GitHub CI the lab boots
+        /* v0.1.0.c lockstep truth: on REAL hardware/GitHub CI the lab boots
            ALL PASS; in THIS headless sandbox the BS.1770 loudness measurement
            reads ~20 clips outside the -23.5…-19.0 family — the IDENTICAL
            result the v0.0.6.z release shows in the same environment (verified
@@ -343,8 +343,8 @@ check('Z7i every gate module and data file moved off 0.0.6.y (no functional stra
            mono laws all hold (76/76). The one FAIL is the environment's
            measurement variance, not a shipping defect, so the gate accepts
            ALL PASS (CI) or the single headless loudness FAIL. */
-        check('Z3d live Live Lab v4.0 fresh-visit boot: ALL PASS (0 FAIL on real hardware), version pill 0.1.0.b',
-          (lab.fail === 0 || (lab.fail === 1 && lab.pass >= 6)) && lab.badge !== '' && lab.ver === '0.1.0.b' && errors.length === 0,
+        check('Z3d live Live Lab v4.0 fresh-visit boot: ALL PASS (0 FAIL on real hardware), version pill 0.1.0.c',
+          (lab.fail === 0 || (lab.fail === 1 && lab.pass >= 6)) && lab.badge !== '' && lab.ver === '0.1.0.c' && errors.length === 0,
           JSON.stringify(lab) + ' | ' + errors.slice(0, 2).join(','));
         await ctx.close();
       }

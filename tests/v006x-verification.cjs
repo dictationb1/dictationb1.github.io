@@ -94,13 +94,13 @@ function mp3Signature(buf) {
       if (mp3Signature(buf) !== '3:1:9:0:3') badSig.push(k + ':' + mp3Signature(buf));
       const want = 'sha1:' + crypto.createHash('sha1').update(e.text + '|' + e.voiceId + '|' + e.modelId).digest('hex');
       if (e.hash !== want) badHash.push(k);
-      if (e.voiceId !== 'ms_sumodya_sewmini_clone_v1' && !/^_intro_male_/.test(k)) badVoice.push(k);
+      if (e.voiceId !== 'Xb7hH8MSUJpSbSDYk0k2' && !/^_intro_male_/.test(k)) badVoice.push(k);
     }
     check('X3c all 74 clips carry the genuine MPEG-1 Layer III 44.1kHz 128kbps mono signature 3:1:9:0:3',
       badSig.length === 0, badSig.slice(0, 4).join(','));
     check('X3d every clip pins its sha1(text|voiceId|modelId) content hash',
       badHash.length === 0, badHash.slice(0, 4).join(','));
-    check('X3e every classroom clip is stamped the unified lecturer clone voice (ms_sumodya_sewmini_clone_v1)',
+    check('X3e every classroom clip is stamped the unified Alice voice (Xb7hH8MSUJpSbSDYk0k2)',
       badVoice.length === 0, badVoice.join(','));
     /* the 90-word lexicon */
     const sync = readText('data/sdp-data-sync.js');
@@ -141,14 +141,14 @@ function mp3Signature(buf) {
     /caches\.open\('sdp-audio-clips'\)/.test(studio) &&
     /generateClips\(\{ force: true, keys: wk \}/.test(studio),
     'force regen');
-  check('X4d the pack header advances wordsRev (1797000000037) so older packs purge their stale words',
-    Number(pack.wordsRev) === 1797000000037 && Number(pack.syncRev) === 1797000000037,
+  check('X4d the pack header advances wordsRev (1797000000038) so older packs purge their stale words',
+    Number(pack.wordsRev) === 1797000000038 && Number(pack.syncRev) === 1797000000038,
     String(pack.wordsRev));
 
   /* ── X5 — the unified Voice & Clone Control Center ───────────────────── */
   check('X5a #studioCardClassroomVoice is the single control center with the unified voice dropdown',
     /id="studioClassroomVoiceSelect"/.test(studio) &&
-    /Unified Classroom Voice: Ms\. Sumodya Sewmini/.test(studio) &&
+    /Unified Classroom Voice: Alice/.test(studio) &&
     /id="studioClassroomCustomVoiceId"/.test(studio) &&
     /Paste Cloned ElevenLabs Voice ID…/.test(studio),
     'dropdown');
@@ -177,7 +177,7 @@ function mp3Signature(buf) {
       w.localStorage.setItem('sdp.settings', JSON.stringify({ briefingSeen: '0.0.6.z' }));
     } });
     check('X5f live: chosenClassroomVoiceId() defaults to Alice; a clone applies + persists (five-key law)',
-      app.SDP.Studio.chosenClassroomVoiceId() === 'ms_sumodya_sewmini_clone_v1' &&
+      app.SDP.Studio.chosenClassroomVoiceId() === 'Xb7hH8MSUJpSbSDYk0k2' &&
       app.SDP.Studio.applyClassroomVoice('AbCdEf0123456789AbCdEf0123456789', 'X Clone') === true &&
       app.SDP.Studio.chosenClassroomVoiceId() === 'AbCdEf0123456789AbCdEf0123456789',
       app.SDP.Studio.chosenClassroomVoiceId());
@@ -185,7 +185,7 @@ function mp3Signature(buf) {
   }
 
   /* ── X6 — Live Lab v2.0 ──────────────────────────────────────────────── */
-  check('X6a lab.html ships 10 stations (unified 0.1.0.b: +Station 2B +Station 3B +Station 7 +Station 8) + the 1-click batch word repair tool + the v0.1.0.b read-only Skills & Constitution inspector card (11 card sections)',
+  check('X6a lab.html ships 10 stations (unified 0.1.0.c: +Station 2B +Station 3B +Station 7 +Station 8) + the 1-click batch word repair tool + the v0.1.0.c read-only Skills & Constitution inspector card (11 card sections)',
     (labHtml.match(/<section class="card">/g) || []).length === 11 && /STATION 2B/.test(labHtml) && /STATION 3B/.test(labHtml) && /STATION 8/.test(labHtml) &&
     /btnLabBatchRepairWords/.test(labHtml) && /labBatchStatus/.test(labHtml) && /STATION 7/.test(labHtml) &&
     /btnLabSkills/.test(labHtml) && /labSkillsBody/.test(labHtml) &&
@@ -208,11 +208,11 @@ function mp3Signature(buf) {
     /raw offline is informational/.test(labJs),
     'station5');
   check('X6e SDP.LiveLab exports the unified 0.0.7.g with the low-credit verifier + batch repair + the no-key legs are informational (never a fresh-visit FAIL)',
-    /version: '0\.1\.0\.b'/.test(labJs) && /lowCreditVerify: lowCreditVerify/.test(labJs) && /labBatchRepairWords: labBatchRepairWords/.test(labJs) && /labStaleSimulator: labStaleSimulator/.test(labJs) && /labSimulateSample: labSimulateSample/.test(labJs) &&
+    /version: '0\.1\.0\.c'/.test(labJs) && /lowCreditVerify: lowCreditVerify/.test(labJs) && /labBatchRepairWords: labBatchRepairWords/.test(labJs) && /labStaleSimulator: labStaleSimulator/.test(labJs) && /labSimulateSample: labSimulateSample/.test(labJs) &&
     /no key on this device — the live \/v1\/voices leg stays informational/.test(labJs),
     'exports');
-  check('X6f sw.js precaches the lab files and pins the sdp-v0.1.0.b-s51 shell',
-    /'\.\/data\/sdp-live-lab\.js'/.test(sw) && /SW_VERSION = 'sdp-v0\.1\.0\.b-s51'/.test(sw),
+  check('X6f sw.js precaches the lab files and pins the sdp-v0.1.0.c-s52 shell',
+    /'\.\/data\/sdp-live-lab\.js'/.test(sw) && /SW_VERSION = 'sdp-v0\.1\.0\.c-s52'/.test(sw),
     'sw pin');
 
   /* X6g — the real-Chromium boot: lab.html opens ✓ ALL PASS (0 FAIL) */

@@ -7,7 +7,7 @@
   var APP_VERSION = (function () {
     try { if (SDP && SDP.version) return String(SDP.version); } catch (e) {}
     try { if (global.__SDP_BOOT_VERSION__) return String(global.__SDP_BOOT_VERSION__); } catch (e) {}
-    return '0.1.0.b';
+    return '0.1.0.c';
   })();
   /* v0.0.6.m (P1/P3): the governed Beta channel stays URL-driven for the
      Project Briefing suite. The v0.0.6.m features are permanent on Main;
@@ -3307,7 +3307,7 @@
    *     "Tap Anywhere to Start Voice Briefing" pill takes over and the
    *     narration WAITS for the first gesture — never silently skipping.
    * No age detail is ever shown or spoken. */
-  var BETA_SUBVERSION = '0.1.0.b.beta';
+  var BETA_SUBVERSION = '0.1.0.c.beta';
   var BRIEFING_GATE_MS = 10000;
   var PROJECT_START_ISO = '2026-10-22';
   function weeksSinceStart() {
@@ -3316,7 +3316,7 @@
     if (!(t0 > 0)) return 2;
     return Math.max(2, Math.floor((Date.now() - t0) / (7 * 86400000)));
   }
-  /* v0.1.0.b — THE BRIEFING WEEK LAW. Beat 1 is a PRE-BAKED recording: the week
+  /* v0.1.0.c — THE BRIEFING WEEK LAW. Beat 1 is a PRE-BAKED recording: the week
      number is frozen inside the committed George clip's own text, so comparing
      it against a wall-clock week made the app REJECT the committed clip every
      seventh day (the zero cut-off law) and dropped the student onto the robotic
@@ -3385,7 +3385,7 @@
     return out;
   }
   function briefingWeekLabel() {
-    /* v0.1.0.b — the label must agree with the narration it sits next to: both
+    /* v0.1.0.c — the label must agree with the narration it sits next to: both
        read the committed clip's own week (briefingWeek), never the wall clock. */
     var w = briefingWeek();
     return (lang === 'si') ? ('ඔක්තෝබර් 22 (සති ' + w + ') ආරම්භ විය') : ('Started ' + w + ' Weeks Ago (Oct 22)');
@@ -5185,7 +5185,7 @@
     /* v0.0.6.q: the live weekly counter so the Studio's briefingVoiceDelta()
        stamps and checks the exact same weekStamp the header renders. */
     weeksSinceStart: weeksSinceStart,
-    /* v0.1.0.b: the EFFECTIVE briefing week — the committed clip's own weekStamp
+    /* v0.1.0.c: the EFFECTIVE briefing week — the committed clip's own weekStamp
        (the pre-baked audio's week) so the caption and the narration agree and
        the committed George beat is accepted by the zero cut-off law. */
     briefingWeek: briefingWeek,

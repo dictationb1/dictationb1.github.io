@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 'use strict';
-/* G32 — tests/v010b-clone-session15-studio-fix.cjs — the v0.1.0.b Session-15
+/* G32 — tests/v010b-clone-session15-studio-fix.cjs — the v0.1.0.c Session-15
  * clone + frozen-Studio-fix release gate.
  * contract: AGENTS.md §L12 (the 33-suite 0-FAIL wall) + §L3 (lockstep) +
  * §L4 (CI-13 SHA locks) + §L5 (SESSION_BYTES twin parity) + §L10 (flat zip).
@@ -10,7 +10,7 @@
  *       Cambridge B1 metadata, Session-7 archive, 5-file lockstep + SHA pins).
  *   B — Pillar 2: the $0 open-source clone ledger (74 clips, unified engine,
  *       case-law clip resolution, mastering stamps, honest pack note).
- *   C — Pillar 3: the frozen Studio / Live Lab fix (SW s51 cache eviction +
+ *   C — Pillar 3: the frozen Studio / Live Lab fix (SW s52 cache eviction +
  *       atomic shell install, delegation chain, lab probes at the 74 truth,
  *       the m-truncation gate repair, no dynamic-count time bomb).
  *   D — Pillar 4: gate registration (the 33-suite chain, CI, TEST_FILES). */
@@ -35,13 +35,13 @@ const pack = JSON.parse(read('data/elevenlabs-audio.json'));
 const config = JSON.parse(read('data/config.json'));
 
 /* ── A. Pillar 1 — the exact Session-15 payload ────────────────────────── */
-check('A1 session.json pins the v0.1.0.b Session-15 header (no 15 · 2026-11-26 · 30 words · ver 70 / settingsRev 88 / sync+words 1797000000037)',
+check('A1 session.json pins the v0.1.0.c Session-15 header (no 15 · 2026-11-26 · 30 words · ver 70 / settingsRev 89 / sync+words 1797000000038)',
   session.session.no === '15' && session.session.date === '2026-11-26' &&
   session.session.title === 'Session 15 - Communications & Technology' &&
   Number(session.session.wordCount) === 30 &&
-  session.appVersion === '0.1.0.b' && session.version === '0.1.0.b' &&
-  session.ver === 70 && session.settingsRev === 88 &&
-  Number(session.syncRev) === 1797000000037 && Number(session.wordsRev) === 1797000000037,
+  session.appVersion === '0.1.0.c' && session.version === '0.1.0.c' &&
+  session.ver === 70 && session.settingsRev === 89 &&
+  Number(session.syncRev) === 1797000000038 && Number(session.wordsRev) === 1797000000038,
   [session.session.no, session.session.date, session.appVersion, session.ver, session.settingsRev, session.syncRev].join('/'));
 
 /* The 30 exact words, verbatim, in the master prompt's order. */
@@ -71,11 +71,11 @@ check('A4 the Session-7 travel archive stays fully preserved inside session.json
     String(l.words[0].w) === 'guidebook' && String(l.words[l.words.length - 1].w) === 'windscreen'),
   session.lists.map((l) => l.id + ':' + l.words.length + ':' + (l.words[0] && l.words[0].w)).join(','));
 
-check('A5 the 5-file lockstep: SESSION_BYTES pins the real 61,513 B payload on BOTH /data pages (byte twins)',
+check('A5 the 5-file lockstep: SESSION_BYTES pins the real 61,604 B payload on BOTH /data pages (byte twins)',
   read('data.html') === read('data/index.html') &&
-  /var SESSION_BYTES = 61513;/.test(read('data.html')) &&
-  /var SESSION_BYTES = 61513;/.test(read('data/index.html')) &&
-  bytes('data/session.json') === 61513,
+  /var SESSION_BYTES = 61604;/.test(read('data.html')) &&
+  /var SESSION_BYTES = 61604;/.test(read('data/index.html')) &&
+  bytes('data/session.json') === 61604,
   bytes('data/session.json') + ' B');
 
 (function threeTablesAgree() {
@@ -108,20 +108,20 @@ check('B1 the 74-clip ledger ships 70 classroom + 4 untouched George beats (30 w
   fam('guide.').length === 4 && fam('_intro_male_').length === 4,
   ids.length + '/' + classroom.length);
 
-check('B2 one unified $0 engine: every classroom clip pins voiceId ms_sumodya_sewmini_clone_v1 + modelId coqui-xtts-v2',
-  classroom.every((i) => pack.clips[i].voiceId === 'ms_sumodya_sewmini_clone_v1' && pack.clips[i].modelId === 'coqui-xtts-v2'),
-  classroom.filter((i) => pack.clips[i].modelId !== 'coqui-xtts-v2').slice(0, 4).join(','));
+check('B2 one unified engine: every classroom clip pins voiceId Xb7hH8MSUJpSbSDYk0k2 + modelId eleven_flash_v2_5',
+  classroom.every((i) => pack.clips[i].voiceId === 'Xb7hH8MSUJpSbSDYk0k2' && pack.clips[i].modelId === 'eleven_flash_v2_5'),
+  classroom.filter((i) => pack.clips[i].modelId !== 'eleven_flash_v2_5').slice(0, 4).join(','));
 
 check('B3 the case-law clip resolution: every Session-15 word reaches its clip via the app\'s lowercased words.<w> key (the MP3 player lesson)',
   session.words.every((w) => !!pack.clips['words.' + String(w.w).toLowerCase()]),
   session.words.filter((w) => !pack.clips['words.' + String(w.w).toLowerCase()]).map((w) => w.w).slice(0, 4).join(','));
 
-check('B4 the real-source wiring: config.json + studio.js + the pack header all pin the clone (voiceId / Ms. Sumodya Sewmini / coqui-xtts-v2)',
-  config.voiceId === 'ms_sumodya_sewmini_clone_v1' && config.voiceModel === 'coqui-xtts-v2' &&
-  config.modelId === 'coqui-xtts-v2' && config.voiceName === 'Ms. Sumodya Sewmini' &&
-  pack.voiceId === 'ms_sumodya_sewmini_clone_v1' && pack.voiceName === 'Ms. Sumodya Sewmini' &&
-  /var VOICE_ID = 'ms_sumodya_sewmini_clone_v1'/.test(read('data/studio.js')) &&
-  /coqui-xtts-v2/.test(read('data/studio.js')),
+check('B4 the real-source wiring: config.json + studio.js + the pack header all pin Alice (voiceId / Alice / eleven_flash_v2_5)',
+  config.voiceId === 'Xb7hH8MSUJpSbSDYk0k2' && config.voiceModel === 'eleven_flash_v2_5' &&
+  config.modelId === 'eleven_flash_v2_5' && config.voiceName === 'Alice' &&
+  pack.voiceId === 'Xb7hH8MSUJpSbSDYk0k2' && pack.voiceName === 'Alice' &&
+  /var VOICE_ID = 'Xb7hH8MSUJpSbSDYk0k2'/.test(read('data/studio.js')) &&
+  /eleven_flash_v2_5/.test(read('data/studio.js')),
   config.voiceId + '/' + config.voiceModel);
 
 check('B5 the mastering stamps: every classroom clip records its measured integrated loudness inside -22.0..-20.0 LUFS and <= -1.45 dBTP',
@@ -132,10 +132,10 @@ check('B5 the mastering stamps: every classroom clip records its measured integr
   }),
   classroom.filter((i) => typeof pack.clips[i].lufs !== 'number').slice(0, 3).join(','));
 
-check('B6 the pack honestly documents the $0 clone pipeline (engine + owner sample + no IVC + no paid API + two-pass EBU R128 + ASR verify)',
-  /coqui-xtts-v2/.test(pack.note || '') && /35\.29 s/.test(pack.note || '') &&
-  /no ElevenLabs IVC/.test(pack.note || '') && /no paid API/.test(pack.note || '') &&
-  /two-pass EBU R128/.test(pack.note || '') && /ASR-verified/.test(pack.note || '') &&
+check('B6 the pack honestly documents the studio-grade ElevenLabs Alice pipeline (premade voice + model + EBU R128 + retired clone + untouched George beats)',
+  /Xb7hH8MSUJpSbSDYk0k2/.test(pack.note || '') && /eleven_flash_v2_5/.test(pack.note || '') &&
+  /premade/.test(pack.note || '') && /permanently retired/.test(pack.note || '') &&
+  /two-pass EBU R128/.test(pack.note || '') && /-21\.0 LUFS \/ -1\.5 dBTP/.test(pack.note || '') &&
   /George executive briefing beats stay untouched/.test(pack.note || '') &&
   /^EBU R128 two-pass: I=-21\.0 LUFS, TP=-1\.5 dBTP, LRA=7, linear=true, 44\.1 kHz mono 128 kbps CBR$/.test(pack.masterTarget || ''),
   String(pack.note || '').slice(0, 80));
@@ -151,10 +151,10 @@ check('B7 provenance: every clip hash is exactly sha1(text|voiceId|modelId) and 
 
 /* ── C. Pillar 3 — the frozen Studio / Live Lab fix ────────────────────── */
 const sw = read('sw.js');
-check('C1 the service worker pins the v0.1.0.b s51 caches and every stale s50 shell reference is gone (the mixed-version cache-drift fix)',
-  /SW_VERSION = 'sdp-v0\.1\.0\.b-s51'/.test(sw) && /SHELL_CACHE = 'sdp-v0\.1\.0\.b-s51-shell'/.test(sw) &&
-  !/sdp-v0\.1\.0\.[ab]-s50/.test(sw),
-  'stale s50 present');
+check('C1 the service worker pins the v0.1.0.c s52 caches and every stale s50/s51 shell reference is gone (the mixed-version cache-drift fix)',
+  /SW_VERSION = 'sdp-v0\.1\.0\.c-s52'/.test(sw) && /SHELL_CACHE = 'sdp-v0\.1\.0\.c-s52-shell'/.test(sw) &&
+  !/sdp-v0\.1\.0\.[ab]-s5[01]/.test(sw),
+  'stale s50/s51 present');
 
 check('C2 the ATOMIC shell install law ships (all-or-nothing cache.add + reload + fail-loud guard + skipWaiting only after a full shell)',
   /atomic shell install failed/.test(sw) && /cache: 'reload'/.test(sw) && /self\.skipWaiting\(\)/.test(sw));

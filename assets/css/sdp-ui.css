@@ -1192,7 +1192,7 @@ html[data-theme='light'] .pin-complete-hint { color: #065F46; }
 .studio-card > summary::-webkit-details-marker { display: none; }
 .studio-card > summary::after { content: '▸'; margin-left: auto; color: var(--text-muted); }
 .studio-card[open] > summary::after { content: '▾'; }
-.studio-body { margin-top: 10px; }
+.studio-body { margin-top: 10px; min-width: 0; } /* v0.1.0.c BUG-K3: the grid item must shrink (the .studio-shell grid's min-width:auto stretched the unlocked Studio to 738 px on a 390 px phone) */
 html[lang='si'] .studio-card { font-family: var(--font-si); }
 .studio-head { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 10px; }
 .studio-h4 { font-size: 15px; font-weight: 850; margin: 0 0 10px; }
@@ -2368,7 +2368,7 @@ html[lang='si'] .cockpit-helpers .helper-pill { font-size: 10.5px; }
     flex-wrap: nowrap; align-items: center; gap: 6px;
     padding: 5px 8px; margin: 0 0 10px;
     min-height: 0; max-height: 60px;
-    border-radius: 14px; overflow: hidden;
+    border-radius: 14px; overflow-x: auto; overflow-y: hidden; /* v0.1.0.c BUG-K3b: the one-line strip swipes inside itself (never the page) so every bar control stays reachable */
   }
   .studio-security-bar .ssb-badge {
     flex: 1 1 auto; min-width: 0; font-size: 12px;

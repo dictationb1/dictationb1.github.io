@@ -1,7 +1,7 @@
 ---
 name: sdp-release-gates
 description: The release and gate-wall discipline for Smart Dictation Player — the monotonic lockstep bump checklist (0.1.0.x series), CI-13 SHA-256 lock movement, the Commit-First git add -A law, the 0-FAIL wall and flat root-overlay zip packaging.
-sdp-release: 0.1.0.b
+sdp-release: 0.1.0.c
 ---
 
 # sdp-release-gates — Lockstep, Locks and the 0-FAIL Wall
@@ -128,5 +128,5 @@ only its hash tables moved. MANIFEST.txt and wrapper folders — the SHA-256 in 
 | "Headroom is 5.9 KB, close enough" | The law is ≥ 6 KB (L2). Move the ceiling with the release or slim the change. |
 
 ---
-Release pin: v0.1.0.b · authority: AGENTS.md L2–L6, L10, L12 · gates:
+Release pin: v0.1.0.c · authority: AGENTS.md L2–L6, L10, L12 · gates:
 G1, G9, G13, G31 + the whole wall.

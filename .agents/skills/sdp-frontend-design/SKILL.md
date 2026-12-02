@@ -1,7 +1,7 @@
 ---
 name: sdp-frontend-design
 description: Mobile-first daylight UI/CSS polish for Smart Dictation Player — enforce the light lock, the 54px tactile law, 375x812 / 390x844 zero-overflow and bilingual EN/SI symmetry on every visual change, using the exact tokens in DESIGN.md.
-sdp-release: 0.1.0.b
+sdp-release: 0.1.0.c
 ---
 
 # sdp-frontend-design — Daylight Mobile-First UI Discipline
@@ -85,5 +85,5 @@ real live tokens extracted from `assets/css/sdp-ui.css`, `index.html` and
 - Any change that removes or restyles the attribution block (L9 verbatim).
 
 ---
-Release pin: v0.1.0.b · authority: DESIGN.md · gate: G31 validates this
+Release pin: v0.1.0.c · authority: DESIGN.md · gate: G31 validates this
 file; G5/G21/G22 enforce the visual laws in real Chromium.

@@ -71,8 +71,8 @@ check('H1b the backend ships lab_test_cleanup (revokes + deletes the synthetic l
   /function labTestCleanup\(body\)\{if\(!adminOk\(body\)\)/.test(GAS_SOURCE) &&
   /"lab_test_cleanup"===t\?labTestCleanup\(body\)/.test(GAS_SOURCE) &&
   /ids=\["lab-dev-A","lab-dev-B"\]/.test(GAS_SOURCE));
-check('H1c ping stamps the v0.1.0.b gas release',
-  /app:"sdp-gas",gas:"v0\.1\.0\.b"/.test(GAS_SOURCE));
+check('H1c ping stamps the v0.1.0.c gas release',
+  /app:"sdp-gas",gas:"v0\.1\.0\.c"/.test(GAS_SOURCE));
 check('H1d FIX-I1 adminLogin() trims BOTH the incoming pin and the stored ADMIN_PIN (String(...).trim())',
   /function adminLogin\(body\)\{var e=String\(body&&body\.pin\|\|""\)\.trim\(\),t=String\(PropertiesService\.getScriptProperties\(\)\.getProperty\("ADMIN_PIN"\)\|\|""\)\.trim\(\);/.test(GAS_SOURCE));
 check('H1e FIX-I1 adminOk() trims BOTH sides too (every admin-gated action inherits the trim)',
@@ -83,10 +83,10 @@ check('H1f FIX-I1 ping exposes adminPinLen (the LENGTH ONLY — never the PIN it
 check('H1g FIX-I1 adminPin() itself trims, so adminPinLen reports the true digit count',
   /function adminPin\(\)\{return getProp\("ADMIN_PIN"\)\.trim\(\)\}/.test(GAS_SOURCE));
 
-check('H2a sw.js pins the s51 stamp (sdp-v0.1.0.b-s51 + the s51 shell)',
-  /SW_VERSION = 'sdp-v0\.1\.0\.b-s51';/.test(swSrc) &&
-  /SHELL_CACHE = 'sdp-v0\.1\.0\.b-s51-shell';/.test(swSrc) &&
-  /SW_RELEASE = '0\.1\.0\.b';/.test(swSrc));
+check('H2a sw.js pins the s52 stamp (sdp-v0.1.0.c-s52 + the s52 shell)',
+  /SW_VERSION = 'sdp-v0\.1\.0\.c-s52';/.test(swSrc) &&
+  /SHELL_CACHE = 'sdp-v0\.1\.0\.c-s52-shell';/.test(swSrc) &&
+  /SW_RELEASE = '0\.1\.0\.c';/.test(swSrc));
 check('H2b the BUG-H1 fast-fallback law: NETWORK_TIMEOUT_FAST = 3 s and the critical shell routes through networkFirstShellFast',
   /NETWORK_TIMEOUT_FAST = 3000;/.test(swSrc) &&
   /event\.respondWith\(networkFirstShellFast\(request, url\)\);/.test(swSrc) &&
@@ -106,19 +106,19 @@ check('H3b lab.html hosts the banner div + auto-check boot, and index.html hosts
 
 check('H4 config.json pre-wires the verified public /exec relay URL in accessLock.relayUrl (BUG-H2)',
   /"relayUrl": "https:\/\/script\.google\.com\/macros\/s\/AKfycb[A-Za-z0-9_-]+\/exec"/.test(configSrc));
-check('H4b FIX-J4 the relayUrl is the owner\'s live-verified v0.1.0.b /exec deployment (the J-series URL)',
-  /"relayUrl": "https:\/\/script\.google\.com\/macros\/s\/AKfycbyPUQ48vQca-1m4fHjz4Pa7izid1gXLpIGhYVcNVSD436eEzUzQFfaYIIVYm8w-VxSZ\/exec"/.test(configSrc),
+check('H4b FIX-J4 the relayUrl is the owner\'s live-verified v0.1.0.c /exec deployment (the J-series URL)',
+  /"relayUrl": "https:\/\/script\.google\.com\/macros\/s\/AKfycbz1quL-3JP9kv9zjkn8dtOv8NbD6cIGW8HquV_7rO0XumKBZnSA0p0S7wblb6qCvmWq\/exec"/.test(configSrc),
   configSrc.match(/"relayUrl": "([^"]+)"/)[1]);
 check('H4c FIX-I2 the relayUrl is a clean production URL (no /u/1/ user suffix, not /dev)',
   (function () { const u = JSON.parse(configSrc).accessLock.relayUrl;
     return /^https:\/\/script\.google\.com\/macros\/s\/[^\/]+\/exec$/.test(u) && u.indexOf('/u/') < 0 && u.indexOf('/dev') < 0; })());
 
-check('H5 the unified lockstep: SDP.version 0.1.0.b / SDP.ver 52 / SETTINGS_REV 88 / SCHEMA 52',
-  /SDP\.version = '0\.1\.0\.b';/.test(syncSrc) && /SDP\.ver = 52;/.test(syncSrc) &&
-  /var SETTINGS_REV = 88;/.test(syncSrc) && /var SCHEMA = 52;/.test(syncSrc));
+check('H5 the unified lockstep: SDP.version 0.1.0.c / SDP.ver 53 / SETTINGS_REV 89 / SCHEMA 53',
+  /SDP\.version = '0\.1\.0\.c';/.test(syncSrc) && /SDP\.ver = 53;/.test(syncSrc) &&
+  /var SETTINGS_REV = 89;/.test(syncSrc) && /var SCHEMA = 53;/.test(syncSrc));
 check('H5b the lockstep is MONOTONIC above the live owner state (settingsRev 88 > live 85, syncRev …037 > live …034)',
   (function () { const v = JSON.parse(readText('data/version.json'));
-    return v.settingsRev === 88 && v.settingsRev > 85 && Number(v.syncRev) === 1797000000037 && Number(v.syncRev) > 1797000000034; })());
+    return v.settingsRev === 89 && v.settingsRev > 85 && Number(v.syncRev) === 1797000000038 && Number(v.syncRev) > 1797000000034; })());
 
 /* ══ the standalone GAS VM (the real gas-source.txt, G28 runtime shape) ══ */
 function makeRuntime() {
@@ -194,7 +194,7 @@ gasPost({ action: 'set_lock_config', pin: '78987898', on: true, mode: 'approval+
 /* ══ FIX-I1 live proof: a SPACE-PADDED ADMIN_PIN can never cause bad_pin ══
    A second runtime boots with ' 78987898 ' (leading + trailing spaces) in
    Script Properties. The v0.0.7.h backend rejected the CORRECT pin against
-   that property; the v0.1.0.b backend trims both sides. */
+   that property; the v0.1.0.c backend trims both sides. */
 {
   const rt2 = makeRuntime();
   rt2.props.ADMIN_PIN = ' 78987898 ';

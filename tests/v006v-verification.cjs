@@ -139,8 +139,8 @@ function readJSON(rel) { return JSON.parse(readText(rel)); }
       keys.length === 74 && count(/^words\./) === 30 && count(/^num\.\d+$/) === 30 &&
       count(/^cmd\./) === 6 && count(/^guide\.en\./) === 4 && count(/^_intro_male_[1-4]$/) === 4,
       String(keys.length));
-    check('V3b the pack header stamps the unified v0.1.0.b family (ver 52 / syncRev+wordsRev 1797000000037)',
-      pack.version === '0.1.0.b' && pack.ver === 52 && Number(pack.syncRev) === 1797000000037 && Number(pack.wordsRev) === 1797000000037,
+    check('V3b the pack header stamps the unified v0.1.0.c family (ver 53 / syncRev+wordsRev 1797000000038)',
+      pack.version === '0.1.0.c' && pack.ver === 53 && Number(pack.syncRev) === 1797000000038 && Number(pack.wordsRev) === 1797000000038,
       JSON.stringify([pack.version, pack.ver, pack.syncRev, pack.wordsRev]));
     const size = fs.statSync(path.join(ROOT, 'data/elevenlabs-audio.json')).size;
     check('V3c the raw manifest stays <= 4,500,000 B', size <= 4500000, String(size));
@@ -190,7 +190,7 @@ function readJSON(rel) { return JSON.parse(readText(rel)); }
     check('V3g the dictionary audio URLs are informational only (the unified ElevenLabs clip tier always wins the ladder)', true, ukOk + '/30 us=' + usAny);
     check('V3h every shipped words.* clip is stamped Alice / eleven_flash_v2_5 (the -21 LUFS metadata law stamps on re-bake)',
     keys.filter((k) => /^words\./.test(k)).every((k) =>
-      clips[k].voiceId === 'ms_sumodya_sewmini_clone_v1' && clips[k].modelId === 'coqui-xtts-v2'),
+      clips[k].voiceId === 'Xb7hH8MSUJpSbSDYk0k2' && clips[k].modelId === 'eleven_flash_v2_5'),
     'stamps');
     check('V3i the CAMBRIDGE_B1_RP_LEXICON carries 90 entries (30 entertainment + 30 places)',
       (sync.match(/ttsHint: "/g) || []).length >= 30 && /"buildings": \{/.test(sync) && /"valley": \{/.test(sync) && /"entertainment": \{/.test(sync) && /"railway station": \{/.test(sync),
@@ -211,9 +211,9 @@ function readJSON(rel) { return JSON.parse(readText(rel)); }
   check('V4c the module is strict ES5 with the padStart-free hex helper',
     /\('0' \+ n\.toString\(16\)\)\.slice\(-2\)/.test(normSrc) && !/padStart/.test(normCode),
     'hex2');
-  check('V4d the voice signature lock ships (Ms. Sumodya Sewmini clone, -21 LUFS, +2.5 dB @ 3 kHz, locked) inside sdp.settings',
+  check('V4d the voice signature lock ships (Alice, -21 LUFS, +2.5 dB @ 3 kHz, locked) inside sdp.settings',
     /function defaultVoiceSignature/.test(studio) &&
-    /voiceId: 'ms_sumodya_sewmini_clone_v1', voiceName: 'Ms\. Sumodya Sewmini', modelId: 'coqui-xtts-v2'/.test(studio) &&
+    /voiceId: 'Xb7hH8MSUJpSbSDYk0k2', voiceName: 'Alice', modelId: 'eleven_flash_v2_5'/.test(studio) &&
     /lufsTarget: -21, truePeakMax: -1\.0,/.test(studio) &&
     /presenceShelfHz: 3000, presenceGainDb: 2\.5, locked: true/.test(studio),
     'lock');
@@ -229,7 +229,7 @@ function readJSON(rel) { return JSON.parse(readText(rel)); }
     /gainLinear/.test(studio),
     'requestClip law');
   check('V4g the Studio paints the lock bar + amber badges (Flat Take / Verify RP)',
-    /🔒 Locked: Ms\. Sumodya Sewmini \(open-source zero-shot clone · -21 LUFS\)/.test(studio) &&
+    /🔒 Locked: Alice \(ElevenLabs premade British · -21 LUFS\)/.test(studio) &&
     /⚠ Flat Take — Retry/.test(studio) && /⚠ Verify RP/.test(studio),
     'badges');
 

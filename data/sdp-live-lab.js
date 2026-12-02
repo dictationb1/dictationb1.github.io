@@ -1,4 +1,4 @@
-/* data/sdp-live-lab.js — unified app version 0.1.0.b — window.SDP.LiveLab (strict ES5).
+/* data/sdp-live-lab.js — unified app version 0.1.0.c — window.SDP.LiveLab (strict ES5).
  * Powers the real-time stations of lab.html through REAL browser APIs only
  * (AudioContext.decodeAudioData, <audio> playback, live fetch) — zero mocks.
  * Z3: the pack spectral/LUFS broadcast-signature consistency check
@@ -44,9 +44,9 @@
   /* v0.0.7.c (BUG-06): Station 1's last full measurement pass + the Station 7
      release-verification probes all live in this module. */
   var lastS1 = null;
-  var S7_EXPECTED_APP = '0.1.0.b';
-  var S7_EXPECTED_SW = 'sdp-v0.1.0.b-s51';
-  var S7_EXPECTED_SHELL = 'sdp-v0.1.0.b-s51-shell';
+  var S7_EXPECTED_APP = '0.1.0.c';
+  var S7_EXPECTED_SW = 'sdp-v0.1.0.c-s52';
+  var S7_EXPECTED_SHELL = 'sdp-v0.1.0.c-s52-shell';
 
   function record(station, name, ok, detail) {
     if (!LAB.results[station]) LAB.results[station] = [];
@@ -171,7 +171,7 @@
     var host = byId('labClipTableBody');
     if (!host) return false;
     setTxt('labPackStatus', 'Loading live /data/elevenlabs-audio.json …');
-    global.fetch('./data/elevenlabs-audio.json?v=0.1.0.b', { cache: 'no-store' })
+    global.fetch('./data/elevenlabs-audio.json?v=0.1.0.c', { cache: 'no-store' })
       .then(function (r) { return r.ok ? r.json() : null; }, function () { return null; })
       .then(function (pack) {
         if (!pack || !isObj(pack.clips)) { setTxt('labPackStatus', '✗ pack unavailable (offline?)'); record('S1', 'manifest loads', false, 'fetch failed'); return; }
@@ -244,7 +244,7 @@
   }
 
   function playKey(key) {
-    global.fetch('./data/elevenlabs-audio.json?v=0.1.0.b', { cache: 'default' })
+    global.fetch('./data/elevenlabs-audio.json?v=0.1.0.c', { cache: 'default' })
       .then(function (r) { return r.ok ? r.json() : null; }, function () { return null; })
       .then(function (pack) {
         if (!pack) return;
@@ -456,7 +456,7 @@
     var c = counts();
     LAB.report = {
       lab: 'SDP Real-Time Live Voice & Clone Lab',
-      labVersion: '0.1.0.b',
+      labVersion: '0.1.0.c',
       appVersion: (global.SDP && SDP.version) || '0.0.7.c',
       at: new Date().toISOString(),
       href: str(global.location && global.location.href),
@@ -607,7 +607,7 @@
     var words = [];
     try { if (global.SDP && SDP.Sync && SDP.Sync.words) words = SDP.Sync.words() || []; } catch (eW) {}
     if (words.length) { labBatchRun(words, key); return true; }
-    global.fetch('./data/session.json?v=0.1.0.b', { cache: 'no-store' })
+    global.fetch('./data/session.json?v=0.1.0.c', { cache: 'no-store' })
       .then(function (r) { return r.ok ? r.json() : null; }, function () { return null; })
       .then(function (s) {
         if (s && Array.isArray(s.words) && s.words.length) labBatchRun(s.words, key);
@@ -1277,7 +1277,7 @@
     return true;
   }
   function station7() {
-    setTxt('labS7Status', '🧪 v0.1.0.b release verification running …');
+    setTxt('labS7Status', '🧪 v0.1.0.c release verification running …');
     if (byId('labS7Trace')) byId('labS7Trace').innerHTML = '';
     var pill = str(byId('labVerPill') ? byId('labVerPill').textContent : '');
     var sdVer = str(global.SDP && SDP.version);
@@ -1287,8 +1287,8 @@
       .then(function (r) { return r && r.ok ? r.json() : null; }, function () { return null; })
       .then(function (ver) {
         var verApp = ver && str(ver.appVersion);
-        record('S7', 'version lockstep: data/version.json pins the unified ' + S7_EXPECTED_APP + ' (ver 52 / schema 52 / settingsRev 88 / syncRev 1797000000037)',
-          verApp === S7_EXPECTED_APP && Number(ver && ver.ver) === 52 && Number(ver && ver.settingsRev) === 88 && Number(ver && ver.syncRev) === 1797000000037,
+        record('S7', 'version lockstep: data/version.json pins the unified ' + S7_EXPECTED_APP + ' (ver 53 / schema 53 / settingsRev 89 / syncRev 1797000000038)',
+          verApp === S7_EXPECTED_APP && Number(ver && ver.ver) === 53 && Number(ver && ver.settingsRev) === 89 && Number(ver && ver.syncRev) === 1797000000038,
           JSON.stringify(ver || null));
         record('S7', 'version lockstep: the Lab pill (' + pill + ') == SDP.version (' + sdVer + ') == data/version.json (' + verApp + ')',
           pill === S7_EXPECTED_APP && sdVer === S7_EXPECTED_APP && verApp === S7_EXPECTED_APP,
@@ -1364,7 +1364,7 @@
                   var name = str(w.w), low = name.toLowerCase();
                   if (/[\u0D80-\u0DFF]/.test(str(w.si))) siOk += 1;
                   var m = str(w.m);
-                  /* v0.1.0.b gate repair (documented defect, mirrors studio.js):
+                  /* Gate repair (documented defect, mirrors studio.js):
                      a legitimate definition may end with the phrasal verb
                      "listen to." (podcast) — trailing "to." is valid English
                      (listen/belong/lead/according to); the other dangling
@@ -1641,14 +1641,14 @@
       .then(function (r) { return r && r.ok ? r.json() : null; }, function () { return null; })
       .then(function (ver) {
         var live = ver ? str(ver.appVersion) : '';
-        var match = pill === '0.1.0.b' && sd === '0.1.0.b' && live === '0.1.0.b';
+        var match = pill === '0.1.0.c' && sd === '0.1.0.c' && live === '0.1.0.c';
         s8Card('8.1', match ? 'pass' : 'fail',
-          'Probe 8.1 · Browser Version & Cache Check — lab.html + index.html match data/version.json (v0.1.0.b), no stale service worker',
+          'Probe 8.1 · Browser Version & Cache Check — lab.html + index.html match data/version.json (v0.1.0.c), no stale service worker',
           'lab pill <b>' + esc(pill) + '</b> · SDP.version <b>' + esc(sd) + '</b> · version.json <b>' + esc(live) + '</b>',
           JSON.stringify(ver || null),
-          match ? '' : 'This browser is running a STALE cached copy. Tap the red 🔄 Force Update Now banner at the top of this page (it unregisters the old service worker, clears the stale cache and reloads v0.1.0.b), then run Station 8 again.',
-          match ? '' : 'මෙම browser එක තුළ පැරණි cache කළ copy එකක් වේ. පිටුවේ ඉහළින් ඇති රතු 🔄 Force Update Now banner එක ඔබන්න — එය පැරණි service worker එක ඉවත් කර cache එක පිරිසිදු කර v0.1.0.b load කරයි.');
-        s8Record('8.1 browser version & cache: lab.html + SDP.version + data/version.json all carry 0.1.0.b (no stale shell)', match, 'pill=' + pill + ' sd=' + sd + ' json=' + live);
+          match ? '' : 'This browser is running a STALE cached copy. Tap the red 🔄 Force Update Now banner at the top of this page (it unregisters the old service worker, clears the stale cache and reloads v0.1.0.c), then run Station 8 again.',
+          match ? '' : 'මෙම browser එක තුළ පැරණි cache කළ copy එකක් වේ. පිටුවේ ඉහළින් ඇති රතු 🔄 Force Update Now banner එක ඔබන්න — එය පැරණි service worker එක ඉවත් කර cache එක පිරිසිදු කර v0.1.0.c load කරයි.');
+        s8Record('8.1 browser version & cache: lab.html + SDP.version + data/version.json all carry 0.1.0.c (no stale shell)', match, 'pill=' + pill + ' sd=' + sd + ' json=' + live);
         return true;
       });
   }
@@ -2078,7 +2078,7 @@
 
   SDP.LiveLab = {
     /* v0.0.7.c: the Live Lab shares the app's ONE progressive version. */
-    version: '0.1.0.b',
+    version: '0.1.0.c',
     labKey: labKey,
     labBatchRepairWords: labBatchRepairWords,
     testVoiceSynthesis: testVoiceSynthesis,
