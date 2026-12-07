@@ -55,6 +55,9 @@ const MOCK = () => {
     });
   } catch (e) {}
   window.SpeechSynthesisUtterance = function (text) { this.text = text; this.onend = null; };
+  /* v0.1.0.d (LB-2): the public bootstrap PIN is retired; the gates unlock
+     through the empty-by-default __SDP_TEST_RECOVERY_PIN__ hook instead. */
+  window.__SDP_TEST_RECOVERY_PIN__ = '13572468';
 };
 
 /* opts.blockExternal: abort every non-local request (dead API + dead relay) */
@@ -300,9 +303,9 @@ const FAST = { mode: 'paper', writeSecs: 2, repeats: 1, pauseSecs: 0.5, autoAdva
       });
       await pageA.goto(server.origin + '/index.html', { waitUntil: 'domcontentloaded' });
       await pageA.waitForFunction(() => window.SDP && SDP.Sync && SDP.Sync.wordCount() === 30, null, { timeout: 10000 });
-      await pageA.evaluate(() => new Promise((resolve) => { SDP.Studio.unlock('78987898', () => resolve()); }));
+      await pageA.evaluate(() => new Promise((resolve) => { SDP.Studio.unlock('13572468', () => resolve()); }));
       const unlocked = await pageA.evaluate(() => SDP.Studio.isUnlocked());
-      check('G8.6a the lecturer unlocks the studio with the bootstrap PIN 78987898', unlocked === true, unlocked);
+      check('G8.6a the lecturer unlocks the studio with the fixture TEST PIN (the public bootstrap PIN is retired)', unlocked === true, unlocked);
       /* the GitHub token is a secret the lecturer types into the unlocked
          studio; the harness seeds it the same way, never in a shipped file. */
       const tokened = await pageA.evaluate(() => {

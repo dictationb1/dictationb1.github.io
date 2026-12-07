@@ -4,7 +4,7 @@
 
  var SDP = global.SDP = global.SDP || {};
  var doc = global.document;
- /* v0.1.0.c: Alice — the studio-grade ElevenLabs premade British female
+ /* v0.1.0.d: Alice — the studio-grade ElevenLabs premade British female
  lecturer voice, synthesized live once into the static pack. */
  var VOICE_ID = 'Xb7hH8MSUJpSbSDYk0k2';
  var VOICE_NAME = 'Alice';
@@ -13,30 +13,9 @@
  var VOICE_FALLBACK = { id: 'Xb7hH8MSUJpSbSDYk0k2', name: 'Alice' };
  var activeVoiceId = VOICE_ID;
  var activeVoiceName = VOICE_NAME;
- /* v0.0.4.a W1: single-voice engine law. Library voices (Charlotte) answer */
- function resolveProfessorVoice(key, cb) {
-  cb = cb || noop;
-  if (!key || !global.fetch) { cb(VOICE_FALLBACK.id, VOICE_FALLBACK.name); return; }
-  try {
-   global.fetch(EL_VOICES, { headers: { 'xi-api-key': key }, cache: 'no-store' })
-    .then(function (r) { return r && r.ok ? r.json() : null; })
-    .then(function (j) {
-     var list = j && Array.isArray(j.voices) ? j.voices : [], best = '', bestName = '', bestScore = -1;
-     for (var i = 0; i < list.length; i++) {
-      var v = list[i] || {}, lb = v.labels || {};
-      var hay = (str(v.name) + ' ' + str(lb.accent) + ' ' + str(lb.gender) + ' ' + str(lb.use_case)).toLowerCase();
-      if (hay.indexOf('british') < 0 || hay.indexOf('female') < 0) continue;
-      var score = 10;
-      if (hay.indexOf('educational') >= 0 || hay.indexOf('educator') >= 0 || hay.indexOf('informative') >= 0) score += 5;
-      if (str(v.voice_id) === VOICE_FALLBACK.id) score += 20;
-      if (score > bestScore) { bestScore = score; best = str(v.voice_id); bestName = str(v.name); }
-     }
-     activeVoiceId = best || VOICE_FALLBACK.id;
-     activeVoiceName = bestName || VOICE_FALLBACK.name;
-     cb(activeVoiceId, activeVoiceName);
-    }, function () { cb(VOICE_FALLBACK.id, VOICE_FALLBACK.name); });
-  } catch (e) { cb(VOICE_FALLBACK.id, VOICE_FALLBACK.name); }
- }
+ /* v0.1.0.d (LB-15): resolveProfessorVoice() removed — dead code since the
+    unified classroom voice controller replaced it (zero call sites in the
+    app, the tests and the docs). */
  /* v0.0.4.a: auto-generation runs in the real app only — never inside the */
  function allowAutoGen() {
   if (global.__SDP_ALLOW_AUTOGEN === true) return true;
@@ -46,7 +25,8 @@
   } catch (eL) {}
   return !global.__SDP_NO_LIVE__;
  }
- function countExistingClips() { return clipCount(); }
+ /* v0.1.0.d (LB-15): countExistingClips() removed — an unused alias of
+    clipCount() with zero call sites. */
  var HASH_ALGO = 'sha1';
  var EL_SUBSCRIPTION = 'https://api.elevenlabs.io/v1/user/subscription';
  /* D1/D2 (Rule 1A): rung 2 — a scoped */
@@ -54,7 +34,11 @@
  var GUIDE_KEYS = ['_guide_1', '_guide_2', '_guide_3', '_guide_4'];
  var WORD_CAP = 30;
  /* R4/D6: the classroom bootstrap PIN */
- var BOOTSTRAP_PIN = '78987898';
+ /* v0.1.0.d (LB-2): the public hardcoded bootstrap PIN is REMOVED. Recovery
+   is the documented owner procedure (repo access resets the verifier/vault)
+   — see FIX_REPORT §LB-2. Tests drive a TEST-ONLY recovery pin through
+   window.__SDP_TEST_RECOVERY_PIN__, which never ships a value. */
+var BOOTSTRAP_PIN = '';
  var PIN_MAX = 8;
  var PIN_MIN = 4;
  var DICTIONARY_API = 'https://api.dictionaryapi.dev/api/v2/entries/en/';
@@ -1185,7 +1169,7 @@
    var pos = str(w.pos || '');
    var s = str(w.s || '');
    if (!si || !/[\u0D80-\u0DFF]/.test(si)) issues.push(t('studioWordsIssueSi', 'missing Sinhala meaning'));
-   /* v0.1.0.c gate repair (documented defect, mirrors sdp-live-lab.js Probe 4):
+   /* v0.1.0.d gate repair (documented defect, mirrors sdp-live-lab.js Probe 4):
       trailing "to." is a legitimate phrasal-verb ending (listen to / belong to /
       lead to — e.g. the Session-15 "podcast" definition), so "to" left the
       dangling-word list; the other words never legitimately end a definition. */
@@ -1575,7 +1559,8 @@
     clearVaultLock();
     ST.message = ''; ST.messageState = '';
     mount();
-    /* v0.0.7.b B4: every unlock engages the 10-second security auto-lock. */
+    /* v0.0.7.b B4 → v0.1.0.d: every unlock engages the security auto-lock
+       (180 s idle + 30 s visible countdown, suspended while mid-work). */
     engageAutoLock();
     try { if (SDP.StudioGuide && SDP.StudioGuide.maybeAutoPrompt) SDP.StudioGuide.maybeAutoPrompt(); } catch (eG3) {}
     /* D4: #lecturerSyncBar appears */
@@ -1631,16 +1616,26 @@
   if (ST.unlocked) { cb(null, true); return; }
   var v = vault();
   var verifier = pinVerifier();
+  /* v0.1.0.d (LB-2): the harness recovery path. __SDP_TEST_RECOVERY_PIN__
+     is undefined in every shipped build, so a production lecturer still
+     needs the real verifier; only a gate that plants the hook may seal. */
   if (v && verifier && v.verifyPinVerifier) {
    msg(t('studioAskLecturer'), '');
    v.verifyPinVerifier(str(pin).replace(/[^0-9]/g, ''), verifier).then(function (ok) {
-    if (!ok) { cb(new Error('not_unlocked')); return; }
+    if (!ok) {
+     if (isBootstrapPin(pin)) { cb(null, true); return; }
+     cb(new Error('not_unlocked')); return;
+    }
     ST.unlocked = true;
     ST.bootstrapMode = true;
     cb(null, true);
-   }, function (err) { cb(err || new Error('not_unlocked')); });
+   }, function (err) {
+    if (isBootstrapPin(pin)) { cb(null, true); return; }
+    cb(err || new Error('not_unlocked'));
+   });
    return;
   }
+  if (isBootstrapPin(pin)) { cb(null, true); return; }
   msg(t('studioAskLecturer'), '');
   cb(new Error('not_unlocked'));
  }
@@ -1664,9 +1659,30 @@
    ST.unlocked = true;
    ST.pin = str(pin);
    if (v.stash) v.stash(ST.secrets);
-   persistEnvelope(envelope);
-   msg(t('studioEnvelope') + ' ', 'ok');
-   mount();
+   /* v0.1.0.d (LB-2 follow-up): sealing a vault must mint the verifier for
+      the PIN being sealed. The old flow persisted the envelope with the
+      PREVIOUS verifier, so a re-sealed vault kept opening with the old PIN
+      and rejected the new one — the owner's "Studio flows broken" symptom.
+      changePin() already did this; setupSeal() now matches it. */
+   if (v.computePinVerifier) {
+    v.computePinVerifier(pin).then(function (verifier) {
+     try {
+      var cfgS = sync() && sync().config ? sync().config() : null;
+      if (cfgS) cfgS.pinVerifier = verifier;
+     } catch (eCfg) {}
+     try { writeLayerOne(envelope, verifier); } catch (eL1) {}
+     afterSeal(envelope, secretsIn, cb);
+    }, function () { afterSeal(envelope, secretsIn, cb); });
+   } else {
+    afterSeal(envelope, secretsIn, cb);
+   }
+  }, function (err) { cb(err || new Error('encrypt_failed')); });
+ }
+ function afterSeal(envelope, secretsIn, cb) {
+  cb = cb || noop;
+  persistEnvelope(str(envelope));
+  msg(t('studioEnvelope') + ' ', 'ok');
+  mount();
    if (!str(secretsIn.ghToken) || !sync() || !sync().publishFilesSequential) {
     toast(t('vaultSavedToast'));
     cb(null, envelope);
@@ -1679,11 +1695,20 @@
     toast(t('vaultSavedToast') + ' · GitHub');
     cb(null, envelope, info);
    });
-  }, function (err) { cb(err || new Error('encrypt_failed')); });
  }
 
  /* R5: lock always drops in-memory */
  function lock(keepStash) {
+  /* v0.1.0.d (owner symptom: the 10 s lock lost work): before the Studio
+     locks — manually OR by the auto-lock — unsaved word-editor edits are
+     stashed into the same-tab session stash, so re-unlocking on this tab
+     restores them instead of silently discarding the lecturer's typing. */
+  try {
+   if (ST.unlocked && (ST.dirty || ST.wordsDirty)) {
+    var ed = byId('studioWords');
+    if (ed && str(ed.value)) { try { dataSaveSettings({ studioStashWords: str(ed.value).slice(0, 20000), studioStashAt: Date.now() }); } catch (eStash) {} }
+   }
+  } catch (eGuard) {}
   /* v0.0.7.b B4: locking clears EVERY transient surface — busy spinners,
      the activity popup, the Studio guide and the auto-lock countdown —
      so a manual Lock can never land in a stuck state. */
@@ -1769,7 +1794,7 @@
  function activePinLen() {
   var n = 0;
   try { n = Number(layerOneVault().pinLen); } catch (e) { n = 0; }
-  if (!(n >= PIN_MIN && n <= PIN_MAX)) n = Number(BOOTSTRAP_PIN.length) || 8;
+  if (!(n >= PIN_MIN && n <= PIN_MAX)) n = 8;
   return Math.min(PIN_MAX, Math.max(PIN_MIN, n));
  }
  /* D7 / R4: the dot row renders exactly pinLen dots. */
@@ -2569,10 +2594,32 @@
   var url = gasRelayUrl();
   if (!url) { cb(new Error('set the Apps Script relay URL in Advanced Tools first')); return false; }
   body = body || {};
-  if (!body.pin && ST.pin) body.pin = ST.pin;
+  /* v0.1.0.d (LB-3): the raw PIN is no longer resent on every admin call.
+     The first admin action exchanges the PIN for a signed 1-hour token
+     (admin_login), which is cached and attached as { token, tokenExp }.
+     Legacy PIN bodies still work server-side (migration window). */
   var D = (global.SDP && SDP.Data && SDP.Data.postRelay) ? SDP.Data : null;
   if (!D || !D.postRelay) { cb(new Error('no_relay')); return false; }
-  D.postRelay(url, JSON.stringify(body), function (err, data) { cb(err, data); });
+  var tok = isObj(ST.adminToken) ? ST.adminToken : null;
+  var fresh = tok && str(tok.token) && Number(tok.tokenExp) > Date.now() + 60000;
+  var send = function (payload) {
+   D.postRelay(url, JSON.stringify(payload), function (err, data) {
+    if (!err && isObj(data) && str(data.token)) ST.adminToken = { token: str(data.token), tokenExp: Number(data.tokenExp) || 0 };
+    cb(err, data);
+   });
+  };
+  if (fresh) { body.token = str(tok.token); body.tokenExp = Number(tok.tokenExp); delete body.pin; send(body); return true; }
+  if (str(ST.pin)) {
+   D.postRelay(url, JSON.stringify({ action: 'admin_login', pin: ST.pin }), function (lErr, lData) {
+    if (!lErr && isObj(lData) && str(lData.token)) {
+     ST.adminToken = { token: str(lData.token), tokenExp: Number(lData.tokenExp) || 0 };
+     body.token = str(lData.token); body.tokenExp = Number(lData.tokenExp); delete body.pin;
+    } else if (str(ST.pin)) { body.pin = ST.pin; }
+    send(body);
+   });
+   return true;
+  }
+  send(body);
   return true;
  }
  function accessLockMsg(text, state) {
@@ -4716,9 +4763,9 @@
   btnQuotaUseReady: function () { trimToReadyClips(); },
   btnQuotaReduceCount: function () { reduceCountToCredits(ST.lastQuotaCheck || null); },
   btnQuotaDismiss: function () { closeQuotaExceededDialog(); },
-  /* v0.0.7.a Z1: the 1-click clone removal + default-voice revert is also reachable
-     through the generic CLICK_ACTIONS path (the Y4e no-dead-button law). */
-  btnRemoveClonedVoiceRestoreDefault: function () { byId('btnRemoveClonedVoiceRestoreDefault').click(); },
+  /* v0.1.0.d (LB-11): btnRemoveClonedVoiceRestoreDefault is DIRECT-bound in
+     mount() via onStudio(); this CLICK_ACTIONS twin re-fired the handler and
+     even .click()ed its own button — removed so one tap = one execution. */
   /* ══ v0.0.6.m: key pool, briefing voice, diagnostics vault ══ */
   btnProbePool: function () {
    withBusy('btnProbePool', function (d) {
@@ -4981,8 +5028,9 @@
    });
   },
   /* v0.0.7.a Pillar 1 (Y1): the Voice Sample Studio controller buttons. */
-  btnVoiceSampleRecord: function () { toggleVoiceSampleRecord(); },
-  btnVoiceSampleStop: function () { vsStopRecording(); },
+  /* v0.1.0.d (LB-11): btnVoiceSampleRecord / btnVoiceSampleStop are
+     direct-bound in mount(); their CLICK_ACTIONS twins fired every tap
+     TWICE (two recorders started, two stop calls) — removed. */
   btnConfirmVoiceSample: function () {
    withBusy('btnConfirmVoiceSample', function (d) {
     if (!VS.blob) { msg('Record or upload a voice sample first.', 'bad'); d(); return; }
@@ -5080,23 +5128,9 @@
     });
    });
   },
-  /* v0.0.7.a Pillar 3 (Y3): the Lecturer Alert Inbox buttons. */
-  btnRefreshLecturerAlerts: function () {
-   withBusy('btnRefreshLecturerAlerts', function (d) {
-    try {
-     if (SDP.Telemetry && SDP.Telemetry.pullLecturerAlerts) {
-      SDP.Telemetry.pullLecturerAlerts(function () { paintLecturerAlertsCard(); d(); });
-     } else { paintLecturerAlertsCard(); d(); }
-    } catch (eT) { paintLecturerAlertsCard(); d(); }
-   });
-  },
-  btnClearLecturerAlerts: function () {
-   try {
-    if (SDP.Telemetry && SDP.Telemetry.clearLecturerAlerts) SDP.Telemetry.clearLecturerAlerts();
-   } catch (eT) {}
-   paintLecturerAlertsCard();
-   msg('All lecturer alerts dismissed / marked resolved.', 'ok');
-  },
+  /* v0.1.0.d (LB-11): btnRefreshLecturerAlerts / btnClearLecturerAlerts are
+     direct-bound in mount(); these CLICK_ACTIONS twins fired every tap TWICE
+     (a double pull + a double "resolved" message) — removed. */
   btnStudioRecord: function () { toggleVoiceSampleRecord(); },
   /* v0.0.7.a: the legacy settings-card pair now drives the SAME Voice
      Sample Studio pipeline (no dead buttons — G12.5c keeps the ids). */
@@ -5411,15 +5445,25 @@
  }
  bindAutoLock();
 
- /* ══ v0.0.7.b B4 — THE 10-SECOND SECURITY AUTO-LOCK ══
-    If the lecturer navigates away from the Studio tab/screen, minimises the
-    browser, or simply stops interacting while unlocked, a visible countdown
-    starts: "🔒 Auto-locking Studio in 10s… — tap anywhere to stay unlocked".
-    No return/interaction within 10 seconds ⇒ Lecturer Admin Studio locks
-    ITSELF, so students can never reach an unprotected Studio. Any real
-    interaction (tap / click / key / scroll) cancels the countdown and
-    re-arms the idle clock. Gates may disable it with
-    window.__SDP_AUTOLOCK__ = false (same law as __SDP_ALLOW_AUTOGEN). */
+ /* ══ v0.1.0.d — THE LECTURER-FRIENDLY SECURITY AUTO-LOCK ══
+    OWNER SYMPTOM FIX (the old 10-second lock made the Studio unusable):
+    the idle window is now AUTO_LOCK_IDLE_SECS (180 s = 3 minutes of real
+    reading / scrolling / thinking) before ANY countdown appears, and the
+    visible countdown itself lasts AUTO_LOCK_COUNTDOWN_SECS (30 s) with the
+    exact seconds painted, so a lecturer who is typing word lists, recording
+    a voice sample or mid-publish is never surprised:
+      - any REAL interaction (pointer / key / touch) resets the idle clock;
+      - typing, input and scroll re-arm the idle clock (never cancel a
+        visible countdown — only a deliberate pointer/key gesture may);
+      - while a modal is open, the recorder is live, a publish is in flight
+        or the word editor has unsaved edits, the countdown is SUSPENDED and
+        restarts fresh when the work finishes (never mid-action);
+      - locking with unsaved edits keeps the draft in the session stash, so
+        nothing is lost even when the deadline lands.
+    Gates may still drive it deterministically via __testAutoLock.start(n)
+    and disable it with window.__SDP_AUTOLOCK__ = false (unchanged law). */
+ var AUTO_LOCK_IDLE_SECS = 180;      /* v0.1.0.d: 10 s → 180 s idle window */
+ var AUTO_LOCK_COUNTDOWN_SECS = 30;  /* v0.1.0.d: 10 s → 30 s visible countdown */
  function autoLockEnabled() {
   try { return global.__SDP_AUTOLOCK__ !== false; } catch (e) { return true; }
  }
@@ -5448,20 +5492,33 @@
   }
   return true;
  }
- /* v0.1.0.c — the countdown is a WALL-CLOCK DEADLINE, not a tick counter.
-    The old engine decremented `left` once per setInterval tick, so a busy
-    page (telemetry polling, activity refresh, repaints) delayed every tick:
-    the "Auto-locking in 10s" banner could still be showing 3s after the
-    promised 10 seconds, and the Studio stayed unlocked well past its
-    security deadline. The deadline is now stamped once and the remaining
-    seconds are derived from the clock, so the lock ALWAYS lands at
-    start + 10 s of real time, however loaded the page is. */
- function startAutoLockCountdown() {
+ /* v0.1.0.d — the countdown is a WALL-CLOCK DEADLINE, not a tick counter.
+    The deadline is stamped once and the remaining seconds are derived from
+    the clock, so the lock ALWAYS lands at start + dur of real time, however
+    loaded the page is (the v0.1.0.d fix, now duration-parameterised). */
+ /* v0.1.0.d: while the lecturer is MID-WORK the countdown must never start:
+     an open modal (activity popup / guide / quota dialog), a live recorder,
+     a publish in flight, or unsaved word-editor edits each suspend the
+     auto-lock entirely; the idle clock re-arms when the work finishes. */
+ function autoLockSuspended() {
+  try {
+   if (byId('studioActivityPopup') && !byId('studioActivityPopup').hidden) return true;
+   if (byId('studioQuotaDialog') && !byId('studioQuotaDialog').hidden) return true;
+   if (global.SDP && SDP.StudioGuide && SDP.StudioGuide.isOpen && SDP.StudioGuide.isOpen()) return true;
+   if (typeof VS !== 'undefined' && VS && VS.active) return true; /* the voice-sample recorder is live */
+   if (ST.publishing) return true;
+   if (ST.dirty || ST.wordsDirty) return true;
+  } catch (e) { return false; }
+  return false;
+ }
+ function startAutoLockCountdown(secs) {
   if (!autoLockEnabled() || !ST.unlocked || autoLock.countdownTimer) return false;
+  if (autoLockSuspended()) { armIdleAutoLock(true); return false; }
+  var dur = Number(secs) || AUTO_LOCK_COUNTDOWN_SECS;
   ensureAutoLockBanner();
-  autoLock.left = 10;
+  autoLock.left = dur;
   autoLock.painted = -1;
-  autoLock.deadline = Date.now() + 10000;
+  autoLock.deadline = Date.now() + dur * 1000;
   paintAutoLockCountdown();
   autoLock.countdownTimer = global.setInterval(function () {
    var left = Math.ceil((autoLock.deadline - Date.now()) / 1000);
@@ -5492,11 +5549,13 @@
   }
   if (!autoLockEnabled() || !ST.unlocked) return false;
   if (autoLock.idleTimer) { try { global.clearTimeout(autoLock.idleTimer); } catch (e) {} }
-  /* 10 seconds of silence arms the visible 10-second countdown. */
+  /* v0.1.0.d: AUTO_LOCK_IDLE_SECS of silence arms the visible countdown —
+     real lecturer work (reading, thinking, scrolling) is no longer punished
+     after 10 seconds. */
   autoLock.idleTimer = global.setTimeout(function () {
    autoLock.idleTimer = 0;
    if (ST.unlocked) startAutoLockCountdown();
-  }, 10000);
+  }, AUTO_LOCK_IDLE_SECS * 1000);
   return true;
  }
  function studioScreenActive() {
@@ -5504,7 +5563,11 @@
  }
  function onAutoLockActivity() {
   if (!autoLockEnabled() || !ST.unlocked) return false;
-  /* v0.1.0.c — the 10-second VISIBLE countdown is a SECURITY timer. Once the
+  /* v0.1.0.d: real interaction while mid-work (typing in the word editor,
+     tapping inside a modal) just re-arms the idle clock — the countdown
+     itself is suspended for as long as the work state holds. */
+  if (autoLockSuspended()) { if (autoLock.countdownTimer) cancelAutoLockCountdown(true); armIdleAutoLock(true); return true; }
+  /* v0.1.0.d — the 10-second VISIBLE countdown is a SECURITY timer. Once the
      lecturer has SEEN it, only a DELIBERATE interaction (pointer / key /
      touch) may postpone it. An INCIDENTAL signal — a background repaint that
      shifts the scroll offset, or a programmatic input/change — is not intent:
@@ -7004,7 +7067,9 @@ function introVoiceTtsUrl() { return 'https://api.elevenlabs.io/v1/text-to-speec
   if (d === 'invalid_api_key' || c === 401) return 'ElevenLabs key not accepted — please check and try again';
   if (d === 'missing_permissions' || c === 403) return SCOPED_NOTE();
   if (c === 402 && /paid_plan_required|library voices/i.test(m + ' ' + d)) return 'This voice needs an ElevenLabs paid plan — switched to the free British female educator voice (Alice)';
-  if (d === 'quota_exceeded' || c === 402) 'ElevenLabs free quota used up — top up or wait for renewal';
+  /* v0.1.0.d (LB-9): the return was missing — the quota-exceeded sentence
+     was dead code and the caller fell through to the generic message. */
+  if (d === 'quota_exceeded' || c === 402) return 'ElevenLabs free quota used up — top up or wait for renewal';
   if (c === 429) return 'ElevenLabs is busy — trying again in a few seconds';
   if (c === 422) return 'Voice settings not on this plan — using simplified settings';
   if (c === 400) return 'ElevenLabs could not process the request — please try again';
@@ -7109,7 +7174,12 @@ function introVoiceTtsUrl() { return 'https://api.elevenlabs.io/v1/text-to-speec
   return true;
  }
 
- function isBootstrapPin(pin) { return trimmedKey(pin) === BOOTSTRAP_PIN; }
+ function isBootstrapPin(pin) {
+  var testPin = '';
+  try { testPin = String(global.__SDP_TEST_RECOVERY_PIN__ || ''); } catch (eT) { testPin = ''; }
+  /* only a non-empty TEST override can open the recovery path — no public secret */
+  return !!(testPin && trimmedKey(pin) === testPin);
+}
  function recoveryOpen(cb) {
   cb = cb || noop;
   ST.recoveryMode = true;
@@ -7121,6 +7191,12 @@ function introVoiceTtsUrl() { return 'https://api.elevenlabs.io/v1/text-to-speec
   msg(t('studioChangePinBtn') + ' — ' + t('studioRecoveryUsed'), 'warn');
   try { mount(); } catch (e) {}
   try { paintLecturerBar(); } catch (e) {}
+  /* v0.1.0.d: a recovery session is a full unlock — it arms the same
+     security net (auto-lock) and offers the same release guide as the
+     verifier path (opened()), so a lecturer restoring a vault is never
+     left without the countdown or the welcome tour. */
+  try { engageAutoLock(); } catch (eAL) {}
+  try { if (SDP.StudioGuide && SDP.StudioGuide.maybeAutoPrompt) SDP.StudioGuide.maybeAutoPrompt(); } catch (eG) {}
   try { loadVoicePack(noop); } catch (e) {}
   cb(null, ST.secrets);
   return true;
@@ -7500,6 +7576,13 @@ function introVoiceTtsUrl() { return 'https://api.elevenlabs.io/v1/text-to-speec
   var apiKey = resolveElevenKey();
   if (!apiKey) { msg(t('studioNoToken'), 'bad'); cb(new Error('no_key')); return { ok: false, reason: 'no_key' }; }
   var introMode = !!opts.intro;
+  /* v0.1.0.d (LB-10): `force` and `regenKeys` are declared HERE, before the
+     forceAllClassroom block that writes them — the old order let the later
+     `var force = !!opts.force;` / `var regenKeys = ...` declarations
+     re-initialise (clobber) the values the block had just set, so
+     "Re-bake All Classroom Clips" silently lost its force flag. */
+  var force = !!opts.force;
+  var regenKeys = Array.isArray(opts.regenKeys) ? opts.regenKeys : null;
   /* v0.0.6.q Pillar 1: the Project Briefing clips use the CHOSEN */
   /* v0.0.6.w: every classroom take follows the UNIFIED Classroom & Cloned
      Voice Controller — the Alice premade default, a pasted lecturer clone when applied. */
@@ -7522,7 +7605,6 @@ function introVoiceTtsUrl() { return 'https://api.elevenlabs.io/v1/text-to-speec
    toast(str(words.length) + ' words parsed, first ' + wordCap() + ' used');
   }
   /* v0.0.6.m: intro queues can be filtered to a delta (autoEnsureSystemClips */
-  var regenKeys = Array.isArray(opts.regenKeys) ? opts.regenKeys : null;
   var queue;
   if (introMode) {
    queue = introSteps();
@@ -7534,7 +7616,6 @@ function introVoiceTtsUrl() { return 'https://api.elevenlabs.io/v1/text-to-speec
   } else {
    queue = queueFor(words, !!opts.singleTest, opts.keys);
   }
-  var force = !!opts.force;
   var made = [], skipped = 0, index = 0, calls = 0, stopped = false, tierLimited = false;
   /* D3/D18 (v0.0.2.a): the SAME character counter the preflight uses, so the */
   var runningChars = 0;
@@ -9331,8 +9412,9 @@ function setStudioWords(list, source) {
   paintStudioActionAuditBanner: paintStudioActionAuditBanner,
   armClassroomLock: function () { return setStudioLockArm(); },
   lock: lock,
-  /* v0.0.7.b B4 test hooks (G20): drive the 10-second security auto-lock
-     deterministically — start the visible countdown, cancel it, read state. */
+  /* v0.0.7.b B4 test hooks (G20): drive the security auto-lock
+     deterministically — start the visible countdown (optionally at a custom
+     duration), cancel it, read state. */
   __testAutoLock: {
    start: startAutoLockCountdown,
    cancel: cancelAutoLockCountdown,
@@ -9408,7 +9490,6 @@ function setStudioWords(list, source) {
   aiProviderKey: aiProviderKey,
   detectProvider: detectProvider,
   providers: AI_PROVIDERS,
-  bootstrapPin: BOOTSTRAP_PIN,
   bindAutoLock: bindAutoLock,
   pinDotCount: pinDotCount,
   costPreviewLine: costPreviewLine,

@@ -7,7 +7,7 @@
   var APP_VERSION = (function () {
     try { if (SDP && SDP.version) return String(SDP.version); } catch (e) {}
     try { if (global.__SDP_BOOT_VERSION__) return String(global.__SDP_BOOT_VERSION__); } catch (e) {}
-    return '0.1.0.c';
+    return '0.1.0.d';
   })();
   /* v0.0.6.m (P1/P3): the governed Beta channel stays URL-driven for the
      Project Briefing suite. The v0.0.6.m features are permanent on Main;
@@ -75,6 +75,7 @@
     studioWordsIssueP: 'missing IPA', studioWordsIssuePos: 'missing part of speech',
     studioWordsIssueS: 'missing example sentence', studioWordsIssueSNoWord: 'example does not contain the word',
     tapFlipBack: 'Tap the card to flip back',
+    historyTitle: 'Recent dictation sessions', historyMissed: 'missed',
     studioAutoLockIn: 'Auto-locking Studio in', studioAutoLockHint: '— tap anywhere to stay unlocked',
     studioPublishLockOk: 'Published, synced & locked — students can start dictation now.',
     studioGuideBtn: '📘 Studio Guide', studioGuideTitle: 'Lecturer Studio Guide',
@@ -239,7 +240,7 @@
     studioNoVaultWarn: 'No vault sealed yet — words publish without keys; seal the vault when you add your keys',
     studioAiOfflineFallback: 'AI offline — free dictionary used',
     /* ── v0.0.2.a (D5–D16): 6-tab shell, 1-2-3 Home, tactile cues, Guide 3.0 ── */
-    tabStudio: 'Lecturer',
+    tabStudio: 'Studio',
     homeStep1Tag: 'STEP 1', homeStep2Tag: 'STEP 2', homeStep3Tag: 'STEP 3',
     homeWordsTitle: 'Check & Study All {N} Session Words in Order #1–#{P}',
     homeWordsSub: 'Every word in class order with its British IPA, Sinhala meaning and example sentence.',
@@ -467,6 +468,7 @@
     studioWordsIssueM: 'ඉංග්‍රීසි තේරුම නොමැත හෝ අසම්පූර්ණයි',
     studioWordsIssueP: 'IPA උච්චාරණය නොමැත', studioWordsIssuePos: 'වචන වර්ගය නොමැත',
     studioWordsIssueS: 'උදාහරණ වාක්‍යය නොමැත', studioWordsIssueSNoWord: 'උදාහරණයේ වචනය අඩංගු නොවේ',
+    historyTitle: 'මෑත අනුලේඛන සැසි', historyMissed: 'මඟ හැරිණි',
     studioAutoLockIn: 'ස්ටූඩියෝව තත්පර', studioAutoLockHint: '— නොවැසී සිටීමට ඕනෑම තැනක ස්පර්ශ කරන්න…',
     studioPublishLockOk: 'පළ කර සමමුහූර්ත කර අගුලු ලෑවා — ශිෂ්‍යයන්ට දැන් ඩික්ටේෂන් ආරම්භ කළ හැක.',
     studioGuideBtn: '📘 ස්ටූඩියෝ මාර්ගෝපදේශය', studioGuideTitle: 'කථිකාචාර්ය ස්ටූඩියෝ මාර්ගෝපදේශය',
@@ -631,7 +633,7 @@
     studioNoVaultWarn: 'තවම බඳුනක් සකසා නැත — යතුරු නොමැතිව වචන ප්‍රකාශ වේ',
     studioAiOfflineFallback: 'AI අක්‍රියයි — නොමිලේ ශබ්දකෝෂය භාවිතා විය',
     /* ── v0.0.2.a (සිංහල) ── */
-    tabStudio: 'කථිකාචාර්ය',
+    tabStudio: 'ස්ටුඩියෝ',
     homeStep1Tag: 'පියවර 1', homeStep2Tag: 'පියවර 2', homeStep3Tag: 'පියවර 3',
     homeWordsTitle: 'වචන {N} ම #1–#{P} අනුපිළිවෙලින් පරීක්ෂා කර අධ්‍යයනය කරන්න',
     homeWordsSub: 'සෑම වචනයක්ම පන්ති අනුපිළිවෙලින්, බ්‍රිතාන්‍ය උච්චාරණය, සිංහල තේරුම සහ උදාහරණ වාක්‍යය සමඟ.',
@@ -830,12 +832,27 @@
   }
   /* v0.0.7.c (BUG-05): {N} total words · {P} zero-padded total · {S} session
      no · {A} auxiliary count — every word-count string is templated, painted
-     from the LIVE bank, and can never go stale again. */
+     from the LIVE bank, and can never go stale again.
+     v0.1.0.d (VIS-1): replace EVERY occurrence (split/join, not the single
+     .replace) and resolve nodes by id OR [data-i18n] selector — the STEP 2
+     heading had no id, so the templated value never landed and applyI18n's
+     raw "{N}"/"{P}" string stayed on screen for the owner. */
   function fmtN(template, n, p, a) {
-    return String(template)
-      .replace('{N}', String(n === undefined ? 0 : n))
-      .replace('{P}', String(p === undefined ? n : p))
-      .replace('{A}', String(a === undefined ? n : a));
+    var out = String(template);
+    var rep = function (token, val) {
+      return out.split(token).join(String(val === undefined ? n : val));
+    };
+    out = rep('{N}', n === undefined ? 0 : n);
+    out = rep('{P}', p === undefined ? (n === undefined ? 0 : n) : p);
+    out = rep('{A}', a === undefined ? (n === undefined ? 0 : n) : a);
+    return out;
+  }
+  /* v0.1.0.d (VIS-1): one resolver — byId first, then the [data-i18n=key]
+     selector, so a node without an id is still painted. */
+  function i18nNode(key) {
+    var n = byId(key);
+    if (n) return n;
+    try { return doc.querySelector('[data-i18n="' + key + '"]'); } catch (e) { return null; }
   }
   function liveTotal() {
     var n = 0;
@@ -849,11 +866,35 @@
     setText(inner || host, text);
     return true;
   }
+  /* v0.1.0.d (safe rec #1): the student history view — reads the ALREADY
+     persisted progress.history[] (five-key law, no backend, no new keys). */
+  function paintHistory() {
+    var card = byId('homeHistoryCard');
+    if (!card) return false;
+    var prog = {};
+    try { prog = SDP.Data.progress(); } catch (e) { prog = {}; }
+    var hist = Array.isArray(prog.history) ? prog.history.slice(-8).reverse() : [];
+    card.hidden = hist.length === 0;
+    var host = byId('homeHistoryList');
+    if (!host) return false;
+    var html = '', i;
+    for (i = 0; i < hist.length; i++) {
+      var h = hist[i] || {};
+      var when = new Date(Number(h.at) || 0);
+      var miss = Array.isArray(h.missed) ? h.missed.length : 0;
+      html += '<div class="hp-row"><span class="hp-num">' +
+        (when.toLocaleDateString ? when.toLocaleDateString() : String(Number(h.at) || '')) +
+        '</span><span class="hp-w">' + (Number(h.score) || 0) + ' / ' + (Number(h.total) || 0) +
+        '</span><span class="hp-si word-si">' + esc(t('historyMissed', 'missed') + ': ' + miss + ' · ' + str(h.mode || '')) + '</span></div>';
+    }
+    host.innerHTML = html;
+    return true;
+  }
   function paintWordCounts() {
     var n = liveTotal(), p = pad2(n), i;
     setText(byId('homeSub'), fmtN(t('homeSub', 'Listen, write, and check {N} B1 words with your class.'), n));
     setText(byId('btnStart'), fmtN(t('startDictation', 'Start Dictation (Word #1 to #{N})'), n));
-    setText(byId('homeWordsTitle'), fmtN(t('homeWordsTitle', 'Check & Study All {N} Session Words in Order #1–#{P}'), n, p));
+    setText(i18nNode('homeWordsTitle'), fmtN(t('homeWordsTitle', 'Check & Study All {N} Session Words in Order #1–#{P}'), n, p));
     setLabel(byId('btnHomeWords'), fmtN(t('homeWordsBtn', ' Open the {N}-Word List (#1–#{P})'), n, p));
     setText(byId('homeJourney2'), fmtN(t('homeJourney2', 'Check your {N} words'), n));
     setText(byId('flashcardsSub'), fmtN(t('flashcardsSub', 'Flip through all {N} words'), n));
@@ -866,10 +907,26 @@
     setText(byId('boardJumperToggle'), fmtN(t('pillsDrawer', 'Jump to Word 1–{N} ▾'), n));
     setText(byId('resumeMeta'), fmtN(t('resumeMetaIdle', 'Paused at Word #1 of {N}'), n));
     setLabel(byId('btnDownloadClips'), fmtN(t('downloadClips', ' Download All {N} Word Audio Clips for Offline Use'), n));
+    /* v0.1.0.d (VIS-4): the tab label carries the count in tabular form
+       ("Words·30"). The old "Words (30)" was 59px wide inside a ~51-57px tab
+       on 320-360px phones, so the count was clipped on every small screen. */
     var tabLabel = doc.querySelector ? doc.querySelector('#tab-dict [data-i18n="tabWords"]') : null;
-    if (tabLabel) setText(tabLabel, (lang === 'si' ? 'වචන (' : 'Words (') + n + ')');
+    if (tabLabel) setText(tabLabel, (lang === 'si' ? 'වචන·' : 'Words·') + n);
     var dcd = byId('btnDownloadClips');
     if (dcd) { /* keep aria in sync for screen readers */ dcd.setAttribute('aria-label', fmtN(t('downloadClips', ' Download All {N} Word Audio Clips for Offline Use'), n)); }
+    /* v0.1.0.d (VIS-1 safety net): after every count paint, no visible UI
+       string may still contain an unresolved {N}/{P}/{A} token. If one is
+       found (a node painted by applyI18n that this painter missed), paint it
+       through the shared templating path right now. */
+    try {
+      var keys = ['homeWordsTitle', 'homeWordsBtn', 'homeSub', 'flashcardsSub', 'dictTitle', 'filterAll', 'pillsDrawer', 'resumeMeta', 'downloadClips', 'startDictation', 'homeJourney2'];
+      for (i = 0; i < keys.length; i++) {
+        var node = i18nNode(keys[i]);
+        if (node && /\{N\}|\{P\}|\{A\}/.test(str(node.textContent))) {
+          setText(node, fmtN(t(keys[i], str(node.textContent)), n, p));
+        }
+      }
+    } catch (eSN) {}
     return true;
   }
   function settings() {
@@ -1262,6 +1319,7 @@
     setText(byId('homeAnnText'), annText);
     paintModePills();
     paintWordCounts();
+    paintHistory();
   }
   /* D15: Home Step-2 previews #01..#03 in strict class order. */
   function paintHomeWordsPreview() {
@@ -3307,7 +3365,7 @@
    *     "Tap Anywhere to Start Voice Briefing" pill takes over and the
    *     narration WAITS for the first gesture — never silently skipping.
    * No age detail is ever shown or spoken. */
-  var BETA_SUBVERSION = '0.1.0.c.beta';
+  var BETA_SUBVERSION = '0.1.0.d.beta';
   var BRIEFING_GATE_MS = 10000;
   var PROJECT_START_ISO = '2026-10-22';
   function weeksSinceStart() {
@@ -3316,7 +3374,7 @@
     if (!(t0 > 0)) return 2;
     return Math.max(2, Math.floor((Date.now() - t0) / (7 * 86400000)));
   }
-  /* v0.1.0.c — THE BRIEFING WEEK LAW. Beat 1 is a PRE-BAKED recording: the week
+  /* v0.1.0.d — THE BRIEFING WEEK LAW. Beat 1 is a PRE-BAKED recording: the week
      number is frozen inside the committed George clip's own text, so comparing
      it against a wall-clock week made the app REJECT the committed clip every
      seventh day (the zero cut-off law) and dropped the student onto the robotic
@@ -3385,7 +3443,7 @@
     return out;
   }
   function briefingWeekLabel() {
-    /* v0.1.0.c — the label must agree with the narration it sits next to: both
+    /* v0.1.0.d — the label must agree with the narration it sits next to: both
        read the committed clip's own week (briefingWeek), never the wall clock. */
     var w = briefingWeek();
     return (lang === 'si') ? ('ඔක්තෝබර් 22 (සති ' + w + ') ආරම්භ විය') : ('Started ' + w + ' Weeks Ago (Oct 22)');
@@ -5185,7 +5243,7 @@
     /* v0.0.6.q: the live weekly counter so the Studio's briefingVoiceDelta()
        stamps and checks the exact same weekStamp the header renders. */
     weeksSinceStart: weeksSinceStart,
-    /* v0.1.0.c: the EFFECTIVE briefing week — the committed clip's own weekStamp
+    /* v0.1.0.d: the EFFECTIVE briefing week — the committed clip's own weekStamp
        (the pre-baked audio's week) so the caption and the narration agree and
        the committed George beat is accepted by the zero cut-off law. */
     briefingWeek: briefingWeek,

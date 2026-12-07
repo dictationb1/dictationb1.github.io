@@ -1,7 +1,7 @@
 ---
 name: sdp-audio-mastering
 description: Studio-grade ElevenLabs premade Alice classroom voice and two-pass EBU R128 clip mastering for Smart Dictation Player — Alice Xb7hH8MSUJpSbSDYk0k2 / eleven_flash_v2_5 synthesis, -21 LUFS / -1.5 dBTP ffmpeg mastering, sha1(text|voiceId|modelId) provenance and the >= 512 B zero-byte law.
-sdp-release: 0.1.0.c
+sdp-release: 0.1.0.d
 ---
 
 # sdp-audio-mastering — Alice, Synthesis and −21 LUFS Mastering

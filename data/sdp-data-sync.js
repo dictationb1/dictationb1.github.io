@@ -6,15 +6,15 @@
   'use strict';
 
   var SDP = global.SDP = global.SDP || {};
-  SDP.version = '0.1.0.c';
-  SDP.build = '2026-12-02';
-  SDP.ver = 53; /* v0.1.0.c */
+  SDP.version = '0.1.0.d';
+  SDP.build = '2026-12-07';
+  SDP.ver = 54; /* v0.1.0.d */
   global.SDPCore = SDP;
 
   var doc = global.document;
-  var APP_VERSION = '0.1.0.c'; /* v0.1.0.c lockstep */
-  var SCHEMA = 53;
-  var SETTINGS_REV = 89; /* v0.1.0.c */
+  var APP_VERSION = '0.1.0.d'; /* v0.1.0.d lockstep */
+  var SCHEMA = 54;
+  var SETTINGS_REV = 91; /* v0.1.0.d lockstep */
   /* D1 guard: the in-session upgrade reload fires at most once per version. */
   var appVersionChanged = false;
   /* D5 guard: visibilitychange / focus are registered at most once per load. */

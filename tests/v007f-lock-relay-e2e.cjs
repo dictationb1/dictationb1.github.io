@@ -47,7 +47,7 @@ function makeRuntime() {
   const sheetObjs = {};
   const cache = {};
   const properties = {
-    ADMIN_PIN: '78987898',
+    ADMIN_PIN: '24680246',
     TG_BOT_TOKEN: '123456:TESTBOT',
     TG_CHAT_ID: '987654321',
     TG_WEBHOOK_SECRET: 'tgwhs_test_secret',
@@ -167,7 +167,7 @@ async function launch() {
   const browser = await launch();
   try {
     /* arm the lock ON before any student boots */
-    relayRt.context.doPost({ postData: { contents: JSON.stringify({ action: 'set_lock_config', pin: '78987898', on: true, mode: 'approval+code' }) } });
+    relayRt.context.doPost({ postData: { contents: JSON.stringify({ action: 'set_lock_config', pin: '24680246', on: true, mode: 'approval+code' }) } });
 
     /* ── E2 + E3: the student phone — relay discovered from config.json ── */
     {
@@ -176,7 +176,7 @@ async function launch() {
         window.__SDP_NO_LIVE__ = true;
         window.__SDP_E2E_RELAY__ = relayUrl;
         try {
-          localStorage.setItem('sdp.guide_seen', '0.1.0.c');
+          localStorage.setItem('sdp.guide_seen', '0.1.0.d');
           /* NO sdp.settings.gasUrl — the student must find the relay via
              config.json accessLock.relayUrl (the BUG-F1 student-side law). */
         } catch (e) {}
@@ -276,7 +276,7 @@ async function launch() {
       /* v0.1.0.a FEATURE-J3: session_end no longer sends a separate SESSION
          message — it UPDATES the ONE daily 👤 User #N card (editMessageText). */
       const cardEdit = relayRt.urlFetchLog.filter((f) => f.url.indexOf('/editMessageText') >= 0);
-      check('E5a v0.1.0.c the session_end tg_event reached the relay AND folded into the ONE User card (no separate SESSION message)',
+      check('E5a v0.1.0.d the session_end tg_event reached the relay AND folded into the ONE User card (no separate SESSION message)',
         sawSession === true && (cardEdit.length >= 1 || sessionSent === true),
         'events=' + JSON.stringify(relayLog.events.filter((e) => e.kind === 'session_end').slice(-1)) + ' edits=' + cardEdit.length + ' sent=' + sessionSent);
       await page.evaluate(() => {
@@ -298,7 +298,7 @@ async function launch() {
 
     /* ── E4: approval-only mode hides the code path ── */
     {
-      relayRt.context.doPost({ postData: { contents: JSON.stringify({ action: 'set_lock_config', pin: '78987898', on: true, mode: 'approval' }) } });
+      relayRt.context.doPost({ postData: { contents: JSON.stringify({ action: 'set_lock_config', pin: '24680246', on: true, mode: 'approval' }) } });
       const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, serviceWorkers: 'block' });
       await ctx.addInitScript((relayUrl) => {
         window.__SDP_NO_LIVE__ = true;
@@ -342,7 +342,7 @@ async function launch() {
       check('E4c the approval-only boot threw zero page errors', errors.length === 0, errors.join(' | '));
       await ctx.close();
       /* back to approval+code for E7 */
-      relayRt.context.doPost({ postData: { contents: JSON.stringify({ action: 'set_lock_config', pin: '78987898', on: true, mode: 'approval+code' }) } });
+      relayRt.context.doPost({ postData: { contents: JSON.stringify({ action: 'set_lock_config', pin: '24680246', on: true, mode: 'approval+code' }) } });
     }
 
     /* ── E7: two-way /lock and /unlock from Telegram ── */
@@ -437,8 +437,9 @@ async function launch() {
       const sentRelay = [];
       const app = await createApp({
         before(w) {
-          w.localStorage.setItem('sdp.guide_seen', '0.1.0.c');
-          w.localStorage.setItem('sdp.settings', JSON.stringify({ briefingSeen: '0.1.0.c', gasUrl: 'https://script.google.com/macros/s/OLD/exec' }));
+          w.__SDP_TEST_RECOVERY_PIN__ = '24680246'; /* v0.1.0.d (LB-2): harness-only hook */
+          w.localStorage.setItem('sdp.guide_seen', '0.1.0.d');
+          w.localStorage.setItem('sdp.settings', JSON.stringify({ briefingSeen: '0.1.0.d', gasUrl: 'https://script.google.com/macros/s/OLD/exec' }));
         }
       });
       /* record every relay post the studio makes */
@@ -450,7 +451,7 @@ async function launch() {
       await app.settle(3);
       app.byId('btnStudioQuick').click();
       await app.settle(6);
-      await new Promise((resolve) => app.SDP.Studio.setup('78987898', { ghToken: 'ghp_x', elevenKey: 'sk_x', gasUrl: 'https://script.google.com/macros/s/OLD/exec' }, () => resolve()));
+      await new Promise((resolve) => app.SDP.Studio.setup('24680246', { ghToken: 'ghp_x', elevenKey: 'sk_x', gasUrl: 'https://script.google.com/macros/s/OLD/exec' }, () => resolve()));
       await app.settle(8);
       const drawer = app.byId('studioAdvancedDrawer');
       if (drawer) drawer.open = true;

@@ -141,8 +141,8 @@ function mp3Signature(buf) {
     /caches\.open\('sdp-audio-clips'\)/.test(studio) &&
     /generateClips\(\{ force: true, keys: wk \}/.test(studio),
     'force regen');
-  check('X4d the pack header advances wordsRev (1797000000038) so older packs purge their stale words',
-    Number(pack.wordsRev) === 1797000000038 && Number(pack.syncRev) === 1797000000038,
+  check('X4d the pack header advances wordsRev (1797000000040) so older packs purge their stale words',
+    Number(pack.wordsRev) === 1797000000040 && Number(pack.syncRev) === 1797000000040,
     String(pack.wordsRev));
 
   /* ── X5 — the unified Voice & Clone Control Center ───────────────────── */
@@ -185,7 +185,7 @@ function mp3Signature(buf) {
   }
 
   /* ── X6 — Live Lab v2.0 ──────────────────────────────────────────────── */
-  check('X6a lab.html ships 10 stations (unified 0.1.0.c: +Station 2B +Station 3B +Station 7 +Station 8) + the 1-click batch word repair tool + the v0.1.0.c read-only Skills & Constitution inspector card (11 card sections)',
+  check('X6a lab.html ships 10 stations (unified 0.1.0.d: +Station 2B +Station 3B +Station 7 +Station 8) + the 1-click batch word repair tool + the v0.1.0.d read-only Skills & Constitution inspector card (11 card sections)',
     (labHtml.match(/<section class="card">/g) || []).length === 11 && /STATION 2B/.test(labHtml) && /STATION 3B/.test(labHtml) && /STATION 8/.test(labHtml) &&
     /btnLabBatchRepairWords/.test(labHtml) && /labBatchStatus/.test(labHtml) && /STATION 7/.test(labHtml) &&
     /btnLabSkills/.test(labHtml) && /labSkillsBody/.test(labHtml) &&
@@ -208,11 +208,11 @@ function mp3Signature(buf) {
     /raw offline is informational/.test(labJs),
     'station5');
   check('X6e SDP.LiveLab exports the unified 0.0.7.g with the low-credit verifier + batch repair + the no-key legs are informational (never a fresh-visit FAIL)',
-    /version: '0\.1\.0\.c'/.test(labJs) && /lowCreditVerify: lowCreditVerify/.test(labJs) && /labBatchRepairWords: labBatchRepairWords/.test(labJs) && /labStaleSimulator: labStaleSimulator/.test(labJs) && /labSimulateSample: labSimulateSample/.test(labJs) &&
+    /version: '0\.1\.0\.d'/.test(labJs) && /lowCreditVerify: lowCreditVerify/.test(labJs) && /labBatchRepairWords: labBatchRepairWords/.test(labJs) && /labStaleSimulator: labStaleSimulator/.test(labJs) && /labSimulateSample: labSimulateSample/.test(labJs) &&
     /no key on this device — the live \/v1\/voices leg stays informational/.test(labJs),
     'exports');
-  check('X6f sw.js precaches the lab files and pins the sdp-v0.1.0.c-s52 shell',
-    /'\.\/data\/sdp-live-lab\.js'/.test(sw) && /SW_VERSION = 'sdp-v0\.1\.0\.c-s52'/.test(sw),
+  check('X6f sw.js precaches the lab files and pins the sdp-v0.1.0.d-s53 shell',
+    /'\.\/data\/sdp-live-lab\.js'/.test(sw) && /SW_VERSION = 'sdp-v0\.1\.0\.d-s53'/.test(sw),
     'sw pin');
 
   /* X6g — the real-Chromium boot: lab.html opens ✓ ALL PASS (0 FAIL) */

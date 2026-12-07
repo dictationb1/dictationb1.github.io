@@ -36,7 +36,10 @@
   --cue-bg: #F59E0B;
   --cue-ink: #241703;
   --grad-primary: linear-gradient(135deg, #2563EB 0%, #4F46E5 100%);
-  --grad-go: linear-gradient(135deg, #059669 0%, #2563EB 100%);
+  /* v0.1.0.d (LB-13): #059669 gave white text only 3.77:1 (WCAG AA fail).
+     Darkened to #047857 — white text now measures 5.48:1 on this stop and
+     6.70:1 on the blue stop (both >= 4.5:1 for normal text). */
+  --grad-go: linear-gradient(135deg, #047857 0%, #1D4ED8 100%);
   --shadow-btn: 0 1px 0 rgba(255, 255, 255, 0.9) inset, 0 6px 16px rgba(15, 23, 42, 0.16);
   --shadow-soft: 0 1px 3px rgba(15, 23, 42, 0.06), 0 6px 16px -4px rgba(15, 23, 42, 0.05);
   --header-h: 54px;
@@ -86,7 +89,9 @@ html[data-theme='dark'], html[data-theme='dark'] body {
   --danger-glass: rgba(244, 63, 94, 0.14);
   --cue-bg: #F59E0B;
   --cue-ink: #241703;
-  --grad-primary: linear-gradient(135deg, #38BDF8 0%, #6366F1 100%);
+  /* v0.1.0.d (LB-13): #6366F1 gave the near-black ink only 4.22:1 — the
+     indigo stop moves to #7377FF (5.22:1) so both stops pass AA. */
+  --grad-primary: linear-gradient(135deg, #38BDF8 0%, #7377FF 100%);
   --grad-go: linear-gradient(135deg, #10B981 0%, #38BDF8 100%);
   --shadow-btn: 0 1px 0 rgba(255, 255, 255, 0.06) inset, 0 8px 20px rgba(2, 6, 23, 0.55);
   --shadow-soft: 0 1px 0 rgba(255, 255, 255, 0.04) inset;
@@ -256,7 +261,21 @@ body[data-lang='si'] #btnLang .lang-off, body[data-lang='si'] #guideLangPill .la
 #sdpScreens { outline: none; }
 .screen { display: none; }
 .screen.active { display: block; }
-#sdpScreens { padding: 12px clamp(10px, 3vw, 28px) calc(var(--tabbar-h) + 26px); max-width: 1180px; margin: 0 auto; }
+#sdpScreens { padding: 12px clamp(10px, 3vw, 28px) calc(var(--tabbar-h) + 96px + env(safe-area-inset-bottom, 0px)); max-width: 1180px; margin: 0 auto; }
+/* v0.1.0.d (VIS-4 / owner symptom 5): the fixed Feedback FAB and the fixed
+   #tabbar used to sit ON TOP of the last controls of every screen — the PIN
+   pad's Unlock row on a 360px phone landed UNDER the tab bar, so a real tap
+   hit #tab-settings instead of #pinPadUnlock (owner: "buttons cannot be
+   pressed"). The bottom padding now reserves the full tab-bar + FAB band
+   (60 + 37 + gaps) plus the safe-area inset, so every last card/control is
+   fully visible and hit-testable above both fixed bars. */
+#sdpFeedbackFab {
+  /* below the modal scrims (z-90/95): a floating launcher must NEVER cover a modal */
+  position: fixed; z-index: 70; right: 14px; bottom: calc(var(--tabbar-h) + 12px + env(safe-area-inset-bottom, 0px));
+  display: inline-flex; align-items: center; gap: 7px; padding: 10px 15px; border-radius: 999px;
+  border: 1px solid #C7D2FE; cursor: pointer; font-size: 13px; font-weight: 800; font-family: inherit;
+  background: #FFFFFF; color: #4338CA; box-shadow: 0 8px 22px rgba(67, 56, 202, 0.22);
+}
 /* v0.0.7.e (BUG-05): every scroll target clears the sticky app header. */
 .screen, .dict-card, .word-pill, #sessionPills .word-pill { scroll-margin-top: calc(var(--header-h) + 14px); }
 .screen-title {
@@ -308,6 +327,16 @@ html[data-theme='board'] #tabbar {
 }
 .tab-ico { display: inline-flex; }
 .tab:active { transform: translateY(1px); }
+/* v0.1.0.d (VIS-4): a long label ("Lecturer") used to overflow the 6th tab on
+   360px phones. Labels now shrink to fit and are never hyphen-split
+   mid-word; the icon never squeezes the bar out of the viewport. */
+.tab > span:not(.tab-ico) { min-width: 0; max-width: 100%; line-height: 1.2; text-align: center; white-space: nowrap; overflow: hidden; }
+.tab { min-width: 0; overflow: hidden; }
+@media (max-width: 430px) {
+  #tabbar { padding-left: 2px; padding-right: 2px; }
+  .tab { font-size: 9.5px; letter-spacing: 0; padding-left: 1px; padding-right: 1px; gap: 2px; }
+  .tab .ic { width: 18px; height: 18px; }
+}
 .tab[aria-selected='true'] { color: var(--accent); background: var(--bg-accent-glass); }
 
 /* ── 5 · Shared controls ───────────────────────────────────────────────── */
@@ -956,6 +985,8 @@ html[data-theme='board'] .deck-btn { border: 2px solid var(--border); }
 #resultsTable .r-idx { color: var(--text-muted); font-weight: 750; font-variant-numeric: tabular-nums; }
 #resultsTable .r-word { font-weight: 750; }
 .r-diff { color: var(--danger); font-weight: 750; }
+/* v0.1.0.d (LB-17): the near-miss badge — the answer was one letter off. */
+.r-nearmiss { display: inline-block; margin-left: 6px; padding: 1px 8px; border-radius: 999px; font-size: 11px; font-weight: 800; background: var(--warn-glass); color: var(--warn-ink); border: 1px solid var(--warn); }
 tr.is-correct td.r-word { color: var(--ok); }
 tr.is-missed td.r-word { color: var(--danger); }
 .mark-btn {
@@ -1129,10 +1160,13 @@ tr.is-missed td.r-word { color: var(--danger); }
 .for-only { display: block; font-size: 12px; color: var(--text-muted); margin: 4px 0 10px; }
 .pin-pad {
   display: grid;
-  grid-template-columns: repeat(3, minmax(64px, 76px));
+  /* v0.1.0.d (VIS-2): minmax(78px, 1fr) lets every key grow to its label —
+     the fixed 76px column clipped the "Unlock" text (scrollWidth 82 > 76). */
+  grid-template-columns: repeat(3, minmax(78px, 1fr));
   gap: 10px;
   justify-content: center;
   margin: 14px auto 0;
+  max-width: 320px;
 }
 .pin-key {
   min-height: 56px;
@@ -1145,6 +1179,9 @@ tr.is-missed td.r-word { color: var(--danger); }
   cursor: pointer;
   box-shadow: var(--shadow-soft);
   transition: background 0.2s var(--ease), border-color 0.2s var(--ease), transform 0.15s var(--ease);
+  /* v0.1.0.d (VIS-2): never clip a label — shrink then ellipsis. */
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  padding: 0 4px;
 }
 .pin-key:hover { background: var(--bg-interactive); border-color: var(--border-strong); }
 .pin-key:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
@@ -1569,6 +1606,15 @@ details[open] .studio-body { max-height: var(--studio-body-h, 2000px); }
   font-size: 13px; font-weight: 800; color: var(--warn-fg); flex: 1; min-width: 180px;
 }
 .studio-security-bar .btn { flex: none; }
+/* v0.1.0.d (VIS-3): on a 360/390px phone the Publish/Lock/Guide row must
+   wrap, never overflow — each button keeps its full label, shrinks its font
+   slightly and wraps onto the next row inside the sticky bar. */
+@media (max-width: 480px) {
+  .studio-security-bar { gap: 8px; padding: 8px 10px; }
+  .studio-security-bar .ssb-badge { min-width: 100%; }
+  .studio-security-bar .btn { font-size: 12.5px; padding: 8px 10px; max-width: 100%; }
+  .studio-security-bar .btn .i18n-label { white-space: normal; }
+}
 /* S5: the calm Advanced drawer around Cards 3 + 1 */
 .studio-advanced-drawer {
   border: 1px solid var(--stroke); border-radius: var(--radius);
@@ -2441,7 +2487,10 @@ html[lang='si'] .cockpit-helpers .helper-pill { font-size: 10.5px; }
   /* The player screen (and every screen) keeps clear air above the bar: the
      last control can never sit under it, and nothing can scroll over it. */
   #sdpScreens, main {
-    padding-bottom: calc(var(--tabbar-h, 68px) + env(safe-area-inset-bottom, 0px) + 16px) !important;
+    /* v0.1.0.d (VIS-4): +96px reserves the floating Feedback / Quick-Help pill
+       band as well — the v0.0.6.h value (+16px) left the last row of cards
+       under that pill on 360-412px phones. */
+    padding-bottom: calc(var(--tabbar-h, 68px) + env(safe-area-inset-bottom, 0px) + 96px) !important;
   }
   /* Floating helpers stay ABOVE the bar, never on top of it. */
   #sdpDataToast { bottom: calc(var(--tabbar-h, 68px) + env(safe-area-inset-bottom, 0px) + 14px) !important; }
@@ -2873,13 +2922,7 @@ html[data-theme='dark'] .rpc-title { color: #C7D2FE; }
 .rpc-voice-status { margin: 9px 0 0; font-size: 12.5px; font-weight: 700; color: #B91C1C; }
 .rpc-preview { width: 100%; margin-top: 9px; height: 40px; }
 .review-popup-card .review-e2ee { margin: 10px 0 0; font-size: 11.5px; }
-#sdpFeedbackFab {
-  /* below the modal scrims (z-90/95): a floating launcher must NEVER cover a modal */
-  position: fixed; z-index: 70; right: 14px; bottom: calc(74px + env(safe-area-inset-bottom, 0px));
-  display: inline-flex; align-items: center; gap: 7px; padding: 10px 15px; border-radius: 999px;
-  border: 1px solid #C7D2FE; cursor: pointer; font-size: 13px; font-weight: 800; font-family: inherit;
-  background: #FFFFFF; color: #4338CA; box-shadow: 0 8px 22px rgba(67, 56, 202, 0.22);
-}
+/* v0.1.0.d: the FAB block now lives with the #sdpScreens padding law above. */
 #sdpFeedbackFab:focus-visible { outline: 3px solid #6366F1; outline-offset: 2px; }
 #sdpFeedbackFab .fab-badge {
   display: none; margin-left: 2px; padding: 3px 8px; border-radius: 999px;
@@ -2891,7 +2934,7 @@ html[data-theme='dark'] #sdpFeedbackFab { background: #1E1B4B; color: #C7D2FE; b
   #sdpFeedbackFab { bottom: 22px; }
 }
 #sdpFeedbackDrawer {
-  position: fixed; z-index: 85; right: 12px; bottom: calc(74px + env(safe-area-inset-bottom, 0px) + 58px);
+  position: fixed; z-index: 85; right: 12px; bottom: calc(var(--tabbar-h) + 64px + env(safe-area-inset-bottom, 0px));
   width: min(94vw, 380px); max-height: min(72vh, 560px); overflow-y: auto; -webkit-overflow-scrolling: touch;
   padding: 14px; border-radius: 18px; border: 1px solid #C7D2FE;
   background: #FFFFFF; box-shadow: 0 18px 44px rgba(30, 27, 75, 0.28);

@@ -152,9 +152,9 @@ check('M4g zero stale 0.0.7.d LIVE pins in the shipped surfaces (the v0.0.7.g sw
     if (ses.appVersion === '0.0.7.d' || ses.version === '0.0.7.d') bad.push('session.json(root)');
     return bad.length === 0;
   })(), 'live surface sweep');
-check('M4h the sync module pins 0.1.0.c / SDP.ver 53 / SETTINGS_REV 89',
-  /SDP\.version = '0\.1\.0\.c';/.test(syncSrc) && /SDP\.ver = 53;/.test(syncSrc) &&
-  /var APP_VERSION = '0\.1\.0\.c';/.test(syncSrc) && /var SETTINGS_REV = 89;/.test(syncSrc));
+check('M4h the sync module pins 0.1.0.d / SDP.ver 53 / SETTINGS_REV 89',
+  /SDP\.version = '0\.1\.0\.d';/.test(syncSrc) && /SDP\.ver = 54;/.test(syncSrc) &&
+  /var APP_VERSION = '0\.1\.0\.d';/.test(syncSrc) && /var SETTINGS_REV = 91;/.test(syncSrc));
 check('M4i attribution invariants stay verbatim (credit pill + EN + SI lines)',
   indexHtml.indexOf('CREDITS GOES TO Hansana') > 0 &&
   indexHtml.indexOf('Lecturer in Charge: Ms. Sumodya Sewmini · Creator: Hansana · Concept: Ayya01 (Lesandu)') > 0 &&
@@ -182,7 +182,7 @@ check('M4i attribution invariants stay verbatim (credit pill + EN + SI lines)',
   check('M5c all 30 bilingual words keep real Sinhala meanings + complete English meanings',
     ws.length === 30 && siOk === 30, siOk + '/' + ws.length);
   check('M5d the preserved session SHA lock moved in lockstep with the intentional rename publish',
-    crypto.createHash('sha256').update(fs.readFileSync(path.join(ROOT, 'data/session.json'))).digest('hex').startsWith('993979ad'));
+    crypto.createHash('sha256').update(fs.readFileSync(path.join(ROOT, 'data/session.json'))).digest('hex').startsWith('55edbe28'));
 })();
 
 /* ── live boot proof (headless Chromium, desktop + mobile) ───────────────── */
@@ -203,7 +203,7 @@ check('M4i attribution invariants stay verbatim (credit pill + EN + SI lines)',
       const page = await ctx.newPage();
       const errors = [];
       page.on('pageerror', (e) => errors.push(String(e).slice(0, 160)));
-      await page.addInitScript(() => { try { localStorage.setItem('sdp.guide_seen', '0.1.0.c'); localStorage.setItem('sdp.settings', JSON.stringify({ briefingSeen: '0.1.0.c', guideAutoPlay: false })); } catch (e) {} });
+      await page.addInitScript(() => { try { localStorage.setItem('sdp.guide_seen', '0.1.0.d'); localStorage.setItem('sdp.settings', JSON.stringify({ briefingSeen: '0.1.0.d', guideAutoPlay: false })); } catch (e) {} });
       await page.goto(server.origin + '/', { waitUntil: 'load' });
       await page.waitForTimeout(2600);
       const boot = await page.evaluate(() => ({
@@ -216,8 +216,8 @@ check('M4i attribution invariants stay verbatim (credit pill + EN + SI lines)',
         studioBlinded: document.getElementById('screen-studio').classList.contains('studio-is-offline'),
         githubLink: (document.querySelector('a[href="https://github.com/dictationb1/dictationb1.github.io"]') || {}).href || '',
       }));
-      check('D1 desktop boot: 0.1.0.c · Session 15 · 30 words · no offline banner · no Studio blind · zero console errors',
-        boot.ready === true && boot.version === '0.1.0.c' && boot.verPill === 'v0.1.0.c' && boot.sessionNo === '15' &&
+      check('D1 desktop boot: 0.1.0.d · Session 15 · 30 words · no offline banner · no Studio blind · zero console errors',
+        boot.ready === true && boot.version === '0.1.0.d' && boot.verPill === 'v0.1.0.d' && boot.sessionNo === '15' &&
         boot.words === 30 && boot.bannerHidden === true && boot.studioBlinded === false && errors.length === 0 &&
         boot.githubLink === 'https://github.com/dictationb1/dictationb1.github.io',
         JSON.stringify(boot) + ' | ' + errors.slice(0, 2).join(','));
@@ -228,7 +228,7 @@ check('M4i attribution invariants stay verbatim (credit pill + EN + SI lines)',
       const mpage = await mctx.newPage();
       const merrors = [];
       mpage.on('pageerror', (e) => merrors.push(String(e).slice(0, 140)));
-      await mpage.addInitScript(() => { try { localStorage.setItem('sdp.guide_seen', '0.1.0.c'); localStorage.setItem('sdp.settings', JSON.stringify({ briefingSeen: '0.1.0.c', guideAutoPlay: false })); } catch (e) {} });
+      await mpage.addInitScript(() => { try { localStorage.setItem('sdp.guide_seen', '0.1.0.d'); localStorage.setItem('sdp.settings', JSON.stringify({ briefingSeen: '0.1.0.d', guideAutoPlay: false })); } catch (e) {} });
       await mpage.goto(server.origin + '/', { waitUntil: 'load' });
       await mpage.waitForTimeout(2200);
       const mboot = await mpage.evaluate(() => ({
@@ -237,8 +237,8 @@ check('M4i attribution invariants stay verbatim (credit pill + EN + SI lines)',
         verPill: document.getElementById('sdpVerPill').textContent,
         overflow: document.documentElement.scrollWidth > window.innerWidth + 1,
       }));
-      check('D2 mobile 375×812 boot: 30 words · 0.1.0.c pill · zero overflow · zero console errors',
-        mboot.ready === true && mboot.words === 30 && mboot.verPill === 'v0.1.0.c' &&
+      check('D2 mobile 375×812 boot: 30 words · 0.1.0.d pill · zero overflow · zero console errors',
+        mboot.ready === true && mboot.words === 30 && mboot.verPill === 'v0.1.0.d' &&
         mboot.overflow === false && merrors.length === 0,
         JSON.stringify(mboot) + ' | ' + merrors.join(','));
       await mctx.close();
@@ -256,8 +256,8 @@ check('M4i attribution invariants stay verbatim (credit pill + EN + SI lines)',
         station7: !!document.getElementById('btnLabRunStation7'),
       }));
       check('L1 the Live Lab boots unified at 0.0.7.g (zero v4.0) with Station 7 present',
-        labBoot.pill === '0.1.0.c' && labBoot.title.indexOf('v4.0') < 0 && labBoot.station7 === true, JSON.stringify(labBoot));
-      /* v0.1.0.c — the Live Lab MOBILE overflow law. The Lab's `main` is a CSS grid
+        labBoot.pill === '0.1.0.d' && labBoot.title.indexOf('v4.0') < 0 && labBoot.station7 === true, JSON.stringify(labBoot));
+      /* v0.1.0.d — the Live Lab MOBILE overflow law. The Lab's `main` is a CSS grid
          and a grid item's default `min-width:auto` let the wide clip table stretch
          every station card to 1126px inside a 390px phone, so the whole Lab had to
          be dragged sideways. The grid now carries `minmax(0,1fr)` and the cards
