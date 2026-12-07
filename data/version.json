@@ -7,11 +7,9 @@
   "settingsRev": 96,
   "session": "15",
   "title": "Session 15 - Communications & Technology",
-  "updatedAt": "2026-12-07T13:58:16.438Z",
+  "updatedAt": "2026-12-07T13:59:13.283Z",
   "syncRev": 1797000000051,
   "payloadFiles": [
-    "data/session.json",
-    "data/config.json",
     "data/elevenlabs-audio.json",
     "data/version.json"
   ]
