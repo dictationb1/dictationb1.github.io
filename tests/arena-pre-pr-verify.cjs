@@ -124,11 +124,11 @@ async function coldBriefingRun(browser, origin, sampleMs) {
     const clips = pack.clips;
     const classroom = Object.keys(clips).filter((k) => k.indexOf('_') !== 0);
     const george = ['_intro_male_1', '_intro_male_2', '_intro_male_3', '_intro_male_4'];
-    check('T3a the pack carries the v0.1.0.d header (ver 53 / schema 53 / settingsRev 91 / syncRev 1797000000040)',
-      pack.version === '0.1.0.d' && pack.ver === 54 && pack.schema === 54 &&
-      pack.settingsRev === 91 && Number(pack.syncRev) === 1797000000040,
+    check('T3a the pack carries the v0.1.0.e header (ver 55 / schema 55 / settingsRev 95 / syncRev 1797000000050)',
+      pack.version === '0.1.0.e' && pack.ver === 55 && pack.schema === 55 &&
+      pack.settingsRev === 95 && Number(pack.syncRev) === 1797000000050,
       JSON.stringify([pack.version, pack.ver, pack.schema, pack.settingsRev, pack.syncRev]));
-    check('T3b the live v0.1.0.d pack ships the full 74-clip canonical set (30 words + 30 num + 6 cmd + 4 guide + 4 George beats)',
+    check('T3b the live v0.1.0.e pack ships the full 74-clip canonical set (30 words + 30 num + 6 cmd + 4 guide + 4 George beats)',
       Object.keys(clips).length === 74 &&
       classroom.filter((k) => k.indexOf('num.') === 0).length === 30 &&
       classroom.filter((k) => k.indexOf('cmd.') === 0).length === 6 &&

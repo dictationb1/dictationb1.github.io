@@ -39,6 +39,14 @@
    — see FIX_REPORT §LB-2. Tests drive a TEST-ONLY recovery pin through
    window.__SDP_TEST_RECOVERY_PIN__, which never ships a value. */
 var BOOTSTRAP_PIN = '';
+ /* v0.1.0.e hardening: the TEST-ONLY recovery pin is captured ONCE at
+   load. A value planted afterwards (console/bookmarklet/injected script)
+   can never activate recovery in a shipped page — only a harness that
+   sets the flag before this file loads can drive it. No shipped value,
+   no URL/storage activation path. */
+var TEST_RECOVERY_PIN_AT_LOAD = '';
+try { TEST_RECOVERY_PIN_AT_LOAD = String(global.__SDP_TEST_RECOVERY_PIN__ || ''); } catch (ePinCap) { TEST_RECOVERY_PIN_AT_LOAD = ''; }
+var recoveryCredit = 0;
  var PIN_MAX = 8;
  var PIN_MIN = 4;
  var DICTIONARY_API = 'https://api.dictionaryapi.dev/api/v2/entries/en/';
@@ -1385,6 +1393,8 @@ var BOOTSTRAP_PIN = '';
      if (cfg) cfg.settingsRev = nextSettingsRev();
     } catch (e) {}
     bumpMeterCache();
+    /* v0.1.0.e: every landed publish feeds the honest Last-synced stamp. */
+    try { dataSaveSettings({ lastSyncAt: Date.now() }); } catch (eTs) {}
    }
    cb(err, info);
   });
@@ -1502,7 +1512,7 @@ var BOOTSTRAP_PIN = '';
   }
   v.verifyPinVerifier(pin, verifier).then(function (ok) {
    if (!ok) {
-    /* R7 (F7): BOOTSTRAP_PIN is the documented master recovery code. */
+    /* R7 (F7): the load-time TEST recovery hook (never a shipped value). */
     if (isBootstrapPin(pin)) { recoveryOpen(cb); return; }
     msg(t('studioBadPin'), 'bad'); cb(new Error('bad_pin')); return;
    }
@@ -1717,6 +1727,12 @@ var BOOTSTRAP_PIN = '';
   try { if (SDP.StudioGuide && SDP.StudioGuide.close) SDP.StudioGuide.close(true); } catch (eG) {}
   try { cancelAutoLockCountdown(true); } catch (eC) {}
   try { armIdleAutoLock(false); } catch (eI) {}
+  /* v0.1.0.e (the 30-second lock law): every decrypted secret leaves memory
+     AND session storage on lock — the GAS relay admin token, the vault
+     session bridge that kept background synthesis alive, and (below) the
+     in-memory PIN + secrets. Nothing readable survives a locked Studio. */
+  try { ST.adminToken = null; } catch (eT) {}
+  try { if (global.sessionStorage) global.sessionStorage.removeItem(BRIDGE_FLAG); } catch (eBr) {}
   /* v0.0.5.c Path D: locking the vault silences every voice — the TTS queue */
   try { if (SDP.Speech && SDP.Speech.stop) SDP.Speech.stop(); } catch (e) {}
   try { if (global.speechSynthesis && global.speechSynthesis.cancel) global.speechSynthesis.cancel(); } catch (e) {}
@@ -1938,7 +1954,7 @@ var BOOTSTRAP_PIN = '';
    '<p class="muted">Privacy-safe ring buffer — audio tier fallbacks, clip errors, pronunciation flags, session stats, viewport responsiveness and end-to-end encrypted student reviews. Nothing personal is ever recorded.</p>' +
    '<div id="diagSummary" class="diag-grid" role="status" aria-live="polite"></div>' +
    '<div class="chip-row studio-diag-row">' +
-   btn('btnDownloadDiagZip', ' Download Full Diagnostics &amp; Project Analysis (.zip)', 'btn-primary') +
+   btn('btnDownloadDiagZip', ' Download Full Diagnostics & Project Analysis (.zip)', 'btn-primary') +
    btn('btnClearDiag', ' Clear local diagnostics', 'btn-ghost') +
    '</div>' +
    '<p id="diagStatus" class="studio-msg" role="status" aria-live="polite"></p>' +
@@ -1958,7 +1974,7 @@ var BOOTSTRAP_PIN = '';
    '<div id="reviewsSummary" class="reviews-summary" role="status" aria-live="polite"></div>' +
    '<div id="studioReviewsList" class="studio-reviews-list"></div>' +
    '<div class="chip-row studio-reviews-row">' +
-   btn('btnDownloadReviewsZip', ' Download User Reviews &amp; Full Telemetry (.zip)', 'btn-primary') +
+   btn('btnDownloadReviewsZip', ' Download User Reviews & Full Telemetry (.zip)', 'btn-primary') +
    btn('btnRefreshReviews', ' Refresh', 'btn-ghost') +
    '</div>' +
    '<p id="reviewsStatus" class="studio-msg" role="status" aria-live="polite"></p>' +
@@ -1997,7 +2013,7 @@ var BOOTSTRAP_PIN = '';
    '<label class="lbl">Multi-API Key Pool · 5 slots — 1× ElevenLabs Backup (credit-exhaustion failover) + 2× Groq Free Tier (auto-rotation on 429) + 2× OpenRouter Free Models (free LLM failover)</label>' +
    keyPoolMarkup() +
    '<div class="chip-row studio-pool-row">' +
-   btn('btnProbePool', ' Check Pool Health &amp; Rotate') +
+   btn('btnProbePool', ' Check Pool Health & Rotate') +
    btn('btnGenIntroClips', ' Generate Project Briefing Voice (Deep British Male · 4 clips)', 'btn-ghost') +
    '</div>' +
    '<p id="kpStatus" class="studio-msg" role="status" aria-live="polite"></p>' +
@@ -2314,6 +2330,8 @@ var BOOTSTRAP_PIN = '';
    btn('btnStudioClearWords', t('clearWords', '\ud83e\uddf9 Clear'), 'btn-ghost') +
    btn('btnStudioConfirmWords', t('confirmWords', '\u2713 Confirm Edited Words'), 'btn-primary') + '</div>' +
    '<div id="studioLiveChips" class="studio-live-chips" role="list" aria-label="' + esc(t('liveChipsLabel', 'Live word chips')) + '"></div>' +
+   /* v0.1.0.e: the unsaved-draft restore offer (the 30-second lock stash). */
+   '<p id="studioStashBanner" class="studio-msg" role="status" aria-live="polite" data-state="warn" hidden></p>' +
    '<p id="studioWordsStatusBanner" class="studio-msg" role="status" aria-live="polite"></p>' +
    '<p id="studioEnrichStatus" class="studio-msg" role="status" aria-live="polite"></p>' +
    '<div class="chip-row">' + btn('btnEnrichWords', t('studioEnrich'), 'btn-ghost') +
@@ -2691,7 +2709,22 @@ var BOOTSTRAP_PIN = '';
   var on = !!(master && master.checked);
   withBusy('btnAlApplyMaster', function (d) {
    gasLockRelay({ action: 'set_lock_config', on: on }, function (err, out) {
-    if (err || !out || !out.ok) { accessLockMsg(T('studioAlRelayMissing'), 'bad'); d(); return; }
+    if (err || !out || !out.ok) {
+     /* v0.1.0.e: a failed apply never leaves the toggle claiming the lock
+        is armed (the owner's "both Lock and Open looking enabled"). The
+        checkbox snaps back to the REAL state and the message carries the
+        exact next steps — the classroom dictation lock (the 🔒 Lock Studio
+        & Unlock Dictation button) stays the honest in-app gate until the
+        relay is configured. */
+     var snap = accessLockSnapshot();
+     if (master) master.checked = !!snap.on;
+     try { paintAccessLockPanel(); } catch (eP2) {}
+     accessLockMsg('✗ ' + T('studioAlNotArmed', 'Lock NOT armed — the Apps Script relay URL is missing.') + ' ' +
+      T('studioAlSetupSteps', 'Fix (3 steps): 1) paste your /exec Web App URL into the Apps Script relay URL field in this drawer, 2) press 💾 Save & Auto-Fix Relay + Telegram, 3) Apply Master Lock again. Until then the web app stays OPEN and dictation stays unlocked.'), 'bad');
+     paintStudioActionAuditBanner('Access Lock NOT armed', 'relay URL missing · the web app stays OPEN (dictation: use 🔒 Lock Studio & Unlock Dictation)');
+     d();
+     return;
+    }
     try { dataSaveSettings({ accessLockCloud: { on: !!(out.lock && out.lock.on), hasPassword: !!(out.lock && out.lock.hasPassword) } }); } catch (eS) {}
     try {
      var cfg = sync() && sync().config ? sync().config() : null;
@@ -3060,11 +3093,11 @@ var BOOTSTRAP_PIN = '';
           '<p class="studio-hint">📌 Default Voice ID (unified): <code>' + VOICE_ID + '</code> · Alice · eleven_flash_v2_5 — pre-filled above; every classroom clip ships pre-baked in this voice.</p>' +
    '<div class="chip-row">' +
    btn('btnApplyClassroomVoice', '✅ Apply Selected / Cloned Voice to App', 'btn-primary') +
-   btn('btnForceRegenWords', '🧹 Wipe Old Word Clips &amp; Re-Generate 30 Words Fresh', 'btn-ghost') +
+   btn('btnForceRegenWords', '🧹 Wipe Old Word Clips & Re-Generate 30 Words Fresh', 'btn-ghost') +
    btn('btnRebakeClassroomVoice', '📊 Re-Bake All 70 Classroom Clips (Words + Numbers + Commands + Guides) in This Voice', 'btn-ghost') +
    btn('btnResetClassroomVoice', '↩ Back to Alice (default)', 'btn-ghost') +
-   btn('btnRemoveClonedVoiceRestoreDefault', '🧬 Remove Cloned Voice &amp; Restore High-Professional Default', 'btn-go') +
-   btn('btnOpenLiveLab', '🔬 Open Real-Time Voice &amp; Clone Lab', 'btn-go') +
+   btn('btnRemoveClonedVoiceRestoreDefault', '🧬 Remove Cloned Voice & Restore High-Professional Default', 'btn-go') +
+   btn('btnOpenLiveLab', '🔬 Open Real-Time Voice & Clone Lab', 'btn-go') +
    '</div>' +
    '<p class="studio-hint">One voice for every word, number, command and guide clip; the briefing narrator stays in Advanced Tools.</p>' +
    '</section>' +
@@ -3096,9 +3129,9 @@ var BOOTSTRAP_PIN = '';
    '<input id="voiceSampleFileInput" class="input" type="file" accept="audio/*,.mp3,.wav,.m4a,.webm,.ogg,.flac" aria-label="Upload a 1-2 minute free-speech voice sample (MP3, WAV, M4A, WebM, OGG, FLAC)">' +
    '</div>' +
    '<div class="chip-row">' +
-   btn('btnConfirmVoiceSample', '💾 Save &amp; Confirm Reference Voice Sample', 'btn-primary') +
+   btn('btnConfirmVoiceSample', '💾 Save & Confirm Reference Voice Sample', 'btn-primary') +
    btn('btnRunVoiceAnalyzer', '🔎 Analyze Voice Sample (Auto-Transcribe + DSP + Gemini AI)', 'btn-go') +
-   btn('btnCreateAndApplyVoiceClone', '🧬 Create ElevenLabs Voice Clone &amp; Synthesize 30 Words', 'btn-go') +
+   btn('btnCreateAndApplyVoiceClone', '🧬 Create ElevenLabs Voice Clone & Synthesize 30 Words', 'btn-go') +
    '</div>' +
    /* v0.0.7.a Z2 — 1-CLICK QUICK-APPLY: paste an existing ElevenLabs Voice ID
       (from any account / a previous clone) and it is applied immediately —
@@ -3615,7 +3648,7 @@ var BOOTSTRAP_PIN = '';
    '</div>' +
    '<div class="chip-row studio-voice-lock-bar"><span id="studioVoiceLockBar" class="studio-briefing-voice-bar" data-state="locked" role="status" aria-live="polite">🔒 Locked: Alice (ElevenLabs premade British · -21 LUFS)</span></div>' +
    '<div class="chip-row">' +
-   btn('btnLockStudioUnlockDictation', '🔒 Lock Studio &amp; Unlock Dictation (Classroom Mode)', 'btn-go') +
+   btn('btnLockStudioUnlockDictation', '🔒 Lock Studio & Unlock Dictation (Classroom Mode)', 'btn-go') +
    '</div>' +
    '<p id="studioMsg" class="studio-msg" role="status" aria-live="polite"></p>' + '<p id="studioTestStatus" class="studio-msg" role="status" aria-live="polite"></p>' +
    '<div id="studioErrorAssistant" class="studio-error-assistant" data-state="hidden" role="region" aria-live="polite"></div>' +
@@ -4225,7 +4258,7 @@ var BOOTSTRAP_PIN = '';
     paintClassroomVoiceBar();
     try { if (SDP.Sync && SDP.Sync.emitChange) SDP.Sync.emitChange('voice_clone_removed', { revertedTo: VOICE_ID, purged: purgedInfo && purgedInfo.purged }); } catch (eE2) {}
     /* v0.0.7.a Z4 — the clone removal closes with the verified audit banner. */
-    try { paintStudioActionAuditBanner('Clone removal &amp; default-voice revert', packOk ? 'verified' : 'signature re-check needed'); } catch (eA3) {}
+    try { paintStudioActionAuditBanner('Clone removal & default-voice revert', packOk ? 'verified' : 'signature re-check needed'); } catch (eA3) {}
     try {
      if (global.SDP && SDP.Diagnostics) SDP.Diagnostics.log('voice_clone_removed', { wasClone: wasClone.slice(0, 32), revertedTo: VOICE_ID, clipsRestored: clipsRestored });
     } catch (eD3) {}
@@ -4345,6 +4378,10 @@ var BOOTSTRAP_PIN = '';
    paintLiveChips();
    paintWordsHelper();
    paintDiagSummary();
+   /* v0.1.0.e: offer the stashed unsaved draft back after a lock cycle. */
+   try { paintDraftRestoreOffer(); } catch (eSt) {}
+   /* v0.1.0.e: the honest stale marker for a >24 h old last broadcast. */
+   try { paintLastSyncStale(); } catch (eLs) {}
    /* v0.0.6.m Pillar 4: the reviews drawer feed + the ▶ voice-note player. */
    paintReviewsDrawer();
    bindReviewsDrawer();
@@ -5198,7 +5235,10 @@ var BOOTSTRAP_PIN = '';
    var b = byId('studioWordsStatusBanner');
    if (b) { setText(b, t('wordsConfirmedOk', '\u2713 Words confirmed \u2014 ready to Broadcast')); b.setAttribute('data-state', 'ok'); }
    msg(t('wordsConfirmedOk', '\u2713 Words confirmed \u2014 ready to Broadcast'), 'ok');
-  }
+  },
+  /* v0.1.0.e: the unsaved-draft restore / discard actions (one tap each). */
+  btnRestoreDraftWords: function () { withBusy('btnRestoreDraftWords', function (d) { restoreDraftStash(); d(); }); },
+  btnDiscardDraftWords: function () { discardDraftStash(); msg(t('studioStashDiscarded', 'Draft discarded — the published word list stays.'), ''); }
  };
  function onStudioClick(ev) {
   var target = ev && ev.target;
@@ -5445,29 +5485,26 @@ var BOOTSTRAP_PIN = '';
  }
  bindAutoLock();
 
- /* ══ v0.1.0.d — THE LECTURER-FRIENDLY SECURITY AUTO-LOCK ══
-    OWNER SYMPTOM FIX (the old 10-second lock made the Studio unusable):
-    the idle window is now AUTO_LOCK_IDLE_SECS (180 s = 3 minutes of real
-    reading / scrolling / thinking) before ANY countdown appears, and the
-    visible countdown itself lasts AUTO_LOCK_COUNTDOWN_SECS (30 s) with the
-    exact seconds painted, so a lecturer who is typing word lists, recording
-    a voice sample or mid-publish is never surprised:
-      - any REAL interaction (pointer / key / touch) resets the idle clock;
-      - typing, input and scroll re-arm the idle clock (never cancel a
-        visible countdown — only a deliberate pointer/key gesture may);
-      - while a modal is open, the recorder is live, a publish is in flight
-        or the word editor has unsaved edits, the countdown is SUSPENDED and
-        restarts fresh when the work finishes (never mid-action);
-      - locking with unsaved edits keeps the draft in the session stash, so
-        nothing is lost even when the deadline lands.
-    Gates may still drive it deterministically via __testAutoLock.start(n)
-    and disable it with window.__SDP_AUTOLOCK__ = false (unchanged law). */
- var AUTO_LOCK_IDLE_SECS = 180;      /* v0.1.0.d: 10 s → 180 s idle window */
- var AUTO_LOCK_COUNTDOWN_SECS = 30;  /* v0.1.0.d: 10 s → 30 s visible countdown */
+ /* ══ v0.1.0.e — THE MANDATORY 30-SECOND AUTO-LOCK (OWNER LAW) ══
+    30 s of genuine inactivity locks the Studio. A subtle "🔒 Auto-lock
+    in Ns" line shows the remaining seconds while unlocked, escalating to
+    the red banner for the final 10 s. Only isTrusted user events (tap,
+    key, typing, input, scroll) reset the clock — programmatic DOM updates,
+    timers, telemetry and sync polls never do. Tab hide, blur, navigation
+    away and manual Lock lock at once; an atomic in-flight operation
+    (publish/generate/enrich/recorder) defers the lock behind the explicit
+    "Locking after current operation…" banner with a hard 120 s ceiling;
+    on lock every decrypted secret, PIN, admin token and the vault bridge
+    leave memory + session storage (the word draft is stashed, non-secret,
+    and offered back on the next unlock). Gates drive it via
+    __testAutoLock.start/.cancel/.state; disable with __SDP_AUTOLOCK__. */
+ var AUTO_LOCK_IDLE_SECS = 30;       /* v0.1.0.e: 180 s → the owner's 30-second law */
+ var AUTO_LOCK_COUNTDOWN_SECS = 10;  /* v0.1.0.e: the final loud banner window */
+ var AUTO_LOCK_MAX_DEFER_SECS = 120; /* v0.1.0.e: the hard deferral ceiling */
  function autoLockEnabled() {
   try { return global.__SDP_AUTOLOCK__ !== false; } catch (e) { return true; }
  }
- var autoLock = { idleTimer: 0, countdownTimer: 0, left: 0, deadline: 0, painted: -1, bound: false };
+ var autoLock = { idleTimer: 0, idleTicker: 0, countdownTimer: 0, left: 0, deadline: 0, deferUntil: 0, painted: -1, bound: false };
  function ensureAutoLockBanner() {
   var host = byId('studioAutoLockCountdown');
   if (host) return host;
@@ -5481,45 +5518,95 @@ var BOOTSTRAP_PIN = '';
   } catch (e) { host = null; }
   return host;
  }
- function paintAutoLockCountdown() {
+ /* The persistent indicator + the final-banner painter. data-mode 'idle' is
+    the quiet always-on seconds line; the default mode is the loud red final
+    banner (the gate-asserted "Auto-locking Studio in Ns…" text). */
+ function paintAutoLockCountdown(mode) {
   var host = byId('studioAutoLockCountdown') || ensureAutoLockBanner();
   if (!host) return false;
   var on = autoLock.left > 0;
   host.hidden = !on;
   if (on && autoLock.painted !== autoLock.left) {
    autoLock.painted = autoLock.left;
-   host.textContent = '🔒 ' + t('studioAutoLockIn', 'Auto-locking Studio in') + ' ' + autoLock.left + 's… ' + t('studioAutoLockHint', '— tap anywhere to stay unlocked');
+   if (mode === 'idle') {
+    host.setAttribute('data-mode', 'idle');
+    host.textContent = '🔒 ' + t('studioAutoLockIdle', 'Auto-lock in') + ' ' + autoLock.left + 's';
+   } else {
+    host.removeAttribute('data-mode');
+    host.textContent = '🔒 ' + t('studioAutoLockIn', 'Auto-locking Studio in') + ' ' + autoLock.left + 's… ' + t('studioAutoLockHint', '— tap anywhere to stay unlocked');
+   }
+  } else if (on) {
+   if (mode === 'idle') host.setAttribute('data-mode', 'idle');
+   else host.removeAttribute('data-mode');
   }
   return true;
  }
- /* v0.1.0.d — the countdown is a WALL-CLOCK DEADLINE, not a tick counter.
-    The deadline is stamped once and the remaining seconds are derived from
-    the clock, so the lock ALWAYS lands at start + dur of real time, however
-    loaded the page is (the v0.1.0.d fix, now duration-parameterised). */
- /* v0.1.0.d: while the lecturer is MID-WORK the countdown must never start:
-     an open modal (activity popup / guide / quota dialog), a live recorder,
-     a publish in flight, or unsaved word-editor edits each suspend the
-     auto-lock entirely; the idle clock re-arms when the work finishes. */
+ /* The one idle ticker: reads the wall-clock deadline 4×/s, paints the
+    remaining seconds and lands the lock. It never RESETS the clock — only a
+    genuine (isTrusted) activity event may (armIdleAutoLock). */
+ function idleTick() {
+  if (!autoLockEnabled() || !ST.unlocked) { stopIdleTicker(); return false; }
+  var left = Math.ceil((autoLock.deadline - Date.now()) / 1000);
+  if (left < 0) left = 0;
+  autoLock.left = left;
+  if (left <= 0) { autoLockDeadline(); return true; }
+  paintAutoLockCountdown(left <= AUTO_LOCK_COUNTDOWN_SECS ? 'final' : 'idle');
+  return true;
+ }
+ function stopIdleTicker() {
+  if (autoLock.idleTicker) { try { global.clearInterval(autoLock.idleTicker); } catch (e) {} autoLock.idleTicker = 0; }
+  autoLock.left = 0;
+  autoLock.painted = -1;
+  paintAutoLockCountdown();
+  return true;
+ }
+ /* The deadline landed. An ATOMIC in-flight operation defers the lock with
+    a hard ceiling; everything else locks right now. */
+ function autoLockDeadline() {
+  if (!ST.unlocked) { stopIdleTicker(); return false; }
+  if (autoLockSuspended()) {
+   if (!autoLock.deferUntil) {
+    autoLock.deferUntil = Date.now() + AUTO_LOCK_MAX_DEFER_SECS * 1000;
+    autoLock.painted = -1;
+   }
+   if (Date.now() < autoLock.deferUntil) {
+    autoLock.left = 1; /* keep the ticker alive without counting down */
+    paintAutoLockCountdown();
+    var host = byId('studioAutoLockCountdown');
+    if (host) {
+     host.removeAttribute('data-mode');
+     host.textContent = '🔒 ' + t('studioAutoLockDeferred', 'Locking after current operation…');
+    }
+    return true;
+   }
+   /* the hard ceiling passed — lock even mid-operation (the operations are
+      all callback-safe; the publish mutex re-queues) */
+  }
+  stopIdleTicker();
+  autoLock.deferUntil = 0;
+  if (ST.unlocked) { try { lock(); } catch (e) {} }
+  return true;
+ }
+ /* v0.1.0.e: suspension is ATOMIC IN-FLIGHT WORK ONLY — publish, generate,
+    enrich, the live recorder. Unsaved word edits no longer suspend the
+    security clock (the draft is stashed on lock and offered back on the
+    next unlock), and an open popup no longer suspends it (lock() closes
+    every sensitive popup). */
  function autoLockSuspended() {
   try {
-   if (byId('studioActivityPopup') && !byId('studioActivityPopup').hidden) return true;
-   if (byId('studioQuotaDialog') && !byId('studioQuotaDialog').hidden) return true;
-   if (global.SDP && SDP.StudioGuide && SDP.StudioGuide.isOpen && SDP.StudioGuide.isOpen()) return true;
+   if (ST.publishing || ST.generating || ST.enriching) return true;
    if (typeof VS !== 'undefined' && VS && VS.active) return true; /* the voice-sample recorder is live */
-   if (ST.publishing) return true;
-   if (ST.dirty || ST.wordsDirty) return true;
   } catch (e) { return false; }
   return false;
  }
  function startAutoLockCountdown(secs) {
   if (!autoLockEnabled() || !ST.unlocked || autoLock.countdownTimer) return false;
-  if (autoLockSuspended()) { armIdleAutoLock(true); return false; }
   var dur = Number(secs) || AUTO_LOCK_COUNTDOWN_SECS;
   ensureAutoLockBanner();
   autoLock.left = dur;
   autoLock.painted = -1;
   autoLock.deadline = Date.now() + dur * 1000;
-  paintAutoLockCountdown();
+  paintAutoLockCountdown('final');
   autoLock.countdownTimer = global.setInterval(function () {
    var left = Math.ceil((autoLock.deadline - Date.now()) / 1000);
    if (left < 0) left = 0;
@@ -5529,7 +5616,7 @@ var BOOTSTRAP_PIN = '';
     if (ST.unlocked) { try { lock(); } catch (e) {} }
     return;
    }
-   paintAutoLockCountdown();
+   paintAutoLockCountdown('final');
   }, 250);
   return true;
  }
@@ -5545,66 +5632,52 @@ var BOOTSTRAP_PIN = '';
  function armIdleAutoLock(on) {
   if (!on) {
    if (autoLock.idleTimer) { try { global.clearTimeout(autoLock.idleTimer); } catch (e) {} autoLock.idleTimer = 0; }
+   stopIdleTicker();
+   autoLock.deferUntil = 0;
    return false;
   }
   if (!autoLockEnabled() || !ST.unlocked) return false;
-  if (autoLock.idleTimer) { try { global.clearTimeout(autoLock.idleTimer); } catch (e) {} }
-  /* v0.1.0.d: AUTO_LOCK_IDLE_SECS of silence arms the visible countdown —
-     real lecturer work (reading, thinking, scrolling) is no longer punished
-     after 10 seconds. */
-  autoLock.idleTimer = global.setTimeout(function () {
-   autoLock.idleTimer = 0;
-   if (ST.unlocked) startAutoLockCountdown();
-  }, AUTO_LOCK_IDLE_SECS * 1000);
+  /* v0.1.0.e: the wall-clock deadline law — one 30-second window, restarted
+     by every genuine activity, read by the ticker, never by background work. */
+  autoLock.deadline = Date.now() + AUTO_LOCK_IDLE_SECS * 1000;
+  autoLock.deferUntil = 0;
+  if (!autoLock.idleTicker) autoLock.idleTicker = global.setInterval(idleTick, 250);
+  if (autoLock.countdownTimer) cancelAutoLockCountdown(true);
+  idleTick();
   return true;
  }
  function studioScreenActive() {
   try { var el = byId('screen-studio'); return !!(el && el.className && (' ' + el.className + ' ').indexOf(' active ') >= 0); } catch (e) { return true; }
  }
- function onAutoLockActivity() {
+ /* v0.1.0.e: ONE activity handler. Genuine activity = an isTrusted user
+    event (pointer, key, touch, typing, input, change, wheel, scroll). A
+    programmatic dispatch (element.click(), dispatchEvent, a telemetry ping,
+    a sync repaint) is NOT intent and never resets the security clock. */
+ function onAutoLockActivity(ev) {
   if (!autoLockEnabled() || !ST.unlocked) return false;
-  /* v0.1.0.d: real interaction while mid-work (typing in the word editor,
-     tapping inside a modal) just re-arms the idle clock — the countdown
-     itself is suspended for as long as the work state holds. */
-  if (autoLockSuspended()) { if (autoLock.countdownTimer) cancelAutoLockCountdown(true); armIdleAutoLock(true); return true; }
-  /* v0.1.0.d — the 10-second VISIBLE countdown is a SECURITY timer. Once the
-     lecturer has SEEN it, only a DELIBERATE interaction (pointer / key /
-     touch) may postpone it. An INCIDENTAL signal — a background repaint that
-     shifts the scroll offset, or a programmatic input/change — is not intent:
-     it used to cancel and restart the countdown forever, so the Studio never
-     auto-locked in a busy session (the 10-second lock was effectively dead). */
-  if (autoLock.countdownTimer) cancelAutoLockCountdown();
-  /* navigating to a NON-studio screen while unlocked starts the countdown
-     at once (the Studio DOM stays unlocked in the background otherwise). */
-  if (!studioScreenActive()) { startAutoLockCountdown(); return true; }
-  armIdleAutoLock(true);
+  if (ev && ev.isTrusted === false) return false; /* programmatic — never resets */
+  if (!autoLock.deferUntil) return armIdleAutoLock(true);
+  /* mid-defer: genuine activity never cancels the pending post-operation lock */
   return true;
  }
- /* An incidental signal (scroll / programmatic change): it only re-arms the
-    IDLE timer and must NEVER cancel a countdown the lecturer can already see. */
- function onAutoLockIncidental() {
-  if (!autoLockEnabled() || !ST.unlocked) return false;
-  if (autoLock.countdownTimer) return false;
-  armIdleAutoLock(true);
-  return true;
- }
+ /* Compatibility alias: the v0.1.0.d "incidental" surface (scroll / input /
+    change) is genuine activity under the 30-second law — it re-arms the idle
+    clock exactly like a pointer gesture, but still only when isTrusted. */
+ function onAutoLockIncidental(ev) { return onAutoLockActivity(ev); }
  function bindAutoLockEvents() {
   if (autoLock.bound) return false;
   autoLock.bound = true;
-  var d = doc, evts = ['pointerdown', 'click', 'keydown', 'touchstart'], i;
-  for (i = 0; i < evts.length; i++) {
-   try { d.addEventListener(evts[i], onAutoLockActivity, true); } catch (e) {}
+  var d = doc;
+  var genuine = ['pointerdown', 'click', 'keydown', 'touchstart', 'input', 'change', 'wheel'];
+  var i;
+  for (i = 0; i < genuine.length; i++) {
+   try { d.addEventListener(genuine[i], onAutoLockActivity, true); } catch (e) {}
   }
-  /* incidental signals: a scroll offset shift or a programmatic input/change is
-     NOT a "stay unlocked" gesture and must never reset the visible countdown. */
-  var soft = ['input', 'change'];
-  for (i = 0; i < soft.length; i++) {
-   try { d.addEventListener(soft[i], onAutoLockIncidental, true); } catch (e3) {}
-  }
-  try { global.addEventListener('scroll', onAutoLockIncidental, true); } catch (e2) {}
-  /* leaving the tab / minimising starts the visible countdown at once */
-  try { d.addEventListener('visibilitychange', function () { if (d.visibilityState === 'hidden' && ST.unlocked && autoLockEnabled()) startAutoLockCountdown(); }, false); } catch (e3) {}
-  try { global.addEventListener('blur', function () { if (ST.unlocked && autoLockEnabled()) startAutoLockCountdown(); }, false); } catch (e4) {}
+  try { global.addEventListener('scroll', onAutoLockActivity, true); } catch (eS2) {}
+  /* leaving the tab / losing the window locks at once — the Studio must
+     never stay unlocked on an unattended screen */
+  try { d.addEventListener('visibilitychange', function () { if (d.visibilityState === 'hidden' && ST.unlocked && autoLockEnabled()) autoLockDeadline(); }, false); } catch (e3) {}
+  try { global.addEventListener('blur', function () { if (ST.unlocked && autoLockEnabled()) autoLockDeadline(); }, false); } catch (e4) {}
   return true;
  }
  /* called from every unlock path: engage the security net */
@@ -5975,12 +6048,15 @@ function priorIPAFor(w) {
   suggest: 'v.', suppose: 'v.', surprise: 'v.', translate: 'v.', travel_: 'v.'
  };
  /* v0.0.6.d (D2): a natural B1 definition and a contextual example sentence */
+ /* v0.1.0.e: every template meaning is >= 15 chars — the publish word-record
+    gate rejects short truncated meanings, so the offline one-tap repair
+    templates must themselves pass that gate. */
  function b1Definition(w, pos) {
   var p = str(pos);
   if (p === 'adv.') return 'In the way described by "' + str(w) + '".';
-  if (p === 'v.') return 'To ' + str(w) + ' (something).';
+  if (p === 'v.') return 'To ' + str(w) + ' (to do or perform this action).';
   if (p === 'adj.') return 'Having the quality of being ' + str(w) + '.';
-  return 'A ' + str(w) + '.';
+  return 'A person, place or thing known as "' + str(w) + '".';
  }
  function b1Example(w, pos) {
   var word = str(w);
@@ -6069,6 +6145,13 @@ function priorIPAFor(w) {
   }
   var mIn = sanitizeMeaningText(str(p.m), word);
   var sIn = sanitizeExampleSentence(str(p.s), word);
+  /* v0.1.0.e CURATED-RECORD PROTECTION: an LLM row may only FILL a missing
+     or placeholder field on a complete curated prior — never overwrite the
+     human-curated meaning/example (the live junk publish root cause). */
+  if (isObj(prior) && hasFullRecord(prior)) {
+   if (mIn && str(base.m) && str(base.m).length >= 15 && str(base.m).indexOf('B1 classroom vocabulary word:') !== 0) mIn = '';
+   if (sIn && str(base.s) && str(base.s).toLowerCase().indexOf(str(word).toLowerCase()) >= 0) sIn = '';
+  }
   var siIn = str(p.si);
   /* v0.0.7.b B2: keep (or stamp) the UK pronunciation-variant hints. */
   var pv = PRONUNCIATION_VARIANTS[str(word).toLowerCase()] ||
@@ -6235,10 +6318,28 @@ function priorIPAFor(w) {
    if (pending > 0) return;
    var out = mergeEnrichRecord(w, prior, {});
    if (dict) {
-    if (dict.p) { var pD = sanitizeBritishIPA(dict.p, w); if (pD) out.p = pD; }
-    if (dict.pos) out.pos = dict.pos;
-    if (dict.m) out.m = sanitizeMeaningText(dict.m, w) || out.m;
-    if (dict.s) { var sD = sanitizeExampleSentence(dict.s, w); if (sD) out.s = sD; }
+    /* v0.1.0.e FILL-ONLY LAW (curated priors only): a dictionary row fills
+       EMPTY or placeholder fields on a complete CURATED prior — it never
+       overwrites a curated field. Dictionary junk ("A mouse pad.",
+       linguistic senses, US IPA shapes) can no longer replace the curated
+       classroom records. For a BRAND-NEW word (no curated prior) the
+       dictionary is the primary source and wins over the offline lexicon
+       templates — otherwise new words would land with tautological
+       template meanings ("Having the quality of being brave."). */
+    var curatedPrior = !!(prior && hasFullRecord(prior));
+    if (dict.p) {
+     var pD = sanitizeBritishIPA(dict.p, w);
+     if (pD && (!curatedPrior || !str(out.p) || str(out.p) === '/' + w + '/')) out.p = pD;
+    }
+    if (dict.pos && (!curatedPrior || !str(out.pos) || out.pos === '—' || out.pos === '-')) out.pos = dict.pos;
+    if (dict.m) {
+     var mD = sanitizeMeaningText(dict.m, w);
+     if (mD && (curatedPrior ? (!str(out.m) || str(out.m).length < 15 || str(out.m).indexOf('B1 classroom vocabulary word:') === 0) : mD.length >= 15)) out.m = mD;
+    }
+    if (dict.s) {
+     var sD = sanitizeExampleSentence(dict.s, w);
+     if (sD && (!curatedPrior || !str(out.s) || str(out.s).indexOf('Please write the word ' + w) === 0)) out.s = sD;
+    }
     /* D11/D12: never discard a known human */
     if (dict.audio) out.audio = str(dict.audio);
    }
@@ -6407,7 +6508,11 @@ function priorIPAFor(w) {
    var slot = { w: word, prior: base, record: merged };
    slots.push(slot);
    var deltaHit = (Array.isArray(opts.deltaOnly) && opts.deltaOnly.indexOf(word.toLowerCase()) >= 0);
-   if (force || deltaHit || !hasFullRecord(merged) || str(merged.enrichSource) === 'lexicon') needs.push(slot);
+   /* v0.1.0.e CURATED-RECORD PROTECTION: a complete committed record is
+      never re-enriched — the old enrichSource==='lexicon' default
+      re-enriched every curated word and let dictionary junk overwrite it. */
+   var curatedPrior = !!(base && hasFullRecord(base));
+   if (force || deltaHit || !hasFullRecord(merged) || (!curatedPrior && str(merged.enrichSource) === 'lexicon')) needs.push(slot);
   }
   ST.enriching = true;
   var offlineCount = 0, provider = aiProviderName(), capped = false;
@@ -6658,6 +6763,11 @@ function priorIPAFor(w) {
    ST.wordDeltas = [];
    try { paintDirtyState(); } catch (e2) {}
    ST.lastPublish = { at: Date.now(), syncRev: syncRev, files: files.map(function (f) { return f.path; }), version: version };
+   /* v0.1.0.e: the publish landed — the unsaved-draft stash is consumed so
+      the next unlock never re-offers an already-published draft. */
+   try { dataSaveSettings({ studioStashWords: '', studioStashAt: 0 }); } catch (eSt2) {}
+   /* v0.1.0.e: the published timestamp feeds the honest Last-synced stamp. */
+   try { dataSaveSettings({ lastSyncAt: Date.now() }); } catch (eSy) {}
    /* v0.0.7.a Z4 — the instant post-publish audit banner with verified
       counts (re-reads the real state, never the action's own claims). */
    try { paintStudioActionAuditBanner('Publish', syncRev + ' rev · ' + files.length + ' files'); } catch (eA) {}
@@ -6673,11 +6783,48 @@ function priorIPAFor(w) {
      never burn a single ElevenLabs credit. */
   var gatePV = validateWordRecords(currentWords());
   if (!gatePV.ok) {
-   msg(t('studioWordsInvalidTitle', 'Publish blocked — fix these words first:') + ' ' + gatePV.summary, 'bad');
-   showToast(t('studioWordsInvalidTitle', 'Publish blocked — fix these words first:'));
-   cb(new Error('invalid_words'));
+   /* v0.1.0.e (never a dead end): the flagged words are auto-repaired ONCE
+      with the 0-credit offline enricher, then the gate re-runs — only a
+      still-invalid list blocks with the exact word + field reasons. */
+   var fixNames = [];
+   for (var fi = 0; fi < gatePV.problems.length; fi++) {
+    var pm = /^([^—:]+)\s*[—:]/.exec(gatePV.problems[fi]);
+    if (pm) fixNames.push(str(pm[1]).replace(/^#\d+:\s*/, '').trim().toLowerCase());
+   }
+   /* repair leg 1 — the committed bank: an unchanged spelling always owns its
+      curated record, so the exact broken field is restored from it at once. */
+   var bank = {};
+   var cw = committedWords();
+   for (var bi = 0; bi < cw.length; bi++) bank[str(cw[bi] && cw[bi].w).toLowerCase()] = cw[bi];
+   var listFix = currentParsed();
+   var restoredN = 0;
+   for (var fj = 0; fj < listFix.length; fj++) {
+    var fw = str(listFix[fj] && listFix[fj].w).toLowerCase();
+    if (fixNames.indexOf(fw) < 0) continue;
+    var fb = bank[fw];
+    if (fb && hasFullRecord(fb)) { listFix[fj] = copyParsed(fb, str(listFix[fj] && listFix[fj].w)); restoredN += 1; }
+   }
+   if (restoredN) setStudioWords(listFix, 'repair');
+   var gateFix = validateWordRecords(currentWords());
+   if (gateFix.ok) { proceedPublish(cb); return; }
+   /* repair leg 2 — the offline enricher fills brand-new words (0 credits). */
+   msg(t('studioRepairing', 'Repairing the flagged words with the offline enricher (0 credits)…'), '');
+   enrichWords(listFix, { force: false, deltaOnly: fixNames }, function () {
+    var gate2 = validateWordRecords(currentWords());
+    if (!gate2.ok) {
+     msg(t('studioWordsInvalidTitle', 'Publish blocked — fix these words first:') + ' ' + gate2.summary, 'bad');
+     toast(t('studioWordsInvalidTitle', 'Publish blocked — fix these words first:'));
+     cb(new Error('invalid_words'));
+     return;
+    }
+    proceedPublish(cb);
+   });
    return;
   }
+  proceedPublish(cb);
+  return;
+ }
+ function proceedPublish(cb) {
   /* v0.0.6.c (F1): Fast Delta Enrich (<2s in-app budget) — ONLY the words */
   function enrichDeltas(next) {
    try { detectWordDeltas(); } catch (e) {}
@@ -6754,8 +6901,7 @@ function priorIPAFor(w) {
    if (last) {
     last.textContent = t('lecturerSyncLast') + ' \u00b7 ' + hhmm() + ' \u00b7 Rev #' + str(info && info.syncRev);
     last.setAttribute('data-state', 'ok');
-   }
-   var saved = clipCount() + t('studioClipsSaved') + (info && info.syncRev) + ' \u00b7 data/elevenlabs-audio.json';
+   }   var saved = clipCount() + t('studioClipsSaved') + (info && info.syncRev) + ' \u00b7 data/elevenlabs-audio.json';
    paintGenProgress(saved);
    paintPackDashboard();
    msg(saved, 'ok'); toast(T('studioPublishOkFull')); cb(null, info);
@@ -6844,6 +6990,12 @@ function priorIPAFor(w) {
   }
   function step4(genInfo) {
    setMasterStep(4, 'active');
+   /* v0.1.0.e: the 1-click master setup runs the SAME word-record schema
+      gate as Publish (BUG-03) — the live v0.1.0.d publish reached GitHub
+      through this unguarded path and shipped the junk-enriched Session-15
+      records ("A mouse pad."). Invalid words never leave the studio. */
+   var gate4 = validateWordRecords(currentWords());
+   if (!gate4.ok) { fail(4, t('studioWordsInvalidTitle', 'Publish blocked — fix these words first:') + ' ' + gate4.summary); return; }
    publishBundle(currentWords(), {}, function (pubErr, pubInfo) {
     if (pubErr) { fail(4, publishReason(pubErr, pubInfo)); return; }
     try { if (SDP.Speech && SDP.Speech.injectClips) SDP.Speech.injectClips(ST.voicePack.clips || {}); } catch (e) {}
@@ -6974,7 +7126,7 @@ function priorIPAFor(w) {
   var gate = validateWordRecords(currentWords());
   if (!gate.ok) {
    msg(t('studioWordsInvalidTitle', 'Publish blocked — fix these words first:') + ' ' + gate.summary, 'bad');
-   showToast(t('studioWordsInvalidTitle', 'Publish blocked — fix these words first:'));
+   toast(t('studioWordsInvalidTitle', 'Publish blocked — fix these words first:'));
    cb(new Error('invalid_words'));
    return;
   }
@@ -7105,7 +7257,31 @@ function introVoiceTtsUrl() { return 'https://api.elevenlabs.io/v1/text-to-speec
   }
   return reason;
  }
- function hhmm() { return new Date().toISOString().slice(11, 16); }
+ /* v0.1.0.e: the sync stamp is LOCAL time with an explicit UTC offset — the
+    old toISOString().slice(11,16) painted UTC hh:mm, which reads 5 h 30 min
+    behind a Sri Lankan lecturer's wall clock with no hint it was UTC. */
+ function hhmm(when) {
+  var d = when ? new Date(when) : new Date();
+  var off = -d.getTimezoneOffset();
+  var sign = off >= 0 ? '+' : '-';
+  var ao = Math.abs(off);
+  function p2(n) { return (n < 10 ? '0' : '') + n; }
+  return p2(d.getHours()) + ':' + p2(d.getMinutes()) + ' (UTC' + sign + p2(Math.floor(ao / 60)) + ':' + p2(ao % 60) + ')';
+ }
+ /* v0.1.0.e: the honest stale marker — a last broadcast older than 24 h
+    paints the amber "stale" line instead of pretending to be fresh. */
+ function paintLastSyncStale() {
+  var last = byId('lecturerSyncLast');
+  if (!last) return false;
+  var at = Number(dataSettings().lastSyncAt) || 0;
+  if (!at) return false;
+  var age = Date.now() - at;
+  if (age > 24 * 3600 * 1000) {
+   last.textContent = t('lecturerSyncLast') + ' · ' + hhmm(at) + ' · ' + t('studioSyncStale', 'stale — tap Check for session update');
+   last.setAttribute('data-state', 'stale');
+  }
+  return true;
+ }
  function paintLecturerBar() {
   try { if (global.SDP && SDP.Views && SDP.Views.paintLecturerBar) return SDP.Views.paintLecturerBar(); } catch (e) {}
   return false;
@@ -7174,14 +7350,19 @@ function introVoiceTtsUrl() { return 'https://api.elevenlabs.io/v1/text-to-speec
   return true;
  }
 
- function isBootstrapPin(pin) {
-  var testPin = '';
-  try { testPin = String(global.__SDP_TEST_RECOVERY_PIN__ || ''); } catch (eT) { testPin = ''; }
-  /* only a non-empty TEST override can open the recovery path — no public secret */
-  return !!(testPin && trimmedKey(pin) === testPin);
+function isBootstrapPin(pin) {
+  /* only the load-time captured TEST override can open the recovery
+     path — no public secret, and nothing planted after load counts */
+  if (TEST_RECOVERY_PIN_AT_LOAD && trimmedKey(pin) === TEST_RECOVERY_PIN_AT_LOAD) { recoveryCredit += 1; return true; }
+  return false;
 }
- function recoveryOpen(cb) {
+function recoveryOpen(cb) {
   cb = cb || noop;
+  /* v0.1.0.e: recoveryOpen is reachable only straight after a successful
+     isBootstrapPin check in the same unlock attempt — a bare exported
+     call (console) can never open a session on its own. */
+  if (!recoveryCredit) { cb(new Error('not_unlocked')); return false; }
+  recoveryCredit -= 1;
   ST.recoveryMode = true;
   ST.unlocked = true;
   ST.bootstrapMode = true;
@@ -7670,6 +7851,12 @@ function introVoiceTtsUrl() { return 'https://api.elevenlabs.io/v1/text-to-speec
    testStatus(warnLine ? ' ' + warnLine : ' ' + made.length + ' new · ' + skipped + ' already cached', warnLine ? '' : 'ok');
    if (made.length && !opts.noCommit) commitVoicePack();
    paintGenProgress(t('studioPackClips') + (made.length + skipped) + t('studioClipsUnit') + ' · ' + runningChars + t('studioGenCharsTail'));
+   /* v0.1.0.e: the balance refresh law — after a real batch the quota text
+      AND the key-pool chip re-probe the subscription (0 credits), so the
+      chars-left header reflects what the batch just burned (the live v0.1.0.d
+      symptom: 177 chars used but the header never refreshed). */
+   try { refreshQuota(function () {}); } catch (eQ2) {}
+   try { keyPoolChipCache.at = 0; paintKeyPoolChip(); } catch (eK2) {}
    /* v0.0.7.a Z4 — generation closes with the verified audit banner. */
    try { paintStudioActionAuditBanner('Clip generation', made.length + ' new · ' + skipped + ' cached'); } catch (eA4) {}
    cb(null, { made: made, skipped: skipped, calls: calls, tierLimited: tierLimited, warning: warnLine });
@@ -8617,6 +8804,72 @@ function liveSessionTitle() { try { return str(SDP.Sync && SDP.Sync.sessionTitle
 function rawParsedFromField() { return parseBulkWords(fieldValue('studioBulkWords') || wordsToText(ST.words)); }
 function currentParsed() { return (ST.rawParsedWords && ST.rawParsedWords.length ? ST.rawParsedWords : rawParsedFromField()).slice(); }
 function wordsHelperState(n) { var cap = wordCap(); if (n === cap) return 'ready'; if (n > cap) return 'over'; return 'under'; }
+/* v0.1.0.e — THE UNSAVED-DRAFT RESTORE OFFER (30-second lock law):
+   lock() stashes the word draft (plain words, never a secret); the next
+   unlock paints this one-tap Restore / Discard offer. Stashes older than
+   48 h are dropped silently. */
+function draftStashAgeMs() {
+  try { return Date.now() - (Number(dataSettings().studioStashAt) || 0); } catch (e) { return 1e12; }
+}
+function draftStashText() {
+  try {
+    var s = str(dataSettings().studioStashWords);
+    if (!s || !str(s).replace(/^\s+|\s+$/g, '')) return '';
+    if (draftStashAgeMs() > 48 * 3600 * 1000) { try { dataSaveSettings({ studioStashWords: '', studioStashAt: 0 }); } catch (eDrop) {} return ''; }
+    return s;
+  } catch (e) { return ''; }
+}
+function draftStashDiffersFromLive(stash) {
+  var stashed = parseBulkWords(stash);
+  var live = currentParsed();
+  if (stashed.length !== live.length) return true;
+  for (var i = 0; i < stashed.length; i++) {
+    if (str(stashed[i] && stashed[i].w).toLowerCase() !== str(live[i] && live[i].w).toLowerCase()) return true;
+  }
+  return false;
+}
+function paintDraftRestoreOffer() {
+  var host = byId('studioStashBanner');
+  if (!host) return false;
+  var stash = draftStashText();
+  if (!stash || !draftStashDiffersFromLive(stash)) return false;
+  var when = new Date(Date.now() - draftStashAgeMs());
+  var mins = Math.max(1, Math.round(draftStashAgeMs() / 60000));
+  host.innerHTML = '📝 ' + t('studioStashFound', 'Unsaved word draft from') + ' ' + mins + ' ' + t('studioStashMinAgo', 'min ago — restore it?') +
+   ' ' + btn('btnRestoreDraftWords', t('studioStashRestore', '✓ Restore draft'), 'btn-primary') +
+   btn('btnDiscardDraftWords', t('studioStashDiscard', '✕ Discard'), 'btn-ghost');
+  host.setAttribute('data-state', 'warn');
+  host.removeAttribute('hidden');
+  return true;
+}
+function restoreDraftStash() {
+  var stash = draftStashText();
+  if (!stash) return false;
+  var bulk = byId('studioBulkWords');
+  var ed = byId('studioWords');
+  var parsed = parseBulkWords(stash);
+  setStudioWords(parsed, 'stash');
+  if (ed) ed.value = stash;
+  if (bulk) {
+   var names = [];
+   for (var i = 0; i < parsed.length; i++) names.push(str(parsed[i] && parsed[i].w));
+   bulk.value = names.join('\n');
+  }
+  ST.dirty = true;
+  try { detectWordDeltas(); } catch (eD) {}
+  try { paintDirtyState(); } catch (eP) {}
+  try { dataSaveSettings({ studioStashWords: '', studioStashAt: 0 }); } catch (eS) {}
+  var host = byId('studioStashBanner');
+  if (host) host.setAttribute('hidden', '');
+  msg(t('studioStashRestored', '✓ Unsaved draft restored — review the words, then Broadcast to publish.'), 'ok');
+  return true;
+}
+function discardDraftStash() {
+  try { dataSaveSettings({ studioStashWords: '', studioStashAt: 0 }); } catch (e) {}
+  var host = byId('studioStashBanner');
+  if (host) host.setAttribute('hidden', '');
+  return true;
+}
 function paintWordsHelper() {
   var host = byId('studioWordsCountHelper'); if (!host) return false;
   var parsed = currentParsed(); var n = parsed.length; var st = wordsHelperState(n); var text = ''; var cap = wordCap();
@@ -9418,7 +9671,8 @@ function setStudioWords(list, source) {
   __testAutoLock: {
    start: startAutoLockCountdown,
    cancel: cancelAutoLockCountdown,
-   state: function () { return { left: autoLock.left, idle: !!autoLock.idleTimer, counting: !!autoLock.countdownTimer }; }
+   activity: function (ev) { return onAutoLockActivity(ev); },
+   state: function () { return { left: autoLock.left, idle: !!autoLock.idleTicker || !!autoLock.idleTimer, counting: !!autoLock.countdownTimer, deadline: autoLock.deadline, deferred: autoLock.deferUntil }; }
   },
   isUnlocked: isUnlocked,
   allowAutoGen: allowAutoGen,

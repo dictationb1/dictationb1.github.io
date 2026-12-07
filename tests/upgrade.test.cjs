@@ -67,36 +67,36 @@ function bootSync(seed) {
 test('R1: app, schema and service-worker constants are all 0.0.6.x', () => {
   // contract: docs/SYNC_AND_DATA_CONTRACT.md §R1 version & cache constants
   const { SDP } = bootSync();
-  assert.equal(SDP.version, '0.1.0.d');
+  assert.equal(SDP.version, '0.1.0.e');
   assert.equal(SDP.build, '2026-12-07');
-  assert.equal(SDP.ver, 54); /* v0.1.0.d */
+  assert.equal(SDP.ver, 55); /* v0.1.0.e */
   assert.equal(SDP.SDPCore, undefined); // alias lives on window, not inside SDP
   assert.equal(SDP.Sync.Vault.PREFIX, 'SDP_ENC_V2:');
   assert.equal(SDP.Sync.Vault.ITERATIONS, 250000);
 
   const version = readJSON('data/version.json');
-  assert.equal(version.ver, 54); /* v0.1.0.d */
-  assert.equal(version.appVersion, '0.1.0.d');
-  assert.equal(version.version, '0.1.0.d');
-  assert.equal(version.schema, 54); /* v0.1.0.d */
-  assert.equal(version.settingsRev, 91);
-  assert.equal(Number(version.syncRev), 1797000000040);
+  assert.equal(version.ver, 55); /* v0.1.0.e */
+  assert.equal(version.appVersion, '0.1.0.e');
+  assert.equal(version.version, '0.1.0.e');
+  assert.equal(version.schema, 55); /* v0.1.0.e */
+  assert.equal(version.settingsRev, 95);
+  assert.equal(Number(version.syncRev), 1797000000050);
   assert.equal(String(version.session), '15');
 
   const cfg = readJSON('data/config.json');
-  assert.equal(cfg.ver, 54); /* v0.1.0.d */
-  assert.equal(cfg.appVersion, '0.1.0.d');
-  assert.equal(cfg.version, '0.1.0.d');
-  assert.equal(cfg.schema, 54); /* v0.1.0.d */
-  assert.equal(cfg.settingsRev, 91);
+  assert.equal(cfg.ver, 55); /* v0.1.0.e */
+  assert.equal(cfg.appVersion, '0.1.0.e');
+  assert.equal(cfg.version, '0.1.0.e');
+  assert.equal(cfg.schema, 55); /* v0.1.0.e */
+  assert.equal(cfg.settingsRev, 95);
   assert.ok(typeof cfg.encVault === 'string' && cfg.encVault.indexOf('SDP_ENC_V2:') === 0, 'encVault is SDP_ENC_V2');
 
   const sw = read('sw.js');
-  assert.match(sw, /SW_VERSION = 'sdp-v0\.1\.0\.d-s53'/);
-  assert.match(sw, /SHELL_CACHE = 'sdp-v0\.1\.0\.d-s53-shell'/);
+  assert.match(sw, /SW_VERSION = 'sdp-v0\.1\.0\.e-s54'/);
+  assert.match(sw, /SHELL_CACHE = 'sdp-v0\.1\.0\.e-s54-shell'/);
   assert.match(sw, /PRESERVE_CACHES = \['sdp-audio-clips', 'sdp-youdao-v1'\]/);
   const index = read('index.html');
-  assert.match(index, /var TARGET = '0\.1\.0\.d'/);
+  assert.match(index, /var TARGET = '0\.1\.0\.e'/);
 });
 
 test('R1: the five localStorage keys and the settings default shape are exact', () => {
@@ -405,7 +405,7 @@ test('P1: fetchJSON fresh mode keeps no-store + tick for the tiny version.json p
   await new Promise((resolve) => SDP.Sync.fetchJSON('./data/session.json', resolve));
   assert.equal(seen[1].cache, 'default', 'the session boot leg is cache-first');
   assert.ok(!/[?&]t=\d+/.test(seen[1].url), 'the session boot leg carries no tick');
-  assert.ok(/[?&]v=0\.1\.0\.d/.test(seen[1].url), 'the boot legs carry the release version bust');
+  assert.ok(/[?&]v=0\.1\.0\.e/.test(seen[1].url), 'the boot legs carry the release version bust');
 });
 
 /* ── R7 publishing payloads ─────────────────────────────────────────────── */
@@ -431,7 +431,7 @@ test('R7: GitHub Contents payload, CORS-simple GAS relay and 40K word chunking',
   assert.equal(parsed.pin, undefined, 'relay must not carry the PIN');
   assert.equal(relay.indexOf(SDP.Studio ? '13572468' : '13572468'), -1, 'the PIN must not appear anywhere in the body');
   // contract: docs/CHANGELOG_LEDGER.md §Release ledger — relay pins the current build version
-  assert.equal(parsed.ver, '0.1.0.d');
+  assert.equal(parsed.ver, '0.1.0.e');
 
   const longWords = Array.from({ length: 1200 }, (_, i) => ({
     w: 'word' + i,

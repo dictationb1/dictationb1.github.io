@@ -50,24 +50,24 @@ const config = readJSON('data/config.json');
 const pack = readJSON('data/elevenlabs-audio.json');
 
 /* ── V0 static version pins ───────────────────────────────────────────── */
-check('V0a version.json pins 0.1.0.d / 52 / 88 / 1797000000040',
-  version.ver === 54 && version.schema === 54 && version.appVersion === '0.1.0.d' && version.version === '0.1.0.d' && version.settingsRev === 91 && Number(version.syncRev) === 1797000000040,
+check('V0a version.json pins 0.1.0.e / 55 / 95 / 1797000000050',
+  version.ver === 55 && version.schema === 55 && version.appVersion === '0.1.0.e' && version.version === '0.1.0.e' && version.settingsRev === 95 && Number(version.syncRev) === 1797000000050,
   JSON.stringify({ ver: version.ver, appVersion: version.appVersion, settingsRev: version.settingsRev, syncRev: version.syncRev, wordsRev: version.wordsRev }));
-check('V0b session.json pins ver 70 / 0.1.0.d / 88 / …0037 + wordCount 30',
-  session.ver === 70 && session.appVersion === '0.1.0.d' && session.settingsRev === 90 && Number(session.syncRev) === 1797000000040 && Number(session.wordsRev) === 1797000000040 && session.wordCount === 30,
+check('V0b session.json pins ver 70 / 0.1.0.e / 95 / …0050 + wordCount 30',
+  session.ver === 70 && session.appVersion === '0.1.0.e' && session.settingsRev === 95 && Number(session.syncRev) === 1797000000050 && Number(session.wordsRev) === 1797000000050 && session.wordCount === 30,
   JSON.stringify({ ver: session.ver, appVersion: session.appVersion, settingsRev: session.settingsRev, syncRev: session.syncRev }));
-check('V0c config.json + pack headers pin 52 / 0.1.0.d / 88 / …0037',
-  config.ver === 54 && config.appVersion === '0.1.0.d' && config.settingsRev === 91 && Number(config.syncRev) === 1797000000040 &&
-  pack.ver === 54 && pack.appVersion === '0.1.0.d' && pack.settingsRev === 91 && Number(pack.syncRev) === 1797000000040 && Number(pack.wordsRev) === 1797000000040,
+check('V0c config.json + pack headers pin 55 / 0.1.0.e / 95 / …0050',
+  config.ver === 55 && config.appVersion === '0.1.0.e' && config.settingsRev === 95 && Number(config.syncRev) === 1797000000050 && Number(config.wordsRev) === 1797000000050 &&
+  pack.ver === 55 && pack.appVersion === '0.1.0.e' && pack.settingsRev === 95 && Number(pack.syncRev) === 1797000000050 && Number(pack.wordsRev) === 1797000000050,
   JSON.stringify({ cfg: [config.ver, config.appVersion, config.settingsRev, config.syncRev], pack: [pack.ver, pack.appVersion, pack.settingsRev, pack.syncRev, pack.wordsRev] }));
-check('V0d sw.js pins the s52 shell + 0.1.0.d release',
-  /sdp-v0\.1\.0\.d-s53-shell/.test(sw) && /SW_VERSION = 'sdp-v0\.1\.0\.d-s53'/.test(sw) && /SW_RELEASE = '0\.1\.0\.d'/.test(sw));
+check('V0d sw.js pins the s54 shell + 0.1.0.e release',
+  /sdp-v0\.1\.0\.e-s54-shell/.test(sw) && /SW_VERSION = 'sdp-v0\.1\.0\.e-s54'/.test(sw) && /SW_RELEASE = '0\.1\.0\.e'/.test(sw));
 check('V0e the app boots at 0.0.7.g and the guide module ships in the load order + SW shell',
-  /var TARGET = '0\.1\.0\.d'/.test(indexHtml) &&
+  /var TARGET = '0\.1\.0\.e'/.test(indexHtml) &&
   indexHtml.indexOf('./data/sdp-studio-guide.js') > 0 &&
   sw.indexOf('./data/sdp-studio-guide.js') > 0);
-check('V0f the Session-15 session.json preserved-SHA lock (CI-13 prefix 55edbe28)',
-  crypto.createHash('sha256').update(fs.readFileSync(path.join(ROOT, 'data/session.json'))).digest('hex').startsWith('55edbe28'));
+check('V0f the Session-15 session.json preserved-SHA lock (CI-13 prefix f7be3647)',
+  crypto.createHash('sha256').update(fs.readFileSync(path.join(ROOT, 'data/session.json'))).digest('hex').startsWith('f7be3647'));
 
 /* ── B1 static: the zero-byte law ─────────────────────────────────────── */
 check('B1a isValidClipEntry rejects recorded bytes < 512 (the live bytes:0 bug)',
@@ -133,13 +133,12 @@ check('B3c Views exposes showHintPanel / hideHintPanel for the 3-stage flow',
 check('B4a Publish, Sync & Leave releases dictation, LOCKS and returns home on verified success',
   /releaseDictationForStudents\(\)/.test(studio) && /btnSsbPublish[\s\S]{0,600}lock\(\)/.test(studio) && /showScreen\('home'\)/.test(studio));
 /* v0.1.0.d (owner-symptom fix): the 10 s lock made the Studio unusable —
-   the policy is now a 180 s idle window + a 30 s visible countdown with
-   mid-work suspension (modal / recorder / publish / dirty editor). The gate
-   keeps its protective intent: the engine, the banner, the leave triggers
-   and the wall-clock deadline law are still asserted — with the new
-   constants. */
-check('B4b the lecturer-friendly security auto-lock engine ships (180 s idle + 30 s countdown + mid-work suspension)',
-  /function startAutoLockCountdown/.test(studio) && /function armIdleAutoLock/.test(studio) && /Auto-locking Studio in/.test(studio) && /studioAutoLockCountdown/.test(studio) && /AUTO_LOCK_IDLE_SECS = 180/.test(studio) && /AUTO_LOCK_COUNTDOWN_SECS = 30/.test(studio) && /function autoLockSuspended/.test(studio));
+   the policy was a 180 s idle window + a 30 s visible countdown.
+   v0.1.0.e (owner law, documented gate repair): the idle window is now
+   30 s with the final 10 s as the loud banner — constants moved, engine
+   assertions unchanged in intent. */
+check('B4b the lecturer-friendly security auto-lock engine ships (30 s idle + 10 s final banner + atomic-op suspension)',
+  /function startAutoLockCountdown/.test(studio) && /function armIdleAutoLock/.test(studio) && /Auto-locking Studio in/.test(studio) && /studioAutoLockCountdown/.test(studio) && /AUTO_LOCK_IDLE_SECS = 30;/.test(studio) && /AUTO_LOCK_COUNTDOWN_SECS = 10;/.test(studio) && /function autoLockSuspended/.test(studio));
 check('B4c the 12 topic recommendation chips are GONE from every surface',
   /B1_TOPIC_CHIPS/.test(studio) === false && /topicChipsMarkup/.test(studio) === false && /studio-topic-chip/.test(css) === false && /studioTopicChips/.test(studio) === false);
 check('B4d lock() clears every transient surface (busy, popup, guide, countdown)',
@@ -337,7 +336,11 @@ const g20Live = (async function live() {
       /* ── B4 live: chips gone, lock laws ── */
       await page.evaluate(() => { document.getElementById('rail-studio').click(); });
       await page.waitForTimeout(300);
-      await page.evaluate(() => { window.__SDP_TEST_RECOVERY_PIN__ = '13572468'; });
+      await page.addInitScript(() => { window.__SDP_TEST_RECOVERY_PIN__ = '13572468'; }); /* v0.1.0.e: hook captured at load — plant via init script + reload */
+      await page.reload({ waitUntil: 'load' });
+      await page.waitForTimeout(700);
+      await page.evaluate(() => { const r = document.getElementById('rail-studio'); if (r) r.click(); else document.getElementById('tab-studio').click(); });
+      await page.waitForTimeout(300);
       await page.evaluate(() => new Promise((resolve) => { try { SDP.Studio.unlock('13572468', () => resolve()); } catch (e) { resolve(); } }));
       await page.waitForTimeout(900);
       const b4 = await page.evaluate(() => ({
@@ -412,7 +415,7 @@ const g20Live = (async function live() {
         step();
       }));
       check('B5L-3 stepping Continue walks every Simple step and seals studioGuideSeenVersion',
-        b5c.open === false && b5c.guard >= 7 && b5c.seen === '0.1.0.d', JSON.stringify(b5c));
+        b5c.open === false && b5c.guard >= 7 && b5c.seen === '0.1.0.e', JSON.stringify(b5c));
       const b5d = await page.evaluate(() => new Promise((resolve) => {
         document.getElementById('btnStudioGuide').click();
         setTimeout(() => {
@@ -504,7 +507,11 @@ const g20Live = (async function live() {
       const lock1 = await page.evaluate(() => ({ unlocked: SDP.Studio.isUnlocked(), gate: !!document.getElementById('studioGate') }));
       check('B4L-4 manual 🔒 Lock locks the Studio 100% (gate back, no stuck states)',
         lock1.unlocked === false && lock1.gate === true, JSON.stringify(lock1));
-      await page.evaluate(() => { window.__SDP_TEST_RECOVERY_PIN__ = '13572468'; });
+      await page.addInitScript(() => { window.__SDP_TEST_RECOVERY_PIN__ = '13572468'; }); /* v0.1.0.e: hook captured at load — plant via init script + reload */
+      await page.reload({ waitUntil: 'load' });
+      await page.waitForTimeout(700);
+      await page.evaluate(() => { const r = document.getElementById('rail-studio'); if (r) r.click(); else document.getElementById('tab-studio').click(); });
+      await page.waitForTimeout(300);
       await page.evaluate(() => new Promise((resolve) => { try { SDP.Studio.unlock('13572468', () => resolve()); } catch (e) { resolve(); } }));
       await page.waitForTimeout(800);
       /* the 10-second countdown: started explicitly, must count down and LOCK */
@@ -536,7 +543,11 @@ const g20Live = (async function live() {
         JSON.stringify(cd2) + ' elapsed=' + cdElapsed + 'ms');
       await page.evaluate(() => { window.__SDP_AUTOLOCK__ = false; });
       /* Publish, Sync & Leave — the mocked-GitHub success path */
-      await page.evaluate(() => { window.__SDP_TEST_RECOVERY_PIN__ = '13572468'; });
+      await page.addInitScript(() => { window.__SDP_TEST_RECOVERY_PIN__ = '13572468'; }); /* v0.1.0.e: hook captured at load — plant via init script + reload */
+      await page.reload({ waitUntil: 'load' });
+      await page.waitForTimeout(700);
+      await page.evaluate(() => { const r = document.getElementById('rail-studio'); if (r) r.click(); else document.getElementById('tab-studio').click(); });
+      await page.waitForTimeout(300);
       await page.evaluate(() => new Promise((resolve) => { try { SDP.Studio.unlock('13572468', () => resolve()); } catch (e) { resolve(); } }));
       await page.waitForTimeout(800);
       await ctx.unroute('**/*');

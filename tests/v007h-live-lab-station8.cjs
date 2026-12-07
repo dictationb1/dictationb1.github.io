@@ -71,8 +71,8 @@ check('H1b the backend ships lab_test_cleanup (revokes + deletes the synthetic l
   /function labTestCleanup\(body\)\{if\(!adminOk\(body\)\)/.test(GAS_SOURCE) &&
   /"lab_test_cleanup"===t\?labTestCleanup\(body\)/.test(GAS_SOURCE) &&
   /ids=\["lab-dev-A","lab-dev-B"\]/.test(GAS_SOURCE));
-check('H1c ping stamps the v0.1.0.d gas release',
-  /app:"sdp-gas",gas:"v0\.1\.0\.d"/.test(GAS_SOURCE));
+check('H1c ping stamps the v0.1.0.e gas release',
+  /app:"sdp-gas",gas:"v0\.1\.0\.e"/.test(GAS_SOURCE));
 check('H1d FIX-I1 adminLogin() trims BOTH the incoming pin and the stored ADMIN_PIN (String(...).trim())',
   /function adminLogin\(body\)\{var e=String\(body&&body\.pin\|\|""\)\.trim\(\),t=String\(PropertiesService\.getScriptProperties\(\)\.getProperty\("ADMIN_PIN"\)\|\|""\)\.trim\(\);/.test(GAS_SOURCE));
 check('H1e FIX-I1 adminOk() trims BOTH sides too (every admin-gated action inherits the trim)',
@@ -83,10 +83,10 @@ check('H1f FIX-I1 ping exposes adminPinLen (the LENGTH ONLY — never the PIN it
 check('H1g FIX-I1 adminPin() itself trims, so adminPinLen reports the true digit count',
   /function adminPin\(\)\{return getProp\("ADMIN_PIN"\)\.trim\(\)\}/.test(GAS_SOURCE));
 
-check('H2a sw.js pins the s53 stamp (sdp-v0.1.0.d-s53 + the s53 shell)',
-  /SW_VERSION = 'sdp-v0\.1\.0\.d-s53';/.test(swSrc) &&
-  /SHELL_CACHE = 'sdp-v0\.1\.0\.d-s53-shell';/.test(swSrc) &&
-  /SW_RELEASE = '0\.1\.0\.d';/.test(swSrc));
+check('H2a sw.js pins the s54 stamp (sdp-v0.1.0.e-s54 + the s54 shell)',
+  /SW_VERSION = 'sdp-v0\.1\.0\.e-s54';/.test(swSrc) &&
+  /SHELL_CACHE = 'sdp-v0\.1\.0\.e-s54-shell';/.test(swSrc) &&
+  /SW_RELEASE = '0\.1\.0\.e';/.test(swSrc));
 check('H2b the BUG-H1 fast-fallback law: NETWORK_TIMEOUT_FAST = 3 s and the critical shell routes through networkFirstShellFast',
   /NETWORK_TIMEOUT_FAST = 3000;/.test(swSrc) &&
   /event\.respondWith\(networkFirstShellFast\(request, url\)\);/.test(swSrc) &&
@@ -113,19 +113,19 @@ check('H4c FIX-I2 the relayUrl is a clean production URL (no /u/1/ user suffix, 
   (function () { const u = JSON.parse(configSrc).accessLock.relayUrl;
     return /^https:\/\/script\.google\.com\/macros\/s\/[^\/]+\/exec$/.test(u) && u.indexOf('/u/') < 0 && u.indexOf('/dev') < 0; })());
 
-check('H5 the unified lockstep: SDP.version 0.1.0.d / SDP.ver 54 / SETTINGS_REV 91 / SCHEMA 54',
-  /SDP\.version = '0\.1\.0\.d';/.test(syncSrc) && /SDP\.ver = 54;/.test(syncSrc) &&
-  /var SETTINGS_REV = 91;/.test(syncSrc) && /var SCHEMA = 54;/.test(syncSrc));
-check('H5b the lockstep is MONOTONIC above the live owner state (settingsRev 88 > live 85, syncRev …037 > live …034)',
+check('H5 the unified lockstep: SDP.version 0.1.0.e / SDP.ver 55 / SETTINGS_REV 95 / SCHEMA 55',
+  /SDP\.version = '0\.1\.0\.e';/.test(syncSrc) && /SDP\.ver = 55;/.test(syncSrc) &&
+  /var SETTINGS_REV = 95;/.test(syncSrc) && /var SCHEMA = 55;/.test(syncSrc));
+check('H5b the lockstep is MONOTONIC above the live owner state (settingsRev 95 > live 85, syncRev …050 > live …034)',
   (function () { const v = JSON.parse(readText('data/version.json'));
-    return v.settingsRev === 91 && v.settingsRev > 85 && Number(v.syncRev) === 1797000000040 && Number(v.syncRev) > 1797000000034; })());
+    return v.settingsRev === 95 && v.settingsRev > 85 && Number(v.syncRev) === 1797000000050 && Number(v.syncRev) > 1797000000034; })());
 
 /* ══ the standalone GAS VM (the real gas-source.txt, G28 runtime shape) ══ */
 function makeRuntime() {
   const sheetObjs = {};
   const cache = {};
   const props = {
-    ADMIN_PIN: '78987898', TG_BOT_TOKEN: '123456:TESTBOT', TG_CHAT_ID: '987654321',
+    ADMIN_PIN: '97531086', TG_BOT_TOKEN: '123456:TESTBOT', TG_CHAT_ID: '987654321',
     TG_WEBHOOK_SECRET: 'tgwhs_test', LOCK_HMAC_SECRET: 'lockhmac_test'
   };
   const urlLog = [];
@@ -189,19 +189,19 @@ const gasPost = (body) => JSON.parse(rt.context.doPost({ postData: { contents: t
 let rt3 = null;
 
 /* enable the lock + a test password so probe 8.5 exercises the real path */
-gasPost({ action: 'set_lock_config', pin: '78987898', on: true, mode: 'approval+code', password: 'station8test' });
+gasPost({ action: 'set_lock_config', pin: '97531086', on: true, mode: 'approval+code', password: 'station8test' });
 
 /* ══ FIX-I1 live proof: a SPACE-PADDED ADMIN_PIN can never cause bad_pin ══
-   A second runtime boots with ' 78987898 ' (leading + trailing spaces) in
+   A second runtime boots with ' 97531086 ' (leading + trailing spaces) in
    Script Properties. The v0.0.7.h backend rejected the CORRECT pin against
    that property; the v0.1.0.c backend trims both sides. */
 {
   const rt2 = makeRuntime();
-  rt2.props.ADMIN_PIN = ' 78987898 ';
+  rt2.props.ADMIN_PIN = ' 97531086 ';
   vm.runInContext(GAS_SOURCE, rt2.context);
   const post2 = (body) => JSON.parse(rt2.context.doPost({ postData: { contents: JSON.stringify(body) } })._t);
-  const cleanPin = post2({ action: 'login', pin: '78987898' });
-  const paddedPin = post2({ action: 'login', pin: ' 78987898 ' });
+  const cleanPin = post2({ action: 'login', pin: '97531086' });
+  const paddedPin = post2({ action: 'login', pin: ' 97531086 ' });
   const wrongPin = post2({ action: 'login', pin: '99999999' });
   const ping2 = post2({ action: 'ping' });
   check('I1a FIX-I1 the CORRECT pin authenticates against a SPACE-PADDED ADMIN_PIN (trim law)',
@@ -211,7 +211,7 @@ gasPost({ action: 'set_lock_config', pin: '78987898', on: true, mode: 'approval+
   check('I1c FIX-I1 a genuinely WRONG pin is still rejected bad_pin (trim does not weaken auth)',
     wrongPin.ok === false && wrongPin.err === 'bad_pin', JSON.stringify(wrongPin));
   check('I1d FIX-I1 ping exposes adminPinLen = the true digit count (8, never the PIN value)',
-    ping2.adminPinLen === 8 && JSON.stringify(ping2).indexOf('78987898') < 0,
+    ping2.adminPinLen === 8 && JSON.stringify(ping2).indexOf('97531086') < 0,
     JSON.stringify({ adminPinLen: ping2.adminPinLen, hasAdminPin: ping2.hasAdminPin }));
 }
 
@@ -303,7 +303,7 @@ const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.json': 'applica
     /* drive the identical code path against the local gas VM */
     await page.evaluate((u) => { document.getElementById('labS8Url').value = u; }, 'http://127.0.0.1:' + port + '/gas/exec');
     await page.evaluate(() => {
-      document.getElementById('labS8Pin').value = '78987898';
+      document.getElementById('labS8Pin').value = '97531086';
       document.getElementById('labS8Pw').value = 'station8test';
     });
     await page.click('#btnLabS8Run');
@@ -330,19 +330,19 @@ const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.json': 'applica
     /* the memory-only law: the PIN/password never land in storage */
     const storageLeak = await page.evaluate(() => {
       let leak = false;
-      for (let i = 0; i < localStorage.length; i++) { const v = localStorage.getItem(localStorage.key(i)); if (v && (v.indexOf('78987898') >= 0 || v.indexOf('station8test') >= 0)) leak = true; }
-      for (let i = 0; i < sessionStorage.length; i++) { const v = sessionStorage.getItem(sessionStorage.key(i)); if (v && (v.indexOf('78987898') >= 0 || v.indexOf('station8test') >= 0)) leak = true; }
+      for (let i = 0; i < localStorage.length; i++) { const v = localStorage.getItem(localStorage.key(i)); if (v && (v.indexOf('97531086') >= 0 || v.indexOf('station8test') >= 0)) leak = true; }
+      for (let i = 0; i < sessionStorage.length; i++) { const v = sessionStorage.getItem(sessionStorage.key(i)); if (v && (v.indexOf('97531086') >= 0 || v.indexOf('station8test') >= 0)) leak = true; }
       return leak;
     });
     check('L1n the memory-only law: the PIN + test password never touch local/session storage', !storageLeak);
 
     /* the redacted report strips every secret */
-    const red = await page.evaluate(() => SDP.LiveLab.s8Redact('{"pin":"78987898","secret":"station8test","token":"abcdefgh1234","url":"https://script.google.com/macros/s/AKfycbzHYsufobWbPQoFWpJT/exec"}'));
+    const red = await page.evaluate(() => SDP.LiveLab.s8Redact('{"pin":"97531086","secret":"station8test","token":"abcdefgh1234","url":"https://script.google.com/macros/s/AKfycbzHYsufobWbPQoFWpJT/exec"}'));
     check('L1o the redacted report strips PIN, password, token and the deployment id',
-      red.indexOf('78987898') < 0 && red.indexOf('station8test') < 0 && red.indexOf('abcdefgh1234') < 0 && red.indexOf('AKfycbz') < 0, red);
+      red.indexOf('97531086') < 0 && red.indexOf('station8test') < 0 && red.indexOf('abcdefgh1234') < 0 && red.indexOf('AKfycbz') < 0, red);
 
     /* the relay roster ends clean */
-    const roster = gasPost({ action: 'access_roster', pin: '78987898' });
+    const roster = gasPost({ action: 'access_roster', pin: '97531086' });
     check('L1p the relay roster ends clean (zero lab-dev rows after the run)',
       JSON.stringify(roster).indexOf('lab-dev') < 0, JSON.stringify(roster).slice(0, 200));
 
@@ -408,7 +408,7 @@ const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.json': 'applica
     await page3.goto('http://127.0.0.1:' + port + '/lab.html', { waitUntil: 'load' });
     await page3.evaluate((u) => { document.getElementById('labS8Url').value = u; }, 'http://127.0.0.1:' + port + '/gas/exec3');
     await page3.evaluate(() => {
-      document.getElementById('labS8Pin').value = '78987898';
+      document.getElementById('labS8Pin').value = '97531086';
       document.getElementById('labS8Pw').value = ''; /* NO test password */
       document.getElementById('labS8Test').checked = false; /* lock OFF, no override */
     });

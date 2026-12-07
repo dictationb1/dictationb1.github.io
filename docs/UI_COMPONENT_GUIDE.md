@@ -707,8 +707,10 @@ Card order is `#studioCardWords` → `#studioCardSettings` → `#studioCardKeys`
 `GET /v1/user/subscription`, then Charlotte's `cmd.sample` is played from the vault (or
 generated once, on a human click). `#btnChangePin` performs the atomic re-seal — fresh salt,
 fresh verifier, re-encrypted envelope, `config.json` then `version.json` last.
-`BOOTSTRAP_PIN` is the documented master recovery: it opens a session even while the PIN pad
-is locked out, flags `Studio.recoveryMode()`, and the next `#btnChangePin` closes it.
+There is NO public master PIN (`BOOTSTRAP_PIN = ''` since v0.1.0.d LB-2): recovery
+is the owner procedure (repo access resets verifier/vault), and the gates drive a
+load-time-only test hook. A recovery session flags `Studio.recoveryMode()`, and the
+next `#btnChangePin` closes it.
 
 ### 14.4 Pause honesty (R1/F1)
 

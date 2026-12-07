@@ -280,8 +280,9 @@ R1/R2  SDP.Sync.fetchFreshDataJson(relPath, cb) — same-origin (6 s, no-store) 
        manifest loader and Studio.loadVoicePack() onto it.
 R3     Defaults = en / exam / 5 s / 2x / unified / auto / 0.95, plus the one-time
        defaultsResetV001f migration INSIDE sdp.settings (five-key law intact).
-R4     PIN 78987898, PBKDF2-SHA256 x 250k, inputs maxlength=12 minlength=4, 12-key pad,
-       dots min(12, max(8, len)), scrub the retired PIN everywhere.
+R4     Lecturer PIN via pinVerifier (PBKDF2-SHA256 x 250k; the former public
+       bootstrap PIN is retired and scrubbed — never republish it), inputs
+       maxlength=12 minlength=4, 12-key pad, dots min(12, max(8, len)).
 R5     Locked Studio = PIN-only DOM; #btnLockStudio in the unlocked header; auto-lock on
        pagehide / beforeunload.
 R6     Engine.isActive()/pause(reason)/resume() with status, pausedPhase, remainingMs,
@@ -381,7 +382,8 @@ P3 Guide 4.0 spotlight: #guideSpotlight/#guideStepTag/#guideStepText/#guideDots,
    exactly #btnGuideSkipStart + #btnGuideClose; no watchdog, no tap-restart loop.
 P4 Glyph transport deck + aria-labels; #sessionProgressCount/#playerPresetBadge.
 P5 Studio: Words card first, #btnVerifyEleven, #btnChangePin atomic re-seal,
-   BOOTSTRAP_PIN master recovery (Studio.recoveryMode()).
+   recovery only via the load-time test hook in gates (never shipped) or
+   the owner repo-reset procedure (LB-2); no public master PIN exists.
 P6 Charlotte XB0fDUnXU5powFXDhCwa / eleven_flash_v2_5, 70 clips (829 chars), sha1Hex hash.
 
 Legal: five localStorage keys; strict ES5 (G1/acorn); credits verbatim EN+SI;

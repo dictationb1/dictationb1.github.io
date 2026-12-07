@@ -48,7 +48,7 @@ const BUDGET = {
   /* v0.0.5.b: the appended Morphe material layer (glass header, layered
      shadows, spring motion, screen/modal/accordion transitions, mobile
      collision fixes) moved the ceiling in lockstep with the release. */
-  'assets/css/sdp-ui.css': 168000, /* v0.0.7.g: +Connection Doctor checklist */ /* v0.0.7.e: +Access Lock overlay +studio panel */ /* v0.0.6.y */ /* v0.0.6.v: +skip-top +selfheal +activity popup */
+  'assets/css/sdp-ui.css': 172000, /* v0.1.0.e audit: +FAB/toast phone de-overlap (≥6 KB headroom held) */ /* v0.0.7.g: +Connection Doctor checklist */ /* v0.0.7.e: +Access Lock overlay +studio panel */ /* v0.0.6.y */ /* v0.0.6.v: +skip-top +selfheal +activity popup */
   'assets/fonts/NotoSansSinhala-Regular.woff2': 48520,
   'assets/fonts/NotoSansSinhala-Bold.woff2': 48748,
   'data/sdp-data-sync.js': 176000, /* v0.0.7.g: +the diagnostic relay classifier (BUG-G3/G5) */ /* v0.0.6.y */ /* v0.0.6.v: +repoFromOrigin +30 RP lexicon entries + words purge */
@@ -58,7 +58,7 @@ const BUDGET = {
   /* v0.0.6.m: the studio gained the reviews/telemetry drawer and
      autoEnsureSystemClips; the ceiling moved with it, in lockstep with
      audit-v42.cjs. */
-  'data/studio.js': 500000, /* v0.0.7.g: +5-step Connection Doctor + /dev URL guard (BUG-G4) */ /* v0.0.7.f: +relay chain + mode selector + test buttons */ /* v0.0.7.e: +B1 honest coverage + B2 sanitizers/variants + B4 publish-leave + auto-lock + guide wiring */ /* v0.0.7.a: +A1-A6 unlimited words, key pool, reuse library, quota dialog */ /* v0.0.6.z: +Z1 clone-removal revert +Z2 free-speech/quick-apply/transcription +Z4 audit banner +Z5 word-count & session-meta cards */ /* v0.0.6.y */
+  'data/studio.js': 516000, /* v0.1.0.e: +the 30-second auto-lock law, the draft-restore offer, the publish one-tap repair, curated-record protection + zero-trust audit fixes (load-time recovery-pin capture, curated-only dictionary fill) — ≥6 KB headroom restored */ /* v0.0.7.g: +5-step Connection Doctor + /dev URL guard (BUG-G4) */ /* v0.0.7.f: +relay chain + mode selector + test buttons */ /* v0.0.7.e: +B1 honest coverage + B2 sanitizers/variants + B4 publish-leave + auto-lock + guide wiring */ /* v0.0.7.a: +A1-A6 unlimited words, key pool, reuse library, quota dialog */ /* v0.0.6.z: +Z1 clone-removal revert +Z2 free-speech/quick-apply/transcription +Z4 audit banner +Z5 word-count & session-meta cards */ /* v0.0.6.y */
   'data/data-meter.js': 26000,
   /* v0.0.5.b: ES5 transition hooks (lit cards, theme fade, accordion
      measurement, scroll reveals) - class toggles + custom properties only. */
@@ -90,7 +90,7 @@ const BUDGET = {
   'docs/ARCHITECTURE_MAP.md': 56000,
   'docs/UI_COMPONENT_GUIDE.md': 52000,
   'docs/SYNC_AND_DATA_CONTRACT.md': 52000,
-  'docs/CHANGELOG_LEDGER.md': 146000 /* v0.0.7.g: +the auto-heal release entry */ /* v0.0.6.v entry added; oldest v0.0.1.a archaeology archived away */,
+  'docs/CHANGELOG_LEDGER.md': 155000 /* v0.1.0.e: +the Studio-repair release entry */ /* v0.0.7.g: +the auto-heal release entry */ /* v0.0.6.v entry added; oldest v0.0.1.a archaeology archived away */,
   'docs/DAILY_UPGRADE_PROMPT_TEMPLATE.md': 26000
 };
 /* contract: docs/ARCHITECTURE_MAP.md §H1 — preserved read-only payloads are
@@ -113,8 +113,8 @@ const PRESERVED_SHA = {
       intentional GitHub owner/repository metadata update. */
     /* v0.0.6.v: the intentional Session-12 RP repair publish + the GAS
        telemetry actions moved both pins in lockstep. */
-    'data/session.json': '55edbe28b287a54cb4ca2351f3e492881fd4ba96a187989a5dfd9eecb2d0eb63', /* v0.1.0.d: the 30-word Session 15 payload (61,604 B exact) */
-  'data/gas-source.txt': '7a9b9905baa0e859e991b562975457d09e6e39f2b7b95286cc23b60f5800394a', /* v0.1.0.d: same-length gas pin swap v0.1.0.a -> v0.1.0.d (66,159 B preserved) */
+    'data/session.json': 'f7be364756c472d3e44b331ed3af11fb9785a8b7328453cce8796abaf2f4b16b', /* v0.1.0.e: curated Session-15 payload restored + the 0.1.0.e stamp (61,605 B exact) */
+  'data/gas-source.txt': 'e73f4513c1eb94f768e5f9373ea87a9be10e82b9017426b30af66ef6de25d36f', /* v0.1.0.e: same-length gas pin swap v0.1.0.d -> v0.1.0.e (66,710 B preserved) */
   'assets/fonts/NotoSansSinhala-Regular.woff2': '23f1503e1e75413903dff05f4415f59d4b903cfeb2a8d1c0047ac158d20ff280',
   'assets/fonts/NotoSansSinhala-Bold.woff2': 'bf59c1487b0a88a07a678190fd7a6e93aa01c5ec3f3f2f9e349922ac944a643e'
 };
@@ -156,7 +156,9 @@ const TEST_FILES = [
   /* v0.1.0.a: the skills architecture + unified classroom voice gate (G31). */
   'tests/v010a-skills-and-voice.cjs',
   /* v0.1.0.d: the Session-15 clone + frozen-studio-fix gate (G32). */
-  'tests/v010b-clone-session15-studio-fix.cjs'
+  'tests/v010b-clone-session15-studio-fix.cjs',
+  /* v0.1.0.e: the Lecturer Studio repair gate (G33). */
+  'tests/v011a-studio-fix.cjs'
 ];
 /* v0.0.6.m: +G5.14/G3.12 critical-fix + clean-header assertions */
 const TEST_BUDGET = 1020000; /* v0.0.7.g: +v007g-autoheal-relay self-heal + Connection Doctor gate (24 suites) */ /* v0.0.6.z: +v006z-verification gate (18 suites) */ /* v0.0.6.y: +v006y-verification gate (17 suites) */ /* v0.0.6.x: +v006w-verification gate */ /* v0.0.6.q: the P1/P2/P3 + LAB1m/LAB1n2/LAB2m assertions + shot-v006q captures moved the ceiling in lockstep */
@@ -317,10 +319,10 @@ function pending(p) {
   if (exists('data/version.json')) {
     const v = JSON.parse(readText('data/version.json'));
     // contract: docs/CHANGELOG_LEDGER.md §Release ledger — v0.0.6.m ships ver 27 / schema 26 / settingsRev 42
-    const ok = v.ver === 54 && v.appVersion === '0.1.0.d' && v.version === '0.1.0.d' &&
-      v.schema === 54 && v.settingsRev === 91 && String(v.session) === '15';
-    record('version.json carries the v0.1.0.d schema', ok, JSON.stringify(v).slice(0, 220));
-    record('version.json pins syncRev 1797000000040', Number(v.syncRev) === 1797000000040, JSON.stringify(v).slice(0, 200));
+    const ok = v.ver === 55 && v.appVersion === '0.1.0.e' && v.version === '0.1.0.e' &&
+      v.schema === 55 && v.settingsRev === 95 && String(v.session) === '15';
+    record('version.json carries the v0.1.0.e schema', ok, JSON.stringify(v).slice(0, 220));
+    record('version.json pins syncRev 1797000000050', Number(v.syncRev) === 1797000000050, JSON.stringify(v).slice(0, 200));
     /* contract: docs/SYNC_AND_DATA_CONTRACT.md §R14.1 — the module constant and the
        shipped pointer must never disagree, or a device re-adopts stale classSettings. */
     const syncSrc = exists('data/sdp-data-sync.js') ? readText('data/sdp-data-sync.js') : '';
@@ -340,8 +342,8 @@ function pending(p) {
       'preserved payload trimmed');
     record('config.json exposes the SDP_ENC_V2 vault slot', c.encVault === 'SDP_ENC_V2:AAA=' || /^SDP_ENC_V2:/.test(String(c.encVault)), String(c.encVault));
     // contract: docs/CHANGELOG_LEDGER.md §Release ledger — config.json header follows the v0.0.5.c bump set
-    record('config.json carries v0.1.0.d version fields',
-      c.ver === 54 && c.appVersion === '0.1.0.d' && c.version === '0.1.0.d' && c.schema === 54 && c.settingsRev === 91,
+    record('config.json carries v0.1.0.e version fields',
+      c.ver === 55 && c.appVersion === '0.1.0.e' && c.version === '0.1.0.e' && c.schema === 55 && c.settingsRev === 95,
       JSON.stringify([c.ver, c.appVersion, c.schema, c.settingsRev]));
     record('config.json keeps the credits block verbatim',
       c.credits.en === 'Created by Hansana · Idea given by Ayya01 (Lesandu) · Lecturer in Charge: Sumodya Sewmini' &&
@@ -491,7 +493,7 @@ function pending(p) {
   record('index.html loads the nine modules in the fixed R10 order', ordered, JSON.stringify(positions));
   record('index.html ships the single sdp-ui.css stylesheet', html.indexOf('./assets/css/sdp-ui.css') > 0);
   // contract: docs/ARCHITECTURE_MAP.md §R1 boot target is a single TARGET constant
-  record('index.html declares the v0.1.0.d boot target', html.indexOf("'0.1.0.d'") > 0 || html.indexOf('"0.1.0.d"') > 0);
+  record('index.html declares the v0.1.0.e boot target', html.indexOf("'0.1.0.e'") > 0 || html.indexOf('"0.1.0.e"') > 0);
   const tabs = ['tab-home', 'tab-player', 'tab-practice', 'tab-dict', 'tab-settings', 'tab-studio'];
   record('index.html contains the six tab ids', tabs.every(function (id) { return html.indexOf('id="' + id + '"') >= 0; }), tabs.filter(function (id) { return html.indexOf('id="' + id + '"') < 0; }).join(','));
   const screens = ['screen-home', 'screen-player', 'screen-practice', 'screen-dict', 'screen-settings', 'screen-studio'];
@@ -576,9 +578,9 @@ function pending(p) {
     record('index.html ships exactly the two spotlight buttons (start / exit)',
       /id="btnGuideSkipStart"/.test(html) && /id="btnGuideClose"/.test(html) &&
       !/guideNextStep/.test(html) && !/guideReplayStep/.test(html) && !/guidePauseVoice/.test(html));
-    record('index.html boots at the v0.1.0.d target', /var TARGET = '0\.1\.0\.d'/.test(html));
-    record('service worker pins the v0.1.0.d s52 shell caches',
-      /SW_VERSION = 'sdp-v0\.1\.0\.d-s53'/.test(sw) && /SHELL_CACHE = 'sdp-v0\.1\.0\.d-s53-shell'/.test(sw));
+    record('index.html boots at the v0.1.0.e target', /var TARGET = '0\.1\.0\.e'/.test(html));
+    record('service worker pins the v0.1.0.e s54 shell caches',
+      /SW_VERSION = 'sdp-v0\.1\.0\.e-s54'/.test(sw) && /SHELL_CACHE = 'sdp-v0\.1\.0\.e-s54-shell'/.test(sw));
     /* W7: the studio must stamp whatever SDP.version says — never a frozen literal. */
     var studioCode = readText('data/studio.js').replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '');
     record('studio.js never hardcodes a release literal (reads SDP.version)',
@@ -598,28 +600,28 @@ function pending(p) {
     }
     var man = exists('manifest.webmanifest') ? readText('manifest.webmanifest') : '';
     record('manifest start_url carries the PWA source tag', /source=pwa/.test(man));
-    record('manifest start_url and shortcuts carry v0.1.0.d',
-      /"start_url":"\.\/\?v=0.1.0.d/.test(man) &&
-      (man.match(/v=0.1.0.d/g) || []).length >= 3, (man.match(/v=0.1.0.d/g) || []).length);
+    record('manifest start_url and shortcuts carry v0.1.0.e',
+      /"start_url":"\.\/\?v=0.1.0.e/.test(man) &&
+      (man.match(/v=0.1.0.e/g) || []).length >= 3, (man.match(/v=0.1.0.e/g) || []).length);
     /* D15 (v0.0.2.b): every versioned surface must agree, byte for byte, on the
        release literal and on ver 9 — no file may drift on its own. */
-    var app = '0.1.0.d';
+    var app = '0.1.0.e';
     var agree = {
       'index.html': html.indexOf(app) > 0,
       'data.html': exists('data.html') ? readText('data.html').indexOf(app) > 0 : false,
-      'data/sdp-data-sync.js': sync.indexOf("'" + app + "'") > 0 && /SDP\.ver = 54;/.test(sync),
+      'data/sdp-data-sync.js': sync.indexOf("'" + app + "'") > 0 && /SDP\.ver = 55;/.test(sync),
       'sw.js': sw.indexOf('sdp-v' + app) > 0,
       'manifest.webmanifest': man.indexOf(app) > 0,
-      'data/config.json': JSON.parse(readText('data/config.json')).appVersion === app && JSON.parse(readText('data/config.json')).ver === 54,
-      'data/version.json': JSON.parse(readText('data/version.json')).appVersion === app && JSON.parse(readText('data/version.json')).ver === 54
+      'data/config.json': JSON.parse(readText('data/config.json')).appVersion === app && JSON.parse(readText('data/config.json')).ver === 55,
+      'data/version.json': JSON.parse(readText('data/version.json')).appVersion === app && JSON.parse(readText('data/version.json')).ver === 55
     };
     var drifted = Object.keys(agree).filter(function (k) { return !agree[k]; });
-    record('D15 all seven versioned surfaces agree on 0.1.0.d / ver 54',
+    record('D15 all seven versioned surfaces agree on 0.1.0.e / ver 55',
       drifted.length === 0, drifted.join(', ') + ' ' + JSON.stringify(agree));
     var pack = JSON.parse(readText('data/elevenlabs-audio.json'));
-    record('voice pack carries the v0.1.0.d header',
-      pack.version === '0.1.0.d' && pack.appVersion === '0.1.0.d' && pack.ver === 54 && pack.schema === 54 &&
-      pack.settingsRev === 91 && Number(pack.syncRev) === 1797000000040 &&
+    record('voice pack carries the v0.1.0.e header',
+      pack.version === '0.1.0.e' && pack.appVersion === '0.1.0.e' && pack.ver === 55 && pack.schema === 55 &&
+      pack.settingsRev === 95 && Number(pack.syncRev) === 1797000000050 &&
       pack.voiceId === 'Xb7hH8MSUJpSbSDYk0k2' && pack.hashAlgo === 'sha1',
       JSON.stringify([pack.version, pack.ver, pack.settingsRev, pack.syncRev]));
     /* v0.0.6.q PILLAR 2 law: the shipped pack carries EXACTLY the 74
@@ -745,8 +747,11 @@ function pending(p) {
     record('A2 the helper pills are one equal-width dock',
       /\.cockpit-helpers\s*{[^}]*grid-template-columns: repeat\(4, minmax\(0, 1fr\)\)/.test(css));
     /* A3: compact studio bar, bottom toast, chip grid */
-    record('A3 the studio bar is a compact <=60px strip pinned to the header',
-      /\.studio-security-bar\s*{[^}]*top: var\(--header-h\)/.test(css) && /max-height: 60px/.test(css));
+    /* v0.1.0.e (VIS-6): the mobile bar WRAPS — no off-screen button at 360/390px. */
+    record('A3 the studio bar is a header-pinned bar that WRAPS on phones (every control visible + tappable)',
+      /\.studio-security-bar\s*{[^}]*top: var\(--header-h\)/.test(css) &&
+      /@media \(max-width: 719px\)\s*{[\s\S]{0,400}\.studio-security-bar\s*{[\s\S]{0,400}flex-wrap: wrap/.test(css) &&
+      !/max-height: 60px/.test(css));
     record('A3 the data toast whispers from the bottom edge on phones',
       /#sdpDataToast, \.toast \{[\s\S]*?bottom: calc\(var\(--tabbar-h\) \+ 10px\)/.test(css));
     record('A3 the live chips render as an ordered 2-3 column grid',
@@ -783,7 +788,7 @@ function pending(p) {
     record('A6c the floating Beta stamp and Beta pill are gone for good',
       !/id="sdpBetaStamp"/.test(html) && !/id="sdpBetaPill"/.test(html) &&
       !/\.beta-stamp/.test(css) && !/\.beta-pill/.test(css) &&
-      /BETA_SUBVERSION = '0\.1\.0\.d\.beta'/.test(views) &&
+      /BETA_SUBVERSION = '0\.1\.0\.e\.beta'/.test(views) &&
       /function betaActive/.test(views) && /function applyBetaChannel/.test(views));
   })();
 
@@ -885,9 +890,9 @@ function pending(p) {
         return c(/^num\.\d+$/) === 30 && c(/^cmd\./) === 6 && c(/^guide\.en\./) === 4 && c(/^_intro_male_[1-4]$/) === 4 && c(/^words\./) === 30 && pk.length === 74;
       })());
     var swText1 = readText('sw.js');
-    record('P1c the service worker serves the boot data JSONs STALE-WHILE-REVALIDATE from the s52 shell (instant <30ms cache hit, then a non-blocking background revalidation on an unchanged release)',
-      /SW_VERSION = 'sdp-v0\.1\.0\.d-s53'/.test(swText1) &&
-      /var SW_RELEASE = '0\.1\.0\.d';/.test(swText1) &&
+    record('P1c the service worker serves the boot data JSONs STALE-WHILE-REVALIDATE from the s54 shell (instant <30ms cache hit, then a non-blocking background revalidation on an unchanged release)',
+      /SW_VERSION = 'sdp-v0\.1\.0\.e-s54'/.test(swText1) &&
+      /var SW_RELEASE = '0\.1\.0\.e';/.test(swText1) &&
       /function staleWhileRevalidateDataJson/.test(swText1) &&
       /x-sdp-release/.test(swText1) &&
       /isPointer = \/\\\/data\\\/version\\\.json\$\/i\.test\(url\.pathname\)/.test(swText1) &&

@@ -66,8 +66,8 @@
       body: ['One click publishes the words, the voice pack and the session data to GitHub, verifies success, releases the classroom dictation lock, LOCKS the Studio and returns you to the main app — students get everything instantly.',
              'එක් ක්ලික් එකකින් වචන, හඬ පැකේජය සහ සැසි දත්ත GitHub වෙත පළ වී, සාර්ථකව තහවුරු වී, පන්ති ඩික්ටේෂන් අගුල නිදහස් වී, ස්ටූඩියෝව අගුලු ලා ඔබට ප්‍රධාන යෙදුමට ආපසු යයි — ශිෂ්‍යයන්ට සියල්ල ක්ෂණිකව ලැබේ.'] },
     { target: '#btnSsbLock', drawer: null,
-      title: ['6 · Manual lock & the 10-second rule', '6 · අතින් අගුල සහ තත්පර 10 නීතිය'],
-      body: ['🔒 Lock closes the Studio at any time. If you walk away without locking, the Studio locks ITSELF after a visible 10-second countdown — students can never reach an unlocked Studio.',
+      title: ['6 · Manual lock & the 30-second rule', '6 · අතින් අගුල සහ තත්පර 30 නීතිය'],
+      body: ['🔒 Lock closes the Studio at any time. If you walk away without locking, the Studio locks ITSELF after 30 seconds of inactivity — a quiet Auto-lock-in-seconds line shows the remaining seconds the whole time and a red banner appears for the final 10 seconds. Genuine taps, typing or scrolling reset the clock; background work never does.',
              '🔒 Lock ඕනෑම වෙලාවක ස්ටූඩියෝව වසයි. අගුලු නොලා ඔබ ඉවත් වුවහොත්, දෘශ්‍යමාන තත්පර 10ක ගණන් කිරීමකින් පසු ස්ටූඩියෝව තමන්ම අගුලු ලයි — ශිෂ්‍යයන්ට විවෘත ස්ටූඩියෝවක් කිසිවිටෙක නොලැබේ.'] },
     { target: '#btnStudioActivityPopup', drawer: null,
       title: ['7 · Live Student Activity', '7 · සජීවී ශිෂ්‍ය ක්‍රියාකාරිත්වය'],
@@ -151,9 +151,18 @@
     G.bound = true;
     try { doc.addEventListener('keydown', function (ev) {
       var k = ev && ev.key ? str(ev.key).toLowerCase() : '';
+      /* v0.1.0.e: Escape closes the guide in BOTH states — a running tour
+         AND the chooser/welcome card (the owner's live symptom: Escape did
+         nothing while the chooser was up because the handler only ran for
+         G.open). */
+      if (k === 'escape') {
+        if (G.open) { close(true); return; }
+        var w = byId('sdpGuideWelcome');
+        if (w) { try { w.parentNode.removeChild(w); } catch (e) {} G.welcome = null; saveSeen(); }
+        return;
+      }
       if (!G.open) return;
-      if (k === 'escape') { close(true); }
-      else if (k === 'arrowright' || k === 'enter') { next(); }
+      if (k === 'arrowright' || k === 'enter') { next(); }
       else if (k === 'arrowleft') { back(); }
     }, false); } catch (e) {}
     try { global.addEventListener('resize', function () { if (G.open) paint(); }, false); } catch (e2) {}

@@ -125,6 +125,9 @@ jobs:
       - name: G32 · v0.1.0.d Session-15 Alice restore + frozen-studio-fix gate
         run: node tests/v010b-clone-session15-studio-fix.cjs
 
+      - name: G33 · Lecturer Studio repair gate (v0.1.0.e)
+        run: node tests/v011a-studio-fix.cjs
+
       # v0.0.6.v: the six-domain release verification gate — V1 the visitor
       # journey + zero cut-off briefing, V2 the 74-clip voice pack +
       # immutable George beats, V3 the pack header + clip provenance,
@@ -159,13 +162,34 @@ jobs:
       - name: G21 · v0.0.7.d unified release verification gate
         run: node tests/v007c-verification.cjs
 
+      # v0.1.0.e zero-trust audit: these six suites were chained in
+      # tests/package.json `gates` but missing from CI — the wall now
+      # matches the local chain suite-for-suite (34/34).
+      - name: G14 · v0.0.6.w verification gate
+        run: node tests/v006w-verification.cjs
+
+      - name: G15 · v0.0.6.x verification gate
+        run: node tests/v006x-verification.cjs
+
+      - name: G16 · v0.0.6.y verification gate
+        run: node tests/v006y-verification.cjs
+
+      - name: G26 · Telegram Command Center gate
+        run: node tests/v007f-telegram-center.cjs
+
+      - name: G27 · Access Lock relay end-to-end gate
+        run: node tests/v007f-lock-relay-e2e.cjs
+
+      - name: G28 · relay auto-heal + Connection Doctor gate
+        run: node tests/v007g-autoheal-relay.cjs
+
       # Pins mirror PRESERVED_SHA in tests/check.cjs (the single source of truth).
       - name: Preserved payloads must still match their SHA-256 lock
         run: |
           node -e '
             const fs=require("fs"),c=require("crypto");
             const want={
-              "data/session.json":"55edbe28","data/gas-source.txt":"7a9b9905",
+              "data/session.json":"f7be3647","data/gas-source.txt":"e73f4513",
               "assets/fonts/NotoSansSinhala-Regular.woff2":"23f1503e",
               "assets/fonts/NotoSansSinhala-Bold.woff2":"bf59c148"};
             let bad=0;

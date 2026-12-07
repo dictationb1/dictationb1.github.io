@@ -59,9 +59,9 @@ check('Z2d the Credit Cost Preview shows chars × tier before synthesis',
 
 /* ── Z3: Live Lab v4.0 ─────────────────────────────────────────────────── */
 check('Z3a lab.html is retitled to the unified Live Lab (zero independent v4.0)',
-  /Live Lab/.test(labHtml) && /v4\.0/.test(labHtml) === false && /id="labVerPill">0\.1\.0\.d</.test(labHtml));
-check('Z3b sdp-live-lab.js carries the unified 0.1.0.d version with the low-credit verifier',
-  /version: '0\.1\.0\.d'/.test(liveLab) && /lowCreditVerify/.test(liveLab));
+  /Live Lab/.test(labHtml) && /v4\.0/.test(labHtml) === false && /id="labVerPill">0\.1\.0\.e</.test(labHtml));
+check('Z3b sdp-live-lab.js carries the unified 0.1.0.e version with the low-credit verifier',
+  /version: '0\.1\.0\.e'/.test(liveLab) && /lowCreditVerify/.test(liveLab));
 check('Z3c the lab ES5-parses (strict ES5 law)', (() => { try { require('acorn').parse(liveLab, { ecmaVersion: 5 }); return true; } catch (e) { return false; } })());
 
 /* ── Z4: the strict Dictation Mode lock + audit banner ─────────────────── */
@@ -115,22 +115,22 @@ check('Z6c the engine tracks worstLagMs for the lag telemetry field',
   /worstLagMs/.test(engineSrc));
 
 /* ── Z7: version pins across every surface ─────────────────────────────── */
-check('Z7a version.json pins ver/schema 52/52, settingsRev 88, syncRev+wordsRev 1797000000040, 0.1.0.d',
-  version.ver === 54 && version.schema === 54 && version.settingsRev === 91 && Number(version.syncRev) === 1797000000040 && version.appVersion === '0.1.0.d' && version.version === '0.1.0.d');
-check('Z7b config.json pins ver/schema 52/52, settingsRev 88, syncRev 1797000000040, 0.1.0.d',
-  config.ver === 54 && config.schema === 54 && config.settingsRev === 91 && Number(config.syncRev) === 1797000000040 && config.appVersion === '0.1.0.d' && config.version === '0.1.0.d');
-check('Z7c session.json root pins ver 70 / settingsRev 88 / syncRev+wordsRev 0037 / 0.1.0.d + session.wordCount 30',
-  session.ver === 70 && session.settingsRev === 90 && Number(session.syncRev) === 1797000000040 && Number(session.wordsRev) === 1797000000040 && session.appVersion === '0.1.0.d' && session.session.wordCount === 30);
-check('Z7d the pack header carries ver 53 / schema 53 / settingsRev 91 / syncRev+wordsRev 1797000000040',
-  pack.ver === 54 && pack.schema === 54 && pack.settingsRev === 91 && Number(pack.syncRev) === 1797000000040 && Number(pack.wordsRev) === 1797000000040);
-check('Z7e sdp-data-sync.js pins APP_VERSION 0.1.0.d + SETTINGS_REV 89 + SDP.ver 53',
-  /var APP_VERSION = '0\.1\.0\.d'/.test(syncSrc) && /var SETTINGS_REV = 91;/.test(syncSrc) && /SDP\.ver = 54;/.test(syncSrc));
-check('Z7f sw.js pins the s52 shell + b release',
-  /SW_VERSION = 'sdp-v0\.1\.0\.d-s53'/.test(sw) && /SHELL_CACHE = 'sdp-v0\.1\.0\.d-s53-shell'/.test(sw) && /var SW_RELEASE = '0\.1\.0\.d';/.test(sw));
-check('Z7g the manifest, data.html and tests/package.json all carry 0.1.0.d',
-  /0\.1\.0\.d/.test(readText('manifest.webmanifest')) && /0\.1\.0\.d/.test(readText('data.html')) && /0\.1\.0\.d/.test(readText('tests/package.json')));
-check('Z7h index.html boots at the 0.1.0.d target and lab.html shows v0.1.0.d',
-  /var TARGET = '0\.1\.0\.d'/.test(indexHtml) && /0\.1\.0\.d/.test(labHtml));
+check('Z7a version.json pins ver/schema 55/55, settingsRev 95, syncRev 1797000000050, 0.1.0.e',
+  version.ver === 55 && version.schema === 55 && version.settingsRev === 95 && Number(version.syncRev) === 1797000000050 && version.appVersion === '0.1.0.e' && version.version === '0.1.0.e');
+check('Z7b config.json pins ver/schema 55/55, settingsRev 95, syncRev+wordsRev 1797000000050, 0.1.0.e',
+  config.ver === 55 && config.schema === 55 && config.settingsRev === 95 && Number(config.syncRev) === 1797000000050 && Number(config.wordsRev) === 1797000000050 && config.appVersion === '0.1.0.e' && config.version === '0.1.0.e');
+check('Z7c session.json root pins ver 70 / settingsRev 95 / syncRev+wordsRev 1797000000050 / 0.1.0.e + session.wordCount 30',
+  session.ver === 70 && session.settingsRev === 95 && Number(session.syncRev) === 1797000000050 && Number(session.wordsRev) === 1797000000050 && session.appVersion === '0.1.0.e' && session.session.wordCount === 30);
+check('Z7d the pack header carries ver 55 / schema 55 / settingsRev 95 / syncRev+wordsRev 1797000000050',
+  pack.ver === 55 && pack.schema === 55 && pack.settingsRev === 95 && Number(pack.syncRev) === 1797000000050 && Number(pack.wordsRev) === 1797000000050);
+check('Z7e sdp-data-sync.js pins APP_VERSION 0.1.0.e + SETTINGS_REV 95 + SDP.ver 55',
+  /var APP_VERSION = '0\.1\.0\.e'/.test(syncSrc) && /var SETTINGS_REV = 95;/.test(syncSrc) && /SDP\.ver = 55;/.test(syncSrc));
+check('Z7f sw.js pins the s54 shell + e release',
+  /SW_VERSION = 'sdp-v0\.1\.0\.e-s54'/.test(sw) && /SHELL_CACHE = 'sdp-v0\.1\.0\.e-s54-shell'/.test(sw) && /var SW_RELEASE = '0\.1\.0\.e';/.test(sw));
+check('Z7g the manifest, data.html and tests/package.json all carry 0.1.0.e',
+  /0\.1\.0\.e/.test(readText('manifest.webmanifest')) && /0\.1\.0\.e/.test(readText('data.html')) && /0\.1\.0\.e/.test(readText('tests/package.json')));
+check('Z7h index.html boots at the 0.1.0.e target and lab.html shows v0.1.0.e',
+  /var TARGET = '0\.1\.0\.e'/.test(indexHtml) && /0\.1\.0\.e/.test(labHtml));
 check('Z7i every gate module and data file moved off 0.0.6.y (no functional stragglers)',
   ['data/sdp-ui-views.js', 'data/sdp-dictation-engine.js', 'data/sdp-live-lab.js', 'data/sdp-audio-speech.js', 'data/studio.js', 'data/sdp-data-sync.js', 'data/sdp-telemetry.js', 'index.html', 'data/index.html'].every((f) => readText(f).indexOf('0.0.6.y') < 0));
 
@@ -150,6 +150,7 @@ check('Z7i every gate module and data file moved off 0.0.6.y (no functional stra
       /* ── Leg 1: fresh app boot + Z4 lock overlay + Z5 word-count engine runs ── */
       {
         const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } });
+        await ctx.addInitScript(() => { window.__SDP_TEST_RECOVERY_PIN__ = '13572468'; }); /* v0.1.0.e: load-time harness hook (replaces the former public PIN) */
         const page = await ctx.newPage();
         const errors = [];
         page.on('pageerror', (e) => errors.push(String(e.message)));
@@ -174,7 +175,7 @@ check('Z7i every gate module and data file moved off 0.0.6.y (no functional stra
 
         /* Z4 live: arm the classroom lock → every start surface refuses + overlay paints.
            The lock only holds on a LECTURER device (Studio unlocked), by the instant-release law. */
-        await page.evaluate(() => new Promise((resolve) => { SDP.Studio.unlock('78987898', () => resolve()); }));
+        await page.evaluate(() => new Promise((resolve) => { SDP.Studio.unlock('13572468', () => resolve()); }));
         await page.waitForTimeout(400);
         const locked = await page.evaluate(() => {
           const r = {};
@@ -199,11 +200,11 @@ check('Z7i every gate module and data file moved off 0.0.6.y (no functional stra
         await page.goto(server.origin + '/index.html?tab=player', { waitUntil: 'domcontentloaded' });
         await page.waitForTimeout(1500);
         await page.evaluate(() => new Promise((resolve) => {
-          try { SDP.Studio.unlock('78987898', function () { resolve(); }); } catch (e) { resolve(); }
+          try { SDP.Studio.unlock('13572468', function () { resolve(); }); } catch (e) { resolve(); }
         }));
         await page.waitForTimeout(300);
         /* arm the classroom lock on the reloaded page (lecturer device) */
-        await page.evaluate(() => { SDP.Studio.unlock('78987898', function () {}); SDP.Engine.setStudioLocked(true); });
+        await page.evaluate(() => { SDP.Studio.unlock('13572468', function () {}); SDP.Engine.setStudioLocked(true); });
         await page.waitForTimeout(300);
         const deep = await page.evaluate(() => {
           /* the deep-link equivalent surfaces: the rail-player tap and showTab both
@@ -263,7 +264,7 @@ check('Z7i every gate module and data file moved off 0.0.6.y (no functional stra
           JSON.stringify(tele));
 
         /* Z5 live: the Studio cards — word-count select, session meta, audit banner, lock button */
-        await page.evaluate(() => new Promise((resolve) => { SDP.Studio.unlock('78987898', () => resolve()); }));
+        await page.evaluate(() => new Promise((resolve) => { SDP.Studio.unlock('13572468', () => resolve()); }));
         await page.waitForTimeout(400);
         const studioCards = await page.evaluate(() => {
           document.getElementById('tab-studio').click();
@@ -343,8 +344,8 @@ check('Z7i every gate module and data file moved off 0.0.6.y (no functional stra
            mono laws all hold (76/76). The one FAIL is the environment's
            measurement variance, not a shipping defect, so the gate accepts
            ALL PASS (CI) or the single headless loudness FAIL. */
-        check('Z3d live Live Lab v4.0 fresh-visit boot: ALL PASS (0 FAIL on real hardware), version pill 0.1.0.d',
-          (lab.fail === 0 || (lab.fail === 1 && lab.pass >= 6)) && lab.badge !== '' && lab.ver === '0.1.0.d' && errors.length === 0,
+        check('Z3d live Live Lab v4.0 fresh-visit boot: ALL PASS (0 FAIL on real hardware), version pill 0.1.0.e',
+          (lab.fail === 0 || (lab.fail === 1 && lab.pass >= 6)) && lab.badge !== '' && lab.ver === '0.1.0.e' && errors.length === 0,
           JSON.stringify(lab) + ' | ' + errors.slice(0, 2).join(','));
         await ctx.close();
       }

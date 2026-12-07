@@ -37,8 +37,8 @@ check('A1 the root constitution ships: AGENTS.md + DESIGN.md, both tracked',
   exists('AGENTS.md') && exists('DESIGN.md') && tracked.includes('AGENTS.md') && tracked.includes('DESIGN.md'));
 const agents = exists('AGENTS.md') ? read('AGENTS.md') : '';
 const design = exists('DESIGN.md') ? read('DESIGN.md') : '';
-check('A2 both constitutions pin release v0.1.0.d',
-  /v0\.1\.0\.d/.test(agents) && /v0\.1\.0\.d/.test(design));
+check('A2 both constitutions pin release v0.1.0.e',
+  /v0\.1\.0\.e/.test(agents) && /v0\.1\.0\.e/.test(design));
 check('A3 AGENTS.md carries the twelve laws (L1..L12)',
   ['L1', 'L2', 'L3', 'L4', 'L5', 'L6', 'L7', 'L8', 'L9', 'L10', 'L11', 'L12']
     .every((l) => agents.indexOf('### ' + l + ' ') >= 0 || agents.indexOf('### ' + l + ' —') >= 0));
@@ -54,9 +54,9 @@ for (const f of skillFiles) {
   if (!/^---\n[\s\S]*?\n---\n/.test(t)) { frontOk = false; frontBad.push(f + ':no-fence'); continue; }
   const fm = t.slice(4, t.indexOf('\n---', 4));
   if (!/^name: [a-z0-9-]+$/m.test(fm) || !/^description: .{40,}$/m.test(fm) ||
-      !/^sdp-release: 0\.1\.0\.d$/m.test(fm)) { frontOk = false; frontBad.push(f + ':frontmatter'); }
+      !/^sdp-release: 0\.1\.0\.e$/m.test(fm)) { frontOk = false; frontBad.push(f + ':frontmatter'); }
 }
-check('A6 every SKILL.md carries clean YAML frontmatter (name, 40+ char description, sdp-release 0.1.0.d)',
+check('A6 every SKILL.md carries clean YAML frontmatter (name, 40+ char description, sdp-release 0.1.0.e)',
   frontOk, frontBad.join(','));
 const secretRe = /(sk_|xi-api-key["':= ]+[A-Za-z0-9_-]{16,}|ELEVENLABS_API_KEY["':= ]*["'][A-Za-z0-9_-]{16,})/;
 const injectRe = /\b(curl|wget)\s+-|curl\s+https?:\/\/|wget\s+https?:\/\/|\|\s*bash|bash -c|eval\(|npx\s|npm i |pip install|fetch\(/i;
@@ -92,9 +92,9 @@ const pack = JSON.parse(read('data/elevenlabs-audio.json'));
 const clips = pack.clips || {};
 const ids = Object.keys(clips);
 const fam = (pre) => ids.filter((i) => i.indexOf(pre) === 0);
-check('B1 the pack header is the unified v0.1.0.d lockstep (ver 53 / schema 53 / settingsRev 91 / sync+words 1797000000040)',
-  pack.version === '0.1.0.d' && pack.appVersion === '0.1.0.d' && pack.ver === 54 && pack.schema === 54 &&
-  pack.settingsRev === 91 && Number(pack.syncRev) === 1797000000040 && Number(pack.wordsRev) === 1797000000040,
+check('B1 the pack header is the unified v0.1.0.e lockstep (ver 55 / schema 55 / settingsRev 95 / sync+words 1797000000050)',
+  pack.version === '0.1.0.e' && pack.appVersion === '0.1.0.e' && pack.ver === 55 && pack.schema === 55 &&
+  pack.settingsRev === 95 && Number(pack.syncRev) === 1797000000050 && Number(pack.wordsRev) === 1797000000050,
   [pack.version, pack.ver, pack.schema, pack.settingsRev, pack.syncRev].join('/'));
 check('B2 the canonical classroom set ships: 30 words + 30 numbers + 6 commands + 4 guides + 4 George beats',
   fam('words.').length === 30 && fam('num.').length === 30 && fam('cmd.').length === 6 &&
@@ -147,7 +147,7 @@ check('C1 zero stale 0.1.0.a / 0.1.0.b / ...036 / ...037 live pins across every 
 const v4bad = D15.filter((f) => exists(f) && /v?4\.0\b/.test(read(f)));
 check('C2 zero v4.0-family stale version pins on shipped surfaces', v4bad.length === 0, v4bad.join(','));
 const sw = exists('sw.js') ? read('sw.js') : '';
-check('C3 the service worker pins the v0.1.0.d s52 caches', /sdp-v0\.1\.0\.d-s53/.test(sw));
+check('C3 the service worker pins the v0.1.0.e s54 caches', /sdp-v0\.1\.0\.e-s54/.test(sw));
 
 /* ── D. gate registration (this gate is part of the wall) ───────────────── */
 const pkg = exists('tests/package.json') ? read('tests/package.json') : '';

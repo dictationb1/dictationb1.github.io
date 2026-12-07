@@ -35,13 +35,13 @@ const pack = JSON.parse(read('data/elevenlabs-audio.json'));
 const config = JSON.parse(read('data/config.json'));
 
 /* ── A. Pillar 1 — the exact Session-15 payload ────────────────────────── */
-check('A1 session.json pins the v0.1.0.d Session-15 header (no 15 · 2026-11-26 · 30 words · ver 70 / settingsRev 91 / sync+words 1797000000040)',
+check('A1 session.json pins the v0.1.0.e Session-15 header (no 15 · 2026-11-26 · 30 words · ver 70 / settingsRev 95 / sync+words 1797000000050)',
   session.session.no === '15' && session.session.date === '2026-11-26' &&
   session.session.title === 'Session 15 - Communications & Technology' &&
   Number(session.session.wordCount) === 30 &&
-  session.appVersion === '0.1.0.d' && session.version === '0.1.0.d' &&
-  session.ver === 70 && session.settingsRev === 90 &&
-  Number(session.syncRev) === 1797000000040 && Number(session.wordsRev) === 1797000000040,
+  session.appVersion === '0.1.0.e' && session.version === '0.1.0.e' &&
+  session.ver === 70 && session.settingsRev === 95 &&
+  Number(session.syncRev) === 1797000000050 && Number(session.wordsRev) === 1797000000050,
   [session.session.no, session.session.date, session.appVersion, session.ver, session.settingsRev, session.syncRev].join('/'));
 
 /* The 30 exact words, verbatim, in the master prompt's order. */
@@ -153,8 +153,8 @@ check('B7 provenance: every clip hash is exactly sha1(text|voiceId|modelId) and 
 
 /* ── C. Pillar 3 — the frozen Studio / Live Lab fix ────────────────────── */
 const sw = read('sw.js');
-check('C1 the service worker pins the v0.1.0.d s52 caches and every stale s50/s51 shell reference is gone (the mixed-version cache-drift fix)',
-  /SW_VERSION = 'sdp-v0\.1\.0\.d-s53'/.test(sw) && /SHELL_CACHE = 'sdp-v0\.1\.0\.d-s53-shell'/.test(sw) &&
+check('C1 the service worker pins the v0.1.0.e s54 caches and every stale s50/s51 shell reference is gone (the mixed-version cache-drift fix)',
+  /SW_VERSION = 'sdp-v0\.1\.0\.e-s54'/.test(sw) && /SHELL_CACHE = 'sdp-v0\.1\.0\.e-s54-shell'/.test(sw) &&
   !/sdp-v0\.1\.0\.[ab]-s5[01]/.test(sw),
   'stale s50/s51 present');
 
@@ -192,26 +192,27 @@ const pkg = read('tests/package.json');
 const pkgObj = JSON.parse(pkg);
 const chain = String(pkgObj.scripts.gates || '');
 const suites = chain.split('&&').map((s) => s.trim()).filter((s) => /^node /.test(s));
-check('D1 the chained gates script carries EXACTLY the 33 suites — including v006v, v006z and this G32 file',
-  suites.length === 33 &&
+check('D1 the chained gates script carries EXACTLY the 34 suites — including v006v, v006z, this G32 file and G33',
+  suites.length === 34 &&
   suites.some((s) => /v006v-verification\.cjs/.test(s)) &&
   suites.some((s) => /v006z-verification\.cjs/.test(s)) &&
   suites.some((s) => /v010b-clone-session15-studio-fix\.cjs/.test(s)) &&
-  suites.some((s) => /v010a-skills-and-voice\.cjs/.test(s)),
+  suites.some((s) => /v010a-skills-and-voice\.cjs/.test(s)) &&
+  suites.some((s) => /v011a-studio-fix\.cjs/.test(s)),
   suites.length + ' suites');
 
 const yml = read('.github/workflows/checks.yml');
-check('D2 CI runs the new wall members in .github/workflows/checks.yml (v006v + v010b registered; v006z + v010a already there)',
+check('D2 CI runs the new wall members in .github/workflows/checks.yml (v006v + v010b + v011a registered; v006z + v010a already there)',
   /v006v-verification\.cjs/.test(yml) && /v010b-clone-session15-studio-fix\.cjs/.test(yml) &&
-  /v006z-verification\.cjs/.test(yml) && /v010a-skills-and-voice\.cjs/.test(yml));
+  /v006z-verification\.cjs/.test(yml) && /v010a-skills-and-voice\.cjs/.test(yml) && /v011a-studio-fix\.cjs/.test(yml));
 
 const chk = read('tests/check.cjs');
 check('D3 check.cjs budgets this G32 file inside TEST_FILES (and it stays inside the per-file budget)',
   /'tests\/v010b-clone-session15-studio-fix\.cjs'/.test(chk) && bytes('tests/v010b-clone-session15-studio-fix.cjs') <= 1020000);
 
 const agents = read('AGENTS.md');
-check('D4 the constitution pins the wall: AGENTS.md L12 names G32 and the 33 chained suites',
-  /G32/.test(agents) && /33 chained suites/.test(agents) && /0-FAIL/.test(agents));
+check('D4 the constitution pins the wall: AGENTS.md L12 names G32/G33 and the 34 chained suites',
+  /G32/.test(agents) && /34 chained suites/.test(agents) && /0-FAIL/.test(agents));
 
 check('D5 attribution invariants stay verbatim on the shipped surface (EN + SI)',
   read('index.html').indexOf('CREDITS GOES TO Hansana') > 0 &&

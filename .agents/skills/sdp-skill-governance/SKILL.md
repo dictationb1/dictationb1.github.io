@@ -1,7 +1,7 @@
 ---
 name: sdp-skill-governance
 description: Strict Skill Discipline and Controlled Self-Evolution law for Smart Dictation Player — how Z.ai and Arena.ai may safely edit a skill ONLY when a verified production bug or gate failure reveals a missing rule, under the hard guardrails (no invariant deletion, no external scripts, no secrets, G31 validation before commit).
-sdp-release: 0.1.0.d
+sdp-release: 0.1.0.e
 ---
 
 # sdp-skill-governance — Strict Skill Discipline & Controlled Self-Evolution
@@ -82,7 +82,7 @@ stays: `name`, `description` (single line), `sdp-release` pin.
 
 1. `AGENTS.md`, `DESIGN.md` and all six `.agents/skills/*/SKILL.md`
    present, non-empty, valid YAML frontmatter (name + description), pinned
-   to the current release (`sdp-release: 0.1.0.d` / release pin line).
+   to the current release (`sdp-release: 0.1.0.e` / release pin line).
 2. Zero secrets: no key-shaped strings (`sk-…`, 32+ hex/alnum token
    runs), no `API_KEY =` assignments, no PIN literals.
 3. Zero injection vectors: no external scripts, no download/piped-shell
