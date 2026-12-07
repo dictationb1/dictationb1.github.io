@@ -1,6 +1,6 @@
 # AGENTS.md — Smart Dictation Player Engineering Constitution
 
-> Release pin: **v0.1.0.d** (0.1.0.x series) · repo: `dictationb1/dictationb1.github.io`
+> Release pin: **v0.1.0.e** (0.1.0.x series) · repo: `dictationb1/dictationb1.github.io`
 > Read this file fully before touching any byte. It is the single authoritative
 > constitution for every AI agent (Z.ai, Arena.ai, Codex, Claude Code, Gemini)
 > and every human contributor working on this repository.
@@ -42,14 +42,14 @@ tracked suite bytes.
 ### L3 — Unified monotonic lockstep versioning
 One release, one stamp, everywhere — **never partial, never regressing**:
 
-| Surface | v0.1.0.b (previous main) | v0.1.0.d (current main) |
+| Surface | v0.1.0.d (previous main) | v0.1.0.e (current main) |
 | --- | --- | --- |
-| appVersion / version | 0.1.0.b | 0.1.0.d |
-| ver / schema | 52 | 53 |
-| settingsRev | 89 | 91 |
-| syncRev / wordsRev | 1797000000037 | 1797000000040 |
-| Service Worker | sdp-v0.1.0.b-s51 | sdp-v0.1.0.d-s53 |
-| gas pin (pingReport) | v0.1.0.b | v0.1.0.d |
+| appVersion / version | 0.1.0.d | 0.1.0.e |
+| ver / schema | 54 | 55 |
+| settingsRev | 91 | 95 |
+| syncRev / wordsRev | 1797000000040 | 1797000000050 |
+| Service Worker | sdp-v0.1.0.d-s53 | sdp-v0.1.0.e-s54 |
+| gas pin (pingReport) | v0.1.0.d | v0.1.0.e |
 | Live Lab pill | painted from data/version.json | painted from data/version.json |
 
 The D15 surfaces (`index.html`, `data.html` + twin, `data/sdp-data-sync.js`,
@@ -65,7 +65,7 @@ Four preserved payloads are hash-locked in **three tables that must agree**:
 `data/session.json`, `data/gas-source.txt`, both
 `assets/fonts/NotoSansSinhala-*.woff2`. `data/session.json` and
 `data/gas-source.txt` are additionally **EXACT-byte pinned** (61605 /
-66710 B at v0.1.0.d — the Session-15 payload moved its voice pins to
+66710 B at v0.1.0.e — the Session-15 payload moved its voice pins to
 Alice, the gas source kept its byte size through the same-length version
 swap). Any intentional change moves: the file, its byte pin,
 all three SHA tables, and `SESSION_BYTES` on BOTH `/data` pages — one
@@ -122,8 +122,8 @@ URLs, zero secrets. Skill edits follow the `sdp-skill-governance` law and
 **must pass `tests/v010a-skills-and-voice.cjs` (G31) before commit**.
 
 ### L12 — The 0-FAIL gate wall
-A release ships only with **0 FAIL across every gate suite** (G1–G32 +
-`v006z` + `v006v` — all 33 chained suites in `npm run gates`). A failing gate is never silenced, skipped or weakened to force
+A release ships only with **0 FAIL across every gate suite** (G1–G33 +
+`v006z` + `v006v` + `v010b-clone-session15-studio-fix` (G32) + `v011a-studio-fix` (G33) — all 34 chained suites in `npm run gates`). A failing gate is never silenced, skipped or weakened to force
 green. The only sanctioned repair of a gate itself is a documented,
 reproduced gate defect (e.g. the LB4c week-counter time-bomb, fixed with a
 dated audit note) — and the repair must keep the gate's protective intent.

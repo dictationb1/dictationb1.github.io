@@ -42,7 +42,7 @@ a change needs a new file, it needs a new row in §H1 and a new budget in
 | `data/sdp-audio-speech.js` | ≤ 63,000 B | `SDP.Speech`: `say()` normaliser, 4-tier `playWord()`, shared `<audio>` |
 | `data/sdp-dictation-engine.js` | ≤ 78,000 B | `SDP.Engine`: beat machine, ring/bar timer, glyph transport deck + 30-pill `#sessionPills`, verbatim phase lines, Paper/Typing, hints, 30-row self-check |
 | `data/sdp-ui-views.js` | ≤ 226,000 B | `SDP.Views`: `STRINGS_EN`/`STRINGS_SI`, 6-tab router, Home, Guide 4.0 spotlight, Words (`#01..#30`), Practice, Settings, Studio mounts, cues, toast |
-| `data/studio.js` | ≤ 234,000 B | `SDP.Studio`: PIN vault (`BOOTSTRAP_PIN` recovery + atomic re-seal), 3-card studio, **70-clip** pack dashboard + one-click flow, `sha1Hex` clip hashes, `#btnVerifyEleven`, delta retry, session editor, recorder, ElevenLabs, publish |
+| `data/studio.js` | ≤ 514,000 B | `SDP.Studio`: PIN vault (test-hook recovery + atomic re-seal), the unlocked studio (security bar, words card, session details, drawers A/B/C), the **74-clip** pack dashboard + one-click flow, `sha1Hex` clip hashes, key pool + rotation, delta retry, session editor, recorder, ElevenLabs, publish + the v0.1.0.e 30-second auto-lock law + draft-restore offer + one-tap publish repair |
 | `data/data-meter.js` | ≤ 24,000 B | Preserved metering engine, `METER_VERSION = '0.0.1.a'`, `SCHEMA = 1` |
 | `data/session.json` | exactly 44885 B (SHA `b1d178d3…`, v0.0.6.a real British IPA) | **Preserved read-only**: 30 Session 8 words + 30 archived Session 7 words + plan |
 | `data/config.json` | ≤ 36,000 B | Preserved backend payload; only `ver/appVersion/version/schema/settingsRev` are ours |
@@ -674,8 +674,8 @@ same ceilings; a ceiling that exists in only one of them fails the release.
 
 ### §H6.3 What a release must never move
 
-`config.encVault` (`SDP_ENC_V2:…`, 487 chars) and `config.pinVerifier` (`VlIxxCOF1…`, PIN
-`78987898`) are never rewritten; `data/session.json` (44,881 B), `data/gas-source.txt`
+`config.encVault` (`SDP_ENC_V2:…`, 487 chars) and `config.pinVerifier` (`VlIxxCOF1…`, for the retired bootstrap PIN —
+value scrubbed from docs in v0.1.0.e; owner rotates via Change PIN) are never rewritten; `data/session.json` (44,881 B), `data/gas-source.txt`
 (13,764 B) and both Sinhala fonts stay byte-identical; the five localStorage keys stay five;
 strict ES5 with no build step; `/v1/text-to-speech` only from a human click inside
 `data/studio.js`; `version.json` commits last, off one monotonic `syncRev`.

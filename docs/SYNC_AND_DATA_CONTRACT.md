@@ -138,7 +138,7 @@ key     = await crypto.subtle.deriveKey(
   cleared by `Vault.clear()` / the studio lock button. They never reach
   `localStorage`, a cookie, or the DOM.
 
-Test vector (G2): `encryptV2({elevenKey:'sk_test', ghToken:'ghp_demo'}, '78987898')`
+Test vector (G2): `encryptV2({elevenKey:'sk_test', ghToken:'ghp_demo'}, '13572468')` (fixture PIN — never a real vault PIN)
 must round-trip, must differ on every run (fresh salt/iv), and must decrypt to
 the identical object.
 
@@ -340,7 +340,9 @@ while the Studio resolves its vault envelope.
 "pinVerifier": { "algo": "PBKDF2-SHA256", "iterations": 250000, "salt": "…", "hash": "…" }
 ```
 
-for the bootstrap lecturer PIN `78987898`. While locked, the Studio renders only
+for the lecturer PIN (the former public bootstrap PIN was retired in
+v0.1.0.d LB-2 and scrubbed from these docs in v0.1.0.e — the owner rotates
+it via Change PIN). While locked, the Studio renders only
 `#studioPin`, `#pinDots`, `#pinPad` (12 keys, 56 px), `#studioMsg` and the
 ask-your-lecturer hint. When `encVault` is the placeholder `SDP_ENC_V2:AAA=`
 the PIN is proved against `pinVerifier`; otherwise the real envelope is

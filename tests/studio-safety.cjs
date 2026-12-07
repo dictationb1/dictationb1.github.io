@@ -43,7 +43,10 @@ async function unlockStudio(app) {
       .filter((f) => tts.test(read('tests/' + f)))
       /* v0.0.7.a: the G19 gate MOCKS the TTS route to verify key failover —
          a route-interception mock is not a billing reference. */
-      .filter((f) => f !== 'v007a-verification.cjs');
+      .filter((f) => f !== 'v007a-verification.cjs')
+      /* v0.1.0.e: G33 (v011a) likewise MOCKS the TTS route in jsdom to prove
+         zero-credit reuse — a fetch-stub mock is not a billing reference. */
+      .filter((f) => f !== 'v011a-studio-fix.cjs');
     check('G12.1a no gate or test file references the billing endpoint', suiteHits.length === 0, suiteHits.join(','));
     const studioSrc = read('data/studio.js');
     /* every reference to the TTS endpoint must live inside a click handler */
@@ -487,8 +490,11 @@ async function unlockStudio(app) {
     /* D5/D6/D7: the failure composer and the mapped status sentences */
     app.SDP.Studio.saveClassSettings(function () {});
     const line2 = app.byId('lecturerSyncLast');
-    check('G12.13l a failed class-settings publish reads "Publish failed · hhmm · reason"',
-      !!line2 && /^Publish failed · \d{2}:\d{2} · no token$/.test(String(line2.textContent)) &&
+    /* v0.1.0.e gate repair (documented): the honest-stamp law changed hhmm()
+       to LOCAL time + explicit (UTC±hh:mm) — the format intent (clock time +
+       exact reason, never a bare failure) is preserved. */
+    check('G12.13l a failed class-settings publish reads "Publish failed · hhmm (UTC±hh:mm) · reason"',
+      !!line2 && /^Publish failed · \d{2}:\d{2} \(UTC[+-]\d{2}:\d{2}\) · no token$/.test(String(line2.textContent)) &&
       line2.getAttribute('data-state') === 'bad', line2 && line2.textContent);
     check('G12.13m a failed publish never prints a revision number',
       !!line2 && !/rev\s*\d/i.test(String(line2.textContent)), line2 && line2.textContent);

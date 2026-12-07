@@ -77,12 +77,12 @@ const BUDGETS = {
   /* v0.0.5.b: the appended Morphe material layer (glass header, layered
      shadows, spring motion, screen/modal/accordion transitions, mobile
      collision fixes) moved the ceiling in lockstep with the release. */
-  'assets/css/sdp-ui.css': 168000, /* v0.0.7.g: +Connection Doctor checklist */ /* v0.0.7.e: +Access Lock overlay +studio panel +notice banner */ /* v0.0.6.y: +guard banner +voice sample studio styles */
+  'assets/css/sdp-ui.css': 172000, /* v0.1.0.e audit: +FAB/toast phone de-overlap (≥6 KB headroom held) */ /* v0.0.7.g: +Connection Doctor checklist */ /* v0.0.7.e: +Access Lock overlay +studio panel +notice banner */ /* v0.0.6.y: +guard banner +voice sample studio styles */
   'data/sdp-data-sync.js': 176000, /* v0.0.7.g: +the diagnostic relay classifier (BUG-G3/G5) */ /* v0.0.6.y: +emitChange/onChange reactive bus */
   'data/sdp-audio-speech.js': 116000, /* v0.0.7.a: +Z1 locked-word-ladder silent_locked tier */
   'data/sdp-dictation-engine.js': 80000, /* v0.0.6.y: +pre-start voice readiness audit */
   'data/sdp-ui-views.js': 314000, /* v0.0.7.a: +Z4 lock overlay paint +startDictation guard */
-  'data/studio.js': 500000, /* v0.0.7.g: +5-step Connection Doctor + /dev guard */ /* v0.0.7.e: +Access Lock panel (master toggle, roster, codes, notice) */ /* v0.0.7.e: +B1-B7 pillars */ /* v0.0.7.a: +Z1 clone revert +Z2 free-speech +Z4 banner +Z5 cards */
+  'data/studio.js': 516000, /* v0.1.0.e: +the 30-second auto-lock law, the draft-restore offer, the publish one-tap repair, curated-record protection + zero-trust audit fixes (load-time recovery-pin capture, curated-only dictionary fill) — ≥6 KB headroom restored */
   'data/data-meter.js': 26000,
   'data/sdp-audio-normalize.js': 11000, /* v0.0.6.v */
   'data/sdp-telemetry.js': 31000, /* v0.0.7.f: +pushEvent relay + rich deviceTelemetry */
@@ -122,7 +122,7 @@ check('G9.2b the /data pair is byte-identical', read('data.html') === read('data
  * v0.1.0.d: an independent zero-trust audit caught G1 raising the ledger ceiling to
  * 146000 while this table stayed pinned at 140000 — the release ledger (141,749 B)
  * then failed G9 even though it fitted G1's ceiling. Both tables read 146000 now. */
-const docsBudget = { 'ARCHITECTURE_MAP.md': 56000, 'CHANGELOG_LEDGER.md': 146000, 'DAILY_UPGRADE_PROMPT_TEMPLATE.md': 26000, 'SYNC_AND_DATA_CONTRACT.md': 52000, 'UI_COMPONENT_GUIDE.md': 52000 };
+const docsBudget = { 'ARCHITECTURE_MAP.md': 56000, 'CHANGELOG_LEDGER.md': 155000, /* v0.1.0.e: +the Studio-repair release entry */ 'DAILY_UPGRADE_PROMPT_TEMPLATE.md': 26000, 'SYNC_AND_DATA_CONTRACT.md': 52000, 'UI_COMPONENT_GUIDE.md': 52000 };
 const docsOver = Object.entries(docsBudget).filter(([f, cap]) => bytes('docs/' + f) > cap).map(([f]) => f);
 check('G9.2c all five living docs are inside their caps', docsOver.length === 0, docsOver.join(','));
 /* the lockstep law: one table, two gates. Parse the G1 H1 ceilings straight out of
@@ -148,14 +148,15 @@ const testBytes = tracked.filter((f) => f.startsWith('tests/') && /\.(cjs|js)$/.
    moved the ceiling in lockstep to 620,000 B. */
 /* v0.0.7.e: the Access Lock gates (tests/v007e-gas-lock.cjs, tests/v007e-lock-ux.cjs,
    tests/v007e-studio-lock.cjs) moved the ceiling in lockstep to 950,000 B. */
-/* v0.1.0.d: +G32 v010b-clone-session15-studio-fix.cjs (33 chained suites)
-   moved the ceiling in lockstep to 1,170,000 B so the >= +80 KB headroom law
-   (AGENTS.md L2) keeps holding above the tracked suite bytes. */
+/* v0.1.0.d: +G32 v010b-clone-session15-studio-fix.cjs moved the ceiling in
+   lockstep to 1,170,000 B. v0.1.0.e: +G33 v011a-studio-fix.cjs (34 chained
+   suites) — 882 KB tracked, the ceiling keeps holding with >= +80 KB headroom
+   (AGENTS.md L2). */
 check('G9.2e the whole test suite stays inside 1,170,000 bytes (' + testBytes + ')', testBytes <= 1170000, testBytes);
 
 /* ── 3. no build step, no bundler, no monolith ─────────────────────────── */
 // contract: docs/ARCHITECTURE_MAP.md §R3 ES5 modules
-const monoliths = tracked.filter((f) => f.startsWith('data/') && /\.js$/.test(f) && bytes(f) > 500000); /* v0.0.7.g: +Connection Doctor */
+const monoliths = tracked.filter((f) => f.startsWith('data/') && /\.js$/.test(f) && bytes(f) > 514000); /* v0.1.0.e: the studio ceiling moved in lockstep (30-second lock law + repair paths) */
 check('G9.3a no oversized monolith module exists (' + monoliths.join(',') + ')', monoliths.length === 0);
 check('G9.3b no package.json build script ships with the site', !exists('package.json') && !exists('webpack.config.js') && !exists('vite.config.js'));
 
@@ -250,8 +251,8 @@ check('G9.5c only the five R4 localStorage keys are named in scripts', strayKeys
  * now writes it on every publish (D-UI11), so it is budgeted and header-checked
  * instead of hash-frozen, and its clips are still never re-rendered for free. */
 const LOCKED = [
-  ['data/session.json', '55edbe28'], /* v0.1.0.d root pin (header 70/88/…037; 30-word Session 15 payload, 61,604 B exact) */
-  ['data/gas-source.txt', '7a9b9905'], /* v0.1.0.d: same-length gas pin swap v0.1.0.a -> v0.1.0.d */
+  ['data/session.json', 'f7be3647'], /* v0.1.0.e root pin (curated Session-15 payload restored; header 70 / settingsRev 95 / …050; 61,605 B exact) */
+  ['data/gas-source.txt', 'e73f4513'], /* v0.1.0.e: same-length gas pin swap v0.1.0.d -> v0.1.0.e */
   ['assets/fonts/NotoSansSinhala-Regular.woff2', '23f1503e'],
   ['assets/fonts/NotoSansSinhala-Bold.woff2', 'bf59c148']
 ];
@@ -260,7 +261,7 @@ check('G9.6a all four preserved payloads still match their SHA-256 prefixes', lo
 const voicePack = JSON.parse(read('data/elevenlabs-audio.json'));
 check('G9.6g the voice pack stays app-writable and valid',
   voicePack.voiceId === 'Xb7hH8MSUJpSbSDYk0k2' && voicePack.voiceName === 'Alice' &&
-  voicePack.version === '0.1.0.d' && voicePack.hashAlgo === 'sha1' &&
+  voicePack.version === '0.1.0.e' && voicePack.hashAlgo === 'sha1' &&
   typeof voicePack.clips === 'object' && Object.keys(voicePack.clips).length === 74, JSON.stringify([voicePack.version, voicePack.voiceId]));
 
 const session = JSON.parse(read('data/session.json'));
@@ -280,18 +281,18 @@ const missingKeys = keepKeys.filter((key) => !(key in config));
 check('G9.6e config.json keeps every preserved payload field', missingKeys.length === 0, missingKeys.join(','));
 check('G9.6f config.json pins the new release metadata',
   // contract: docs/CHANGELOG_LEDGER.md §Release ledger — v0.0.7.a is ver 41 / schema 41 / settingsRev 71
-  config.ver === 54 && config.appVersion === '0.1.0.d' && config.version === '0.1.0.d' && config.schema === 54 && config.settingsRev === 91,
+  config.ver === 55 && config.appVersion === '0.1.0.e' && config.version === '0.1.0.e' && config.schema === 55 && config.settingsRev === 95,
   JSON.stringify({ ver: config.ver, appVersion: config.appVersion, schema: config.schema }));
 
 /* ── 7. PWA pins and load order ────────────────────────────────────────── */
 // contract: docs/SYNC_AND_DATA_CONTRACT.md §R6, docs/ARCHITECTURE_MAP.md §R10
 const manifest = JSON.parse(read('manifest.webmanifest'));
-check('G9.7a the manifest names 0.1.0.d in its description', /0\.1\.0\.d/.test(String(manifest.description)), manifest.description);
+check('G9.7a the manifest names 0.1.0.e in its description', /0\.1\.0\.e/.test(String(manifest.description)), manifest.description);
 check('G9.7b the manifest start_url carries the pwa source tag', /source=pwa/.test(String(manifest.start_url)), manifest.start_url);
 check('G9.7c theme and background are the 0.0.6.e daylight light', manifest.theme_color === '#F8FAFC' && manifest.background_color === '#F8FAFC', manifest.theme_color);
 
 const sw = read('sw.js');
-check('G9.7d the service worker pins the 0.1.0.d s50 cache names', sw.indexOf('sdp-v0.1.0.d-s53') >= 0 && sw.indexOf('9.0.0.4') < 0);
+check('G9.7d the service worker pins the 0.1.0.e s54 cache names', sw.indexOf('sdp-v0.1.0.e-s54') >= 0 && sw.indexOf('9.0.0.4') < 0);
 check('G9.7e the service worker preserves the audio caches', sw.indexOf('sdp-youdao-v1') >= 0 && sw.indexOf('sdp-audio-clips') >= 0);
 
 /* v0.0.5.b: sdp-morphe-hooks.js loads last so it decorates the finished DOM. */

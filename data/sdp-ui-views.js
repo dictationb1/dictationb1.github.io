@@ -7,7 +7,7 @@
   var APP_VERSION = (function () {
     try { if (SDP && SDP.version) return String(SDP.version); } catch (e) {}
     try { if (global.__SDP_BOOT_VERSION__) return String(global.__SDP_BOOT_VERSION__); } catch (e) {}
-    return '0.1.0.d';
+    return '0.1.0.e';
   })();
   /* v0.0.6.m (P1/P3): the governed Beta channel stays URL-driven for the
      Project Briefing suite. The v0.0.6.m features are permanent on Main;
@@ -77,6 +77,16 @@
     tapFlipBack: 'Tap the card to flip back',
     historyTitle: 'Recent dictation sessions', historyMissed: 'missed',
     studioAutoLockIn: 'Auto-locking Studio in', studioAutoLockHint: '— tap anywhere to stay unlocked',
+    /* v0.1.0.e: the 30-second lock + draft-restore + honest sync strings */
+    studioAutoLockIdle: 'Auto-lock in', studioAutoLockDeferred: 'Locking after current operation…',
+    studioStashFound: 'Unsaved word draft from', studioStashMinAgo: 'min ago — restore it?',
+    studioStashRestore: '✓ Restore draft', studioStashDiscard: '✕ Discard',
+    studioStashRestored: '✓ Unsaved draft restored — review the words, then Broadcast to publish.',
+    studioStashDiscarded: 'Draft discarded — the published word list stays.',
+    studioSyncStale: 'stale — tap Check for session update',
+    studioRepairing: 'Repairing the flagged words with the offline enricher (0 credits)…',
+    studioAlNotArmed: 'Lock NOT armed — the Apps Script relay URL is missing.',
+    studioAlSetupSteps: 'Fix (3 steps): 1) paste your /exec Web App URL into the Apps Script relay URL field in this drawer, 2) press 💾 Save & Auto-Fix Relay + Telegram, 3) Apply Master Lock again. Until then the web app stays OPEN and dictation stays unlocked.',
     studioPublishLockOk: 'Published, synced & locked — students can start dictation now.',
     studioGuideBtn: '📘 Studio Guide', studioGuideTitle: 'Lecturer Studio Guide',
     studioGuideSimple: 'Simple Guide — daily teaching flow', studioGuideAdvanced: 'Advanced Guide — every admin control',
@@ -470,6 +480,16 @@
     studioWordsIssueS: 'උදාහරණ වාක්‍යය නොමැත', studioWordsIssueSNoWord: 'උදාහරණයේ වචනය අඩංගු නොවේ',
     historyTitle: 'මෑත අනුලේඛන සැසි', historyMissed: 'මඟ හැරිණි',
     studioAutoLockIn: 'ස්ටූඩියෝව තත්පර', studioAutoLockHint: '— නොවැසී සිටීමට ඕනෑම තැනක ස්පර්ශ කරන්න…',
+    /* v0.1.0.e: තත්පර 30 නීතිය + කෙටි සටහන් ප්‍රතිෂ්ඨාපනය + අවංක සමමුහුර්ත පේළි */
+    studioAutoLockIdle: 'ස්ටූඩියෝව වැසෙන්නේ තත්පර', studioAutoLockDeferred: 'ක්‍රියාව අවසන් වූ පසු වසයි…',
+    studioStashFound: 'සුරැකා නැති වචන කෙටි සටහනක් — මිනිත්තු', studioStashMinAgo: 'කට පෙර — නැවත ලබා දෙන්නද?',
+    studioStashRestore: '✓ කෙටි සටහන නැවත ලබා දෙන්න', studioStashDiscard: '✕ ඉවත දමන්න',
+    studioStashRestored: '✓ කෙටි සටහන නැවත ලබා දුන්නා — වචන පරීක්ෂා කර පළ කරන්න.',
+    studioStashDiscarded: 'කෙටි සටහන ඉවත දැමුවා — පළ කළ වචන ලැයිස්තුව එලෙසම තිබේ.',
+    studioSyncStale: 'පැරණියි — සැසි යාවත්කාලීනයක් ඇත්දැයි පරීක්ෂා කරන්න',
+    studioRepairing: 'සලකුණු කළ වචන ඕෆ්ලයින් සම්පූරකයෙන් පිළියම් කරමින් (ණය 0)…',
+    studioAlNotArmed: 'අගුළුව සක්‍රිය කර නැත — Apps Script relay URL එක අවශ්‍යයි.',
+    studioAlSetupSteps: 'පිළියම (පියවර 3): 1) ඔබේ /exec Web App URL එක මෙම ලාච්චුවේ Apps Script relay URL ක්ෂේත්‍රයට අලවන්න, 2) 💾 Save & Auto-Fix Relay + Telegram ඔබන්න, 3) Apply Master Lock නැවත ඔබන්න. එතෙක් වෙබ් යෙදුම විවෘතවත් ඩික්ටේෂන් අගුළු නොලාත් තිබේ.',
     studioPublishLockOk: 'පළ කර සමමුහූර්ත කර අගුලු ලෑවා — ශිෂ්‍යයන්ට දැන් ඩික්ටේෂන් ආරම්භ කළ හැක.',
     studioGuideBtn: '📘 ස්ටූඩියෝ මාර්ගෝපදේශය', studioGuideTitle: 'කථිකාචාර්ය ස්ටූඩියෝ මාර්ගෝපදේශය',
     studioGuideSimple: 'සරල මාර්ගෝපදේශය — දෛනික ඉගැන්වීම් ප්‍රවාහය', studioGuideAdvanced: 'උසස් මාර්ගෝපදේශය — සියලු පරිපාලක පාලක',
@@ -3365,7 +3385,7 @@
    *     "Tap Anywhere to Start Voice Briefing" pill takes over and the
    *     narration WAITS for the first gesture — never silently skipping.
    * No age detail is ever shown or spoken. */
-  var BETA_SUBVERSION = '0.1.0.d.beta';
+  var BETA_SUBVERSION = '0.1.0.e.beta';
   var BRIEFING_GATE_MS = 10000;
   var PROJECT_START_ISO = '2026-10-22';
   function weeksSinceStart() {

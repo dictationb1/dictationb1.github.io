@@ -2333,6 +2333,17 @@ body[data-sdp-mode='typing'] .beat-stage:not(:empty) { margin-top: 8px; }
   animation: sdpAutolockPulse 1s ease-in-out infinite;
 }
 .studio-autolock-countdown[hidden] { display: none !important; }
+/* v0.1.0.e: the quiet always-on "Auto-lock in Ns" seconds line (the loud
+   red pulsing banner stays the default mode for the final 10 s). */
+.studio-autolock-countdown[data-mode='idle'] {
+  background: var(--bg-elev); color: var(--text-muted);
+  border: 1px solid var(--stroke); box-shadow: 0 4px 12px rgba(15, 23, 42, 0.14);
+  padding: 6px 12px; font-size: 12px; font-weight: 700;
+  animation: none;
+}
+/* v0.1.0.e: the amber honest "stale" state for a >24 h old last sync. */
+.lecturer-sync-bar #lecturerSyncLast[data-state='stale'] { color: #B45309; font-weight: 800; }
+html[data-theme='dark'] .lecturer-sync-bar #lecturerSyncLast[data-state='stale'] { color: #FBBF24; }
 @keyframes sdpAutolockPulse {
   0%, 100% { box-shadow: 0 8px 24px rgba(127, 29, 29, .45); }
   50% { box-shadow: 0 8px 32px rgba(127, 29, 29, .8); }
@@ -2403,26 +2414,29 @@ html[lang='si'] .cockpit-helpers .helper-pill { font-size: 10.5px; }
 }
 
 /* ══ v0.0.6.g — Architecture 3: compact mobile Lecturer Studio (A3) ═══════ */
-/* The sticky bar is a sleek ≤60px strip with a 0px gap above it — no text
-   can bleed through and 85%+ of the phone screen stays free for words. */
+/* v0.1.0.e (VIS-6): the mobile sticky bar WRAPS — the ≤719px one-line strip
+   clipped the 📘 Studio Guide button off-screen at 360/390px (the owner's
+   "buttons cannot be pressed" symptom: the button was reachable only by
+   swiping INSIDE the bar, invisible on the page). The badge takes its own
+   row and every button is visible and tappable on one screen. */
 .studio-security-bar {
   top: var(--header-h);
   background: var(--bg-elev);
 }
 @media (max-width: 719px) {
   .studio-security-bar {
-    flex-wrap: nowrap; align-items: center; gap: 6px;
-    padding: 5px 8px; margin: 0 0 10px;
-    min-height: 0; max-height: 60px;
-    border-radius: 14px; overflow-x: auto; overflow-y: hidden; /* v0.1.0.c BUG-K3b: the one-line strip swipes inside itself (never the page) so every bar control stays reachable */
+    flex-wrap: wrap; align-items: center; gap: 6px;
+    padding: 8px 10px; margin: 0 0 10px;
+    min-height: 0; max-height: none;
+    border-radius: 14px; overflow-x: visible; overflow-y: visible;
   }
   .studio-security-bar .ssb-badge {
-    flex: 1 1 auto; min-width: 0; font-size: 12px;
+    flex: 1 1 100%; min-width: 0; font-size: 12px;
     white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   }
-  /* the mode pill repeats the badge — on a phone the row stays one line */
+  /* the mode pill repeats the badge — on a phone it stays hidden */
   .studio-security-bar .studio-mode-pill { display: none; }
-  .studio-security-bar .btn { min-height: 42px; padding: 0 10px; font-size: 12.5px; }
+  .studio-security-bar .btn { min-height: 42px; padding: 0 10px; font-size: 12.5px; max-width: 100%; }
   .studio-security-bar .btn .sdp-icon { display: none; }
 }
 
@@ -2941,6 +2955,34 @@ html[data-theme='dark'] #sdpFeedbackFab { background: #1E1B4B; color: #C7D2FE; b
 }
 @media (min-width: 1024px) { #sdpFeedbackDrawer { bottom: 78px; } }
 #sdpFeedbackDrawer[hidden] { display: none; }
+/* v0.1.0.e zero-trust audit (real-Chromium elementFromPoint proof): the
+   fixed Feedback FAB floated OVER the locked Studio PIN pad on phones —
+   at 360x740 it covered pad rows 2-3 and at 390x844 the Unlock row, so a
+   real tap landed on the FAB instead of the PIN keys (the owner's
+   "buttons cannot be pressed"). The FAB + drawer now retire while the
+   Studio screen is active (the PIN gate is a security surface; feedback
+   stays one tab away on every other screen). The data toast is
+   pointer-transparent, so its brief visual pass can never block a tap. */
+body:has(#screen-studio.active) #sdpFeedbackFab,
+body:has(#screen-studio.active) #sdpFeedbackDrawer { display: none !important; }
+/* Phones: the data toast whispers at tabbar+10px (A3 law) — the FAB rides
+   one pill-height above that band on non-Studio screens so the two pills
+   never print across each other (Studio is exempt: FAB hidden there). */
+@media (max-width: 719px) {
+  #sdpFeedbackFab { bottom: calc(var(--tabbar-h) + 48px + env(safe-area-inset-bottom, 0px)); }
+  #sdpFeedbackDrawer { bottom: calc(var(--tabbar-h) + 100px + env(safe-area-inset-bottom, 0px)); }
+}
+/* Short screens: compact PIN pad so the Unlock row clears the tab bar
+   with at most a fingertip scroll (56px keys stay on taller phones). */
+@media (max-height: 820px) {
+  .pin-key { height: 48px; min-height: 48px; }
+  .pin-pad { gap: 8px; margin-top: 10px; }
+  .pin-dots { margin-top: 10px; }
+  .studio-gate { padding: 14px 12px; }
+}
+@media (max-height: 760px) {
+  .pin-key { height: 44px; min-height: 44px; }
+}
 html[data-theme='dark'] #sdpFeedbackDrawer { background: #0F172A; border-color: #4338CA; }
 .fab-drawer-head { display: flex; align-items: flex-start; gap: 8px; }
 .fab-drawer-title { margin: 0; font-size: 15.5px; font-weight: 800; color: #312E81; }
@@ -3146,9 +3188,10 @@ html[data-theme='dark'] .studio-alert-row { background: rgba(120, 53, 15, 0.25);
 /* Drawer B only auto-opens when unread alerts exist — otherwise a quiet chevron. */
 .studio-alerts-drawer[data-unread='0'] > summary .studio-alert-count-badge { background: var(--bg-sunken); color: var(--text-muted); }
 /* Compact status pills row: key-pool chip (A2) + coverage pill side by side. */
-.studio-status-pills { align-items: center; gap: 8px; }
+.studio-status-pills { align-items: center; gap: 8px; flex-wrap: wrap; }
 .studio-key-pool-chip {
-  display: inline-flex; align-items: center; gap: 6px; flex: 0 0 auto;
+  display: inline-flex; align-items: center; gap: 6px; flex: 0 1 auto;
+  max-width: 100%; white-space: normal; text-align: left;
   border: 1.5px solid var(--stroke); border-radius: 999px; padding: 5px 12px;
   font-size: 12.5px; font-weight: 700; cursor: pointer; background: var(--bg-sunken);
 }

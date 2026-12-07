@@ -39,7 +39,7 @@ fs.mkdirSync(OUT, { recursive: true });
       names.push(path.basename(f));
 
       /* 2. the armed classroom lock overlay on the player screen */
-      await page.evaluate(() => new Promise((resolve) => { SDP.Studio.unlock('78987898', () => resolve()); }));
+      await page.evaluate(() => new Promise((resolve) => { SDP.Studio.unlock('97531086', () => resolve()); }));
       await page.waitForTimeout(500);
       await page.evaluate(() => { SDP.Engine.setStudioLocked(true); });
       await page.evaluate(() => { document.getElementById('rail-player').click(); });

@@ -139,8 +139,8 @@ function readJSON(rel) { return JSON.parse(readText(rel)); }
       keys.length === 74 && count(/^words\./) === 30 && count(/^num\.\d+$/) === 30 &&
       count(/^cmd\./) === 6 && count(/^guide\.en\./) === 4 && count(/^_intro_male_[1-4]$/) === 4,
       String(keys.length));
-    check('V3b the pack header stamps the unified v0.1.0.d family (ver 53 / syncRev+wordsRev 1797000000040)',
-      pack.version === '0.1.0.d' && pack.ver === 54 && Number(pack.syncRev) === 1797000000040 && Number(pack.wordsRev) === 1797000000040,
+    check('V3b the pack header stamps the unified v0.1.0.e family (ver 55 / syncRev+wordsRev 1797000000050)',
+      pack.version === '0.1.0.e' && pack.ver === 55 && Number(pack.syncRev) === 1797000000050 && Number(pack.wordsRev) === 1797000000050,
       JSON.stringify([pack.version, pack.ver, pack.syncRev, pack.wordsRev]));
     const size = fs.statSync(path.join(ROOT, 'data/elevenlabs-audio.json')).size;
     check('V3c the raw manifest stays <= 4,500,000 B', size <= 4500000, String(size));

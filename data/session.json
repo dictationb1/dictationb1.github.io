@@ -24,7 +24,7 @@
         "w": "mouse mat",
         "p": "/ˈmaʊs mæt/",
         "pos": "noun.",
-        "m": "A mouse pad.",
+        "m": "A small flat piece of material on which you move a computer mouse.",
         "si": "මවුස් පෑඩය",
         "s": "My mouse moves more smoothly on the mouse mat.",
         "audio": "https://dict.youdao.com/dictvoice?type=1&audio=mouse%20mat"
@@ -40,135 +40,135 @@
       },
       {
         "w": "online",
-        "p": "/ɒnˈlaɪn/",
-        "pos": "verb.",
-        "m": "To bring online; to promote to an active or running state.",
+        "p": "/ˌɒnˈlaɪn/",
+        "pos": "adjective.",
+        "m": "Connected to or available through the internet.",
         "si": "මාර්ගස්ථ (අන්තර්ජාල සම්බන්ධ)",
         "s": "You can buy train tickets online and save time.",
-        "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/online.mp3"
+        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=online"
       },
       {
         "w": "operator",
-        "p": "/ˈɒpəˌɹeɪtə/",
+        "p": "/ˈɒp.ər.ə.tə/",
         "pos": "noun.",
-        "m": "One who operates.",
+        "m": "A person whose job is to connect telephone calls or to control a machine.",
         "si": "දුරකථන මෙහෙයුම්කරු",
-        "s": "In the sentence \"What did Bill say he wants to buy?\", \"what\" is an operator, binding a phonetically empty variable.",
-        "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/operator-uk.mp3"
+        "s": "If you do not know the number, the operator can help you.",
+        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=operator"
       },
       {
         "w": "parcel",
-        "p": "/[ˈpʰaː.səɫ]/",
+        "p": "/ˈpɑː.səl/",
         "pos": "noun.",
-        "m": "A package wrapped for shipment.",
+        "m": "Something wrapped in paper, especially so that it can be sent by post.",
         "si": "පාර්සලය",
-        "s": "I saw a brown paper parcel on my doorstep.",
-        "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/parcel-us.mp3"
+        "s": "A parcel of new books arrived for our class library this morning.",
+        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=parcel"
       },
       {
         "w": "password",
-        "p": "/ˈpæswɜːd/",
+        "p": "/ˈpɑːs.wɜːd/",
         "pos": "noun.",
-        "m": "A word used to gain admittance or to gain access to information; watchword.",
+        "m": "A secret word or phrase that you must type to use a computer or enter a website.",
         "si": "මුරපදය",
         "s": "You must type a strong password to open your email account.",
         "audio": "https://dict.youdao.com/dictvoice?type=1&audio=password"
       },
       {
         "w": "photograph",
-        "p": "/ˈfəʊ.tə.ˌɡɹɑːf/",
+        "p": "/ˈfəʊ.tə.ɡrɑːf/",
         "pos": "noun.",
-        "m": "A picture created by projecting an image onto a photosensitive surface such as a chemically treated plate or film, CCD receptor.",
+        "m": "A picture made using a camera.",
         "si": "ඡායාරූපය",
         "s": "We took a photograph of the whole class on the beach.",
-        "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/photograph-us.mp3"
+        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=photograph"
       },
       {
         "w": "photography",
-        "p": "/fəˈtɒɡɹəfi/",
+        "p": "/fəˈtɒɡ.rə.fi/",
         "pos": "noun.",
-        "m": "The art and technology of producing images on photosensitive surfaces, and its digital counterpart.",
+        "m": "The skill or job of taking photographs.",
         "si": "ඡායාරූපකරණය",
         "s": "Photography is my hobby; I take pictures of birds every weekend.",
-        "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/photography-us.mp3"
+        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=photography"
       },
       {
         "w": "podcast",
         "p": "/ˈpɒd.kɑːst/",
         "pos": "noun.",
-        "m": "An audio programme produced on a regular basis, delivered over the Internet in a compressed digital format and designed for playback on computers or.",
+        "m": "A radio programme that you can download from the internet and listen to.",
         "si": "පොඩ්කාස්ටය",
         "s": "I listen to an English-learning podcast on my way to school.",
         "audio": "https://dict.youdao.com/dictvoice?type=1&audio=podcast"
       },
       {
         "w": "postcard",
-        "p": "/ˈpoʊstˌkɑɹd/",
+        "p": "/ˈpəʊst.kɑːd/",
         "pos": "noun.",
-        "m": "A rectangular piece of thick paper or thin cardboard intended to be written on and mailed without an envelope.",
+        "m": "A card with a picture on one side that you send by post, usually with a short message.",
         "si": "තැපැල් පත්‍රය",
         "s": "He sent us a postcard from his holiday in Kandy.",
-        "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/postcard-us.mp3"
+        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=postcard"
       },
       {
         "w": "printer",
-        "p": "/ˈpɹɪntə(ɹ)/",
+        "p": "/ˈprɪn.tə/",
         "pos": "noun.",
-        "m": "One who makes prints.",
+        "m": "A machine that prints documents from a computer onto paper.",
         "si": "මුද්‍රකය",
         "s": "The printer in the office has run out of paper.",
-        "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/printer-au.mp3"
+        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=printer"
       },
       {
         "w": "programme",
-        "p": "/ˈpɹəʊɡɹæm/",
+        "p": "/ˈprəʊ.ɡræm/",
         "pos": "noun.",
-        "m": "A set of structured activities.",
+        "m": "A set of instructions that a computer uses to do a job, or a show on television or radio.",
         "si": "වැඩසටහන",
         "s": "We watched an interesting programme about wild elephants last night.",
-        "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/programme-uk.mp3"
+        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=programme"
       },
       {
         "w": "reply",
-        "p": "/ɹɪˈplaɪ/",
-        "pos": "noun.",
-        "m": "A written or spoken response; part of a conversation.",
+        "p": "/rɪˈplaɪ/",
+        "pos": "verb.",
+        "m": "To answer someone by speaking or writing.",
         "si": "පිළිතුරු දෙනවා",
         "s": "Please reply to my message as soon as possible.",
-        "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/reply-us.mp3"
+        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=reply"
       },
       {
         "w": "ring up",
         "p": "/ˌrɪŋ ˈʌp/",
         "pos": "verb.",
-        "m": "To telephone; to call someone on the telephone.",
+        "m": "To telephone someone.",
         "si": "දුරකථනයෙන් අමතනවා",
         "s": "I will ring up the station and ask about the train times.",
-        "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/ring%20up-au.mp3"
+        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=ring%20up"
       },
       {
         "w": "robot",
-        "p": "/ˈɹoʊbət/",
+        "p": "/ˈrəʊ.bɒt/",
         "pos": "noun.",
-        "m": "A machine built to carry out some complex task or group of tasks by physically moving, especially one which can be programmed.",
+        "m": "A machine that can do work automatically, controlled by a computer.",
         "si": "රොබෝවා",
         "s": "Some factories use robots to build cars.",
-        "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/robot-au.mp3"
+        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=robot"
       },
       {
         "w": "screen",
-        "p": "/skɹiːn/",
+        "p": "/skriːn/",
         "pos": "noun.",
-        "m": "A physical divider intended to block an area from view, or provide shelter from something dangerous.",
+        "m": "The flat surface of a computer, television or phone where words and pictures appear.",
         "si": "තිරය",
         "s": "The words on the screen are too small to read.",
-        "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/screen-au.mp3"
+        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=screen"
       },
       {
         "w": "server",
-        "p": "/ˈsɜːvə/",
+        "p": "/ˈsɜː.və/",
         "pos": "noun.",
-        "m": "A program that provides services to other programs or devices, either in the same computer or over a computer network.",
+        "m": "A central computer that stores files and provides them to other computers on a network.",
         "si": "සේවාදායකය",
         "s": "The website was slow because the server was busy.",
         "audio": "https://dict.youdao.com/dictvoice?type=1&audio=server"
@@ -177,7 +177,7 @@
         "w": "sign up",
         "p": "/ˌsaɪn ˈʌp/",
         "pos": "verb.",
-        "m": "To add a name to the list of people who are participating in something.",
+        "m": "To join a club, course or website by giving your name and details.",
         "si": "ලියාපදිංචි වනවා",
         "s": "You can sign up for the free English course on the college website.",
         "audio": "https://dict.youdao.com/dictvoice?type=1&audio=sign%20up"
@@ -298,7 +298,7 @@
     {
       "id": "list_session_8_feelings",
       "name": "Session 15 - Communications & Technology",
-      "version": "0.1.0.d",
+      "version": "0.1.0.e",
       "published": true,
       "session": "Session 15",
       "date": "2026-11-26",
@@ -308,7 +308,7 @@
           "w": "mouse mat",
           "p": "/ˈmaʊs mæt/",
           "pos": "noun.",
-          "m": "A mouse pad.",
+          "m": "A small flat piece of material on which you move a computer mouse.",
           "si": "මවුස් පෑඩය",
           "s": "My mouse moves more smoothly on the mouse mat.",
           "audio": "https://dict.youdao.com/dictvoice?type=1&audio=mouse%20mat"
@@ -324,135 +324,135 @@
         },
         {
           "w": "online",
-          "p": "/ɒnˈlaɪn/",
-          "pos": "verb.",
-          "m": "To bring online; to promote to an active or running state.",
+          "p": "/ˌɒnˈlaɪn/",
+          "pos": "adjective.",
+          "m": "Connected to or available through the internet.",
           "si": "මාර්ගස්ථ (අන්තර්ජාල සම්බන්ධ)",
           "s": "You can buy train tickets online and save time.",
-          "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/online.mp3"
+          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=online"
         },
         {
           "w": "operator",
-          "p": "/ˈɒpəˌɹeɪtə/",
+          "p": "/ˈɒp.ər.ə.tə/",
           "pos": "noun.",
-          "m": "One who operates.",
+          "m": "A person whose job is to connect telephone calls or to control a machine.",
           "si": "දුරකථන මෙහෙයුම්කරු",
-          "s": "In the sentence \"What did Bill say he wants to buy?\", \"what\" is an operator, binding a phonetically empty variable.",
-          "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/operator-uk.mp3"
+          "s": "If you do not know the number, the operator can help you.",
+          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=operator"
         },
         {
           "w": "parcel",
-          "p": "/[ˈpʰaː.səɫ]/",
+          "p": "/ˈpɑː.səl/",
           "pos": "noun.",
-          "m": "A package wrapped for shipment.",
+          "m": "Something wrapped in paper, especially so that it can be sent by post.",
           "si": "පාර්සලය",
-          "s": "I saw a brown paper parcel on my doorstep.",
-          "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/parcel-us.mp3"
+          "s": "A parcel of new books arrived for our class library this morning.",
+          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=parcel"
         },
         {
           "w": "password",
-          "p": "/ˈpæswɜːd/",
+          "p": "/ˈpɑːs.wɜːd/",
           "pos": "noun.",
-          "m": "A word used to gain admittance or to gain access to information; watchword.",
+          "m": "A secret word or phrase that you must type to use a computer or enter a website.",
           "si": "මුරපදය",
           "s": "You must type a strong password to open your email account.",
           "audio": "https://dict.youdao.com/dictvoice?type=1&audio=password"
         },
         {
           "w": "photograph",
-          "p": "/ˈfəʊ.tə.ˌɡɹɑːf/",
+          "p": "/ˈfəʊ.tə.ɡrɑːf/",
           "pos": "noun.",
-          "m": "A picture created by projecting an image onto a photosensitive surface such as a chemically treated plate or film, CCD receptor.",
+          "m": "A picture made using a camera.",
           "si": "ඡායාරූපය",
           "s": "We took a photograph of the whole class on the beach.",
-          "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/photograph-us.mp3"
+          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=photograph"
         },
         {
           "w": "photography",
-          "p": "/fəˈtɒɡɹəfi/",
+          "p": "/fəˈtɒɡ.rə.fi/",
           "pos": "noun.",
-          "m": "The art and technology of producing images on photosensitive surfaces, and its digital counterpart.",
+          "m": "The skill or job of taking photographs.",
           "si": "ඡායාරූපකරණය",
           "s": "Photography is my hobby; I take pictures of birds every weekend.",
-          "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/photography-us.mp3"
+          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=photography"
         },
         {
           "w": "podcast",
           "p": "/ˈpɒd.kɑːst/",
           "pos": "noun.",
-          "m": "An audio programme produced on a regular basis, delivered over the Internet in a compressed digital format and designed for playback on computers or.",
+          "m": "A radio programme that you can download from the internet and listen to.",
           "si": "පොඩ්කාස්ටය",
           "s": "I listen to an English-learning podcast on my way to school.",
           "audio": "https://dict.youdao.com/dictvoice?type=1&audio=podcast"
         },
         {
           "w": "postcard",
-          "p": "/ˈpoʊstˌkɑɹd/",
+          "p": "/ˈpəʊst.kɑːd/",
           "pos": "noun.",
-          "m": "A rectangular piece of thick paper or thin cardboard intended to be written on and mailed without an envelope.",
+          "m": "A card with a picture on one side that you send by post, usually with a short message.",
           "si": "තැපැල් පත්‍රය",
           "s": "He sent us a postcard from his holiday in Kandy.",
-          "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/postcard-us.mp3"
+          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=postcard"
         },
         {
           "w": "printer",
-          "p": "/ˈpɹɪntə(ɹ)/",
+          "p": "/ˈprɪn.tə/",
           "pos": "noun.",
-          "m": "One who makes prints.",
+          "m": "A machine that prints documents from a computer onto paper.",
           "si": "මුද්‍රකය",
           "s": "The printer in the office has run out of paper.",
-          "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/printer-au.mp3"
+          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=printer"
         },
         {
           "w": "programme",
-          "p": "/ˈpɹəʊɡɹæm/",
+          "p": "/ˈprəʊ.ɡræm/",
           "pos": "noun.",
-          "m": "A set of structured activities.",
+          "m": "A set of instructions that a computer uses to do a job, or a show on television or radio.",
           "si": "වැඩසටහන",
           "s": "We watched an interesting programme about wild elephants last night.",
-          "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/programme-uk.mp3"
+          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=programme"
         },
         {
           "w": "reply",
-          "p": "/ɹɪˈplaɪ/",
-          "pos": "noun.",
-          "m": "A written or spoken response; part of a conversation.",
+          "p": "/rɪˈplaɪ/",
+          "pos": "verb.",
+          "m": "To answer someone by speaking or writing.",
           "si": "පිළිතුරු දෙනවා",
           "s": "Please reply to my message as soon as possible.",
-          "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/reply-us.mp3"
+          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=reply"
         },
         {
           "w": "ring up",
           "p": "/ˌrɪŋ ˈʌp/",
           "pos": "verb.",
-          "m": "To telephone; to call someone on the telephone.",
+          "m": "To telephone someone.",
           "si": "දුරකථනයෙන් අමතනවා",
           "s": "I will ring up the station and ask about the train times.",
-          "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/ring%20up-au.mp3"
+          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=ring%20up"
         },
         {
           "w": "robot",
-          "p": "/ˈɹoʊbət/",
+          "p": "/ˈrəʊ.bɒt/",
           "pos": "noun.",
-          "m": "A machine built to carry out some complex task or group of tasks by physically moving, especially one which can be programmed.",
+          "m": "A machine that can do work automatically, controlled by a computer.",
           "si": "රොබෝවා",
           "s": "Some factories use robots to build cars.",
-          "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/robot-au.mp3"
+          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=robot"
         },
         {
           "w": "screen",
-          "p": "/skɹiːn/",
+          "p": "/skriːn/",
           "pos": "noun.",
-          "m": "A physical divider intended to block an area from view, or provide shelter from something dangerous.",
+          "m": "The flat surface of a computer, television or phone where words and pictures appear.",
           "si": "තිරය",
           "s": "The words on the screen are too small to read.",
-          "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/screen-au.mp3"
+          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=screen"
         },
         {
           "w": "server",
-          "p": "/ˈsɜːvə/",
+          "p": "/ˈsɜː.və/",
           "pos": "noun.",
-          "m": "A program that provides services to other programs or devices, either in the same computer or over a computer network.",
+          "m": "A central computer that stores files and provides them to other computers on a network.",
           "si": "සේවාදායකය",
           "s": "The website was slow because the server was busy.",
           "audio": "https://dict.youdao.com/dictvoice?type=1&audio=server"
@@ -461,7 +461,7 @@
           "w": "sign up",
           "p": "/ˌsaɪn ˈʌp/",
           "pos": "verb.",
-          "m": "To add a name to the list of people who are participating in something.",
+          "m": "To join a club, course or website by giving your name and details.",
           "si": "ලියාපදිංචි වනවා",
           "s": "You can sign up for the free English course on the college website.",
           "audio": "https://dict.youdao.com/dictvoice?type=1&audio=sign%20up"
@@ -878,11 +878,11 @@
   ],
   "announcement": null,
   "comments": [],
-  "appVersion": "0.1.0.d",
-  "updatedAt": "2026-12-07T09:31:56.154Z",
-  "version": "0.1.0.d",
+  "appVersion": "0.1.0.e",
+  "updatedAt": "2026-12-07T12:00:00.000Z",
+  "version": "0.1.0.e",
   "buildDate": "2026-12-02",
-  "settingsRev": 92,
+  "settingsRev": 95,
   "keyboard": {
     "engine": "native system keyboard only (type=text, single-space IME buffer reset)",
     "suggestions": "The single-space IME sentinel reduces suggestions; keyboard behavior varies by device",
@@ -1191,13 +1191,13 @@
   "modelId": "eleven_flash_v2_5",
   "repoOwner": "dictationb1",
   "repoName": "dictationb1.github.io",
-  "syncRev": 1797000000041,
+  "syncRev": 1797000000050,
   "words": [
     {
       "w": "mouse mat",
       "p": "/ˈmaʊs mæt/",
       "pos": "noun.",
-      "m": "A mouse pad.",
+      "m": "A small flat piece of material on which you move a computer mouse.",
       "si": "මවුස් පෑඩය",
       "s": "My mouse moves more smoothly on the mouse mat.",
       "audio": "https://dict.youdao.com/dictvoice?type=1&audio=mouse%20mat"
@@ -1213,135 +1213,135 @@
     },
     {
       "w": "online",
-      "p": "/ɒnˈlaɪn/",
-      "pos": "verb.",
-      "m": "To bring online; to promote to an active or running state.",
+      "p": "/ˌɒnˈlaɪn/",
+      "pos": "adjective.",
+      "m": "Connected to or available through the internet.",
       "si": "මාර්ගස්ථ (අන්තර්ජාල සම්බන්ධ)",
       "s": "You can buy train tickets online and save time.",
-      "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/online.mp3"
+      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=online"
     },
     {
       "w": "operator",
-      "p": "/ˈɒpəˌɹeɪtə/",
+      "p": "/ˈɒp.ər.ə.tə/",
       "pos": "noun.",
-      "m": "One who operates.",
+      "m": "A person whose job is to connect telephone calls or to control a machine.",
       "si": "දුරකථන මෙහෙයුම්කරු",
-      "s": "In the sentence \"What did Bill say he wants to buy?\", \"what\" is an operator, binding a phonetically empty variable.",
-      "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/operator-uk.mp3"
+      "s": "If you do not know the number, the operator can help you.",
+      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=operator"
     },
     {
       "w": "parcel",
-      "p": "/[ˈpʰaː.səɫ]/",
+      "p": "/ˈpɑː.səl/",
       "pos": "noun.",
-      "m": "A package wrapped for shipment.",
+      "m": "Something wrapped in paper, especially so that it can be sent by post.",
       "si": "පාර්සලය",
-      "s": "I saw a brown paper parcel on my doorstep.",
-      "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/parcel-us.mp3"
+      "s": "A parcel of new books arrived for our class library this morning.",
+      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=parcel"
     },
     {
       "w": "password",
-      "p": "/ˈpæswɜːd/",
+      "p": "/ˈpɑːs.wɜːd/",
       "pos": "noun.",
-      "m": "A word used to gain admittance or to gain access to information; watchword.",
+      "m": "A secret word or phrase that you must type to use a computer or enter a website.",
       "si": "මුරපදය",
       "s": "You must type a strong password to open your email account.",
       "audio": "https://dict.youdao.com/dictvoice?type=1&audio=password"
     },
     {
       "w": "photograph",
-      "p": "/ˈfəʊ.tə.ˌɡɹɑːf/",
+      "p": "/ˈfəʊ.tə.ɡrɑːf/",
       "pos": "noun.",
-      "m": "A picture created by projecting an image onto a photosensitive surface such as a chemically treated plate or film, CCD receptor.",
+      "m": "A picture made using a camera.",
       "si": "ඡායාරූපය",
       "s": "We took a photograph of the whole class on the beach.",
-      "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/photograph-us.mp3"
+      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=photograph"
     },
     {
       "w": "photography",
-      "p": "/fəˈtɒɡɹəfi/",
+      "p": "/fəˈtɒɡ.rə.fi/",
       "pos": "noun.",
-      "m": "The art and technology of producing images on photosensitive surfaces, and its digital counterpart.",
+      "m": "The skill or job of taking photographs.",
       "si": "ඡායාරූපකරණය",
       "s": "Photography is my hobby; I take pictures of birds every weekend.",
-      "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/photography-us.mp3"
+      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=photography"
     },
     {
       "w": "podcast",
       "p": "/ˈpɒd.kɑːst/",
       "pos": "noun.",
-      "m": "An audio programme produced on a regular basis, delivered over the Internet in a compressed digital format and designed for playback on computers or.",
+      "m": "A radio programme that you can download from the internet and listen to.",
       "si": "පොඩ්කාස්ටය",
       "s": "I listen to an English-learning podcast on my way to school.",
       "audio": "https://dict.youdao.com/dictvoice?type=1&audio=podcast"
     },
     {
       "w": "postcard",
-      "p": "/ˈpoʊstˌkɑɹd/",
+      "p": "/ˈpəʊst.kɑːd/",
       "pos": "noun.",
-      "m": "A rectangular piece of thick paper or thin cardboard intended to be written on and mailed without an envelope.",
+      "m": "A card with a picture on one side that you send by post, usually with a short message.",
       "si": "තැපැල් පත්‍රය",
       "s": "He sent us a postcard from his holiday in Kandy.",
-      "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/postcard-us.mp3"
+      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=postcard"
     },
     {
       "w": "printer",
-      "p": "/ˈpɹɪntə(ɹ)/",
+      "p": "/ˈprɪn.tə/",
       "pos": "noun.",
-      "m": "One who makes prints.",
+      "m": "A machine that prints documents from a computer onto paper.",
       "si": "මුද්‍රකය",
       "s": "The printer in the office has run out of paper.",
-      "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/printer-au.mp3"
+      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=printer"
     },
     {
       "w": "programme",
-      "p": "/ˈpɹəʊɡɹæm/",
+      "p": "/ˈprəʊ.ɡræm/",
       "pos": "noun.",
-      "m": "A set of structured activities.",
+      "m": "A set of instructions that a computer uses to do a job, or a show on television or radio.",
       "si": "වැඩසටහන",
       "s": "We watched an interesting programme about wild elephants last night.",
-      "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/programme-uk.mp3"
+      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=programme"
     },
     {
       "w": "reply",
-      "p": "/ɹɪˈplaɪ/",
-      "pos": "noun.",
-      "m": "A written or spoken response; part of a conversation.",
+      "p": "/rɪˈplaɪ/",
+      "pos": "verb.",
+      "m": "To answer someone by speaking or writing.",
       "si": "පිළිතුරු දෙනවා",
       "s": "Please reply to my message as soon as possible.",
-      "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/reply-us.mp3"
+      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=reply"
     },
     {
       "w": "ring up",
       "p": "/ˌrɪŋ ˈʌp/",
       "pos": "verb.",
-      "m": "To telephone; to call someone on the telephone.",
+      "m": "To telephone someone.",
       "si": "දුරකථනයෙන් අමතනවා",
       "s": "I will ring up the station and ask about the train times.",
-      "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/ring%20up-au.mp3"
+      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=ring%20up"
     },
     {
       "w": "robot",
-      "p": "/ˈɹoʊbət/",
+      "p": "/ˈrəʊ.bɒt/",
       "pos": "noun.",
-      "m": "A machine built to carry out some complex task or group of tasks by physically moving, especially one which can be programmed.",
+      "m": "A machine that can do work automatically, controlled by a computer.",
       "si": "රොබෝවා",
       "s": "Some factories use robots to build cars.",
-      "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/robot-au.mp3"
+      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=robot"
     },
     {
       "w": "screen",
-      "p": "/skɹiːn/",
+      "p": "/skriːn/",
       "pos": "noun.",
-      "m": "A physical divider intended to block an area from view, or provide shelter from something dangerous.",
+      "m": "The flat surface of a computer, television or phone where words and pictures appear.",
       "si": "තිරය",
       "s": "The words on the screen are too small to read.",
-      "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/screen-au.mp3"
+      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=screen"
     },
     {
       "w": "server",
-      "p": "/ˈsɜːvə/",
+      "p": "/ˈsɜː.və/",
       "pos": "noun.",
-      "m": "A program that provides services to other programs or devices, either in the same computer or over a computer network.",
+      "m": "A central computer that stores files and provides them to other computers on a network.",
       "si": "සේවාදායකය",
       "s": "The website was slow because the server was busy.",
       "audio": "https://dict.youdao.com/dictvoice?type=1&audio=server"
@@ -1350,7 +1350,7 @@
       "w": "sign up",
       "p": "/ˌsaɪn ˈʌp/",
       "pos": "verb.",
-      "m": "To add a name to the list of people who are participating in something.",
+      "m": "To join a club, course or website by giving your name and details.",
       "si": "ලියාපදිංචි වනවා",
       "s": "You can sign up for the free English course on the college website.",
       "audio": "https://dict.youdao.com/dictvoice?type=1&audio=sign%20up"
@@ -1465,7 +1465,7 @@
     }
   ],
   "versionFamily": "9.0.0",
-  "wordsRev": 1797000000040,
+  "wordsRev": 1797000000050,
   "wordCount": 30,
   "wordCountMode": "custom"
 }

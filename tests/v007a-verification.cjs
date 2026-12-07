@@ -34,16 +34,16 @@ const config = readJSON('data/config.json');
 const pack = readJSON('data/elevenlabs-audio.json');
 
 /* ── A6 static pins ────────────────────────────────────────────────────── */
-check('A6a version.json pins ver/schema 52/52, settingsRev 88, syncRev 1797000000040, 0.1.0.d',
-  version.ver === 54 && version.schema === 54 && version.appVersion === '0.1.0.d' && version.version === '0.1.0.d' && version.settingsRev === 91 && version.syncRev === 1797000000040,
+check('A6a version.json pins ver/schema 55/55, settingsRev 95, syncRev 1797000000050, 0.1.0.e',
+  version.ver === 55 && version.schema === 55 && version.appVersion === '0.1.0.e' && version.version === '0.1.0.e' && version.settingsRev === 95 && version.syncRev === 1797000000050,
   JSON.stringify({ ver: version.ver, schema: version.schema, appVersion: version.appVersion, settingsRev: version.settingsRev, syncRev: version.syncRev }));
-check('A6b config.json + session.json pins (ver 53/70, settingsRev 91, syncRev 0038, 0.1.0.d)',
-  config.ver === 54 && config.appVersion === '0.1.0.d' && session.ver === 70 && session.settingsRev === 90 && session.syncRev === 1797000000040 && session.appVersion === '0.1.0.d',
+check('A6b config.json + session.json pins (ver 55/70, settingsRev 95, syncRev 1797000000050, 0.1.0.e)',
+  config.ver === 55 && config.appVersion === '0.1.0.e' && session.ver === 70 && session.settingsRev === 95 && session.syncRev === 1797000000050 && session.appVersion === '0.1.0.e',
   JSON.stringify({ cfgVer: config.ver, sesVer: session.ver, sesRev: session.settingsRev, sync: session.syncRev }));
-check('A6c sw.js pins the s52 shell + 0.1.0.d release',
-  /sdp-v0\.1\.0\.d-s53-shell/.test(sw) && /SW_RELEASE = '0\.1\.0\.d'/.test(sw));
+check('A6c sw.js pins the s54 shell + 0.1.0.e release',
+  /sdp-v0\.1\.0\.e-s54-shell/.test(sw) && /SW_RELEASE = '0\.1\.0\.e'/.test(sw));
 check('A6d index.html boots at the 0.0.7.g target and every data module moved off 0.0.7.g functionally',
-  /var TARGET = '0\.1\.0\.d'/.test(indexHtml) && !/var APP_VERSION = '0\.0\.7\.a'/.test(syncSrc));
+  /var TARGET = '0\.1\.0\.e'/.test(indexHtml) && !/var APP_VERSION = '0\.0\.7\.a'/.test(syncSrc));
 check('A6e attribution credits preserved verbatim (Hansana / Ms. Sumodya Sewmini / Ayya01 Lesandu)',
   /Hansana/.test(readText('index.html')) && /Sumodya/.test(readText('index.html')),
   'attribution strings in index.html');
@@ -124,7 +124,11 @@ var g19Live = (async function live() {
       await page.evaluate(() => { const r = document.getElementById('rail-studio'); if (r) r.click(); });
       await page.waitForTimeout(300);
       /* (1) Words Card #1 & Session Card #2 above the voice/alerts/advanced drawers */
-      await page.evaluate(() => { window.__SDP_TEST_RECOVERY_PIN__ = '13572468'; });
+      await page.addInitScript(() => { window.__SDP_TEST_RECOVERY_PIN__ = '13572468'; }); /* v0.1.0.e: hook captured at load — plant via init script + reload */
+      await page.reload({ waitUntil: 'load' });
+      await page.waitForTimeout(700);
+      await page.evaluate(() => { const r = document.getElementById('rail-studio'); if (r) r.click(); else document.getElementById('tab-studio').click(); });
+      await page.waitForTimeout(300);
       await page.evaluate(() => new Promise((resolve) => { try { SDP.Studio.unlock('13572468', () => resolve()); } catch (e) { resolve(); } }));
       await page.waitForTimeout(900);
       const layout = await page.evaluate(() => {

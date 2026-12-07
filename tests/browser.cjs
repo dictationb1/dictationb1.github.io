@@ -538,8 +538,9 @@ async function bootSettings(page, settings) {
           chipCols: (function (n) { return n ? getComputedStyle(n).gridTemplateColumns : ''; })(document.getElementById('studioLiveChips'))
         };
       });
-      check('G5.12g the studio bar stays a compact <=60px strip under the header',
-        studio.bar && studio.h <= 60 && Math.abs(studio.gap) <= 1, JSON.stringify(studio));
+      check('G5.12g the studio bar stays a compact header-pinned wrapping bar under the header',
+        /* v0.1.0.e (VIS-6): the mobile bar WRAPS (badge row + button rows) so no control is clipped. */
+      studio.bar && studio.h <= 170 && Math.abs(studio.gap) <= 1, JSON.stringify(studio));
       check('G5.12h the data toast whispers from the bottom edge on phones',
         parseInt(studio.toastBottomCss, 10) > 0 && studio.toastBottomPx > studio.viewportH - 120, JSON.stringify(studio));
       check('G5.12i the live chips render as a 2-3 column grid',
@@ -589,7 +590,7 @@ async function bootSettings(page, settings) {
       const tag = flag || '(clean url)';
       const wantsBeta = flag === '?beta' || flag === '#beta';
       check('G5.13a ' + tag + ' the governed Beta channel state matches the URL',
-        main.betaActive === wantsBeta && main.betaSub === '0.1.0.d.beta',
+        main.betaActive === wantsBeta && main.betaSub === '0.1.0.e.beta',
         JSON.stringify(main));
       check('G5.13a2 ' + tag + ' the Beta channel replays the Project Briefing',
         main.briefingOpen === wantsBeta, JSON.stringify(main));
@@ -601,7 +602,7 @@ async function bootSettings(page, settings) {
         !/Beta|Creator Note|Guide|Synced|Lecturer Admin|v0\.0\.6/.test(main.headerText),
         JSON.stringify(main));
       check('G5.13c ' + tag + ' the relocated triggers live inside the About card',
-        main.aboutTools && main.aboutRelocated && main.verPill === 'v0.1.0.d', JSON.stringify(main));
+        main.aboutTools && main.aboutRelocated && main.verPill === 'v0.1.0.e', JSON.stringify(main));
       check('G5.13d ' + tag + ' the release fixes are live on the main UI', main.fixLive, JSON.stringify(main));
       await context.close();
     }

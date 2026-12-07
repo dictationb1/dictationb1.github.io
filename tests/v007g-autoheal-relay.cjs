@@ -149,8 +149,8 @@ function gasPost(rt, body) {
 {
   const rt = bootStandalone({});
   const ping = gasPost(rt, { action: 'ping' });
-  check('H1a standalone ping answers ok with the enriched v0.1.0.d health report',
-    ping.ok === true && ping.pong === true && ping.gas === 'v0.1.0.d' && ping.app === 'sdp-gas',
+  check('H1a standalone ping answers ok with the enriched v0.1.0.e health report',
+    ping.ok === true && ping.pong === true && ping.gas === 'v0.1.0.e' && ping.app === 'sdp-gas',
     JSON.stringify(ping));
   check('H1b ping reports sheetBound:true + a real sheetUrl + every Script Property flag',
     ping.sheetBound === true && String(ping.sheetUrl).indexOf('https://docs.google.com/spreadsheets/d/') === 0 &&
@@ -275,7 +275,7 @@ async function partR() {
   }
   let mode = 'healthy';
   const SCENARIOS = {
-    healthy: () => serve(JSON.stringify({ ok: true, pong: true, ver: 47, gas: 'v0.1.0.d', sheetBound: true, sheetUrl: 'https://docs.google.com/spreadsheets/d/X/edit', hasTgBot: true, hasTgChat: true, hasTgSecret: true, hasAdminPin: true, webhookUrl: '' })),
+    healthy: () => serve(JSON.stringify({ ok: true, pong: true, ver: 47, gas: 'v0.1.0.e', sheetBound: true, sheetUrl: 'https://docs.google.com/spreadsheets/d/X/edit', hasTgBot: true, hasTgChat: true, hasTgSecret: true, hasAdminPin: true, webhookUrl: '' })),
     signin: () => serve('<!DOCTYPE html><html><head><title>Sign in - Google Accounts</title></head><body>continue to <a href="https://accounts.google.com/ServiceLogin">sign in</a></body></html>', 200, 'text/html'),
     gaserr: () => serve('<!DOCTYPE html><html><head><title>Apps Script Error</title></head><body><p>TypeError: Cannot read properties of null (reading \'getSheetByName\')</p></body></html>', 200, 'text/html'),
     notfound: () => serve('404. That’s an error.', 404, 'text/plain'),
@@ -405,7 +405,7 @@ async function partD() {
   let mode = 'healthy';
   const calls = [];
   const HEALTHY = {
-    ping: { ok: true, pong: true, ver: 47, app: 'sdp-gas', gas: 'v0.1.0.d', sheetBound: true, sheetUrl: 'https://docs.google.com/spreadsheets/d/DOC1/edit', hasTgBot: true, hasTgChat: true, hasTgSecret: true, hasAdminPin: true, webhookUrl: 'https://script.google.com/macros/s/DOCTOR1/exec' },
+    ping: { ok: true, pong: true, ver: 47, app: 'sdp-gas', gas: 'v0.1.0.e', sheetBound: true, sheetUrl: 'https://docs.google.com/spreadsheets/d/DOC1/edit', hasTgBot: true, hasTgChat: true, hasTgSecret: true, hasAdminPin: true, webhookUrl: 'https://script.google.com/macros/s/DOCTOR1/exec' },
     access_state: { ok: true, lock: { on: true, mode: 'approval+code', hasPassword: false, hasPin: false, graceHours: 72 } },
     access_roster: { ok: true, pending: [], approved: [] },
     auto_setup_webhook: { ok: true, webhookOk: true, webhookUrl: 'https://script.google.com/macros/s/DOCTOR1/exec', telegramDesc: 'Webhook was set' },
@@ -429,8 +429,9 @@ async function partD() {
   /* unlock the Studio and open the Access Lock card */
   app.byId('btnStudioQuick').click();
   await app.settle(6);
-  app.w.__SDP_TEST_RECOVERY_PIN__ = '24680246'; /* v0.1.0.d (LB-2): harness-only hook */
-  await new Promise((resolve) => app.SDP.Studio.setup('24680246', { ghToken: 'ghp_x', elevenKey: 'sk_x' }, () => resolve()));
+  /* v0.1.0.e: the recovery hook is captured at load ('13572468' in before()
+     above) — seal this fixture vault with that same harness PIN. */
+  await new Promise((resolve) => app.SDP.Studio.setup('13572468', { ghToken: 'ghp_x', elevenKey: 'sk_x' }, () => resolve()));
   await app.settle(8);
   const drawer = app.byId('studioAdvancedDrawer');
   if (drawer) drawer.open = true;
@@ -668,8 +669,8 @@ async function partB() {
     const good = await page.evaluate((relay) => new Promise((resolve) => {
       SDP.Data.postRelay(relay, JSON.stringify({ action: 'ping' }), (err, data) => resolve({ errCode: err && err.code, ok: data && data.ok, pong: data && data.pong, gas: data && data.gas, sheetBound: data && data.sheetBound, sheetUrl: data && data.sheetUrl }));
     }), RELAY);
-    check('B2a real Chromium: the healthy relay answers the enriched v0.1.0.d ping (pong + sheetBound + sheetUrl)',
-      (good.errCode === null || good.errCode === undefined) && good.ok === true && good.pong === true && good.gas === 'v0.1.0.d' && good.sheetBound === true && String(good.sheetUrl).indexOf('docs.google.com') >= 0,
+    check('B2a real Chromium: the healthy relay answers the enriched v0.1.0.e ping (pong + sheetBound + sheetUrl)',
+      (good.errCode === null || good.errCode === undefined) && good.ok === true && good.pong === true && good.gas === 'v0.1.0.e' && good.sheetBound === true && String(good.sheetUrl).indexOf('docs.google.com') >= 0,
       JSON.stringify(good));
 
     /* B3 — an admin action against the real GAS relay round-trips cleanly */
