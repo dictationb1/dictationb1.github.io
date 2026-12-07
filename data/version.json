@@ -4,15 +4,13 @@
   "version": "0.1.0.d",
   "buildDate": "2026-12-07",
   "schema": 54,
-  "settingsRev": 92,
+  "settingsRev": 93,
   "session": "15",
   "title": "Session 15 - Communications & Technology",
-  "updatedAt": "2026-12-07T09:31:56.153Z",
-  "syncRev": 1797000000041,
+  "updatedAt": "2026-12-07T09:35:17.994Z",
+  "syncRev": 1797000000042,
   "payloadFiles": [
-    "data/session.json",
     "data/config.json",
-    "data/elevenlabs-audio.json",
     "data/version.json"
   ]
 }
