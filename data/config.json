@@ -92,7 +92,7 @@
     "inbox": "https://ntfy.sh/sdp_dictationb1_inbox_v8"
   },
   "appVersion": "0.1.0.e",
-  "settingsRev": 95,
+  "settingsRev": 96,
   "performance": {
     "mode": "paper",
     "lite": {},
@@ -417,7 +417,7 @@
       "credit": "One 3.2s intro followed by one 8s spotlight cycle"
     }
   },
-  "updatedAt": "2026-12-07T12:00:00.000Z",
+  "updatedAt": "2026-12-07T13:58:16.439Z",
   "updatedAtMs": 1793448000000,
   "schema": 55,
   "classInfo": "CCBE Galle Branch • TUE/THU/IPET015 • Ms. Sumodya Sewmini (Lecturer in Charge)",
@@ -784,7 +784,7 @@
   "modelId": "eleven_flash_v2_5",
   "repoOwner": "dictationb1",
   "repoName": "dictationb1.github.io",
-  "syncRev": 1797000000050,
+  "syncRev": 1797000000051,
   "versionFamily": "10.0.0",
   "encVault": "SDP_ENC_V2:PUXVA8S75cB0Pq3g0BPWMGNYUUVwKH3rrPxTvG8wWm8M4czInX6wXD99BoRR6AR8aWaUu+96AYxtfKz77L/1VWrKuRkzmuhtRI18eiqNe4AwKeS7kWVNn/aQnEZUfw+SN/Yw/OYrs2RbMf2SoOwnjgBRQ/F+hWTSyyyr4/5JJp9ohtUsZTw4F6sjrbKAG03ocg5HMkKeK/I/tNXaow6b+nl1BBVUuVfVn8tlFG88fAOJOBL83nxgbIKNxc7RfaNU4o7p4cPlB61tGpwaHODnx0IdFRuPaMwnVoU25Ugj9zB5qWp/z0t3hpS1PfqN0VGUBvJTgSo3I/7Pi5Wb55MWgHB0FhT9loX7w+/oEWJCrnrVARFpux377YuO3dIcKLUm0vkNi9U2oiBuDeK77YB213ComhqymJPVcwHD9x+qGyDOb6HqYL3PzZKsjSz2cYhIW8BeI/rnl7mwRzZZQP9fkULSm+8CnsPT0kRUiiwcMR0b7Mc/Qb7ej02tI99GNOaKip/UbFLXf4cVNq2W2EZjo/pOQKqVjNN1kAt2hwNd+7Z6/Q7wrjg7tzI3P4WekNIVfuQ22evft+vFJOQHGoof/7UG3im61imyErIKruI095IqUzphDVCvoWkfkcdiZTvY+piHYw9ki72b6mhReV65ut0FqAmXKuY8dVXWql7E9kI9fkoUa0V6YNnPnEUPcHCNAcIUwCjy46wgXT4kFb/A2Uvc9j1NfRHWlHaDOCRSxMBY+T+jE+OBjzApgrtUpUWkoWa/jkTTVEIZhrsJc6xGQhr7yDQwevcKPl/m1of5BFRTAdmF1bKkMZdz632PpaabHW9DeZFUyCKtsu80gvljSZxFPdAUl/mLMSNwEAoChkY2Q16mLcN4/eVyryO2b6TwB8VXnVHeT+ueZ/ByKcU5sqk1dCLMYoDUfzNsP9wvGfKPpHjnS8FJXFqEp9KTJzPfBUYLr2t1Rj3kBaOV3qWKHeFSAFuqMfk9/93KE22nFVtxTm9avR5LomThEU1eHpQ4iP5s9H0PliIurMJy77WZqbjuZvWNj4eZ+4XVfpw6iAHeLxmKvRAc5wtGhtDxzntXjGz1JAFecyQbhYq4ILoXbTOnJbq0LYw/uvRponRf935xPHhsWctP27B292qvMy30ICWgpoBT1ad4NwCpNCxPX3gLjjjWdcuG5fdR04FMcw==",
   "classSettings": {
