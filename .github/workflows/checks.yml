@@ -122,7 +122,7 @@ jobs:
         run: node tests/v007j-telegram-ux-dedupe.cjs
       - name: G31 · Skills architecture + unified classroom voice gate
         run: node tests/v010a-skills-and-voice.cjs
-      - name: G32 · v0.1.0.c Session-15 Alice restore + frozen-studio-fix gate
+      - name: G32 · v0.1.0.d Session-15 Alice restore + frozen-studio-fix gate
         run: node tests/v010b-clone-session15-studio-fix.cjs
 
       # v0.0.6.v: the six-domain release verification gate — V1 the visitor
@@ -165,7 +165,7 @@ jobs:
           node -e '
             const fs=require("fs"),c=require("crypto");
             const want={
-              "data/session.json":"993979ad","data/gas-source.txt":"785f8d67",
+              "data/session.json":"55edbe28","data/gas-source.txt":"7a9b9905",
               "assets/fonts/NotoSansSinhala-Regular.woff2":"23f1503e",
               "assets/fonts/NotoSansSinhala-Bold.woff2":"bf59c148"};
             let bad=0;

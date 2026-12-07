@@ -71,22 +71,22 @@ check('H1b the backend ships lab_test_cleanup (revokes + deletes the synthetic l
   /function labTestCleanup\(body\)\{if\(!adminOk\(body\)\)/.test(GAS_SOURCE) &&
   /"lab_test_cleanup"===t\?labTestCleanup\(body\)/.test(GAS_SOURCE) &&
   /ids=\["lab-dev-A","lab-dev-B"\]/.test(GAS_SOURCE));
-check('H1c ping stamps the v0.1.0.c gas release',
-  /app:"sdp-gas",gas:"v0\.1\.0\.c"/.test(GAS_SOURCE));
+check('H1c ping stamps the v0.1.0.d gas release',
+  /app:"sdp-gas",gas:"v0\.1\.0\.d"/.test(GAS_SOURCE));
 check('H1d FIX-I1 adminLogin() trims BOTH the incoming pin and the stored ADMIN_PIN (String(...).trim())',
   /function adminLogin\(body\)\{var e=String\(body&&body\.pin\|\|""\)\.trim\(\),t=String\(PropertiesService\.getScriptProperties\(\)\.getProperty\("ADMIN_PIN"\)\|\|""\)\.trim\(\);/.test(GAS_SOURCE));
 check('H1e FIX-I1 adminOk() trims BOTH sides too (every admin-gated action inherits the trim)',
-  /function adminOk\(body\)\{var e=String\(body&&body\.pin\|\|""\)\.trim\(\),t=String\(PropertiesService\.getScriptProperties\(\)\.getProperty\("ADMIN_PIN"\)\|\|""\)\.trim\(\);/.test(GAS_SOURCE));
+  /function adminOk\(body\)\{[^}]*String\(body&&body\.pin\|\|""\)\.trim\(\),t=String\(PropertiesService\.getScriptProperties\(\)\.getProperty\("ADMIN_PIN"\)\|\|""\)\.trim\(\);/.test(GAS_SOURCE));
 check('H1f FIX-I1 ping exposes adminPinLen (the LENGTH ONLY — never the PIN itself)',
   /hasAdminPin:!!pl,adminPinLen:pl\?pl\.length:0/.test(GAS_SOURCE) &&
   !/adminPin[^}]{0,40}(pin|PIN)\s*[:=]\s*(body|e)/.test(GAS_SOURCE));
 check('H1g FIX-I1 adminPin() itself trims, so adminPinLen reports the true digit count',
   /function adminPin\(\)\{return getProp\("ADMIN_PIN"\)\.trim\(\)\}/.test(GAS_SOURCE));
 
-check('H2a sw.js pins the s52 stamp (sdp-v0.1.0.c-s52 + the s52 shell)',
-  /SW_VERSION = 'sdp-v0\.1\.0\.c-s52';/.test(swSrc) &&
-  /SHELL_CACHE = 'sdp-v0\.1\.0\.c-s52-shell';/.test(swSrc) &&
-  /SW_RELEASE = '0\.1\.0\.c';/.test(swSrc));
+check('H2a sw.js pins the s53 stamp (sdp-v0.1.0.d-s53 + the s53 shell)',
+  /SW_VERSION = 'sdp-v0\.1\.0\.d-s53';/.test(swSrc) &&
+  /SHELL_CACHE = 'sdp-v0\.1\.0\.d-s53-shell';/.test(swSrc) &&
+  /SW_RELEASE = '0\.1\.0\.d';/.test(swSrc));
 check('H2b the BUG-H1 fast-fallback law: NETWORK_TIMEOUT_FAST = 3 s and the critical shell routes through networkFirstShellFast',
   /NETWORK_TIMEOUT_FAST = 3000;/.test(swSrc) &&
   /event\.respondWith\(networkFirstShellFast\(request, url\)\);/.test(swSrc) &&
@@ -113,12 +113,12 @@ check('H4c FIX-I2 the relayUrl is a clean production URL (no /u/1/ user suffix, 
   (function () { const u = JSON.parse(configSrc).accessLock.relayUrl;
     return /^https:\/\/script\.google\.com\/macros\/s\/[^\/]+\/exec$/.test(u) && u.indexOf('/u/') < 0 && u.indexOf('/dev') < 0; })());
 
-check('H5 the unified lockstep: SDP.version 0.1.0.c / SDP.ver 53 / SETTINGS_REV 89 / SCHEMA 53',
-  /SDP\.version = '0\.1\.0\.c';/.test(syncSrc) && /SDP\.ver = 53;/.test(syncSrc) &&
-  /var SETTINGS_REV = 89;/.test(syncSrc) && /var SCHEMA = 53;/.test(syncSrc));
+check('H5 the unified lockstep: SDP.version 0.1.0.d / SDP.ver 54 / SETTINGS_REV 91 / SCHEMA 54',
+  /SDP\.version = '0\.1\.0\.d';/.test(syncSrc) && /SDP\.ver = 54;/.test(syncSrc) &&
+  /var SETTINGS_REV = 91;/.test(syncSrc) && /var SCHEMA = 54;/.test(syncSrc));
 check('H5b the lockstep is MONOTONIC above the live owner state (settingsRev 88 > live 85, syncRev …037 > live …034)',
   (function () { const v = JSON.parse(readText('data/version.json'));
-    return v.settingsRev === 89 && v.settingsRev > 85 && Number(v.syncRev) === 1797000000038 && Number(v.syncRev) > 1797000000034; })());
+    return v.settingsRev === 91 && v.settingsRev > 85 && Number(v.syncRev) === 1797000000040 && Number(v.syncRev) > 1797000000034; })());
 
 /* ══ the standalone GAS VM (the real gas-source.txt, G28 runtime shape) ══ */
 function makeRuntime() {

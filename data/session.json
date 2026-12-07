@@ -298,7 +298,7 @@
     {
       "id": "list_session_8_feelings",
       "name": "Session 15 - Communications & Technology",
-      "version": "0.1.0.c",
+      "version": "0.1.0.d",
       "published": true,
       "session": "Session 15",
       "date": "2026-11-26",
@@ -878,9 +878,9 @@
   ],
   "announcement": null,
   "comments": [],
-  "appVersion": "0.1.0.c",
+  "appVersion": "0.1.0.d",
   "updatedAt": "2026-12-02T11:57:33.969Z",
-  "version": "0.1.0.c",
+  "version": "0.1.0.d",
   "buildDate": "2026-12-02",
   "settingsRev": 90,
   "keyboard": {
@@ -1191,7 +1191,7 @@
   "modelId": "eleven_flash_v2_5",
   "repoOwner": "dictationb1",
   "repoName": "dictationb1.github.io",
-  "syncRev": 1797000000039,
+  "syncRev": 1797000000040,
   "words": [
     {
       "w": "mouse mat",
@@ -1465,7 +1465,7 @@
     }
   ],
   "versionFamily": "9.0.0",
-  "wordsRev": 1797000000038,
+  "wordsRev": 1797000000040,
   "wordCount": 30,
   "wordCountMode": "custom"
 }

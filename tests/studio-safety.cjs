@@ -23,12 +23,14 @@ const read = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8');
 async function unlockStudio(app) {
   app.byId('btnStudioQuick').click();
   await app.settle(6);
-  await new Promise((resolve) => app.SDP.Studio.setup('78987898', { ghToken: 'ghp_x', elevenKey: 'sk_x' }, () => resolve()));
+  await new Promise((resolve) => app.SDP.Studio.setup('13572468', { ghToken: 'ghp_x', elevenKey: 'sk_x' }, () => resolve()));
   await app.settle(8);
 }
 
 (async function main() {
-  const base = { before(w) { w.localStorage.setItem('sdp.guide_seen', '0.0.6.u');
+  /* v0.1.0.d (LB-2): seals fixture vaults via the harness-only recovery hook. */
+  const base = { before(w) { w.__SDP_TEST_RECOVERY_PIN__ = '13572468';
+        w.localStorage.setItem('sdp.guide_seen', '0.0.6.u');
         w.localStorage.setItem('sdp.settings', JSON.stringify({ briefingSeen: '0.0.6.u' })); } };
 
   /* ── 1. W5: nothing in the shipped app or the suite may bill a character

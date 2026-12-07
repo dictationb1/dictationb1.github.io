@@ -67,36 +67,36 @@ function bootSync(seed) {
 test('R1: app, schema and service-worker constants are all 0.0.6.x', () => {
   // contract: docs/SYNC_AND_DATA_CONTRACT.md §R1 version & cache constants
   const { SDP } = bootSync();
-  assert.equal(SDP.version, '0.1.0.c');
-  assert.equal(SDP.build, '2026-12-02');
-  assert.equal(SDP.ver, 53); /* v0.1.0.c */
+  assert.equal(SDP.version, '0.1.0.d');
+  assert.equal(SDP.build, '2026-12-07');
+  assert.equal(SDP.ver, 54); /* v0.1.0.d */
   assert.equal(SDP.SDPCore, undefined); // alias lives on window, not inside SDP
   assert.equal(SDP.Sync.Vault.PREFIX, 'SDP_ENC_V2:');
   assert.equal(SDP.Sync.Vault.ITERATIONS, 250000);
 
   const version = readJSON('data/version.json');
-  assert.equal(version.ver, 53); /* v0.1.0.c */
-  assert.equal(version.appVersion, '0.1.0.c');
-  assert.equal(version.version, '0.1.0.c');
-  assert.equal(version.schema, 53); /* v0.1.0.c */
-  assert.equal(version.settingsRev, 89);
-  assert.equal(Number(version.syncRev), 1797000000038);
+  assert.equal(version.ver, 54); /* v0.1.0.d */
+  assert.equal(version.appVersion, '0.1.0.d');
+  assert.equal(version.version, '0.1.0.d');
+  assert.equal(version.schema, 54); /* v0.1.0.d */
+  assert.equal(version.settingsRev, 91);
+  assert.equal(Number(version.syncRev), 1797000000040);
   assert.equal(String(version.session), '15');
 
   const cfg = readJSON('data/config.json');
-  assert.equal(cfg.ver, 53); /* v0.1.0.c */
-  assert.equal(cfg.appVersion, '0.1.0.c');
-  assert.equal(cfg.version, '0.1.0.c');
-  assert.equal(cfg.schema, 53); /* v0.1.0.c */
-  assert.equal(cfg.settingsRev, 89);
+  assert.equal(cfg.ver, 54); /* v0.1.0.d */
+  assert.equal(cfg.appVersion, '0.1.0.d');
+  assert.equal(cfg.version, '0.1.0.d');
+  assert.equal(cfg.schema, 54); /* v0.1.0.d */
+  assert.equal(cfg.settingsRev, 91);
   assert.ok(typeof cfg.encVault === 'string' && cfg.encVault.indexOf('SDP_ENC_V2:') === 0, 'encVault is SDP_ENC_V2');
 
   const sw = read('sw.js');
-  assert.match(sw, /SW_VERSION = 'sdp-v0\.1\.0\.c-s52'/);
-  assert.match(sw, /SHELL_CACHE = 'sdp-v0\.1\.0\.c-s52-shell'/);
+  assert.match(sw, /SW_VERSION = 'sdp-v0\.1\.0\.d-s53'/);
+  assert.match(sw, /SHELL_CACHE = 'sdp-v0\.1\.0\.d-s53-shell'/);
   assert.match(sw, /PRESERVE_CACHES = \['sdp-audio-clips', 'sdp-youdao-v1'\]/);
   const index = read('index.html');
-  assert.match(index, /var TARGET = '0\.1\.0\.c'/);
+  assert.match(index, /var TARGET = '0\.1\.0\.d'/);
 });
 
 test('R1: the five localStorage keys and the settings default shape are exact', () => {
@@ -154,18 +154,18 @@ test('R5: SDP_ENC_V2 round-trips a UTF-8 JSON payload with a fresh salt every ti
   const { SDP } = bootSync();
   const vault = SDP.Sync.Vault;
   const secret = { elevenKey: 'sk_test_123', ghToken: 'ghp_demo', note: 'සිංහල ✓' };
-  const first = await vault.encryptV2(secret, '78987898');
-  const second = await vault.encryptV2(secret, '78987898');
+  const first = await vault.encryptV2(secret, '13572468');
+  const second = await vault.encryptV2(secret, '13572468');
   assert.ok(first.startsWith('SDP_ENC_V2:'));
   assert.not_equal !== undefined; // keep linters calm about assert helpers
   assert.ok(first !== second, 'salt and IV must be random per envelope');
   const decoded = Buffer.from(first.slice('SDP_ENC_V2:'.length), 'base64');
   assert.ok(decoded.length >= 16 + 12 + 16, 'salt(16) + iv(12) + tag(16) at minimum');
-  assert.deepEqual(await vault.decryptV2(first, '78987898'), secret);
-  assert.deepEqual(await vault.decryptV2(second, '78987898'), secret);
+  assert.deepEqual(await vault.decryptV2(first, '13572468'), secret);
+  assert.deepEqual(await vault.decryptV2(second, '13572468'), secret);
   // a tampered ciphertext must not decrypt
   const broken = first.slice(0, 30) + (first.charAt(30) === 'A' ? 'B' : 'A') + first.slice(31);
-  await assert.rejects(() => vault.decryptV2(broken, '78987898'));
+  await assert.rejects(() => vault.decryptV2(broken, '13572468'));
 });
 
 test('R5: the empty placeholder is an unconfigured vault, not an error', async () => {
@@ -174,8 +174,8 @@ test('R5: the empty placeholder is an unconfigured vault, not an error', async (
   const vault = SDP.Sync.Vault;
   assert.equal(vault.isEmptyEnvelope('SDP_ENC_V2:AAA='), true);
   assert.equal(vault.isEmptyEnvelope(''), true);
-  assert.deepEqual(await vault.decryptV2('SDP_ENC_V2:AAA=', '78987898'), { empty: true });
-  assert.equal(vault.isEmptyEnvelope(await vault.encryptV2({ a: 1 }, '78987898')), false);
+  assert.deepEqual(await vault.decryptV2('SDP_ENC_V2:AAA=', '13572468'), { empty: true });
+  assert.equal(vault.isEmptyEnvelope(await vault.encryptV2({ a: 1 }, '13572468')), false);
 });
 
 test('R5: five wrong PINs lock the vault for 60 seconds and a good PIN is still refused', async () => {
@@ -183,7 +183,7 @@ test('R5: five wrong PINs lock the vault for 60 seconds and a good PIN is still 
   const { SDP } = bootSync();
   const vault = SDP.Sync.Vault;
   vault.resetLock();
-  const envelope = await vault.encryptV2({ ghToken: 'ghp_x' }, '78987898');
+  const envelope = await vault.encryptV2({ ghToken: 'ghp_x' }, '13572468');
   for (let i = 0; i < 4; i++) {
     await assert.rejects(() => vault.decryptV2(envelope, '000000'), (err) => {
       assert.equal(err.code, 'bad_pin');
@@ -194,9 +194,9 @@ test('R5: five wrong PINs lock the vault for 60 seconds and a good PIN is still 
   await assert.rejects(() => vault.decryptV2(envelope, '000000'), (err) => err.code === 'locked');
   assert.equal(vault.isLocked(), true);
   assert.ok(vault.lockRemaining() > 0 && vault.lockRemaining() <= 60);
-  await assert.rejects(() => vault.decryptV2(envelope, '78987898'), (err) => err.code === 'locked');
+  await assert.rejects(() => vault.decryptV2(envelope, '13572468'), (err) => err.code === 'locked');
   vault.resetLock();
-  assert.deepEqual(await vault.decryptV2(envelope, '78987898'), { ghToken: 'ghp_x' });
+  assert.deepEqual(await vault.decryptV2(envelope, '13572468'), { ghToken: 'ghp_x' });
 });
 
 /* ── R4 legacy migration ────────────────────────────────────────────────── */
@@ -254,7 +254,7 @@ test('R2: checkForUpdates detects a session and settingsRev bump and never touch
   const version = readJSON('data/version.json');
   const config = readJSON('data/config.json');
   SDP.Sync.boot({ data: { version, config, session } });
-  assert.equal(SDP.Sync.wordCount(), 30); /* v0.1.0.c: the live 30-word Session 15 */
+  assert.equal(SDP.Sync.wordCount(), 30); /* v0.1.0.d: the live 30-word Session 15 */
 
   SDP.Data.saveProgress({ mastered: { afraid: true }, attempts: {}, weakWords: ['cruel'], streak: { count: 3, lastDate: '2026-10-30' }, history: [], lastScore: null });
   const before = localStorage.getItem('sdp.progress');
@@ -405,7 +405,7 @@ test('P1: fetchJSON fresh mode keeps no-store + tick for the tiny version.json p
   await new Promise((resolve) => SDP.Sync.fetchJSON('./data/session.json', resolve));
   assert.equal(seen[1].cache, 'default', 'the session boot leg is cache-first');
   assert.ok(!/[?&]t=\d+/.test(seen[1].url), 'the session boot leg carries no tick');
-  assert.ok(/[?&]v=0\.1\.0\.c/.test(seen[1].url), 'the boot legs carry the release version bust');
+  assert.ok(/[?&]v=0\.1\.0\.d/.test(seen[1].url), 'the boot legs carry the release version bust');
 });
 
 /* ── R7 publishing payloads ─────────────────────────────────────────────── */
@@ -429,9 +429,9 @@ test('R7: GitHub Contents payload, CORS-simple GAS relay and 40K word chunking',
   // Apps Script and must never travel in the relay body, a URL or a log line.
   assert.deepEqual(Object.keys(parsed).sort(), ['action', 'app', 'ver']);
   assert.equal(parsed.pin, undefined, 'relay must not carry the PIN');
-  assert.equal(relay.indexOf(SDP.Studio ? '78987898' : '78987898'), -1, 'the PIN must not appear anywhere in the body');
+  assert.equal(relay.indexOf(SDP.Studio ? '13572468' : '13572468'), -1, 'the PIN must not appear anywhere in the body');
   // contract: docs/CHANGELOG_LEDGER.md §Release ledger — relay pins the current build version
-  assert.equal(parsed.ver, '0.1.0.c');
+  assert.equal(parsed.ver, '0.1.0.d');
 
   const longWords = Array.from({ length: 1200 }, (_, i) => ({
     w: 'word' + i,

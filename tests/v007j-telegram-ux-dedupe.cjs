@@ -56,7 +56,7 @@ function makeRuntime(opts) {
   const sheetObjs = {};
   const cache = {};
   const properties = Object.assign({
-    ADMIN_PIN: '78987898',
+    ADMIN_PIN: '24680246',
     TG_BOT_TOKEN: '123456:TESTBOT',
     TG_CHAT_ID: '987654321',
     TG_WEBHOOK_SECRET: 'tgwhs_test_secret',
@@ -181,7 +181,7 @@ const edits = (rt) => rt.urlFetchLog.filter((f) => f.url.indexOf('/editMessageTe
 /* ── J1 · update_id replay storm ─────────────────────────────────────── */
 {
   const rt = boot({});
-  post(rt, { action: 'set_lock_config', pin: '78987898', on: true, alertLevel: 'all' });
+  post(rt, { action: 'set_lock_config', pin: '24680246', on: true, alertLevel: 'all' });
   const upd = { update_id: 302, message: { message_id: 1, chat: { id: 987654321 }, from: { id: 987654321 }, text: 'hello' } };
   const before = sends(rt).length;
   for (let i = 0; i < 5; i++) doPostTg(rt, upd);
@@ -223,7 +223,7 @@ const edits = (rt) => rt.urlFetchLog.filter((f) => f.url.indexOf('/editMessageTe
     last_error_message: 'Wrong response from the webhook: 302 Found',
     last_error_date: 1763800000
   } });
-  const wi = post(rt, { action: 'tg_webhook_info', pin: '78987898' });
+  const wi = post(rt, { action: 'tg_webhook_info', pin: '24680246' });
   check('J2a hasExec:true for a webhook ending in /exec?action=tg_callback&secret_token=…',
     wi.hasExec === true, JSON.stringify(wi).slice(0, 200));
   check('J2b the GAS 302 Found lastError is classified gasRedirect302 (normal Apps Script redirect, NOT a delivery failure)',
@@ -238,7 +238,7 @@ const edits = (rt) => rt.urlFetchLog.filter((f) => f.url.indexOf('/editMessageTe
     execOk && noErr, JSON.stringify({ execOk, noErr, gas302 }));
   /* a genuinely broken webhook is still red */
   rt.webhookInfoSet({ ok: true, result: { url: 'https://example.com/hook', pending_update_count: 3, last_error_message: 'Connection timed out' } });
-  const bad = post(rt, { action: 'tg_webhook_info', pin: '78987898' });
+  const bad = post(rt, { action: 'tg_webhook_info', pin: '24680246' });
   check('J2e a NON-GAS / non-exec webhook still fails honestly (hasExec:false, hasErrors:true)',
     bad.hasExec === false && bad.hasErrors === true && bad.verdict === 'not_exec', JSON.stringify({ hasExec: bad.hasExec, verdict: bad.verdict }));
   const liveLabSrc = readText('data/sdp-live-lab.js');
@@ -250,7 +250,7 @@ const edits = (rt) => rt.urlFetchLog.filter((f) => f.url.indexOf('/editMessageTe
 /* ── J3 · ONE live-updating card per user per day ────────────────────── */
 {
   const rt = boot({});
-  post(rt, { action: 'set_lock_config', pin: '78987898', on: true, alertLevel: 'all' });
+  post(rt, { action: 'set_lock_config', pin: '24680246', on: true, alertLevel: 'all' });
   const DEV = 'sdp_u_3dbb260f4f';
   /* the first card message */
   post(rt, { action: 'tg_event', deviceId: DEV, kind: 'login', data: { name: 'Kasun', classId: 'B1', method: 'Approved Token', firstVisit: true, visitCount: 1, device: { class: 'Desktop', os: 'Windows', browser: 'Edge', net: '4g', lang: 'SI', screen: '1536x960' } } });
@@ -329,11 +329,11 @@ async function visitorFlow() {
   const browser = await chromium.launch({ headless: true, executablePath, args });
   try {
     /* LOCK ON before the student boots */
-    rt.context.doPost({ postData: { contents: JSON.stringify({ action: 'set_lock_config', pin: '78987898', on: true, mode: 'approval+code' }) } });
+    rt.context.doPost({ postData: { contents: JSON.stringify({ action: 'set_lock_config', pin: '24680246', on: true, mode: 'approval+code' }) } });
     const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, serviceWorkers: 'block' });
     await ctx.addInitScript((relayUrl) => {
       window.__SDP_NO_LIVE__ = true;
-      try { localStorage.setItem('sdp.guide_seen', '0.1.0.c'); } catch (e) {}
+      try { localStorage.setItem('sdp.guide_seen', '0.1.0.d'); } catch (e) {}
       const origFetch = window.fetch.bind(window);
       window.fetch = function (url, opts) {
         const u = String(url);
@@ -388,7 +388,7 @@ async function visitorFlow() {
     const deviceId = (rt.tables.Access._rows.find((r) => String(r[2]) === 'Amaya Fernando') || [])[4] || '';
     const sendBefore = sends(rt).length;
     const editBefore = edits(rt).length;
-    /* v0.1.0.c harness clock repair (the documented "J4d edit race" root
+    /* v0.1.0.d harness clock repair (the documented "J4d edit race" root
        cause): advance from the harness's OWN frozen time base, never real
        Date.now(). The card is cached under tgcard:<dayKey>:<deviceId> —
        Date.now() jumped the mock clock ~7 days forward, flipped the

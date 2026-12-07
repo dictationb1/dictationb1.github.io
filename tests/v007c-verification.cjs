@@ -47,24 +47,24 @@ const config = readJSON('data/config.json');
 const pack = readJSON('data/elevenlabs-audio.json');
 
 /* ── C0 · unified lockstep pins ─────────────────────────────────────────── */
-check('C0a version.json pins 0.1.0.c / 52 / 88 / 1797000000038 / Session 15',
-  version.ver === 53 && version.schema === 53 && version.appVersion === '0.1.0.c' && version.version === '0.1.0.c' &&
-  version.settingsRev === 89 && Number(version.syncRev) === 1797000000038 && version.session === '15' && version.buildDate === '2026-12-02',
+check('C0a version.json pins 0.1.0.d / 52 / 88 / 1797000000040 / Session 15',
+  version.ver === 54 && version.schema === 54 && version.appVersion === '0.1.0.d' && version.version === '0.1.0.d' &&
+  version.settingsRev === 91 && Number(version.syncRev) === 1797000000040 && version.session === '15' && version.buildDate === '2026-12-07',
   JSON.stringify({ ver: version.ver, appVersion: version.appVersion, settingsRev: version.settingsRev, syncRev: version.syncRev }));
-check('C0b session.json pins ver 70 / 0.1.0.c / 88 / …037 / 30 words',
-  session.ver === 70 && session.appVersion === '0.1.0.c' && session.settingsRev === 89 &&
-  Number(session.syncRev) === 1797000000038 && Number(session.wordsRev) === 1797000000038 && session.wordCount === 30,
+check('C0b session.json pins ver 70 / 0.1.0.d / 88 / …037 / 30 words',
+  session.ver === 70 && session.appVersion === '0.1.0.d' && session.settingsRev === 90 &&
+  Number(session.syncRev) === 1797000000040 && Number(session.wordsRev) === 1797000000040 && session.wordCount === 30,
   JSON.stringify({ ver: session.ver, appVersion: session.appVersion, settingsRev: session.settingsRev, syncRev: session.syncRev, wordsRev: session.wordsRev }));
-check('C0c config.json + pack headers pin 52 / 0.1.0.c / 88 / …037 (+ pack wordsRev …037)',
-  config.ver === 53 && config.appVersion === '0.1.0.c' && config.settingsRev === 89 && Number(config.syncRev) === 1797000000038 &&
-  pack.ver === 53 && pack.appVersion === '0.1.0.c' && pack.settingsRev === 89 && Number(pack.syncRev) === 1797000000038 && Number(pack.wordsRev) === 1797000000038,
+check('C0c config.json + pack headers pin 52 / 0.1.0.d / 88 / …037 (+ pack wordsRev …037)',
+  config.ver === 54 && config.appVersion === '0.1.0.d' && config.settingsRev === 91 && Number(config.syncRev) === 1797000000040 &&
+  pack.ver === 54 && pack.appVersion === '0.1.0.d' && pack.settingsRev === 91 && Number(pack.syncRev) === 1797000000040 && Number(pack.wordsRev) === 1797000000040,
   JSON.stringify({ cfg: [config.ver, config.appVersion, config.settingsRev, config.syncRev], pack: [pack.ver, pack.appVersion, pack.settingsRev, pack.syncRev, pack.wordsRev] }));
-check('C0d sw.js pins the s52 shell (sdp-v0.1.0.c-s52) + release 0.1.0.c',
-  /SW_VERSION = 'sdp-v0\.1\.0\.c-s52'/.test(sw) && /SHELL_CACHE = 'sdp-v0\.1\.0\.c-s52-shell'/.test(sw) && /SW_RELEASE = '0\.1\.0\.c'/.test(sw));
+check('C0d sw.js pins the s52 shell (sdp-v0.1.0.d-s53) + release 0.1.0.d',
+  /SW_VERSION = 'sdp-v0\.1\.0\.d-s53'/.test(sw) && /SHELL_CACHE = 'sdp-v0\.1\.0\.d-s53-shell'/.test(sw) && /SW_RELEASE = '0\.1\.0\.d'/.test(sw));
 check('C0e index.html boots at 0.0.7.g and data.html + the meter follow the same release',
-  /var TARGET = '0\.1\.0\.c'/.test(indexHtml) &&
-  readText('data.html').indexOf("var TARGET = '0.1.0.c'") > 0 &&
-  readText('data/data-meter.js').indexOf("CACHE_VERSION = 'sdp-v0.1.0.c'") > 0);
+  /var TARGET = '0\.1\.0\.d'/.test(indexHtml) &&
+  readText('data.html').indexOf("var TARGET = '0.1.0.d'") > 0 &&
+  readText('data/data-meter.js').indexOf("CACHE_VERSION = 'sdp-v0.1.0.d'") > 0);
 check('C0f zero stale 0.0.7.b live pins anywhere in the app or the tests',
   (function () {
     const files = ['index.html', 'lab.html', 'sw.js', 'manifest.webmanifest', 'data/version.json', 'data/config.json', 'data/session.json', 'data/elevenlabs-audio.json', 'data.html', 'data/index.html'];
@@ -147,7 +147,7 @@ check('C3d the diagnostics + gate strings are bilingual (EN + SI tables)',
 (function () {
   const ws = session.words;
   const siOk = ws.filter((w) => /[\u0D80-\u0DFF]/.test(String(w.si || ''))).length;
-  /* v0.1.0.c gate repair (documented defect, mirrors studio.js + sdp-live-lab.js
+  /* v0.1.0.d gate repair (documented defect, mirrors studio.js + sdp-live-lab.js
      Probe 4): trailing "to." is a legitimate phrasal-verb ending (listen to —
      the Session-15 "podcast" definition), so "to" left the dangling-word list. */
   const mOk = ws.filter((w) => String(w.m || '').length >= 15 && !/(\b(the|a|an|of|and|into|with|for|from)\.)$/i.test(String(w.m || ''))).length;
@@ -177,7 +177,7 @@ check('C5c the Pause/Resume caption follows the phase (paintDeckCap + phase keys
   /paintDeckCap\(\); return true; \}/.test(engineSrc));
 check('C5d every word count is {N}-templated and painted from the live bank (paintWordCounts + fmtN + liveTotal)',
   /function paintWordCounts\(\)/.test(viewsSrc) && /function liveTotal\(\)/.test(viewsSrc) && /function fmtN\(/.test(viewsSrc) &&
-  /tabLabel, \(lang === 'si' \? 'වචන \(' : 'Words \('/.test(viewsSrc));
+  /tabLabel, \(lang === 'si' \? 'වචන·' : 'Words·'/.test(viewsSrc));
 check('C5e zero hardcoded-30 templates remain in the shipped string tables',
   !/:\s*'[^']*\b30 (B1 )?words/.test(viewsSrc) && !/'All 30'/.test(viewsSrc) && !/'30-Word/.test(viewsSrc) && !/Jump to Word 1–30/.test(viewsSrc) && !/වචන 30/.test(viewsSrc));
 check('C5f every screen clears the sticky header (scroll-margin + tab-switch scroll-to-top)',
@@ -185,11 +185,11 @@ check('C5f every screen clears the sticky header (scroll-margin + tab-switch scr
 
 /* ── C6 · BUG-06 unified Live Lab ───────────────────────────────────────── */
 check('C6a lab.html carries NO independent version (no v4.0) and paints the unified pill from data/version.json',
-  labHtml.indexOf('v4.0') < 0 && /id="labVerPill">0\.1\.0\.c</.test(labHtml) && /\.\/data\/version\.json\?t='/.test(labHtml));
+  labHtml.indexOf('v4.0') < 0 && /id="labVerPill">0\.1\.0\.d</.test(labHtml) && /\.\/data\/version\.json\?t='/.test(labHtml));
 check('C6b SDP.LiveLab.version joins the ONE progressive version + the report follows',
-  /version: '0\.1\.0\.c',/.test(liveLab) && /labVersion: '0\.1\.0\.c',/.test(liveLab) && !/'4\.0\.0'/.test(liveLab));
+  /version: '0\.1\.0\.d',/.test(liveLab) && /labVersion: '0\.1\.0\.d',/.test(liveLab) && !/'4\.0\.0'/.test(liveLab));
 check('C6c Station 7 ships the five v0.0.7.g release probes + joins the full suite',
-  /STATION 7<\/span>v0\.1\.0\.c Unified Release Verification/.test(labHtml) && /btnLabRunStation7/.test(labHtml) &&
+  /STATION 7<\/span>v0\.1\.0\.d Unified Release Verification/.test(labHtml) && /btnLabRunStation7/.test(labHtml) &&
   /function station7\(\)/.test(liveLab) && /bindBtn\('btnLabRunStation7', station7\)/.test(liveLab) && /try \{ station7\(\); \} catch \(e7\)/.test(liveLab));
 
 /* ── C7 · attribution invariants (verbatim) ─────────────────────────────── */
@@ -214,7 +214,7 @@ check('C7 the credit pill + both bilingual credit lines stay verbatim everywhere
     try {
       /* ═══ DESKTOP ═══ */
       const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
-      /* v0.1.0.c — HERMETIC GATE. A release gate must not depend on the
+      /* v0.1.0.d — HERMETIC GATE. A release gate must not depend on the
          runner's internet access: every browser gate in this repo (G5, G8,
          G20, the Lab gate) intercepts the network and lets ONLY the local
          origin through, so the same tree behaves the same on a laptop, in
@@ -232,7 +232,7 @@ check('C7 the credit pill + both bilingual credit lines stay verbatim everywhere
       const page = await ctx.newPage();
       const errors = [];
       page.on('pageerror', (e) => errors.push(String(e).slice(0, 160)));
-      await page.addInitScript(() => { try { localStorage.setItem('sdp.guide_seen', '0.1.0.c'); localStorage.setItem('sdp.settings', JSON.stringify({ briefingSeen: '0.1.0.c', guideAutoPlay: false })); } catch (e) {} });
+      await page.addInitScript(() => { try { localStorage.setItem('sdp.guide_seen', '0.1.0.d'); localStorage.setItem('sdp.settings', JSON.stringify({ briefingSeen: '0.1.0.d', guideAutoPlay: false })); } catch (e) {} });
       await page.goto(server.origin + '/', { waitUntil: 'load' });
       await page.waitForTimeout(2600);
 
@@ -254,7 +254,7 @@ check('C7 the credit pill + both bilingual credit lines stay verbatim everywhere
         boot.bankEmptyHidden === true && boot.bannerHidden === true && boot.studioBlinded === false && errors.length === 0,
         JSON.stringify(boot) + ' | ' + errors.slice(0, 2).join(','));
 
-      /* D1b — v0.1.0.c: the committed George beat is ACCEPTED again. The zero
+      /* D1b — v0.1.0.d: the committed George beat is ACCEPTED again. The zero
          cut-off law compares the committed clip's text with the live briefing
          sentence; while the sentence took its week from the WALL CLOCK, every
          week flip made the app REJECT the committed clip and drop the student
@@ -389,7 +389,8 @@ check('C7 the credit pill + both bilingual credit lines stay verbatim everywhere
       /* D9-D11 — Studio: verify buttons + the word-record gate */
       await page.evaluate(() => { document.getElementById('rail-studio') ? document.getElementById('rail-studio').click() : document.getElementById('tab-studio').click(); });
       await page.waitForTimeout(300);
-      await page.evaluate(() => new Promise((resolve) => { try { SDP.Studio.unlock('78987898', () => resolve()); } catch (e) { resolve(); } }));
+      await page.evaluate(() => { window.__SDP_TEST_RECOVERY_PIN__ = '13572468'; });
+      await page.evaluate(() => new Promise((resolve) => { try { SDP.Studio.unlock('13572468', () => resolve()); } catch (e) { resolve(); } }));
       await page.waitForTimeout(1200);
       const studioState = await page.evaluate(() => ({
         unlocked: SDP.Studio.isUnlocked(),
@@ -414,7 +415,7 @@ check('C7 the credit pill + both bilingual credit lines stay verbatim everywhere
         /Paste the AI key|AI යතුර අලවන්න/.test(String(noKey)), String(noKey));
       const gate = await page.evaluate(() => {
         /* a deliberately broken word list: blank Sinhala + a truncated meaning.
-           v0.1.0.c message-storm repair: in a route-open context the unlock
+           v0.1.0.d message-storm repair: in a route-open context the unlock
            chain's live ElevenLabs probes (empty key -> real HTTP 401) keep
            painting async "Key rotated" lines over the single #studioMsg host,
            so a point-in-time read can miss the block paint entirely. A
@@ -452,7 +453,7 @@ check('C7 the credit pill + both bilingual credit lines stay verbatim everywhere
       const mpage = await mctx.newPage();
       const merrors = [];
       mpage.on('pageerror', (e) => merrors.push(String(e).slice(0, 140)));
-      await mpage.addInitScript(() => { try { localStorage.setItem('sdp.guide_seen', '0.1.0.c'); localStorage.setItem('sdp.settings', JSON.stringify({ briefingSeen: '0.1.0.c', guideAutoPlay: false })); } catch (e) {} });
+      await mpage.addInitScript(() => { try { localStorage.setItem('sdp.guide_seen', '0.1.0.d'); localStorage.setItem('sdp.settings', JSON.stringify({ briefingSeen: '0.1.0.d', guideAutoPlay: false })); } catch (e) {} });
       await mpage.goto(server.origin + '/', { waitUntil: 'load' });
       await mpage.waitForTimeout(2200);
       await mpage.evaluate(() => { document.getElementById('tab-settings').click(); });
@@ -494,7 +495,7 @@ check('C7 the credit pill + both bilingual credit lines stay verbatim everywhere
         station7: !!document.getElementById('btnLabRunStation7'),
       }));
       check('L1 the Live Lab boots on the unified version (pill 0.0.7.g, zero v4.0, Station 7 present)',
-        labBoot.pill === '0.1.0.c' && labBoot.title.indexOf('v4.0') < 0 && labBoot.h1.indexOf('v4.0') < 0 && labBoot.station7 === true,
+        labBoot.pill === '0.1.0.d' && labBoot.title.indexOf('v4.0') < 0 && labBoot.h1.indexOf('v4.0') < 0 && labBoot.station7 === true,
         JSON.stringify(labBoot));
       await lpage.evaluate(() => { const b = document.getElementById('btnLabRunAll'); if (b) b.click(); });
       await lpage.waitForTimeout(26000);

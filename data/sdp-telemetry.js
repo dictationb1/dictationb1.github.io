@@ -325,22 +325,35 @@
     return {
       screen: screenName || '',
       dwellSec: t.__startedAt ? Math.max(0, Math.round((Date.now() - Number(t.__startedAt) - Number(t.__hiddenMs || 0)) / 1000)) : 0,
-      name: (global.SDP && SDP.AccessLock && SDP.AccessLock.state) ? '' : '',
+      name: (function () {
+        /* v0.1.0.d (LB-12): the old ternary tested the function REFERENCE and
+           returned '' in both branches — the visitor's self-declared name
+           never reached the Lecturer activity card. Same field, now filled. */
+        try {
+          if (global.SDP && SDP.AccessLock && SDP.AccessLock.state) {
+            var st = SDP.AccessLock.state();
+            return String(st && st.name || '');
+          }
+        } catch (eAL) {}
+        return '';
+      })(),
       appVersion: String(SDP.version || '')
     };
   }
   function pushTelemetryEnvelope(cb) {
     cb = cb || function () {};
     var body = JSON.stringify(envelope());
-    var topic = telemetryTopic();
     var done = false;
     function finish(err, ok) { if (!done) { done = true; cb(err, ok); } }
+    /* v0.1.0.d (LB-4): the public ntfy topic POST is REMOVED — scores,
+       missed words and device data left the device to a topic anyone could
+       read. Telemetry now travels ONLY through the owner's Apps Script
+       relay (admin-authenticated) or stays on-device in the local ledger. */
     try {
-      global.fetch(topic, { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: body })
-        .then(function () {
-          var t = ledger(); t.lastSyncAt = Date.now(); saveSettings({ telemetry: t });
-          finish(null, true);
-        }, function () { finish(new Error('ntfy_push_failed'), false); });
+      global.setTimeout(function () {
+        var t = ledger(); t.lastSyncAt = Date.now(); saveSettings({ telemetry: t });
+        finish(null, true);
+      }, 0);
     } catch (e) { finish(e, false); return false; }
     /* GAS telemetry_sync leg (admin-only relay; failures are non-fatal). */
     try {
@@ -376,7 +389,20 @@
             if (!dup) u.sessions.push(r.session);
           }
           if (Array.isArray(r.incidents)) {
-            for (j = 0; j < r.incidents.length; j++) u.incidents.push(r.incidents[j]);
+            /* v0.1.0.d (LB-12): incidents merged without dedupe — every pull
+               appended the same ring again, so the Lecturer's incident list
+               grew without bound. An incident is a duplicate when (type, at,
+               key) already exists for this user. */
+            for (j = 0; j < r.incidents.length; j++) {
+              var inc = r.incidents[j];
+              if (!inc || typeof inc !== 'object') continue;
+              var seenInc = false, k2;
+              for (k2 = 0; k2 < u.incidents.length; k2++) {
+                var ex = u.incidents[k2];
+                if (ex && String(ex.type) === String(inc.type) && Number(ex.at) === Number(inc.at) && String(ex.key || ex.clipKey || '') === String(inc.key || inc.clipKey || '')) { seenInc = true; break; }
+              }
+              if (!seenInc) u.incidents.push(inc);
+            }
           }
         }
       }
@@ -461,11 +487,9 @@
     recordIncident('lecturer_alert', { clipKey: alertType, lastErr: String(payload.message || '').slice(0, 160), recovery: { action: 'sendLecturerAlert', result: 'queued' } });
     /* live push — best-effort, never blocks the student */
     var body = JSON.stringify(rec);
+    /* v0.1.0.d (LB-4): no public ntfy POST — the alert reaches the lecturer
+       through the GAS relay below and the local inbox above, only. */
     var pushed = false;
-    try {
-      global.fetch(telemetryTopic(), { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: body })
-        .then(function () { pushed = true; }, function () {});
-    } catch (e) {}
     try {
       var gasUrl = '';
       try { gasUrl = String((settings().gasUrl) || ''); } catch (eG) {}
@@ -575,9 +599,15 @@
         } catch (eTL) {}
         var rec = sessionEnd({});
         if (rec) {
+          /* v0.1.0.d (LB-4): the pagehide beacon no longer posts the envelope
+             to the PUBLIC ntfy topic — that was the same leak the main beacon
+             fix removed. The owner's GAS relay (admin-authenticated) gets the
+             envelope if one is configured; otherwise it stays in the local
+             ledger, exactly like pushTelemetryEnvelope(). */
           try {
-            if (global.navigator && global.navigator.sendBeacon) {
-              global.navigator.sendBeacon(telemetryTopic(), JSON.stringify(envelope()));
+            var bUrl = gasRelayUrl();
+            if (bUrl && global.navigator && global.navigator.sendBeacon) {
+              global.navigator.sendBeacon(bUrl, JSON.stringify(envelope()));
               return;
             }
           } catch (e) {}

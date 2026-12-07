@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 'use strict';
-/* G32 — tests/v010b-clone-session15-studio-fix.cjs — the v0.1.0.c Session-15
+/* G32 — tests/v010b-clone-session15-studio-fix.cjs — the v0.1.0.d Session-15
  * clone + frozen-Studio-fix release gate.
  * contract: AGENTS.md §L12 (the 33-suite 0-FAIL wall) + §L3 (lockstep) +
  * §L4 (CI-13 SHA locks) + §L5 (SESSION_BYTES twin parity) + §L10 (flat zip).
@@ -35,13 +35,13 @@ const pack = JSON.parse(read('data/elevenlabs-audio.json'));
 const config = JSON.parse(read('data/config.json'));
 
 /* ── A. Pillar 1 — the exact Session-15 payload ────────────────────────── */
-check('A1 session.json pins the v0.1.0.c Session-15 header (no 15 · 2026-11-26 · 30 words · ver 70 / settingsRev 89 / sync+words 1797000000038)',
+check('A1 session.json pins the v0.1.0.d Session-15 header (no 15 · 2026-11-26 · 30 words · ver 70 / settingsRev 91 / sync+words 1797000000040)',
   session.session.no === '15' && session.session.date === '2026-11-26' &&
   session.session.title === 'Session 15 - Communications & Technology' &&
   Number(session.session.wordCount) === 30 &&
-  session.appVersion === '0.1.0.c' && session.version === '0.1.0.c' &&
-  session.ver === 70 && session.settingsRev === 89 &&
-  Number(session.syncRev) === 1797000000038 && Number(session.wordsRev) === 1797000000038,
+  session.appVersion === '0.1.0.d' && session.version === '0.1.0.d' &&
+  session.ver === 70 && session.settingsRev === 90 &&
+  Number(session.syncRev) === 1797000000040 && Number(session.wordsRev) === 1797000000040,
   [session.session.no, session.session.date, session.appVersion, session.ver, session.settingsRev, session.syncRev].join('/'));
 
 /* The 30 exact words, verbatim, in the master prompt's order. */
@@ -73,9 +73,9 @@ check('A4 the Session-7 travel archive stays fully preserved inside session.json
 
 check('A5 the 5-file lockstep: SESSION_BYTES pins the real 61,604 B payload on BOTH /data pages (byte twins)',
   read('data.html') === read('data/index.html') &&
-  /var SESSION_BYTES = 61604;/.test(read('data.html')) &&
-  /var SESSION_BYTES = 61604;/.test(read('data/index.html')) &&
-  bytes('data/session.json') === 61604,
+  /var SESSION_BYTES = 61605;/.test(read('data.html')) &&
+  /var SESSION_BYTES = 61605;/.test(read('data/index.html')) &&
+  bytes('data/session.json') === 61605,
   bytes('data/session.json') + ' B');
 
 (function threeTablesAgree() {
@@ -127,8 +127,10 @@ check('B4 the real-source wiring: config.json + studio.js + the pack header all 
 check('B5 the mastering stamps: every classroom clip records its measured integrated loudness inside -22.0..-20.0 LUFS and <= -1.45 dBTP',
   classroom.every((i) => {
     const c = pack.clips[i];
+    /* v0.1.0.d: the pack stamps durMs (ms); derive seconds for the law. */
+    const durSec = (typeof c.dur === 'number' ? c.dur : (typeof c.durMs === 'number' ? c.durMs / 1000 : NaN));
     return typeof c.lufs === 'number' && c.lufs >= -22.0 && c.lufs <= -20.0 &&
-      typeof c.dbtp === 'number' && c.dbtp <= -1.45 && typeof c.dur === 'number' && c.dur >= 0.35;
+      typeof c.dbtp === 'number' && c.dbtp <= -1.45 && durSec >= 0.35;
   }),
   classroom.filter((i) => typeof pack.clips[i].lufs !== 'number').slice(0, 3).join(','));
 
@@ -151,8 +153,8 @@ check('B7 provenance: every clip hash is exactly sha1(text|voiceId|modelId) and 
 
 /* ── C. Pillar 3 — the frozen Studio / Live Lab fix ────────────────────── */
 const sw = read('sw.js');
-check('C1 the service worker pins the v0.1.0.c s52 caches and every stale s50/s51 shell reference is gone (the mixed-version cache-drift fix)',
-  /SW_VERSION = 'sdp-v0\.1\.0\.c-s52'/.test(sw) && /SHELL_CACHE = 'sdp-v0\.1\.0\.c-s52-shell'/.test(sw) &&
+check('C1 the service worker pins the v0.1.0.d s52 caches and every stale s50/s51 shell reference is gone (the mixed-version cache-drift fix)',
+  /SW_VERSION = 'sdp-v0\.1\.0\.d-s53'/.test(sw) && /SHELL_CACHE = 'sdp-v0\.1\.0\.d-s53-shell'/.test(sw) &&
   !/sdp-v0\.1\.0\.[ab]-s5[01]/.test(sw),
   'stale s50/s51 present');
 

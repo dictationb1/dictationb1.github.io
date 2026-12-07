@@ -50,24 +50,24 @@ const config = readJSON('data/config.json');
 const pack = readJSON('data/elevenlabs-audio.json');
 
 /* ── V0 static version pins ───────────────────────────────────────────── */
-check('V0a version.json pins 0.1.0.c / 52 / 88 / 1797000000038',
-  version.ver === 53 && version.schema === 53 && version.appVersion === '0.1.0.c' && version.version === '0.1.0.c' && version.settingsRev === 89 && Number(version.syncRev) === 1797000000038,
+check('V0a version.json pins 0.1.0.d / 52 / 88 / 1797000000040',
+  version.ver === 54 && version.schema === 54 && version.appVersion === '0.1.0.d' && version.version === '0.1.0.d' && version.settingsRev === 91 && Number(version.syncRev) === 1797000000040,
   JSON.stringify({ ver: version.ver, appVersion: version.appVersion, settingsRev: version.settingsRev, syncRev: version.syncRev, wordsRev: version.wordsRev }));
-check('V0b session.json pins ver 70 / 0.1.0.c / 88 / …0037 + wordCount 30',
-  session.ver === 70 && session.appVersion === '0.1.0.c' && session.settingsRev === 89 && Number(session.syncRev) === 1797000000038 && Number(session.wordsRev) === 1797000000038 && session.wordCount === 30,
+check('V0b session.json pins ver 70 / 0.1.0.d / 88 / …0037 + wordCount 30',
+  session.ver === 70 && session.appVersion === '0.1.0.d' && session.settingsRev === 90 && Number(session.syncRev) === 1797000000040 && Number(session.wordsRev) === 1797000000040 && session.wordCount === 30,
   JSON.stringify({ ver: session.ver, appVersion: session.appVersion, settingsRev: session.settingsRev, syncRev: session.syncRev }));
-check('V0c config.json + pack headers pin 52 / 0.1.0.c / 88 / …0037',
-  config.ver === 53 && config.appVersion === '0.1.0.c' && config.settingsRev === 89 && Number(config.syncRev) === 1797000000038 &&
-  pack.ver === 53 && pack.appVersion === '0.1.0.c' && pack.settingsRev === 89 && Number(pack.syncRev) === 1797000000038 && Number(pack.wordsRev) === 1797000000038,
+check('V0c config.json + pack headers pin 52 / 0.1.0.d / 88 / …0037',
+  config.ver === 54 && config.appVersion === '0.1.0.d' && config.settingsRev === 91 && Number(config.syncRev) === 1797000000040 &&
+  pack.ver === 54 && pack.appVersion === '0.1.0.d' && pack.settingsRev === 91 && Number(pack.syncRev) === 1797000000040 && Number(pack.wordsRev) === 1797000000040,
   JSON.stringify({ cfg: [config.ver, config.appVersion, config.settingsRev, config.syncRev], pack: [pack.ver, pack.appVersion, pack.settingsRev, pack.syncRev, pack.wordsRev] }));
-check('V0d sw.js pins the s52 shell + 0.1.0.c release',
-  /sdp-v0\.1\.0\.c-s52-shell/.test(sw) && /SW_VERSION = 'sdp-v0\.1\.0\.c-s52'/.test(sw) && /SW_RELEASE = '0\.1\.0\.c'/.test(sw));
+check('V0d sw.js pins the s52 shell + 0.1.0.d release',
+  /sdp-v0\.1\.0\.d-s53-shell/.test(sw) && /SW_VERSION = 'sdp-v0\.1\.0\.d-s53'/.test(sw) && /SW_RELEASE = '0\.1\.0\.d'/.test(sw));
 check('V0e the app boots at 0.0.7.g and the guide module ships in the load order + SW shell',
-  /var TARGET = '0\.1\.0\.c'/.test(indexHtml) &&
+  /var TARGET = '0\.1\.0\.d'/.test(indexHtml) &&
   indexHtml.indexOf('./data/sdp-studio-guide.js') > 0 &&
   sw.indexOf('./data/sdp-studio-guide.js') > 0);
-check('V0f the Session-15 session.json preserved-SHA lock (CI-13 prefix 993979ad)',
-  crypto.createHash('sha256').update(fs.readFileSync(path.join(ROOT, 'data/session.json'))).digest('hex').startsWith('993979ad'));
+check('V0f the Session-15 session.json preserved-SHA lock (CI-13 prefix 55edbe28)',
+  crypto.createHash('sha256').update(fs.readFileSync(path.join(ROOT, 'data/session.json'))).digest('hex').startsWith('55edbe28'));
 
 /* ── B1 static: the zero-byte law ─────────────────────────────────────── */
 check('B1a isValidClipEntry rejects recorded bytes < 512 (the live bytes:0 bug)',
@@ -83,6 +83,7 @@ check('B1d the unified Default Voice ID is pre-filled and visible in the Voice c
   /Default Voice ID \(unified\): <code>' \+ VOICE_ID \+ '<\/code>/.test(studio) && /value="' \+ esc\(chosenClassroomVoiceId\(\) \|\| VOICE_ID\) \+ '"/.test(studio));
 check('B1e the pack itself carries the unified Alice voice + the 4 George briefing beats untouched',
   pack.voiceId === 'Xb7hH8MSUJpSbSDYk0k2' && (function () {
+    /* v0.1.0.d CI-13: beat 1 moved with the owner's 8f8d5ae pack publish; beats 2-4 keep the v0.0.7.g masters. */
     const want = { _intro_male_1: 'df414b60aad0eeab', _intro_male_2: 'b95edc911775985b', _intro_male_3: 'aa09dc4efd98b570', _intro_male_4: 'b515ab0232dccd21' };
     for (const k in want) {
       const e = pack.clips[k];
@@ -131,8 +132,14 @@ check('B3c Views exposes showHintPanel / hideHintPanel for the 3-stage flow',
 /* ── B4 static ────────────────────────────────────────────────────────── */
 check('B4a Publish, Sync & Leave releases dictation, LOCKS and returns home on verified success',
   /releaseDictationForStudents\(\)/.test(studio) && /btnSsbPublish[\s\S]{0,600}lock\(\)/.test(studio) && /showScreen\('home'\)/.test(studio));
-check('B4b the 10-second security auto-lock engine ships (idle + leave triggers + visible countdown)',
-  /function startAutoLockCountdown/.test(studio) && /function armIdleAutoLock/.test(studio) && /Auto-locking Studio in/.test(studio) && /studioAutoLockCountdown/.test(studio) && /10000\)/.test(studio));
+/* v0.1.0.d (owner-symptom fix): the 10 s lock made the Studio unusable —
+   the policy is now a 180 s idle window + a 30 s visible countdown with
+   mid-work suspension (modal / recorder / publish / dirty editor). The gate
+   keeps its protective intent: the engine, the banner, the leave triggers
+   and the wall-clock deadline law are still asserted — with the new
+   constants. */
+check('B4b the lecturer-friendly security auto-lock engine ships (180 s idle + 30 s countdown + mid-work suspension)',
+  /function startAutoLockCountdown/.test(studio) && /function armIdleAutoLock/.test(studio) && /Auto-locking Studio in/.test(studio) && /studioAutoLockCountdown/.test(studio) && /AUTO_LOCK_IDLE_SECS = 180/.test(studio) && /AUTO_LOCK_COUNTDOWN_SECS = 30/.test(studio) && /function autoLockSuspended/.test(studio));
 check('B4c the 12 topic recommendation chips are GONE from every surface',
   /B1_TOPIC_CHIPS/.test(studio) === false && /topicChipsMarkup/.test(studio) === false && /studio-topic-chip/.test(css) === false && /studioTopicChips/.test(studio) === false);
 check('B4d lock() clears every transient surface (busy, popup, guide, countdown)',
@@ -330,7 +337,8 @@ const g20Live = (async function live() {
       /* ── B4 live: chips gone, lock laws ── */
       await page.evaluate(() => { document.getElementById('rail-studio').click(); });
       await page.waitForTimeout(300);
-      await page.evaluate(() => new Promise((resolve) => { try { SDP.Studio.unlock('78987898', () => resolve()); } catch (e) { resolve(); } }));
+      await page.evaluate(() => { window.__SDP_TEST_RECOVERY_PIN__ = '13572468'; });
+      await page.evaluate(() => new Promise((resolve) => { try { SDP.Studio.unlock('13572468', () => resolve()); } catch (e) { resolve(); } }));
       await page.waitForTimeout(900);
       const b4 = await page.evaluate(() => ({
         unlocked: SDP.Studio.isUnlocked(),
@@ -363,7 +371,7 @@ const g20Live = (async function live() {
         return { tValid, tZero, missingZero };
       });
       check('B4L-3/B1L a valid clip counts Ready but the SAME word at bytes:0 flips to MISSING — never Ready',
-        /* v0.1.0.c: the live 30-word bank — a valid clip keeps ALL-READY,
+        /* v0.1.0.d: the live 30-word bank — a valid clip keeps ALL-READY,
            the SAME word at bytes:0 flips exactly that word to MISSING. */
         /Reused 30/.test(b1.tValid) && /Missing 0/.test(b1.tValid) && /Missing 1/.test(b1.tZero) && b1.missingZero === '1', JSON.stringify(b1));
 
@@ -404,7 +412,7 @@ const g20Live = (async function live() {
         step();
       }));
       check('B5L-3 stepping Continue walks every Simple step and seals studioGuideSeenVersion',
-        b5c.open === false && b5c.guard >= 7 && b5c.seen === '0.1.0.c', JSON.stringify(b5c));
+        b5c.open === false && b5c.guard >= 7 && b5c.seen === '0.1.0.d', JSON.stringify(b5c));
       const b5d = await page.evaluate(() => new Promise((resolve) => {
         document.getElementById('btnStudioGuide').click();
         setTimeout(() => {
@@ -485,7 +493,9 @@ const g20Live = (async function live() {
       }));
       check('B6L-3 the lecturer alert inbox renders the live alert + JSON/ZIP exports ship',
         /G20 live alert/.test(b6c.list) && b6c.jsonBtn === true && b6c.zipBtn === true, JSON.stringify(b6c).slice(0, 200));
-      check('B6L-4 the telemetry beacon fired LIVE (ntfy POST observed)', ntfyPosts >= 1, String(ntfyPosts));
+      const b6d = await page.evaluate(() => Number((SDP.Telemetry.ledger() || {}).lastSyncAt || 0));
+      check('B6L-4 LB-4 law: the finished session beacons ONLY through the owner relay — no public ntfy POST fires and the local ledger stamps lastSyncAt',
+        ntfyPosts === 0 && b6d > 0, 'ntfyPosts=' + ntfyPosts + ' lastSyncAt=' + b6d);
       await page.evaluate(() => { document.getElementById('btnStudioActivityClose').click(); });
 
       /* ── B4 live: manual lock + 10s auto-lock + publish-leave ── */
@@ -494,41 +504,40 @@ const g20Live = (async function live() {
       const lock1 = await page.evaluate(() => ({ unlocked: SDP.Studio.isUnlocked(), gate: !!document.getElementById('studioGate') }));
       check('B4L-4 manual 🔒 Lock locks the Studio 100% (gate back, no stuck states)',
         lock1.unlocked === false && lock1.gate === true, JSON.stringify(lock1));
-      await page.evaluate(() => new Promise((resolve) => { try { SDP.Studio.unlock('78987898', () => resolve()); } catch (e) { resolve(); } }));
+      await page.evaluate(() => { window.__SDP_TEST_RECOVERY_PIN__ = '13572468'; });
+      await page.evaluate(() => new Promise((resolve) => { try { SDP.Studio.unlock('13572468', () => resolve()); } catch (e) { resolve(); } }));
       await page.waitForTimeout(800);
       /* the 10-second countdown: started explicitly, must count down and LOCK */
       const cd1 = await page.evaluate(() => {
         window.__SDP_AUTOLOCK__ = true;
-        const started = SDP.Studio.__testAutoLock.start();
+        /* v0.1.0.d: gates drive the countdown at its release duration (30 s)
+           through the same start(secs) hook a user-visible flow uses. */
+        const started = SDP.Studio.__testAutoLock.start(30);
         const host = document.getElementById('studioAutoLockCountdown');
         return { started, visible: !!host && !host.hidden, text: host ? host.textContent : '', state: SDP.Studio.__testAutoLock.state() };
       });
-      check('B4L-5 the visible 10-second countdown starts (🔒 Auto-locking Studio in 10s…)',
-        cd1.started === true && cd1.visible === true && /Auto-locking Studio in 10s/.test(cd1.text) && cd1.state.left === 10, JSON.stringify(cd1));
-      /* v0.1.0.c — the lock is POLLED, not sampled at one instant. The app
-         promises "Auto-locking Studio in 10s" and the wall-clock deadline
-         lands the lock at 10.0–10.25 s plus the host's own timer jitter, so
-         a fixed sleep of 10.6 s left only ~0.35 s of margin: on a loaded
-         runner the sample could land a hair BEFORE the lock and the gate
-         went red for a timer that had done exactly what it promised. The
-         gate now waits for the lock and then proves the countdown really
-         was the 10-second timer: it must not fire early (≥ 9 s) and must
-         not drift (≤ 13 s — a 30- or 60-second timer still fails). The law
-         is unchanged and is now measured, not raced. */
+      check('B4L-5 the visible 30-second countdown starts (🔒 Auto-locking Studio in 30s…)',
+        cd1.started === true && cd1.visible === true && /Auto-locking Studio in 30s/.test(cd1.text) && cd1.state.left === 30, JSON.stringify(cd1));
+      /* v0.1.0.d — same POLLED law, new duration: the app promises
+         "Auto-locking Studio in 30s" and the wall-clock deadline must land
+         the lock at 30.0–30.25 s plus timer jitter. The gate waits for the
+         lock and proves the countdown really was the 30-second timer: not
+         early (≥ 29 s) and not drifting (≤ 34 s). Measured, not raced. */
       const cdT0 = Date.now();
       let cd2 = { unlocked: true, bannerHidden: false };
-      for (let i = 0; i < 30; i += 1) {
+      for (let i = 0; i < 75; i += 1) {
         await page.waitForTimeout(500);
         cd2 = await page.evaluate(() => ({ unlocked: SDP.Studio.isUnlocked(), bannerHidden: (document.getElementById('studioAutoLockCountdown') || {}).hidden }));
         if (!cd2.unlocked) break;
       }
       const cdElapsed = Date.now() - cdT0;
-      check('B4L-6 the 10-second security auto-lock LOCKS the Studio by itself',
-        cd2.unlocked === false && cdElapsed >= 9000 && cdElapsed <= 13000,
+      check('B4L-6 the visible security auto-lock LOCKS the Studio by itself (30 s wall clock)',
+        cd2.unlocked === false && cdElapsed >= 29000 && cdElapsed <= 34000,
         JSON.stringify(cd2) + ' elapsed=' + cdElapsed + 'ms');
       await page.evaluate(() => { window.__SDP_AUTOLOCK__ = false; });
       /* Publish, Sync & Leave — the mocked-GitHub success path */
-      await page.evaluate(() => new Promise((resolve) => { try { SDP.Studio.unlock('78987898', () => resolve()); } catch (e) { resolve(); } }));
+      await page.evaluate(() => { window.__SDP_TEST_RECOVERY_PIN__ = '13572468'; });
+      await page.evaluate(() => new Promise((resolve) => { try { SDP.Studio.unlock('13572468', () => resolve()); } catch (e) { resolve(); } }));
       await page.waitForTimeout(800);
       await ctx.unroute('**/*');
       await ctx.route('**/*', (route) => {
@@ -550,7 +559,7 @@ const g20Live = (async function live() {
         let n = 0;
         const t = setInterval(() => {
           n += 1;
-          /* v0.1.0.c — the publish pipeline gets 30 s to finish on a loaded
+          /* v0.1.0.d — the publish pipeline gets 30 s to finish on a loaded
              runner (the old 10 s ceiling could expire mid-publish and the
              gate then reported a half-finished publish as a failed one).
              The END STATE is still asserted in full: the Studio locked, the

@@ -126,8 +126,44 @@
   if (E.mode === 'typing') return normalize(item.typed) === normalize(item.w);
   return item.marked === 'correct';
  }
+ /* v0.1.0.d (LB-17): B1-honest answer normalisation.
+    Case-insensitive and whitespace-collapsed as before, PLUS trailing /
+    leading punctuation is stripped — a learner who types "parcel.",
+    "software!" or "webcam," after the word was dictated at the end of a
+    sentence is NOT wrong. Interior punctuation (mouse mat, MP3 player,
+    switch off) is preserved because it IS the spelling. An apostrophe
+    variant (’ vs ') is unified. Genuinely different spellings stay wrong;
+    a near-miss flag (one edit) still SHOWS the correct spelling in the
+    results table instead of a bare ✗. */
  function normalize(text) {
-  return str(text).replace(/^\s+|\s+$/g, '').toLowerCase().replace(/\s+/g, ' ');
+  var s = str(text).replace(/^\s+|\s+$/g, '').toLowerCase().replace(/\s+/g, ' ');
+  s = s.replace(/\u2019/g, "'");
+  s = s.replace(/^[\s!.,;:?\u2014\u2013\-"'()]+/, '');
+  s = s.replace(/[\s!.,;:?\u2014\u2013\-"'()]+$/, '');
+  return s;
+ }
+ /* v0.1.0.d (LB-17): near-miss detection — one edit (insert / delete /
+    substitute) or one transposition away from the target. A near-miss is
+    still WRONG, but the results row says so and always shows the correct
+    spelling so the learner can see the exact mistake. */
+ function editDistanceWithin(a, b, max) {
+  if (a === b) return true;
+  var la = a.length, lb = b.length;
+  if (Math.abs(la - lb) > max) return false;
+  var prev = [], i, j;
+  for (j = 0; j <= lb; j++) prev[j] = j;
+  for (i = 1; i <= la; i++) {
+    var cur = [i];
+    for (j = 1; j <= lb; j++) {
+      var cost = a.charAt(i - 1) === b.charAt(j - 1) ? 0 : 1;
+      cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + cost);
+    }
+    prev = cur;
+  }
+  return prev[lb] <= max;
+ }
+ function nearMiss(typed, target) {
+  return editDistanceWithin(typed, target, 1);
  }
  function scored() {
   var correct = 0, i;
@@ -1168,11 +1204,17 @@
   for (i = 0; i < E.items.length; i++) {
    var item = E.items[i];
    if (E.mode === 'typing') {
-    item.correct = normalize(item.typed) === normalize(item.w);
+    var typedN = normalize(item.typed), targetN = normalize(item.w);
+    item.correct = typedN === targetN;
     item.marked = item.correct ? 'correct' : 'missed';
+    /* v0.1.0.d (LB-17): a near-miss (one edit away) stays missed but is
+       flagged so the results row can explain the mistake and always show
+       the correct spelling. */
+    item.nearMiss = !item.correct && !!typedN && nearMiss(typedN, targetN);
    } else {
     if (item.marked !== 'correct' && item.marked !== 'missed') item.marked = 'correct';
     item.correct = item.marked === 'correct';
+    item.nearMiss = false;
    }
   }
  }
@@ -1210,7 +1252,26 @@
    var diff = '';
    var yourWord = '—';
    if (typed) yourWord = typed;
-   if (E.mode === 'typing' && typed && !correct) diff = '<span class="r-diff">' + escapeHtml(typed) + '</span>';
+   /* v0.1.0.d (LB-17): character-level feedback — for a wrong typed answer
+      the row shows the learner's word with the exact first difference
+      highlighted, a "one letter off" near-miss badge when applicable, and
+      ALWAYS the correct spelling in the next column, so a B1 learner can
+      see the mistake without asking the lecturer. */
+   if (E.mode === 'typing' && typed && !correct) {
+    var typedN = normalize(typed), targetN = normalize(item.w);
+    var near = !!typedN && nearMiss(typedN, targetN);
+    var marker = '';
+    if (typedN && targetN) {
+     var p = 0;
+     while (p < typedN.length && p < targetN.length && typedN.charAt(p) === targetN.charAt(p)) p += 1;
+     if (p < typedN.length) {
+      marker = escapeHtml(typedN.slice(0, p)) + '<span class="r-diff">' + escapeHtml(typedN.slice(p, p + 1)) + '</span>' + escapeHtml(typedN.slice(p + 1));
+     } else {
+      marker = escapeHtml(typedN);
+     }
+    } else { marker = escapeHtml(typed); }
+    diff = marker + (near ? ' <span class="r-nearmiss" title="One letter off — check the correct spelling">≈ 1 letter off</span>' : '');
+   }
    /* D-E4: in a retry run the row number alone is meaningless — show the
      original Session # so the word can be found in the book. */
    var idxLabel = E.retryOnly && item.origIndex !== undefined

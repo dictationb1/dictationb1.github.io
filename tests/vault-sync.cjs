@@ -48,7 +48,10 @@ function gitHubStub(opts) {
 }
 
 (async function main() {
-  const base = { before(w) { w.localStorage.setItem('sdp.guide_seen', '0.0.6.y');
+  /* v0.1.0.d (LB-2): the public bootstrap PIN is retired; this suite seals
+     and re-opens fixture vaults through the harness-only recovery hook. */
+  const base = { before(w) { w.__SDP_TEST_RECOVERY_PIN__ = '13572468';
+        w.localStorage.setItem('sdp.guide_seen', '0.0.6.y');
         w.localStorage.setItem('sdp.settings', JSON.stringify({ briefingSeen: '0.0.6.y' })); } };
 
   /* ── 1. R5: the SDP_ENC_V2 envelope is frozen ───────────────────────── */
@@ -58,11 +61,11 @@ function gitHubStub(opts) {
     const V = app.SDP.Sync.Vault;
     check('G11.1a the vault prefix is SDP_ENC_V2:', V.PREFIX === 'SDP_ENC_V2:');
     check('G11.1b PBKDF2-SHA256 runs 250,000 iterations', V.ITERATIONS === 250000);
-    const envelope = await V.encryptV2({ ghToken: 'ghp_secret_value', elevenKey: 'sk_secret_value' }, '78987898');
+    const envelope = await V.encryptV2({ ghToken: 'ghp_secret_value', elevenKey: 'sk_secret_value' }, '13572468');
     check('G11.1c the envelope carries the frozen prefix', String(envelope).indexOf('SDP_ENC_V2:') === 0, String(envelope).slice(0, 18));
     const blob = Buffer.from(String(envelope).slice('SDP_ENC_V2:'.length), 'base64');
     check('G11.1d salt is 16 bytes', blob.length > 28);
-    const plain = await V.decryptV2(envelope, '78987898');
+    const plain = await V.decryptV2(envelope, '13572468');
     check('G11.1e the round trip returns the exact secrets',
       plain && plain.ghToken === 'ghp_secret_value' && plain.elevenKey === 'sk_secret_value',
       JSON.stringify(plain));
@@ -103,7 +106,7 @@ function gitHubStub(opts) {
     check('G11.2g the publish body never carries the PIN or a bare key',
       stub.puts.every((p) => {
         const body = String((p.init && p.init.body) || '');
-        return body.indexOf('78987898') < 0 && body.indexOf('"pin"') < 0;
+        return body.indexOf('13572468') < 0 && body.indexOf('"pin"') < 0;
       }));
     app.close();
   }
@@ -146,7 +149,7 @@ function gitHubStub(opts) {
     const app = await createApp(base);
     const secrets = { ghToken: 'ghp_secret_value', elevenKey: 'sk_secret_value' };
     const envelope = await new Promise((resolve) => {
-      app.SDP.Studio.setup('78987898', secrets, (err, env) => resolve(env));
+      app.SDP.Studio.setup('13572468', secrets, (err, env) => resolve(env));
     });
     await app.settle(6);
     check('G11.5d setup() returns a sealed envelope', String(envelope).indexOf('SDP_ENC_V2:') === 0,
@@ -188,10 +191,10 @@ function gitHubStub(opts) {
     const app = await createApp(Object.assign({ fetch: stub.fetch }, base));
     const secrets = { ghToken: 'ghp_secret_value', elevenKey: 'sk_secret_value', aiKey: 'gsk_free_ai', aiProvider: 'groq' };
     const envelope = await new Promise((resolve) => {
-      app.SDP.Studio.setup('78987898', secrets, (err, env) => resolve(env));
+      app.SDP.Studio.setup('13572468', secrets, (err, env) => resolve(env));
     });
     await app.settle(6);
-    const plain = await app.SDP.Sync.Vault.decryptV2(envelope, '78987898');
+    const plain = await app.SDP.Sync.Vault.decryptV2(envelope, '13572468');
     check('G11.8a the vault carries the third AI slot (aiKey + aiProvider)',
       plain.aiKey === 'gsk_free_ai' && plain.aiProvider === 'groq', JSON.stringify(Object.keys(plain)));
     check('G11.8b the published config carries the vault, never the key',
@@ -226,7 +229,7 @@ function gitHubStub(opts) {
     check('G11.8j no publish body carries the PIN or a bare API key',
       stub.puts.every((p) => {
         const body = Buffer.from(JSON.parse(String(p.init.body)).content, 'base64').toString('utf8');
-        return body.indexOf('78987898') < 0 && body.indexOf('sk_secret_value') < 0 && body.indexOf('ghp_secret_value') < 0;
+        return body.indexOf('13572468') < 0 && body.indexOf('sk_secret_value') < 0 && body.indexOf('ghp_secret_value') < 0;
       }));
     app.close();
   }
@@ -316,7 +319,7 @@ function gitHubStub(opts) {
       }
     }, base));
     await new Promise((resolve) => {
-      app.SDP.Studio.setup('78987898', { ghToken: 'ghp_secret_token', elevenKey: 'sk_' + 'd'.repeat(24) }, () => resolve());
+      app.SDP.Studio.setup('13572468', { ghToken: 'ghp_secret_token', elevenKey: 'sk_' + 'd'.repeat(24) }, () => resolve());
     });
     await app.settle(6);
     /* v0.0.7.a: authorize the voice leg through the lab bridge flag (the
@@ -358,7 +361,7 @@ function gitHubStub(opts) {
   {
     const app = await createApp(base);
     const envelope = await new Promise((resolve) => {
-      app.SDP.Studio.setup('78987898', { ghToken: 'ghp_secret_value', elevenKey: 'sk_secret_value' }, (err, env) => resolve(env));
+      app.SDP.Studio.setup('13572468', { ghToken: 'ghp_secret_value', elevenKey: 'sk_secret_value' }, (err, env) => resolve(env));
     });
     await app.settle(6);
     const settings = JSON.parse(app.w.localStorage.getItem('sdp.settings') || '{}');
@@ -386,7 +389,7 @@ function gitHubStub(opts) {
 
     app.SDP.Studio.lock();
     const reopened = await new Promise((resolve) => {
-      app.SDP.Studio.unlock('78987898', (err, secrets) => resolve(secrets));
+      app.SDP.Studio.unlock('13572468', (err, secrets) => resolve(secrets));
     });
     check('G11.12i unlocking decrypts the restored vault instead of returning {}',
       !!reopened && reopened.ghToken === 'ghp_secret_value' && reopened.elevenKey === 'sk_secret_value', JSON.stringify(reopened || {}).slice(0, 90));

@@ -52,7 +52,7 @@ function makeStandaloneRuntime(opts) {
   const sheetObjs = {};
   const cache = {};
   const properties = Object.assign({
-    ADMIN_PIN: '78987898',
+    ADMIN_PIN: '24680246',
     TG_BOT_TOKEN: opts.tgToken || '123456:TESTBOT',
     TG_CHAT_ID: opts.tgChat || '987654321',
     TG_WEBHOOK_SECRET: opts.tgSecret || 'tgwhs_test_secret',
@@ -149,8 +149,8 @@ function gasPost(rt, body) {
 {
   const rt = bootStandalone({});
   const ping = gasPost(rt, { action: 'ping' });
-  check('H1a standalone ping answers ok with the enriched v0.1.0.c health report',
-    ping.ok === true && ping.pong === true && ping.gas === 'v0.1.0.c' && ping.app === 'sdp-gas',
+  check('H1a standalone ping answers ok with the enriched v0.1.0.d health report',
+    ping.ok === true && ping.pong === true && ping.gas === 'v0.1.0.d' && ping.app === 'sdp-gas',
     JSON.stringify(ping));
   check('H1b ping reports sheetBound:true + a real sheetUrl + every Script Property flag',
     ping.sheetBound === true && String(ping.sheetUrl).indexOf('https://docs.google.com/spreadsheets/d/') === 0 &&
@@ -166,7 +166,7 @@ function gasPost(rt, body) {
       rt.tables[t]._rows[0].slice(0, 2).join(',').length > 2),
     JSON.stringify(Object.keys(rt.tables)));
   /* an action right after auto-create works with ZERO null crashes */
-  const req = gasPost(rt, { action: 'set_lock_config', pin: '78987898', on: true, mode: 'approval+code' });
+  const req = gasPost(rt, { action: 'set_lock_config', pin: '24680246', on: true, mode: 'approval+code' });
   const req2 = gasPost(rt, { action: 'access_request', name: 'Standalone Kid', classId: 'B1-TUE-04', deviceId: 'dev-stand-1', fp: 'fp-1' });
   check('H1f lock config + access_request work immediately on the auto-created sheet (the null crash is gone)',
     req.ok === true && req2.ok === true && rt.tables.Access._rows.some((r) => String(r[4]) === 'dev-stand-1' && String(r[6]) === 'pending'),
@@ -199,11 +199,11 @@ function gasPost(rt, body) {
   const rt = bootStandalone({});
   /* break LockService inside the admin branch → the top-level envelope catches */
   rt.context.LockService = { getScriptLock: () => { throw new Error('script lock service unavailable'); } };
-  const out = gasPost(rt, { action: 'readInbox', pin: '78987898' });
+  const out = gasPost(rt, { action: 'readInbox', pin: '24680246' });
   check('H4a an internal crash answers { ok:false, err:"gas_exception", detail } JSON — never an HTML page',
     out.ok === false && out.err === 'gas_exception' && String(out.detail).indexOf('script lock') >= 0,
     JSON.stringify(out));
-  const raw = rt.context.doPost({ postData: { contents: JSON.stringify({ action: 'readInbox', pin: '78987898' }) } });
+  const raw = rt.context.doPost({ postData: { contents: JSON.stringify({ action: 'readInbox', pin: '24680246' }) } });
   check('H4b the raw TextOutput is still parseable JSON with the MimeType set',
     !!raw._t && raw.setMimeType === raw.setMimeType && JSON.parse(raw._t).err === 'gas_exception', String(raw._t).slice(0, 80));
 }
@@ -229,13 +229,13 @@ function gasPost(rt, body) {
   const noPin = gasPost(rt, { action: 'auto_setup_webhook', execUrl: 'https://script.google.com/macros/s/REAL/exec' });
   check('H6a auto_setup_webhook without the PIN is unauthorised',
     noPin.ok === false && noPin.err === 'unauthorised', JSON.stringify(noPin));
-  const dev = gasPost(rt, { action: 'auto_setup_webhook', execUrl: 'https://script.google.com/macros/s/REAL/dev', pin: '78987898' });
+  const dev = gasPost(rt, { action: 'auto_setup_webhook', execUrl: 'https://script.google.com/macros/s/REAL/dev', pin: '24680246' });
   check('H6b auto_setup_webhook REJECTS a /dev URL with the bilingual cause',
     dev.ok === false && dev.err === 'bad execUrl' && String(dev.detail).indexOf('/dev TEST URL') >= 0,
     JSON.stringify(dev));
   check('H6c the /dev rejection was never registered with Telegram',
     rt.urlFetchLog.filter((f) => f.url.indexOf('setWebhook') >= 0).length === 0, 'setWebhook fired');
-  const ok = gasPost(rt, { action: 'auto_setup_webhook', execUrl: 'https://script.google.com/macros/s/AKfycbzREAL/exec', pin: '78987898' });
+  const ok = gasPost(rt, { action: 'auto_setup_webhook', execUrl: 'https://script.google.com/macros/s/AKfycbzREAL/exec', pin: '24680246' });
   const sw = rt.urlFetchLog.filter((f) => f.url.indexOf('setWebhook') >= 0);
   check('H6d auto_setup_webhook registers the /exec webhook with Telegram (secret + allowed_updates)',
     ok.ok === true && ok.webhookOk === true && sw.length === 1 &&
@@ -263,7 +263,7 @@ function gasPost(rt, body) {
 async function partR() {
   const { createApp } = require('./app-harness.cjs');
   const RELAY = 'https://script.google.com/macros/s/RELAYTEST/exec';
-  const app = await createApp({ before(w) { w.localStorage.setItem('sdp.guide_seen', '0.1.0.c'); } });
+  const app = await createApp({ before(w) { w.__SDP_TEST_RECOVERY_PIN__ = '13572468'; w.localStorage.setItem('sdp.guide_seen', '0.1.0.d'); } });
   const relayCalls = [];
   const origFetch = app.w.fetch;
   function serve(body, status, contentType) {
@@ -275,7 +275,7 @@ async function partR() {
   }
   let mode = 'healthy';
   const SCENARIOS = {
-    healthy: () => serve(JSON.stringify({ ok: true, pong: true, ver: 47, gas: 'v0.1.0.c', sheetBound: true, sheetUrl: 'https://docs.google.com/spreadsheets/d/X/edit', hasTgBot: true, hasTgChat: true, hasTgSecret: true, hasAdminPin: true, webhookUrl: '' })),
+    healthy: () => serve(JSON.stringify({ ok: true, pong: true, ver: 47, gas: 'v0.1.0.d', sheetBound: true, sheetUrl: 'https://docs.google.com/spreadsheets/d/X/edit', hasTgBot: true, hasTgChat: true, hasTgSecret: true, hasAdminPin: true, webhookUrl: '' })),
     signin: () => serve('<!DOCTYPE html><html><head><title>Sign in - Google Accounts</title></head><body>continue to <a href="https://accounts.google.com/ServiceLogin">sign in</a></body></html>', 200, 'text/html'),
     gaserr: () => serve('<!DOCTYPE html><html><head><title>Apps Script Error</title></head><body><p>TypeError: Cannot read properties of null (reading \'getSheetByName\')</p></body></html>', 200, 'text/html'),
     notfound: () => serve('404. That’s an error.', 404, 'text/plain'),
@@ -400,12 +400,12 @@ async function partR() {
 async function partD() {
   const { createApp } = require('./app-harness.cjs');
   const RELAY = 'https://script.google.com/macros/s/DOCTOR1/exec';
-  const app = await createApp({ before(w) { w.localStorage.setItem('sdp.guide_seen', '0.1.0.c'); } });
+  const app = await createApp({ before(w) { w.__SDP_TEST_RECOVERY_PIN__ = '13572468'; w.localStorage.setItem('sdp.guide_seen', '0.1.0.d'); } });
   const origFetch = app.w.fetch;
   let mode = 'healthy';
   const calls = [];
   const HEALTHY = {
-    ping: { ok: true, pong: true, ver: 47, app: 'sdp-gas', gas: 'v0.1.0.c', sheetBound: true, sheetUrl: 'https://docs.google.com/spreadsheets/d/DOC1/edit', hasTgBot: true, hasTgChat: true, hasTgSecret: true, hasAdminPin: true, webhookUrl: 'https://script.google.com/macros/s/DOCTOR1/exec' },
+    ping: { ok: true, pong: true, ver: 47, app: 'sdp-gas', gas: 'v0.1.0.d', sheetBound: true, sheetUrl: 'https://docs.google.com/spreadsheets/d/DOC1/edit', hasTgBot: true, hasTgChat: true, hasTgSecret: true, hasAdminPin: true, webhookUrl: 'https://script.google.com/macros/s/DOCTOR1/exec' },
     access_state: { ok: true, lock: { on: true, mode: 'approval+code', hasPassword: false, hasPin: false, graceHours: 72 } },
     access_roster: { ok: true, pending: [], approved: [] },
     auto_setup_webhook: { ok: true, webhookOk: true, webhookUrl: 'https://script.google.com/macros/s/DOCTOR1/exec', telegramDesc: 'Webhook was set' },
@@ -429,7 +429,8 @@ async function partD() {
   /* unlock the Studio and open the Access Lock card */
   app.byId('btnStudioQuick').click();
   await app.settle(6);
-  await new Promise((resolve) => app.SDP.Studio.setup('78987898', { ghToken: 'ghp_x', elevenKey: 'sk_x' }, () => resolve()));
+  app.w.__SDP_TEST_RECOVERY_PIN__ = '24680246'; /* v0.1.0.d (LB-2): harness-only hook */
+  await new Promise((resolve) => app.SDP.Studio.setup('24680246', { ghToken: 'ghp_x', elevenKey: 'sk_x' }, () => resolve()));
   await app.settle(8);
   const drawer = app.byId('studioAdvancedDrawer');
   if (drawer) drawer.open = true;
@@ -557,7 +558,7 @@ async function partB() {
     const sheetObjs = {};
     const cache = {};
     const properties = {
-      ADMIN_PIN: '78987898', TG_BOT_TOKEN: '123456:TESTBOT', TG_CHAT_ID: '987654321',
+      ADMIN_PIN: '24680246', TG_BOT_TOKEN: '123456:TESTBOT', TG_CHAT_ID: '987654321',
       TG_WEBHOOK_SECRET: 'tgwhs_test_secret', LOCK_HMAC_SECRET: 'lockhmac_test_secret'
     };
     const urlFetchLog = [];
@@ -667,13 +668,13 @@ async function partB() {
     const good = await page.evaluate((relay) => new Promise((resolve) => {
       SDP.Data.postRelay(relay, JSON.stringify({ action: 'ping' }), (err, data) => resolve({ errCode: err && err.code, ok: data && data.ok, pong: data && data.pong, gas: data && data.gas, sheetBound: data && data.sheetBound, sheetUrl: data && data.sheetUrl }));
     }), RELAY);
-    check('B2a real Chromium: the healthy relay answers the enriched v0.1.0.c ping (pong + sheetBound + sheetUrl)',
-      (good.errCode === null || good.errCode === undefined) && good.ok === true && good.pong === true && good.gas === 'v0.1.0.c' && good.sheetBound === true && String(good.sheetUrl).indexOf('docs.google.com') >= 0,
+    check('B2a real Chromium: the healthy relay answers the enriched v0.1.0.d ping (pong + sheetBound + sheetUrl)',
+      (good.errCode === null || good.errCode === undefined) && good.ok === true && good.pong === true && good.gas === 'v0.1.0.d' && good.sheetBound === true && String(good.sheetUrl).indexOf('docs.google.com') >= 0,
       JSON.stringify(good));
 
     /* B3 — an admin action against the real GAS relay round-trips cleanly */
     const roster = await page.evaluate((relay) => new Promise((resolve) => {
-      SDP.Data.postRelay(relay, JSON.stringify({ action: 'access_roster', pin: '78987898' }), (err, data) => resolve({ errCode: err && err.code, ok: data && data.ok, pending: data && Array.isArray(data.pending) }));
+      SDP.Data.postRelay(relay, JSON.stringify({ action: 'access_roster', pin: '24680246' }), (err, data) => resolve({ errCode: err && err.code, ok: data && data.ok, pending: data && Array.isArray(data.pending) }));
     }), RELAY);
     check('B3a real Chromium: a pinned admin action (access_roster) round-trips the real GAS vm',
       (roster.errCode === null || roster.errCode === undefined) && roster.ok === true && roster.pending === true, JSON.stringify(roster));

@@ -1,7 +1,7 @@
 ---
 name: sdp-telegram-gas-ops
 description: Google Apps Script and Telegram backend operations for Smart Dictation Player — standalone self-healing deployments, update_id 302-Found dedupe, the /exec webhook law, admin PIN hygiene and the One-Card-Per-User Telegram UX.
-sdp-release: 0.1.0.c
+sdp-release: 0.1.0.d
 ---
 
 # sdp-telegram-gas-ops — Apps Script + Telegram Command Center Ops

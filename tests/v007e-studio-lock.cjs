@@ -54,7 +54,7 @@ async function settleRelay(app, ticks) {
 async function unlockStudio(app) {
   app.byId('btnStudioQuick').click();
   await app.settle(6);
-  await new Promise((resolve) => app.SDP.Studio.setup('78987898', { ghToken: 'ghp_x', elevenKey: 'sk_x', gasUrl: 'https://script.google.com/macros/s/MOCK/exec' }, () => resolve()));
+  await new Promise((resolve) => app.SDP.Studio.setup('24680246', { ghToken: 'ghp_x', elevenKey: 'sk_x', gasUrl: 'https://script.google.com/macros/s/MOCK/exec' }, () => resolve()));
   await app.settle(8);
 }
 
@@ -71,7 +71,8 @@ async function unlockStudio(app) {
     revoked: []
   };
 
-  const base = { before(w) { w.localStorage.setItem('sdp.guide_seen', '0.0.7.e'); w.localStorage.setItem('sdp.settings', JSON.stringify({ briefingSeen: '0.0.7.e', gasUrl: 'https://script.google.com/macros/s/MOCK/exec' })); } };
+  /* v0.1.0.d (LB-2): fixture vaults seal via the harness-only recovery hook. */
+  const base = { before(w) { w.__SDP_TEST_RECOVERY_PIN__ = '24680246'; w.localStorage.setItem('sdp.guide_seen', '0.0.7.e'); w.localStorage.setItem('sdp.settings', JSON.stringify({ briefingSeen: '0.0.7.e', gasUrl: 'https://script.google.com/macros/s/MOCK/exec' })); } };
 
   /* ── S1 + S2 + S3: first-time notice, jump, dismiss, placement ─────── */
   {
