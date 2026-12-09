@@ -2,13 +2,13 @@
   "ok": true,
   "ver": 70,
   "session": {
-    "no": "15",
-    "day": "Thursday",
-    "date": "2026-11-26",
-    "display": "SESSION 15 · 26/11/2026 ● CCBE GALLE BRANCH",
-    "title": "Session 15 - Communications & Technology",
+    "no": "18",
+    "day": "Tuesday",
+    "date": "2026-12-08",
+    "display": "SESSION 18 · 08/12/2026 ● CCBE GALLE BRANCH",
+    "title": "Health, Medicine & Exercise",
     "listId": "list_session_8_feelings",
-    "classInfo": "CCBE Galle Branch • TUE/THU/IPET015 • Ms. Sumodya Sewmini (Lecturer in Charge)",
+    "classInfo": "TUE/THU/IPET015/Ms.Sumodya",
     "branch": "CCBE Galle Branch",
     "mode": "paper",
     "voice": "Amy",
@@ -21,274 +21,274 @@
     "wallpaperVideo": false,
     "words": [
       {
-        "w": "mouse mat",
-        "p": "/ˈmaʊs mæt/",
+        "w": "health",
+        "p": "/ˈhiːlθ/",
         "pos": "n.",
-        "m": "A person, place or thing known as \"mouse mat\".",
-        "si": "මවුස් පෑඩය",
-        "s": "We saw a mouse mat near the station.",
-        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=mouse%20mat"
+        "m": "A person, place or thing known as \"health\".",
+        "si": "සෞඛ්යය",
+        "s": "We saw a health near the station.",
+        "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/health-1-uk.mp3"
       },
       {
-        "w": "MP3 player",
-        "p": "/ˌem.piːˈθriː ˌpleɪ.ə/",
+        "w": "medicine",
+        "p": "/ˈmedɪkɪn/",
         "pos": "n.",
-        "m": "A person, place or thing known as \"MP3 player\".",
-        "si": "එම්පීත්‍රී වාදකය",
-        "s": "We saw a MP3 player near the station.",
-        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=MP3%20player"
+        "m": "A person, place or thing known as \"medicine\".",
+        "si": "ඖෂධය",
+        "s": "We saw a medicine near the station.",
+        "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/medicine-uk.mp3"
       },
       {
-        "w": "online",
-        "p": "/ˌɒnˈlaɪn/",
-        "pos": "n.",
-        "m": "A person, place or thing known as \"online\".",
-        "si": "මාර්ගස්ථ (අන්තර්ජාල සම්බන්ධ)",
-        "s": "We saw a online near the station.",
-        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=online"
+        "w": "exercise",
+        "p": "/ˈeksəkɪs/",
+        "pos": "v.",
+        "m": "To exercise (to do or perform this action).",
+        "si": "ව්යායාම",
+        "s": "They exercise together every weekend.",
+        "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/exercise-us.mp3"
       },
       {
-        "w": "operator",
-        "p": "/ˈɒp.ər.ə.tə/",
-        "pos": "n.",
-        "m": "A person, place or thing known as \"operator\".",
-        "si": "දුරකථන මෙහෙයුම්කරු",
-        "s": "We saw a operator near the station.",
-        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=operator"
-      },
-      {
-        "w": "parcel",
-        "p": "/ˈpɑː.səl/",
-        "pos": "n.",
-        "m": "A person, place or thing known as \"parcel\".",
-        "si": "පාර්සලය",
-        "s": "We saw a parcel near the station.",
-        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=parcel"
-      },
-      {
-        "w": "password",
-        "p": "/ˈpɑːs.wɜːd/",
-        "pos": "n.",
-        "m": "A person, place or thing known as \"password\".",
-        "si": "මුරපදය",
-        "s": "We saw a password near the station.",
-        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=password"
-      },
-      {
-        "w": "photograph",
-        "p": "/ˈfəʊ.tə.ɡrɑːf/",
-        "pos": "n.",
-        "m": "A person, place or thing known as \"photograph\".",
-        "si": "ඡායාරූපය",
-        "s": "We saw a photograph near the station.",
-        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=photograph"
-      },
-      {
-        "w": "photography",
-        "p": "/fəˈtɒɡ.rə.fi/",
+        "w": "accident",
+        "p": "/ˈækɪdent/",
         "pos": "adj.",
-        "m": "Having the quality of being photography.",
-        "si": "ඡායාරූපකරණය",
-        "s": "The story was very photography to read.",
-        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=photography"
+        "m": "Having the quality of being accident.",
+        "si": "අනතුර",
+        "s": "The story was very accident to read.",
+        "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/accident-us.mp3"
       },
       {
-        "w": "podcast",
-        "p": "/ˈpɒd.kɑːst/",
+        "w": "aspirin",
+        "p": "/ˈæspɜːɪn/",
         "pos": "n.",
-        "m": "A person, place or thing known as \"podcast\".",
-        "si": "පොඩ්කාස්ටය",
-        "s": "We saw a podcast near the station.",
-        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=podcast"
+        "m": "A person, place or thing known as \"aspirin\".",
+        "si": "ඇස්ප්රීන්",
+        "s": "We saw a aspirin near the station.",
+        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=aspirin"
       },
       {
-        "w": "postcard",
-        "p": "/ˈpəʊst.kɑːd/",
+        "w": "bandage",
+        "p": "/ˈbændæɡ/",
         "pos": "n.",
-        "m": "A person, place or thing known as \"postcard\".",
-        "si": "තැපැල් පත්‍රය",
-        "s": "We saw a postcard near the station.",
-        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=postcard"
+        "m": "A person, place or thing known as \"bandage\".",
+        "si": "වෙළුම් පටියක්",
+        "s": "We saw a bandage near the station.",
+        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=bandage"
       },
       {
-        "w": "printer",
-        "p": "/ˈprɪn.tə/",
-        "pos": "n.",
-        "m": "A person, place or thing known as \"printer\".",
-        "si": "මුද්‍රකය",
-        "s": "We saw a printer near the station.",
-        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=printer"
-      },
-      {
-        "w": "programme",
-        "p": "/ˈprəʊ.ɡræm/",
-        "pos": "n.",
-        "m": "A person, place or thing known as \"programme\".",
-        "si": "වැඩසටහන",
-        "s": "We saw a programme near the station.",
-        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=programme"
-      },
-      {
-        "w": "reply",
-        "p": "/rɪˈplaɪ/",
+        "w": "bleed",
+        "p": "/bld/",
         "pos": "v.",
-        "m": "To reply (to do or perform this action).",
-        "si": "පිළිතුරු දෙනවා",
-        "s": "They reply together every weekend.",
-        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=reply"
+        "m": "To bleed (to do or perform this action).",
+        "si": "ලේ ගලනවා",
+        "s": "They bleed together every weekend.",
+        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=bleed"
       },
       {
-        "w": "ring up",
-        "p": "/ˌrɪŋ ˈʌp/",
+        "w": "brain",
+        "p": "/ˈbreɪn/",
         "pos": "n.",
-        "m": "A person, place or thing known as \"ring up\".",
-        "si": "දුරකථනයෙන් අමතනවා",
-        "s": "We saw a ring up near the station.",
-        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=ring%20up"
+        "m": "A person, place or thing known as \"brain\".",
+        "si": "මොළය",
+        "s": "We saw a brain near the station.",
+        "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/brain-uk.mp3"
       },
       {
-        "w": "robot",
-        "p": "/ˈrəʊ.bɒt/",
+        "w": "breathe",
+        "p": "/ˈbriːθ/",
         "pos": "n.",
-        "m": "A person, place or thing known as \"robot\".",
-        "si": "රොබෝවා",
-        "s": "We saw a robot near the station.",
-        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=robot"
+        "m": "A person, place or thing known as \"breathe\".",
+        "si": "හුස්ම ගන්න",
+        "s": "We saw a breathe near the station.",
+        "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/breathe-us.mp3"
       },
       {
-        "w": "screen",
-        "p": "/skriːn/",
+        "w": "chemist",
+        "p": "/ˈtʃemɪst/",
+        "pos": "n.",
+        "m": "A person, place or thing known as \"chemist\".",
+        "si": "රසායනඥයා",
+        "s": "We saw a chemist near the station.",
+        "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/chemist-uk.mp3"
+      },
+      {
+        "w": "cough",
+        "p": "/ˈkaʊɡh/",
+        "pos": "n.",
+        "m": "A person, place or thing known as \"cough\".",
+        "si": "කැස්ස",
+        "s": "We saw a cough near the station.",
+        "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/cough-us.mp3"
+      },
+      {
+        "w": "damage",
+        "p": "/ˈdæmæɡ/",
+        "pos": "n.",
+        "m": "A person, place or thing known as \"damage\".",
+        "si": "හානි",
+        "s": "We saw a damage near the station.",
+        "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/damage-us.mp3"
+      },
+      {
+        "w": "dangerous",
+        "p": "/ˈdæŋəəs/",
+        "pos": "adj.",
+        "m": "Having the quality of being dangerous.",
+        "si": "භයානකයි",
+        "s": "The story was very dangerous to read.",
+        "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/dangerous-uk.mp3"
+      },
+      {
+        "w": "diet",
+        "p": "/ˈdaɪt/",
+        "pos": "n.",
+        "m": "A person, place or thing known as \"diet\".",
+        "si": "ආහාර වේලක්",
+        "s": "We saw a diet near the station.",
+        "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/diet-us.mp3"
+      },
+      {
+        "w": "earache",
+        "p": "/ˈiːrætʃ/",
+        "pos": "n.",
+        "m": "A person, place or thing known as \"earache\".",
+        "si": "කන් කැක්කුම",
+        "s": "We saw a earache near the station.",
+        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=earache"
+      },
+      {
+        "w": "emergency",
+        "p": "/ˈeməɡenkɪ/",
+        "pos": "adj.",
+        "m": "Having the quality of being emergency.",
+        "si": "හදිසි",
+        "s": "The story was very emergency to read.",
+        "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/emergency-us.mp3"
+      },
+      {
+        "w": "fever",
+        "p": "/ˈfevə/",
+        "pos": "n.",
+        "m": "A person, place or thing known as \"fever\".",
+        "si": "උණ",
+        "s": "We saw a fever near the station.",
+        "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/fever-us.mp3"
+      },
+      {
+        "w": "headache",
+        "p": "/ˈhiːdætʃ/",
+        "pos": "n.",
+        "m": "A person, place or thing known as \"headache\".",
+        "si": "හිසරදය",
+        "s": "We saw a headache near the station.",
+        "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/headache-us.mp3"
+      },
+      {
+        "w": "illness",
+        "p": "/ˈɪlnes/",
+        "pos": "n.",
+        "m": "A person, place or thing known as \"illness\".",
+        "si": "අසනීපය",
+        "s": "We saw a illness near the station.",
+        "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/illness-uk.mp3"
+      },
+      {
+        "w": "injury",
+        "p": "/ˈɪndʒɜːɪ/",
+        "pos": "adj.",
+        "m": "Having the quality of being injury.",
+        "si": "තුවාලය",
+        "s": "The story was very injury to read.",
+        "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/injury-us.mp3"
+      },
+      {
+        "w": "operate",
+        "p": "/ˈɒpəæt/",
         "pos": "v.",
-        "m": "To screen (to do or perform this action).",
-        "si": "තිරය",
-        "s": "They screen together every weekend.",
-        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=screen"
+        "m": "To operate (to do or perform this action).",
+        "si": "ක්රියාත්මක කරන්න",
+        "s": "They operate together every weekend.",
+        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=operate"
       },
       {
-        "w": "server",
-        "p": "/ˈsɜː.və/",
+        "w": "operation",
+        "p": "/ˈɒpəeɪʃn/",
         "pos": "n.",
-        "m": "A person, place or thing known as \"server\".",
-        "si": "සේවාදායකය",
-        "s": "We saw a server near the station.",
-        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=server"
+        "m": "A person, place or thing known as \"operation\".",
+        "si": "මෙහෙයුම",
+        "s": "We saw a operation near the station.",
+        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=operation"
       },
       {
-        "w": "sign up",
-        "p": "/ˌsaɪn ˈʌp/",
-        "pos": "n.",
-        "m": "A person, place or thing known as \"sign up\".",
-        "si": "ලියාපදිංචි වනවා",
-        "s": "We saw a sign up near the station.",
-        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=sign%20up"
+        "w": "patient",
+        "p": "/ˈpeɪʃnt/",
+        "pos": "adj.",
+        "m": "Having the quality of being patient.",
+        "si": "රෝගියා",
+        "s": "The story was very patient to read.",
+        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=patient"
       },
       {
-        "w": "smartphone",
-        "p": "/ˈsmɑːt.fəʊn/",
-        "pos": "n.",
-        "m": "A person, place or thing known as \"smartphone\".",
-        "si": "ස්මාර්ට් දුරකථනය",
-        "s": "We saw a smartphone near the station.",
-        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=smartphone"
+        "w": "pharmacy",
+        "p": "/ˈfɑːmækɪ/",
+        "pos": "adj.",
+        "m": "Having the quality of being pharmacy.",
+        "si": "ෆාමසිය",
+        "s": "The story was very pharmacy to read.",
+        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=pharmacy"
       },
       {
-        "w": "social media",
-        "p": "/ˌsəʊ.ʃəl ˈmiː.di.ə/",
+        "w": "prescription",
+        "p": "/ˈpreskrɪpʃn/",
         "pos": "n.",
-        "m": "A person, place or thing known as \"social media\".",
-        "si": "සමාජ මාධ්‍ය",
-        "s": "We saw a social media near the station.",
-        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=social%20media"
+        "m": "A person, place or thing known as \"prescription\".",
+        "si": "බෙහෙත් වට්ටෝරුව",
+        "s": "We saw a prescription near the station.",
+        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=prescription"
       },
       {
-        "w": "software",
-        "p": "/ˈsɒft.weə/",
+        "w": "recover",
+        "p": "/ˈrekɒvə/",
         "pos": "n.",
-        "m": "A person, place or thing known as \"software\".",
-        "si": "මෘදුකාංගය",
-        "s": "We saw a software near the station.",
-        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=software"
+        "m": "A person, place or thing known as \"recover\".",
+        "si": "යථා තත්ත්වයට පත් වෙනවා",
+        "s": "We saw a recover near the station.",
+        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=recover"
       },
       {
-        "w": "switch off",
-        "p": "/ˌswɪtʃ ˈɒf/",
+        "w": "sore throat",
+        "p": "/ˈsɔː ˈθrəʊt/",
         "pos": "n.",
-        "m": "A person, place or thing known as \"switch off\".",
-        "si": "වසා දමනවා",
-        "s": "We saw a switch off near the station.",
-        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=switch%20off"
+        "m": "A person, place or thing known as \"sore throat\".",
+        "si": "උගුර වණ වීම",
+        "s": "We saw a sore throat near the station.",
+        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=sore%20throat"
       },
       {
-        "w": "telephone",
-        "p": "/ˈtel.ɪ.fəʊn/",
+        "w": "stomach ache",
+        "p": "/ˈstɒmætʃ ˈætʃ/",
         "pos": "n.",
-        "m": "A person, place or thing known as \"telephone\".",
-        "si": "දුරකථනය",
-        "s": "We saw a telephone near the station.",
-        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=telephone"
+        "m": "A person, place or thing known as \"stomach ache\".",
+        "si": "බඩේ කැක්කුම",
+        "s": "We saw a stomach ache near the station.",
+        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=stomach%20ache"
       },
       {
-        "w": "text message",
-        "p": "/ˈtekst ˌmes.ɪdʒ/",
+        "w": "temperature",
+        "p": "/ˈtempəundefined/",
         "pos": "n.",
-        "m": "A person, place or thing known as \"text message\".",
-        "si": "කෙටි පණිවිඩය",
-        "s": "We saw a text message near the station.",
-        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=text%20message"
+        "m": "A person, place or thing known as \"temperature\".",
+        "si": "උෂ්ණත්වය",
+        "s": "We saw a temperature near the station.",
+        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=temperature"
       },
       {
-        "w": "upload",
-        "p": "/ˌʌpˈləʊd/",
-        "pos": "n.",
-        "m": "A person, place or thing known as \"upload\".",
-        "si": "උඩුගත කරනවා",
-        "s": "We saw a upload near the station.",
-        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=upload"
-      },
-      {
-        "w": "video clip",
-        "p": "/ˈvɪd.i.əʊ ˌklɪp/",
-        "pos": "n.",
-        "m": "A person, place or thing known as \"video clip\".",
-        "si": "වීඩියෝ ක්ලිපය",
-        "s": "We saw a video clip near the station.",
-        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=video%20clip"
-      },
-      {
-        "w": "volume",
-        "p": "/ˈvɒl.juːm/",
-        "pos": "n.",
-        "m": "A person, place or thing known as \"volume\".",
-        "si": "ශබ්ද මට්ටම",
-        "s": "We saw a volume near the station.",
-        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=volume"
-      },
-      {
-        "w": "webcam",
-        "p": "/ˈweb.kæm/",
-        "pos": "n.",
-        "m": "A person, place or thing known as \"webcam\".",
-        "si": "වෙබ් කැමරාව",
-        "s": "We saw a webcam near the station.",
-        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=webcam"
-      },
-      {
-        "w": "web page",
-        "p": "/ˈweb ˌpeɪdʒ/",
-        "pos": "n.",
-        "m": "A person, place or thing known as \"web page\".",
-        "si": "වෙබ් පිටුව",
-        "s": "We saw a web page near the station.",
-        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=web%20page"
-      },
-      {
-        "w": "website",
-        "p": "/ˈweb.saɪt/",
-        "pos": "n.",
-        "m": "A person, place or thing known as \"website\".",
-        "si": "වෙබ් අඩවිය",
-        "s": "We saw a website near the station.",
-        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=website"
+        "w": "toothache",
+        "p": "/ˈtuθˌeɪk/",
+        "pos": "noun.",
+        "m": "A pain or ache in a tooth.",
+        "si": "දත් කැක්කුම",
+        "s": "We saw a toothache near the station.",
+        "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/toothache-us.mp3"
       }
     ],
     "wordCount": 30,
@@ -305,274 +305,274 @@
       "active": true,
       "words": [
         {
-          "w": "mouse mat",
-          "p": "/ˈmaʊs mæt/",
+          "w": "health",
+          "p": "/ˈhiːlθ/",
           "pos": "n.",
-          "m": "A person, place or thing known as \"mouse mat\".",
-          "si": "මවුස් පෑඩය",
-          "s": "We saw a mouse mat near the station.",
-          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=mouse%20mat"
+          "m": "A person, place or thing known as \"health\".",
+          "si": "සෞඛ්යය",
+          "s": "We saw a health near the station.",
+          "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/health-1-uk.mp3"
         },
         {
-          "w": "MP3 player",
-          "p": "/ˌem.piːˈθriː ˌpleɪ.ə/",
+          "w": "medicine",
+          "p": "/ˈmedɪkɪn/",
           "pos": "n.",
-          "m": "A person, place or thing known as \"MP3 player\".",
-          "si": "එම්පීත්‍රී වාදකය",
-          "s": "We saw a MP3 player near the station.",
-          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=MP3%20player"
+          "m": "A person, place or thing known as \"medicine\".",
+          "si": "ඖෂධය",
+          "s": "We saw a medicine near the station.",
+          "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/medicine-uk.mp3"
         },
         {
-          "w": "online",
-          "p": "/ˌɒnˈlaɪn/",
-          "pos": "n.",
-          "m": "A person, place or thing known as \"online\".",
-          "si": "මාර්ගස්ථ (අන්තර්ජාල සම්බන්ධ)",
-          "s": "We saw a online near the station.",
-          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=online"
+          "w": "exercise",
+          "p": "/ˈeksəkɪs/",
+          "pos": "v.",
+          "m": "To exercise (to do or perform this action).",
+          "si": "ව්යායාම",
+          "s": "They exercise together every weekend.",
+          "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/exercise-us.mp3"
         },
         {
-          "w": "operator",
-          "p": "/ˈɒp.ər.ə.tə/",
-          "pos": "n.",
-          "m": "A person, place or thing known as \"operator\".",
-          "si": "දුරකථන මෙහෙයුම්කරු",
-          "s": "We saw a operator near the station.",
-          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=operator"
-        },
-        {
-          "w": "parcel",
-          "p": "/ˈpɑː.səl/",
-          "pos": "n.",
-          "m": "A person, place or thing known as \"parcel\".",
-          "si": "පාර්සලය",
-          "s": "We saw a parcel near the station.",
-          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=parcel"
-        },
-        {
-          "w": "password",
-          "p": "/ˈpɑːs.wɜːd/",
-          "pos": "n.",
-          "m": "A person, place or thing known as \"password\".",
-          "si": "මුරපදය",
-          "s": "We saw a password near the station.",
-          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=password"
-        },
-        {
-          "w": "photograph",
-          "p": "/ˈfəʊ.tə.ɡrɑːf/",
-          "pos": "n.",
-          "m": "A person, place or thing known as \"photograph\".",
-          "si": "ඡායාරූපය",
-          "s": "We saw a photograph near the station.",
-          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=photograph"
-        },
-        {
-          "w": "photography",
-          "p": "/fəˈtɒɡ.rə.fi/",
+          "w": "accident",
+          "p": "/ˈækɪdent/",
           "pos": "adj.",
-          "m": "Having the quality of being photography.",
-          "si": "ඡායාරූපකරණය",
-          "s": "The story was very photography to read.",
-          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=photography"
+          "m": "Having the quality of being accident.",
+          "si": "අනතුර",
+          "s": "The story was very accident to read.",
+          "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/accident-us.mp3"
         },
         {
-          "w": "podcast",
-          "p": "/ˈpɒd.kɑːst/",
+          "w": "aspirin",
+          "p": "/ˈæspɜːɪn/",
           "pos": "n.",
-          "m": "A person, place or thing known as \"podcast\".",
-          "si": "පොඩ්කාස්ටය",
-          "s": "We saw a podcast near the station.",
-          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=podcast"
+          "m": "A person, place or thing known as \"aspirin\".",
+          "si": "ඇස්ප්රීන්",
+          "s": "We saw a aspirin near the station.",
+          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=aspirin"
         },
         {
-          "w": "postcard",
-          "p": "/ˈpəʊst.kɑːd/",
+          "w": "bandage",
+          "p": "/ˈbændæɡ/",
           "pos": "n.",
-          "m": "A person, place or thing known as \"postcard\".",
-          "si": "තැපැල් පත්‍රය",
-          "s": "We saw a postcard near the station.",
-          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=postcard"
+          "m": "A person, place or thing known as \"bandage\".",
+          "si": "වෙළුම් පටියක්",
+          "s": "We saw a bandage near the station.",
+          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=bandage"
         },
         {
-          "w": "printer",
-          "p": "/ˈprɪn.tə/",
-          "pos": "n.",
-          "m": "A person, place or thing known as \"printer\".",
-          "si": "මුද්‍රකය",
-          "s": "We saw a printer near the station.",
-          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=printer"
-        },
-        {
-          "w": "programme",
-          "p": "/ˈprəʊ.ɡræm/",
-          "pos": "n.",
-          "m": "A person, place or thing known as \"programme\".",
-          "si": "වැඩසටහන",
-          "s": "We saw a programme near the station.",
-          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=programme"
-        },
-        {
-          "w": "reply",
-          "p": "/rɪˈplaɪ/",
+          "w": "bleed",
+          "p": "/bld/",
           "pos": "v.",
-          "m": "To reply (to do or perform this action).",
-          "si": "පිළිතුරු දෙනවා",
-          "s": "They reply together every weekend.",
-          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=reply"
+          "m": "To bleed (to do or perform this action).",
+          "si": "ලේ ගලනවා",
+          "s": "They bleed together every weekend.",
+          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=bleed"
         },
         {
-          "w": "ring up",
-          "p": "/ˌrɪŋ ˈʌp/",
+          "w": "brain",
+          "p": "/ˈbreɪn/",
           "pos": "n.",
-          "m": "A person, place or thing known as \"ring up\".",
-          "si": "දුරකථනයෙන් අමතනවා",
-          "s": "We saw a ring up near the station.",
-          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=ring%20up"
+          "m": "A person, place or thing known as \"brain\".",
+          "si": "මොළය",
+          "s": "We saw a brain near the station.",
+          "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/brain-uk.mp3"
         },
         {
-          "w": "robot",
-          "p": "/ˈrəʊ.bɒt/",
+          "w": "breathe",
+          "p": "/ˈbriːθ/",
           "pos": "n.",
-          "m": "A person, place or thing known as \"robot\".",
-          "si": "රොබෝවා",
-          "s": "We saw a robot near the station.",
-          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=robot"
+          "m": "A person, place or thing known as \"breathe\".",
+          "si": "හුස්ම ගන්න",
+          "s": "We saw a breathe near the station.",
+          "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/breathe-us.mp3"
         },
         {
-          "w": "screen",
-          "p": "/skriːn/",
+          "w": "chemist",
+          "p": "/ˈtʃemɪst/",
+          "pos": "n.",
+          "m": "A person, place or thing known as \"chemist\".",
+          "si": "රසායනඥයා",
+          "s": "We saw a chemist near the station.",
+          "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/chemist-uk.mp3"
+        },
+        {
+          "w": "cough",
+          "p": "/ˈkaʊɡh/",
+          "pos": "n.",
+          "m": "A person, place or thing known as \"cough\".",
+          "si": "කැස්ස",
+          "s": "We saw a cough near the station.",
+          "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/cough-us.mp3"
+        },
+        {
+          "w": "damage",
+          "p": "/ˈdæmæɡ/",
+          "pos": "n.",
+          "m": "A person, place or thing known as \"damage\".",
+          "si": "හානි",
+          "s": "We saw a damage near the station.",
+          "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/damage-us.mp3"
+        },
+        {
+          "w": "dangerous",
+          "p": "/ˈdæŋəəs/",
+          "pos": "adj.",
+          "m": "Having the quality of being dangerous.",
+          "si": "භයානකයි",
+          "s": "The story was very dangerous to read.",
+          "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/dangerous-uk.mp3"
+        },
+        {
+          "w": "diet",
+          "p": "/ˈdaɪt/",
+          "pos": "n.",
+          "m": "A person, place or thing known as \"diet\".",
+          "si": "ආහාර වේලක්",
+          "s": "We saw a diet near the station.",
+          "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/diet-us.mp3"
+        },
+        {
+          "w": "earache",
+          "p": "/ˈiːrætʃ/",
+          "pos": "n.",
+          "m": "A person, place or thing known as \"earache\".",
+          "si": "කන් කැක්කුම",
+          "s": "We saw a earache near the station.",
+          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=earache"
+        },
+        {
+          "w": "emergency",
+          "p": "/ˈeməɡenkɪ/",
+          "pos": "adj.",
+          "m": "Having the quality of being emergency.",
+          "si": "හදිසි",
+          "s": "The story was very emergency to read.",
+          "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/emergency-us.mp3"
+        },
+        {
+          "w": "fever",
+          "p": "/ˈfevə/",
+          "pos": "n.",
+          "m": "A person, place or thing known as \"fever\".",
+          "si": "උණ",
+          "s": "We saw a fever near the station.",
+          "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/fever-us.mp3"
+        },
+        {
+          "w": "headache",
+          "p": "/ˈhiːdætʃ/",
+          "pos": "n.",
+          "m": "A person, place or thing known as \"headache\".",
+          "si": "හිසරදය",
+          "s": "We saw a headache near the station.",
+          "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/headache-us.mp3"
+        },
+        {
+          "w": "illness",
+          "p": "/ˈɪlnes/",
+          "pos": "n.",
+          "m": "A person, place or thing known as \"illness\".",
+          "si": "අසනීපය",
+          "s": "We saw a illness near the station.",
+          "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/illness-uk.mp3"
+        },
+        {
+          "w": "injury",
+          "p": "/ˈɪndʒɜːɪ/",
+          "pos": "adj.",
+          "m": "Having the quality of being injury.",
+          "si": "තුවාලය",
+          "s": "The story was very injury to read.",
+          "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/injury-us.mp3"
+        },
+        {
+          "w": "operate",
+          "p": "/ˈɒpəæt/",
           "pos": "v.",
-          "m": "To screen (to do or perform this action).",
-          "si": "තිරය",
-          "s": "They screen together every weekend.",
-          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=screen"
+          "m": "To operate (to do or perform this action).",
+          "si": "ක්රියාත්මක කරන්න",
+          "s": "They operate together every weekend.",
+          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=operate"
         },
         {
-          "w": "server",
-          "p": "/ˈsɜː.və/",
+          "w": "operation",
+          "p": "/ˈɒpəeɪʃn/",
           "pos": "n.",
-          "m": "A person, place or thing known as \"server\".",
-          "si": "සේවාදායකය",
-          "s": "We saw a server near the station.",
-          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=server"
+          "m": "A person, place or thing known as \"operation\".",
+          "si": "මෙහෙයුම",
+          "s": "We saw a operation near the station.",
+          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=operation"
         },
         {
-          "w": "sign up",
-          "p": "/ˌsaɪn ˈʌp/",
-          "pos": "n.",
-          "m": "A person, place or thing known as \"sign up\".",
-          "si": "ලියාපදිංචි වනවා",
-          "s": "We saw a sign up near the station.",
-          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=sign%20up"
+          "w": "patient",
+          "p": "/ˈpeɪʃnt/",
+          "pos": "adj.",
+          "m": "Having the quality of being patient.",
+          "si": "රෝගියා",
+          "s": "The story was very patient to read.",
+          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=patient"
         },
         {
-          "w": "smartphone",
-          "p": "/ˈsmɑːt.fəʊn/",
-          "pos": "n.",
-          "m": "A person, place or thing known as \"smartphone\".",
-          "si": "ස්මාර්ට් දුරකථනය",
-          "s": "We saw a smartphone near the station.",
-          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=smartphone"
+          "w": "pharmacy",
+          "p": "/ˈfɑːmækɪ/",
+          "pos": "adj.",
+          "m": "Having the quality of being pharmacy.",
+          "si": "ෆාමසිය",
+          "s": "The story was very pharmacy to read.",
+          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=pharmacy"
         },
         {
-          "w": "social media",
-          "p": "/ˌsəʊ.ʃəl ˈmiː.di.ə/",
+          "w": "prescription",
+          "p": "/ˈpreskrɪpʃn/",
           "pos": "n.",
-          "m": "A person, place or thing known as \"social media\".",
-          "si": "සමාජ මාධ්‍ය",
-          "s": "We saw a social media near the station.",
-          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=social%20media"
+          "m": "A person, place or thing known as \"prescription\".",
+          "si": "බෙහෙත් වට්ටෝරුව",
+          "s": "We saw a prescription near the station.",
+          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=prescription"
         },
         {
-          "w": "software",
-          "p": "/ˈsɒft.weə/",
+          "w": "recover",
+          "p": "/ˈrekɒvə/",
           "pos": "n.",
-          "m": "A person, place or thing known as \"software\".",
-          "si": "මෘදුකාංගය",
-          "s": "We saw a software near the station.",
-          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=software"
+          "m": "A person, place or thing known as \"recover\".",
+          "si": "යථා තත්ත්වයට පත් වෙනවා",
+          "s": "We saw a recover near the station.",
+          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=recover"
         },
         {
-          "w": "switch off",
-          "p": "/ˌswɪtʃ ˈɒf/",
+          "w": "sore throat",
+          "p": "/ˈsɔː ˈθrəʊt/",
           "pos": "n.",
-          "m": "A person, place or thing known as \"switch off\".",
-          "si": "වසා දමනවා",
-          "s": "We saw a switch off near the station.",
-          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=switch%20off"
+          "m": "A person, place or thing known as \"sore throat\".",
+          "si": "උගුර වණ වීම",
+          "s": "We saw a sore throat near the station.",
+          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=sore%20throat"
         },
         {
-          "w": "telephone",
-          "p": "/ˈtel.ɪ.fəʊn/",
+          "w": "stomach ache",
+          "p": "/ˈstɒmætʃ ˈætʃ/",
           "pos": "n.",
-          "m": "A person, place or thing known as \"telephone\".",
-          "si": "දුරකථනය",
-          "s": "We saw a telephone near the station.",
-          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=telephone"
+          "m": "A person, place or thing known as \"stomach ache\".",
+          "si": "බඩේ කැක්කුම",
+          "s": "We saw a stomach ache near the station.",
+          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=stomach%20ache"
         },
         {
-          "w": "text message",
-          "p": "/ˈtekst ˌmes.ɪdʒ/",
+          "w": "temperature",
+          "p": "/ˈtempəundefined/",
           "pos": "n.",
-          "m": "A person, place or thing known as \"text message\".",
-          "si": "කෙටි පණිවිඩය",
-          "s": "We saw a text message near the station.",
-          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=text%20message"
+          "m": "A person, place or thing known as \"temperature\".",
+          "si": "උෂ්ණත්වය",
+          "s": "We saw a temperature near the station.",
+          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=temperature"
         },
         {
-          "w": "upload",
-          "p": "/ˌʌpˈləʊd/",
-          "pos": "n.",
-          "m": "A person, place or thing known as \"upload\".",
-          "si": "උඩුගත කරනවා",
-          "s": "We saw a upload near the station.",
-          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=upload"
-        },
-        {
-          "w": "video clip",
-          "p": "/ˈvɪd.i.əʊ ˌklɪp/",
-          "pos": "n.",
-          "m": "A person, place or thing known as \"video clip\".",
-          "si": "වීඩියෝ ක්ලිපය",
-          "s": "We saw a video clip near the station.",
-          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=video%20clip"
-        },
-        {
-          "w": "volume",
-          "p": "/ˈvɒl.juːm/",
-          "pos": "n.",
-          "m": "A person, place or thing known as \"volume\".",
-          "si": "ශබ්ද මට්ටම",
-          "s": "We saw a volume near the station.",
-          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=volume"
-        },
-        {
-          "w": "webcam",
-          "p": "/ˈweb.kæm/",
-          "pos": "n.",
-          "m": "A person, place or thing known as \"webcam\".",
-          "si": "වෙබ් කැමරාව",
-          "s": "We saw a webcam near the station.",
-          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=webcam"
-        },
-        {
-          "w": "web page",
-          "p": "/ˈweb ˌpeɪdʒ/",
-          "pos": "n.",
-          "m": "A person, place or thing known as \"web page\".",
-          "si": "වෙබ් පිටුව",
-          "s": "We saw a web page near the station.",
-          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=web%20page"
-        },
-        {
-          "w": "website",
-          "p": "/ˈweb.saɪt/",
-          "pos": "n.",
-          "m": "A person, place or thing known as \"website\".",
-          "si": "වෙබ් අඩවිය",
-          "s": "We saw a website near the station.",
-          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=website"
+          "w": "toothache",
+          "p": "/ˈtuθˌeɪk/",
+          "pos": "noun.",
+          "m": "A pain or ache in a tooth.",
+          "si": "දත් කැක්කුම",
+          "s": "We saw a toothache near the station.",
+          "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/toothache-us.mp3"
         }
       ]
     },
@@ -879,10 +879,10 @@
   "announcement": null,
   "comments": [],
   "appVersion": "0.1.0.e",
-  "updatedAt": "2026-12-07T13:58:16.439Z",
+  "updatedAt": "2026-12-09T19:27:05.040Z",
   "version": "0.1.0.e",
   "buildDate": "2026-12-02",
-  "settingsRev": 96,
+  "settingsRev": 98,
   "keyboard": {
     "engine": "native system keyboard only (type=text, single-space IME buffer reset)",
     "suggestions": "The single-space IME sentinel reduces suggestions; keyboard behavior varies by device",
@@ -1191,288 +1191,288 @@
   "modelId": "eleven_flash_v2_5",
   "repoOwner": "dictationb1",
   "repoName": "dictationb1.github.io",
-  "syncRev": 1797000000051,
+  "syncRev": 1797000000053,
   "words": [
     {
-      "w": "mouse mat",
-      "p": "/ˈmaʊs mæt/",
+      "w": "health",
+      "p": "/ˈhiːlθ/",
       "pos": "n.",
-      "m": "A person, place or thing known as \"mouse mat\".",
-      "si": "මවුස් පෑඩය",
-      "s": "We saw a mouse mat near the station.",
-      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=mouse%20mat"
+      "m": "A person, place or thing known as \"health\".",
+      "si": "සෞඛ්යය",
+      "s": "We saw a health near the station.",
+      "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/health-1-uk.mp3"
     },
     {
-      "w": "MP3 player",
-      "p": "/ˌem.piːˈθriː ˌpleɪ.ə/",
+      "w": "medicine",
+      "p": "/ˈmedɪkɪn/",
       "pos": "n.",
-      "m": "A person, place or thing known as \"MP3 player\".",
-      "si": "එම්පීත්‍රී වාදකය",
-      "s": "We saw a MP3 player near the station.",
-      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=MP3%20player"
+      "m": "A person, place or thing known as \"medicine\".",
+      "si": "ඖෂධය",
+      "s": "We saw a medicine near the station.",
+      "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/medicine-uk.mp3"
     },
     {
-      "w": "online",
-      "p": "/ˌɒnˈlaɪn/",
-      "pos": "n.",
-      "m": "A person, place or thing known as \"online\".",
-      "si": "මාර්ගස්ථ (අන්තර්ජාල සම්බන්ධ)",
-      "s": "We saw a online near the station.",
-      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=online"
+      "w": "exercise",
+      "p": "/ˈeksəkɪs/",
+      "pos": "v.",
+      "m": "To exercise (to do or perform this action).",
+      "si": "ව්යායාම",
+      "s": "They exercise together every weekend.",
+      "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/exercise-us.mp3"
     },
     {
-      "w": "operator",
-      "p": "/ˈɒp.ər.ə.tə/",
-      "pos": "n.",
-      "m": "A person, place or thing known as \"operator\".",
-      "si": "දුරකථන මෙහෙයුම්කරු",
-      "s": "We saw a operator near the station.",
-      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=operator"
-    },
-    {
-      "w": "parcel",
-      "p": "/ˈpɑː.səl/",
-      "pos": "n.",
-      "m": "A person, place or thing known as \"parcel\".",
-      "si": "පාර්සලය",
-      "s": "We saw a parcel near the station.",
-      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=parcel"
-    },
-    {
-      "w": "password",
-      "p": "/ˈpɑːs.wɜːd/",
-      "pos": "n.",
-      "m": "A person, place or thing known as \"password\".",
-      "si": "මුරපදය",
-      "s": "We saw a password near the station.",
-      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=password"
-    },
-    {
-      "w": "photograph",
-      "p": "/ˈfəʊ.tə.ɡrɑːf/",
-      "pos": "n.",
-      "m": "A person, place or thing known as \"photograph\".",
-      "si": "ඡායාරූපය",
-      "s": "We saw a photograph near the station.",
-      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=photograph"
-    },
-    {
-      "w": "photography",
-      "p": "/fəˈtɒɡ.rə.fi/",
+      "w": "accident",
+      "p": "/ˈækɪdent/",
       "pos": "adj.",
-      "m": "Having the quality of being photography.",
-      "si": "ඡායාරූපකරණය",
-      "s": "The story was very photography to read.",
-      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=photography"
+      "m": "Having the quality of being accident.",
+      "si": "අනතුර",
+      "s": "The story was very accident to read.",
+      "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/accident-us.mp3"
     },
     {
-      "w": "podcast",
-      "p": "/ˈpɒd.kɑːst/",
+      "w": "aspirin",
+      "p": "/ˈæspɜːɪn/",
       "pos": "n.",
-      "m": "A person, place or thing known as \"podcast\".",
-      "si": "පොඩ්කාස්ටය",
-      "s": "We saw a podcast near the station.",
-      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=podcast"
+      "m": "A person, place or thing known as \"aspirin\".",
+      "si": "ඇස්ප්රීන්",
+      "s": "We saw a aspirin near the station.",
+      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=aspirin"
     },
     {
-      "w": "postcard",
-      "p": "/ˈpəʊst.kɑːd/",
+      "w": "bandage",
+      "p": "/ˈbændæɡ/",
       "pos": "n.",
-      "m": "A person, place or thing known as \"postcard\".",
-      "si": "තැපැල් පත්‍රය",
-      "s": "We saw a postcard near the station.",
-      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=postcard"
+      "m": "A person, place or thing known as \"bandage\".",
+      "si": "වෙළුම් පටියක්",
+      "s": "We saw a bandage near the station.",
+      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=bandage"
     },
     {
-      "w": "printer",
-      "p": "/ˈprɪn.tə/",
-      "pos": "n.",
-      "m": "A person, place or thing known as \"printer\".",
-      "si": "මුද්‍රකය",
-      "s": "We saw a printer near the station.",
-      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=printer"
-    },
-    {
-      "w": "programme",
-      "p": "/ˈprəʊ.ɡræm/",
-      "pos": "n.",
-      "m": "A person, place or thing known as \"programme\".",
-      "si": "වැඩසටහන",
-      "s": "We saw a programme near the station.",
-      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=programme"
-    },
-    {
-      "w": "reply",
-      "p": "/rɪˈplaɪ/",
+      "w": "bleed",
+      "p": "/bld/",
       "pos": "v.",
-      "m": "To reply (to do or perform this action).",
-      "si": "පිළිතුරු දෙනවා",
-      "s": "They reply together every weekend.",
-      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=reply"
+      "m": "To bleed (to do or perform this action).",
+      "si": "ලේ ගලනවා",
+      "s": "They bleed together every weekend.",
+      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=bleed"
     },
     {
-      "w": "ring up",
-      "p": "/ˌrɪŋ ˈʌp/",
+      "w": "brain",
+      "p": "/ˈbreɪn/",
       "pos": "n.",
-      "m": "A person, place or thing known as \"ring up\".",
-      "si": "දුරකථනයෙන් අමතනවා",
-      "s": "We saw a ring up near the station.",
-      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=ring%20up"
+      "m": "A person, place or thing known as \"brain\".",
+      "si": "මොළය",
+      "s": "We saw a brain near the station.",
+      "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/brain-uk.mp3"
     },
     {
-      "w": "robot",
-      "p": "/ˈrəʊ.bɒt/",
+      "w": "breathe",
+      "p": "/ˈbriːθ/",
       "pos": "n.",
-      "m": "A person, place or thing known as \"robot\".",
-      "si": "රොබෝවා",
-      "s": "We saw a robot near the station.",
-      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=robot"
+      "m": "A person, place or thing known as \"breathe\".",
+      "si": "හුස්ම ගන්න",
+      "s": "We saw a breathe near the station.",
+      "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/breathe-us.mp3"
     },
     {
-      "w": "screen",
-      "p": "/skriːn/",
+      "w": "chemist",
+      "p": "/ˈtʃemɪst/",
+      "pos": "n.",
+      "m": "A person, place or thing known as \"chemist\".",
+      "si": "රසායනඥයා",
+      "s": "We saw a chemist near the station.",
+      "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/chemist-uk.mp3"
+    },
+    {
+      "w": "cough",
+      "p": "/ˈkaʊɡh/",
+      "pos": "n.",
+      "m": "A person, place or thing known as \"cough\".",
+      "si": "කැස්ස",
+      "s": "We saw a cough near the station.",
+      "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/cough-us.mp3"
+    },
+    {
+      "w": "damage",
+      "p": "/ˈdæmæɡ/",
+      "pos": "n.",
+      "m": "A person, place or thing known as \"damage\".",
+      "si": "හානි",
+      "s": "We saw a damage near the station.",
+      "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/damage-us.mp3"
+    },
+    {
+      "w": "dangerous",
+      "p": "/ˈdæŋəəs/",
+      "pos": "adj.",
+      "m": "Having the quality of being dangerous.",
+      "si": "භයානකයි",
+      "s": "The story was very dangerous to read.",
+      "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/dangerous-uk.mp3"
+    },
+    {
+      "w": "diet",
+      "p": "/ˈdaɪt/",
+      "pos": "n.",
+      "m": "A person, place or thing known as \"diet\".",
+      "si": "ආහාර වේලක්",
+      "s": "We saw a diet near the station.",
+      "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/diet-us.mp3"
+    },
+    {
+      "w": "earache",
+      "p": "/ˈiːrætʃ/",
+      "pos": "n.",
+      "m": "A person, place or thing known as \"earache\".",
+      "si": "කන් කැක්කුම",
+      "s": "We saw a earache near the station.",
+      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=earache"
+    },
+    {
+      "w": "emergency",
+      "p": "/ˈeməɡenkɪ/",
+      "pos": "adj.",
+      "m": "Having the quality of being emergency.",
+      "si": "හදිසි",
+      "s": "The story was very emergency to read.",
+      "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/emergency-us.mp3"
+    },
+    {
+      "w": "fever",
+      "p": "/ˈfevə/",
+      "pos": "n.",
+      "m": "A person, place or thing known as \"fever\".",
+      "si": "උණ",
+      "s": "We saw a fever near the station.",
+      "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/fever-us.mp3"
+    },
+    {
+      "w": "headache",
+      "p": "/ˈhiːdætʃ/",
+      "pos": "n.",
+      "m": "A person, place or thing known as \"headache\".",
+      "si": "හිසරදය",
+      "s": "We saw a headache near the station.",
+      "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/headache-us.mp3"
+    },
+    {
+      "w": "illness",
+      "p": "/ˈɪlnes/",
+      "pos": "n.",
+      "m": "A person, place or thing known as \"illness\".",
+      "si": "අසනීපය",
+      "s": "We saw a illness near the station.",
+      "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/illness-uk.mp3"
+    },
+    {
+      "w": "injury",
+      "p": "/ˈɪndʒɜːɪ/",
+      "pos": "adj.",
+      "m": "Having the quality of being injury.",
+      "si": "තුවාලය",
+      "s": "The story was very injury to read.",
+      "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/injury-us.mp3"
+    },
+    {
+      "w": "operate",
+      "p": "/ˈɒpəæt/",
       "pos": "v.",
-      "m": "To screen (to do or perform this action).",
-      "si": "තිරය",
-      "s": "They screen together every weekend.",
-      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=screen"
+      "m": "To operate (to do or perform this action).",
+      "si": "ක්රියාත්මක කරන්න",
+      "s": "They operate together every weekend.",
+      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=operate"
     },
     {
-      "w": "server",
-      "p": "/ˈsɜː.və/",
+      "w": "operation",
+      "p": "/ˈɒpəeɪʃn/",
       "pos": "n.",
-      "m": "A person, place or thing known as \"server\".",
-      "si": "සේවාදායකය",
-      "s": "We saw a server near the station.",
-      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=server"
+      "m": "A person, place or thing known as \"operation\".",
+      "si": "මෙහෙයුම",
+      "s": "We saw a operation near the station.",
+      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=operation"
     },
     {
-      "w": "sign up",
-      "p": "/ˌsaɪn ˈʌp/",
-      "pos": "n.",
-      "m": "A person, place or thing known as \"sign up\".",
-      "si": "ලියාපදිංචි වනවා",
-      "s": "We saw a sign up near the station.",
-      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=sign%20up"
+      "w": "patient",
+      "p": "/ˈpeɪʃnt/",
+      "pos": "adj.",
+      "m": "Having the quality of being patient.",
+      "si": "රෝගියා",
+      "s": "The story was very patient to read.",
+      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=patient"
     },
     {
-      "w": "smartphone",
-      "p": "/ˈsmɑːt.fəʊn/",
-      "pos": "n.",
-      "m": "A person, place or thing known as \"smartphone\".",
-      "si": "ස්මාර්ට් දුරකථනය",
-      "s": "We saw a smartphone near the station.",
-      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=smartphone"
+      "w": "pharmacy",
+      "p": "/ˈfɑːmækɪ/",
+      "pos": "adj.",
+      "m": "Having the quality of being pharmacy.",
+      "si": "ෆාමසිය",
+      "s": "The story was very pharmacy to read.",
+      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=pharmacy"
     },
     {
-      "w": "social media",
-      "p": "/ˌsəʊ.ʃəl ˈmiː.di.ə/",
+      "w": "prescription",
+      "p": "/ˈpreskrɪpʃn/",
       "pos": "n.",
-      "m": "A person, place or thing known as \"social media\".",
-      "si": "සමාජ මාධ්‍ය",
-      "s": "We saw a social media near the station.",
-      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=social%20media"
+      "m": "A person, place or thing known as \"prescription\".",
+      "si": "බෙහෙත් වට්ටෝරුව",
+      "s": "We saw a prescription near the station.",
+      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=prescription"
     },
     {
-      "w": "software",
-      "p": "/ˈsɒft.weə/",
+      "w": "recover",
+      "p": "/ˈrekɒvə/",
       "pos": "n.",
-      "m": "A person, place or thing known as \"software\".",
-      "si": "මෘදුකාංගය",
-      "s": "We saw a software near the station.",
-      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=software"
+      "m": "A person, place or thing known as \"recover\".",
+      "si": "යථා තත්ත්වයට පත් වෙනවා",
+      "s": "We saw a recover near the station.",
+      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=recover"
     },
     {
-      "w": "switch off",
-      "p": "/ˌswɪtʃ ˈɒf/",
+      "w": "sore throat",
+      "p": "/ˈsɔː ˈθrəʊt/",
       "pos": "n.",
-      "m": "A person, place or thing known as \"switch off\".",
-      "si": "වසා දමනවා",
-      "s": "We saw a switch off near the station.",
-      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=switch%20off"
+      "m": "A person, place or thing known as \"sore throat\".",
+      "si": "උගුර වණ වීම",
+      "s": "We saw a sore throat near the station.",
+      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=sore%20throat"
     },
     {
-      "w": "telephone",
-      "p": "/ˈtel.ɪ.fəʊn/",
+      "w": "stomach ache",
+      "p": "/ˈstɒmætʃ ˈætʃ/",
       "pos": "n.",
-      "m": "A person, place or thing known as \"telephone\".",
-      "si": "දුරකථනය",
-      "s": "We saw a telephone near the station.",
-      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=telephone"
+      "m": "A person, place or thing known as \"stomach ache\".",
+      "si": "බඩේ කැක්කුම",
+      "s": "We saw a stomach ache near the station.",
+      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=stomach%20ache"
     },
     {
-      "w": "text message",
-      "p": "/ˈtekst ˌmes.ɪdʒ/",
+      "w": "temperature",
+      "p": "/ˈtempəundefined/",
       "pos": "n.",
-      "m": "A person, place or thing known as \"text message\".",
-      "si": "කෙටි පණිවිඩය",
-      "s": "We saw a text message near the station.",
-      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=text%20message"
+      "m": "A person, place or thing known as \"temperature\".",
+      "si": "උෂ්ණත්වය",
+      "s": "We saw a temperature near the station.",
+      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=temperature"
     },
     {
-      "w": "upload",
-      "p": "/ˌʌpˈləʊd/",
-      "pos": "n.",
-      "m": "A person, place or thing known as \"upload\".",
-      "si": "උඩුගත කරනවා",
-      "s": "We saw a upload near the station.",
-      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=upload"
-    },
-    {
-      "w": "video clip",
-      "p": "/ˈvɪd.i.əʊ ˌklɪp/",
-      "pos": "n.",
-      "m": "A person, place or thing known as \"video clip\".",
-      "si": "වීඩියෝ ක්ලිපය",
-      "s": "We saw a video clip near the station.",
-      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=video%20clip"
-    },
-    {
-      "w": "volume",
-      "p": "/ˈvɒl.juːm/",
-      "pos": "n.",
-      "m": "A person, place or thing known as \"volume\".",
-      "si": "ශබ්ද මට්ටම",
-      "s": "We saw a volume near the station.",
-      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=volume"
-    },
-    {
-      "w": "webcam",
-      "p": "/ˈweb.kæm/",
-      "pos": "n.",
-      "m": "A person, place or thing known as \"webcam\".",
-      "si": "වෙබ් කැමරාව",
-      "s": "We saw a webcam near the station.",
-      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=webcam"
-    },
-    {
-      "w": "web page",
-      "p": "/ˈweb ˌpeɪdʒ/",
-      "pos": "n.",
-      "m": "A person, place or thing known as \"web page\".",
-      "si": "වෙබ් පිටුව",
-      "s": "We saw a web page near the station.",
-      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=web%20page"
-    },
-    {
-      "w": "website",
-      "p": "/ˈweb.saɪt/",
-      "pos": "n.",
-      "m": "A person, place or thing known as \"website\".",
-      "si": "වෙබ් අඩවිය",
-      "s": "We saw a website near the station.",
-      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=website"
+      "w": "toothache",
+      "p": "/ˈtuθˌeɪk/",
+      "pos": "noun.",
+      "m": "A pain or ache in a tooth.",
+      "si": "දත් කැක්කුම",
+      "s": "We saw a toothache near the station.",
+      "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/toothache-us.mp3"
     }
   ],
   "versionFamily": "9.0.0",
   "wordsRev": 1797000000050,
   "wordCount": 30,
   "wordCountMode": "custom",
-  "no": "15",
-  "title": "Session 15 - Communications & Technology",
-  "date": "2026-11-26",
-  "day": "Thursday",
+  "no": "18",
+  "title": "Health, Medicine & Exercise",
+  "date": "2026-12-08",
+  "day": "Tuesday",
   "branch": "CCBE Galle Branch",
-  "classInfo": "CCBE Galle Branch • TUE/THU/IPET015 • Ms. Sumodya Sewmini (Lecturer in Charge)",
-  "display": "SESSION 15 · 26/11/2026 ● CCBE GALLE BRANCH"
+  "classInfo": "TUE/THU/IPET015/Ms.Sumodya",
+  "display": "SESSION 18 · 08/12/2026 ● CCBE GALLE BRANCH"
 }
