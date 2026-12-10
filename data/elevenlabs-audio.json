@@ -15,9 +15,9 @@
   "voiceModel": "eleven_flash_v2_5",
   "generatedAt": "2026-12-02T09:58:15.000Z",
   "buildDate": "2026-12-07",
-  "updatedAt": "2026-12-10T02:29:28.152Z",
+  "updatedAt": "2026-12-10T02:31:59.548Z",
   "versionFamily": "0.0.1",
-  "manifestSource": "raw",
+  "manifestSource": "origin",
   "persona": "Alice (ElevenLabs premade British female lecturer)",
   "hashAlgo": "sha1",
   "briefingVoice": {
