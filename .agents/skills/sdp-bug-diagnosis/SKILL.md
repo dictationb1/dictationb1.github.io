@@ -1,7 +1,7 @@
 ---
 name: sdp-bug-diagnosis
 description: Evidence-first forensic root-cause debugging for Smart Dictation Player — reproduce every FAIL in a real Chromium/jsdom/server harness before patching, prove the root cause, then fix the smallest correct surface.
-sdp-release: 0.1.0.e
+sdp-release: 0.1.0.f
 ---
 
 # sdp-bug-diagnosis — Evidence-First Forensic Debugging

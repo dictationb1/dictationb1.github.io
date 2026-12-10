@@ -6,11 +6,11 @@
     "Thursday"
   ],
   "session": {
-    "no": "15",
-    "day": "Thursday",
-    "date": "2026-11-26",
-    "display": "SESSION 15 · 26/11/2026 ● CCBE GALLE BRANCH",
-    "title": "Session 15 - Communications & Technology",
+    "no": "18",
+    "day": "Tuesday",
+    "date": "2026-12-08",
+    "display": "SESSION 18 · 08/12/2026 ● CCBE GALLE BRANCH",
+    "title": "Health, Medicine & Exercise",
     "listId": "list_session_8_feelings",
     "classInfo": "CCBE Galle Branch • TUE/THU/IPET015 • Ms. Sumodya Sewmini (Lecturer in Charge)",
     "branch": "CCBE Galle Branch",
@@ -56,8 +56,8 @@
     "defaultsResetV001f": true,
     "appliedSettingsRev": 6
   },
-  "ver": 55,
-  "version": "0.1.0.e",
+  "ver": 56,
+  "version": "0.1.0.f",
   "buildDate": "2026-11-29",
   "credits": {
     "createdBy": "Hansana",
@@ -91,8 +91,8 @@
     "community": "https://ntfy.sh/sdp_dictationb1_comm_v8",
     "inbox": "https://ntfy.sh/sdp_dictationb1_inbox_v8"
   },
-  "appVersion": "0.1.0.e",
-  "settingsRev": 99,
+  "appVersion": "0.1.0.f",
+  "settingsRev": 100,
   "performance": {
     "mode": "paper",
     "lite": {},
@@ -419,7 +419,7 @@
   },
   "updatedAt": "2026-12-09T19:29:06.048Z",
   "updatedAtMs": 1793448000000,
-  "schema": 55,
+  "schema": 56,
   "classInfo": "CCBE Galle Branch • TUE/THU/IPET015 • Ms. Sumodya Sewmini (Lecturer in Charge)",
   "sessionTitle": "Session 15 - Communications & Technology",
   "sessionCode": "Session 15",

@@ -7,7 +7,7 @@
   var APP_VERSION = (function () {
     try { if (SDP && SDP.version) return String(SDP.version); } catch (e) {}
     try { if (global.__SDP_BOOT_VERSION__) return String(global.__SDP_BOOT_VERSION__); } catch (e) {}
-    return '0.1.0.e';
+    return '0.1.0.f';
   })();
   /* v0.0.6.m (P1/P3): the governed Beta channel stays URL-driven for the
      Project Briefing suite. The v0.0.6.m features are permanent on Main;
@@ -912,6 +912,19 @@
   }
   function paintWordCounts() {
     var n = liveTotal(), p = pad2(n), i;
+    /* v0.1.0.f FIX-D (the owner's "Home card said 0 words" symptom): while
+       the boot is still settling, NO count string may paint a literal 0 —
+       the class list is LOADING, not empty. paintWordCounts is a no-op
+       until the boot attempt finishes (onDataReady sets the latch); the
+       readiness badge keeps painting its explicit Loading line. */
+    if (!dataSettled() && n <= 0) {
+      var loadingBadge = byId('homeReadyBadge');
+      if (loadingBadge) {
+        loadingBadge.textContent = t('homeReadyLoading', 'Loading the class word list…');
+        loadingBadge.setAttribute('data-ready', 'loading');
+      }
+      return true;
+    }
     setText(byId('homeSub'), fmtN(t('homeSub', 'Listen, write, and check {N} B1 words with your class.'), n));
     setText(byId('btnStart'), fmtN(t('startDictation', 'Start Dictation (Word #1 to #{N})'), n));
     setText(i18nNode('homeWordsTitle'), fmtN(t('homeWordsTitle', 'Check & Study All {N} Session Words in Order #1–#{P}'), n, p));
@@ -925,7 +938,12 @@
     if (fa) setText(fa, fmtN(t('filterAll', 'All {N}'), n));
     setText(byId('pillsDrawerToggle'), fmtN(t('pillsDrawer', 'Jump to Word 1–{N} ▾'), n));
     setText(byId('boardJumperToggle'), fmtN(t('pillsDrawer', 'Jump to Word 1–{N} ▾'), n));
-    setText(byId('resumeMeta'), fmtN(t('resumeMetaIdle', 'Paused at Word #1 of {N}'), n));
+    /* v0.1.0.f FIX-C/D: the static idle placeholder ("Paused at Word #1")
+       may only paint while NO resume banner is visible — the live banner
+       names the real position (see renderHome). */
+    var resumeBannerVisible = false;
+    try { resumeBannerVisible = !!(byId('resumeBanner') && !byId('resumeBanner').hidden); } catch (eRB) {}
+    if (!resumeBannerVisible) setText(byId('resumeMeta'), fmtN(t('resumeMetaIdle', 'Paused at Word #1 of {N}'), n));
     setLabel(byId('btnDownloadClips'), fmtN(t('downloadClips', ' Download All {N} Word Audio Clips for Offline Use'), n));
     /* v0.1.0.d (VIS-4): the tab label carries the count in tabular form
        ("Words·30"). The old "Words (30)" was 59px wide inside a ~51-57px tab
@@ -939,7 +957,7 @@
        found (a node painted by applyI18n that this painter missed), paint it
        through the shared templating path right now. */
     try {
-      var keys = ['homeWordsTitle', 'homeWordsBtn', 'homeSub', 'flashcardsSub', 'dictTitle', 'filterAll', 'pillsDrawer', 'resumeMeta', 'downloadClips', 'startDictation', 'homeJourney2'];
+      var keys = ['homeWordsTitle', 'homeWordsBtn', 'homeSub', 'flashcardsSub', 'dictTitle', 'filterAll', 'pillsDrawer', 'downloadClips', 'startDictation', 'homeJourney2'];
       for (i = 0; i < keys.length; i++) {
         var node = i18nNode(keys[i]);
         if (node && /\{N\}|\{P\}|\{A\}/.test(str(node.textContent))) {
@@ -961,10 +979,18 @@
 
   /* ══ language / theme  ══ */
   function applyI18n() {
+    /* v0.1.0.f FIX-C: the four deck caption keys (capPlay/capPause/
+       capResume/capStart) are OWNED by Engine.paintDeckCap — they paint the
+       live phase (Pause while playing, Resume while paused). The i18n sweep
+       used to repaint the static index.html literal over the engine state,
+       so the transport read "Pause" after a pause tap whenever EN<->SI (or
+       any applyI18n repaint) ran. The sweep skips them and repaints the
+       engine state after the pass instead. */
+    var engineOwned = { capPlay: 1, capPause: 1, capResume: 1, capStart: 1 };
     var nodes = doc.querySelectorAll('[data-i18n]');
     for (var i = 0; i < nodes.length; i++) {
       var key = nodes[i].getAttribute('data-i18n');
-      if (!key) continue;
+      if (!key || engineOwned[key]) continue;
       var value = t(key);
       if (value === undefined) continue;
       /* v0.0.5.c (GAP 2): never wipe an SVG icon. A [data-i18n] node with a
@@ -981,6 +1007,10 @@
       var pvalue = t(pkey);
       if (pvalue !== undefined) placeholders[j].placeholder = pvalue;
     }
+    /* v0.1.0.f FIX-C: repaint the engine-owned caption in the NEW language
+       right after the sweep, so EN<->SI keeps both the language and the
+       live phase (Resume/Pause/Start) correct. */
+    try { if (SDP.Engine && SDP.Engine.repaintState) SDP.Engine.repaintState(); } catch (eCap) {}
   }
   function paintLangPills() {
     var pills = [byId('btnLang'), byId('guideLangPill')];
@@ -1170,7 +1200,15 @@
     }
     /* v0.0.6.f (R5): the Lecturer tab can never open its PIN pad offline. */
     if (target === 'studio') { try { paintStudioOffline(isOfflineNow()); } catch (e) {} }
-    if (target !== 'player' && target !== 'dict' && target !== 'dictation') pauseForNavigation(target);
+    /* v0.1.0.f FIX-C: ONE coherent rule — dictation audio lives on the
+       Player, so leaving the Player for ANY other tab (including the
+       Words/dict list) pauses the beat and stops speech. The old code
+       exempted 'dict', so switching to Words left the engine running and
+       it kept announcing the next words from behind the Words screen
+       (reproduced: an HTMLMediaElement.play() fired ~3.4 s after the tab
+       switch). The pause state is visible on the Player (Resume + the
+       same word), so nothing is silently continued. */
+    if (target !== 'player') pauseForNavigation(target);
     for (i = 0; i < TABS.length; i++) {
       var screen = byId('screen-' + TABS[i]);
       if (!screen) continue;
@@ -1315,7 +1353,14 @@
         banner.setAttribute('data-state', (enginePaused || draftPaused) ? 'paused' : 'draft');
         setText(byId('resumeText'), t('resumeMetaLine') + (draftIndex + 1) + fmtN(t('ofWord'), liveTotal()) +
           repeatsShown + ' of ' + repeatsTotal + ' · ' + secondsLeft + t('secondsLeft'));
-        setText(byId('resumeMeta'), resumable ? t('resumePaused') : t('resumeMetaIdle'));
+        /* v0.1.0.f FIX-C/D: ONE resume position on the whole card. The meta
+           line used to paint the static resumeMetaIdle ("Paused at Word #1
+           of 30") over the live first line whenever resumable was true —
+           after a reload the card read "Paused at Word #2 …" on one line
+           and "Paused at Word #1" on the other (the owner's contradictory
+           banner). The meta now names the SAME word as resumeText and the
+           ▶ Resume button. */
+        setText(byId('resumeMeta'), t('resumeMetaLine') + (draftIndex + 1) + fmtN(t('ofWord'), liveTotal()));
       }
     }
     var resumeBtn = byId('btnResume');
@@ -2791,17 +2836,28 @@
        spend plus the honest offline-cache state, in one line. */
     return t(offline ? 'toastOfflineCapsule' : 'toastLoadedCapsule') + ' · ' + kb + ' KB';
   }
-  function showToast() {
+  function showToast(text, ms) {
     var node = byId('sdpDataToast');
     if (!node) return;
-    node.textContent = toastText();
+    /* v0.1.0.f FIX-H: the toast finally paints the text it is given. The
+       old signature took NO arguments and always repainted the data capsule
+       ("Loaded · X KB"), so every Studio confirmation passed to it — the
+       publish success line, the locked-outcome line — was silently
+       discarded and the owner saw no captured success after Publish,
+       Sync & Leave. No text -> legacy capsule (the boot badge law). */
+    var custom = !(text === undefined || text === null || str(text) === '');
+    node.textContent = custom ? str(text) : toastText();
     node.hidden = false;
     if (node.classList) node.classList.remove('toast-hidden');
     if (toastTimer) global.clearTimeout(toastTimer);
+    /* v0.1.0.f FIX-H (G5.7e): the default hold stays 2400 ms so the pinned
+       fade law keeps holding; a caller that needs a readable confirmation
+       (the publish success line) passes its own hold explicitly. */
+    var hold = Number(ms) || 2400;
     toastTimer = global.setTimeout(function () {
       if (node.classList) node.classList.add('toast-hidden');
       toastTimer = global.setTimeout(function () { node.hidden = true; }, 420);
-    }, 2400);
+    }, hold);
   }
   function showCapsule(text) {
     var node = byId('sdpDataToast');
@@ -3244,8 +3300,15 @@
     bindTeacherUpdates._bound = true;
     doc.addEventListener('sdp:teacher-updated', function (ev) {
       var rev = Number(ev && ev.detail && ev.detail.settingsRev) || 0;
-      /* R1: the student is told exactly which revision arrived. */
-      showToast(rev ? t('lecturerSyncedToast') + rev + ')' : t('teacherUpdatedToast'));
+      /* R1: the student is told exactly which revision arrived.
+         v0.1.0.f FIX-H: the FIRST-BOOT adoption (appliedSettingsRev 0 ->
+         the shipped class settings) is not user-facing news — it is the
+         normal initial state, and announcing it overwrote the boot data
+         capsule with its KB reading (the G5.7a law). A mid-session publish
+         (a real teacher broadcast arriving later) still announces through
+         the capsule. */
+      if (!dataSettled()) { renderAll(); return; }
+      showCapsule(rev ? t('lecturerSyncedToast') + rev + ')' : t('teacherUpdatedToast'));
       renderAll();
     }, false);
     /* D3: every adopted publish repaints — v0.0.1.e emitted 'sdp:update' to nobody. */
@@ -3385,7 +3448,7 @@
    *     "Tap Anywhere to Start Voice Briefing" pill takes over and the
    *     narration WAITS for the first gesture — never silently skipping.
    * No age detail is ever shown or spoken. */
-  var BETA_SUBVERSION = '0.1.0.e.beta';
+  var BETA_SUBVERSION = '0.1.0.f.beta';
   var BRIEFING_GATE_MS = 10000;
   var PROJECT_START_ISO = '2026-10-22';
   function weeksSinceStart() {
@@ -3394,25 +3457,58 @@
     if (!(t0 > 0)) return 2;
     return Math.max(2, Math.floor((Date.now() - t0) / (7 * 86400000)));
   }
-  /* v0.1.0.d — THE BRIEFING WEEK LAW. Beat 1 is a PRE-BAKED recording: the week
-     number is frozen inside the committed George clip's own text, so comparing
-     it against a wall-clock week made the app REJECT the committed clip every
-     seventh day (the zero cut-off law) and dropped the student onto the robotic
-     device voice — and made the release gates go red on the same schedule. The
-     committed clip's weekStamp is now the single source of truth for the
-     briefing's week: the caption describes the audio that actually plays, and
-     the clip is accepted. The LIVE counter still drives the Studio's weekly
-     re-bake (briefingVoiceDelta compares weekStamp !== currentWeeksSinceStart),
-     so the freshness loop is untouched. Without a committed clip (or with a
-     future-dated stamp) the live counter is used. */
+  /* v0.1.0.f FIX-W1 — THE BRIEFING WEEK COMES FROM THE AUDIO ITSELF.
+     Beat 1 is a PRE-BAKED recording: the week number is frozen inside the
+     committed George clip's own caption text ("started on October 22
+     (5 weeks ago)"), so a wall-clock week made the app REJECT the committed
+     clip every seventh day (the zero cut-off law) and dropped the student
+     onto the robotic device voice.
+     v0.1.0.d tried to fix that by trusting the clip's weekStamp metadata —
+     but weekStamp is stamped from the WALL CLOCK at synthesis time, so it is
+     a timestamp of the bake, not a fact about the words in the MP3, and the
+     two drift apart the moment a week rolls over (the shipped pack carried
+     weekStamp 6 over audio that says 5: caption ≠ spoken audio, and the
+     committed clip was rejected again). The caption the app renders must
+     describe the audio that actually plays, so the week is now READ FROM THE
+     COMMITTED CAPTION and the clip is accepted by construction.
+     parseBriefingAudioWeek() is the single reader; the Studio's freshness
+     loop is untouched and still compares the metadata against the LIVE
+     wall clock (briefingVoiceDelta) to schedule the weekly re-bake. */
+  var BRIEFING_AUDIO_WEEK = { text: '', week: 0 };
+  function parseBriefingAudioWeek() {
+    try {
+      var pack = SDP.Speech && SDP.Speech.clipManifest ? SDP.Speech.clipManifest() : null;
+      var e = pack && pack.clips ? pack.clips['_intro_male_1'] : null;
+      var t = e ? str(e.text) : '';
+      if (!t) return 0;
+      if (BRIEFING_AUDIO_WEEK.text === t) return BRIEFING_AUDIO_WEEK.week;
+      var w = 0;
+      /* the sentence renders {W} as "(N weeks ago)"; a pre-baked caption
+         carries the literal number the narrator actually spoke */
+      var m = t.match(/\((\d{1,2})\s+weeks?\s+ago\)/i) || t.match(/\b(\d{1,2})\s+weeks?\s+ago\b/i);
+      if (m) w = Number(m[1]) || 0;
+      if (!(w >= 1 && w <= 999)) w = 0;
+      BRIEFING_AUDIO_WEEK.text = t;
+      BRIEFING_AUDIO_WEEK.week = w;
+      return w;
+    } catch (eW) { return 0; }
+  }
   function briefingWeek() {
     var live = weeksSinceStart();
+    /* 1) the literal week inside the committed caption (the audio's own
+          truth) — this is what makes the caption match the MP3 */
+    var baked = parseBriefingAudioWeek();
+    if (baked >= 1) return baked;
+    /* 2) a committed clip that renders {W} verbatim, or a pack whose
+          weekStamp is still current: the stamp is trustworthy only while it
+          equals the live counter (otherwise it is a stale bake, not audio) */
     try {
       var pack = SDP.Speech && SDP.Speech.clipManifest ? SDP.Speech.clipManifest() : null;
       var e = pack && pack.clips ? pack.clips['_intro_male_1'] : null;
       var w = e ? Number(e.weekStamp || 0) : 0;
-      if (w >= 2 && w <= live) return w;
-    } catch (eW) {}
+      if (w >= 2 && w <= live && w === live) return w;
+    } catch (eW2) {}
+    /* 3) no committed clip (fresh install / offline shell): the live counter */
     return live;
   }
   /* v0.0.6.q Pillar 2 — the PARAGRAPH-1 COMPLETION GATE STATE: beat1Done is

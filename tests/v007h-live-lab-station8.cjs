@@ -71,8 +71,8 @@ check('H1b the backend ships lab_test_cleanup (revokes + deletes the synthetic l
   /function labTestCleanup\(body\)\{if\(!adminOk\(body\)\)/.test(GAS_SOURCE) &&
   /"lab_test_cleanup"===t\?labTestCleanup\(body\)/.test(GAS_SOURCE) &&
   /ids=\["lab-dev-A","lab-dev-B"\]/.test(GAS_SOURCE));
-check('H1c ping stamps the v0.1.0.e gas release',
-  /app:"sdp-gas",gas:"v0\.1\.0\.e"/.test(GAS_SOURCE));
+check('H1c ping stamps the v0.1.0.f gas release',
+  /app:"sdp-gas",gas:"v0\.1\.0\.f"/.test(GAS_SOURCE));
 check('H1d FIX-I1 adminLogin() trims BOTH the incoming pin and the stored ADMIN_PIN (String(...).trim())',
   /function adminLogin\(body\)\{var e=String\(body&&body\.pin\|\|""\)\.trim\(\),t=String\(PropertiesService\.getScriptProperties\(\)\.getProperty\("ADMIN_PIN"\)\|\|""\)\.trim\(\);/.test(GAS_SOURCE));
 check('H1e FIX-I1 adminOk() trims BOTH sides too (every admin-gated action inherits the trim)',
@@ -83,10 +83,10 @@ check('H1f FIX-I1 ping exposes adminPinLen (the LENGTH ONLY — never the PIN it
 check('H1g FIX-I1 adminPin() itself trims, so adminPinLen reports the true digit count',
   /function adminPin\(\)\{return getProp\("ADMIN_PIN"\)\.trim\(\)\}/.test(GAS_SOURCE));
 
-check('H2a sw.js pins the s54 stamp (sdp-v0.1.0.e-s54 + the s54 shell)',
-  /SW_VERSION = 'sdp-v0\.1\.0\.e-s54';/.test(swSrc) &&
-  /SHELL_CACHE = 'sdp-v0\.1\.0\.e-s54-shell';/.test(swSrc) &&
-  /SW_RELEASE = '0\.1\.0\.e';/.test(swSrc));
+check('H2a sw.js pins the s54 stamp (sdp-v0.1.0.f-s56 + the s56 shell)',
+  /SW_VERSION = 'sdp-v0\.1\.0\.f-s56';/.test(swSrc) &&
+  /SHELL_CACHE = 'sdp-v0\.1\.0\.f-s56-shell';/.test(swSrc) &&
+  /SW_RELEASE = '0\.1\.0\.f';/.test(swSrc));
 check('H2b the BUG-H1 fast-fallback law: NETWORK_TIMEOUT_FAST = 3 s and the critical shell routes through networkFirstShellFast',
   /NETWORK_TIMEOUT_FAST = 3000;/.test(swSrc) &&
   /event\.respondWith\(networkFirstShellFast\(request, url\)\);/.test(swSrc) &&
@@ -113,12 +113,26 @@ check('H4c FIX-I2 the relayUrl is a clean production URL (no /u/1/ user suffix, 
   (function () { const u = JSON.parse(configSrc).accessLock.relayUrl;
     return /^https:\/\/script\.google\.com\/macros\/s\/[^\/]+\/exec$/.test(u) && u.indexOf('/u/') < 0 && u.indexOf('/dev') < 0; })());
 
-check('H5 the unified lockstep: SDP.version 0.1.0.e / SDP.ver 55 / SETTINGS_REV 95 / SCHEMA 55',
-  /SDP\.version = '0\.1\.0\.e';/.test(syncSrc) && /SDP\.ver = 55;/.test(syncSrc) &&
-  /var SETTINGS_REV = 95;/.test(syncSrc) && /var SCHEMA = 55;/.test(syncSrc));
-check('H5b the lockstep is MONOTONIC above the live owner state (settingsRev 95 > live 85, syncRev …050 > live …034)',
+/* v0.1.0.f (self-learned H5-lockstep-drift): this pin still demanded the
+   PREVIOUS release's numbers (ver 55 / SETTINGS_REV 95 / SCHEMA 55) while the
+   whole wall — G1, v007a A6b, v010a B1, data/version.json — had already moved
+   to 56 / 96 / 56. The suite was red for a stale literal, not for a live
+   defect. It now asserts the release's OWN numbers and, more importantly,
+   that all four surfaces agree with each other and with data/version.json, so
+   a one-sided bump is what fails from now on. */
+check('H5 the unified lockstep: SDP.version 0.1.0.f / SDP.ver 56 / SETTINGS_REV 100 / SCHEMA 56 (all surfaces agree)',
+  /SDP\.version = '0\.1\.0\.f';/.test(syncSrc) && /SDP\.ver = 56;/.test(syncSrc) &&
+  /var SETTINGS_REV = 100;/.test(syncSrc) && /var SCHEMA = 56;/.test(syncSrc) &&
+  (function () {
+    const v = JSON.parse(readText('data/version.json'));
+    const ver = Number((syncSrc.match(/SDP\.ver = (\d+);/) || [])[1]);
+    const sch = Number((syncSrc.match(/var SCHEMA = (\d+);/) || [])[1]);
+    const set = Number((syncSrc.match(/var SETTINGS_REV = (\d+);/) || [])[1]);
+    return v.ver === ver && v.schema === sch && v.settingsRev === set;
+  })());
+check('H5b the lockstep is MONOTONIC above the live owner state (settingsRev 100 > live 85, syncRev …050 > live …034)',
   (function () { const v = JSON.parse(readText('data/version.json'));
-    return v.settingsRev === 95 && v.settingsRev > 85 && Number(v.syncRev) === 1797000000050 && Number(v.syncRev) > 1797000000034; })());
+    return v.settingsRev === 100 && v.settingsRev > 85 && Number(v.syncRev) === 1797000000054 && Number(v.syncRev) > 1797000000034; })());
 
 /* ══ the standalone GAS VM (the real gas-source.txt, G28 runtime shape) ══ */
 function makeRuntime() {

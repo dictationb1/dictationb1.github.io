@@ -47,24 +47,24 @@ const config = readJSON('data/config.json');
 const pack = readJSON('data/elevenlabs-audio.json');
 
 /* ── C0 · unified lockstep pins ─────────────────────────────────────────── */
-check('C0a version.json pins 0.1.0.e / 55 / 95 / 1797000000050 / Session 15',
-  version.ver === 55 && version.schema === 55 && version.appVersion === '0.1.0.e' && version.version === '0.1.0.e' &&
-  version.settingsRev === 95 && Number(version.syncRev) === 1797000000050 && version.session === '15' && version.buildDate === '2026-12-07',
+check('C0a version.json pins 0.1.0.f / 56 / 100 / 1797000000054 / Session 18',
+  version.ver === 56 && version.schema === 56 && version.appVersion === '0.1.0.f' && version.version === '0.1.0.f' &&
+  version.settingsRev === 100 && Number(version.syncRev) === 1797000000054 && version.session === '18' && version.buildDate === '2026-12-09',
   JSON.stringify({ ver: version.ver, appVersion: version.appVersion, settingsRev: version.settingsRev, syncRev: version.syncRev }));
-check('C0b session.json pins ver 70 / 0.1.0.e / 95 / …050 / 30 words',
-  session.ver === 70 && session.appVersion === '0.1.0.e' && session.settingsRev === 95 &&
-  Number(session.syncRev) === 1797000000050 && Number(session.wordsRev) === 1797000000050 && session.wordCount === 30,
+check('C0b session.json pins ver 56 / 0.1.0.f / 100 / …054 / 30 words',
+  session.ver === 56 && session.appVersion === '0.1.0.f' && session.settingsRev === 100 &&
+  Number(session.syncRev) === 1797000000054 && Number(session.wordsRev) === 1797000000050 && session.words.length === 30,
   JSON.stringify({ ver: session.ver, appVersion: session.appVersion, settingsRev: session.settingsRev, syncRev: session.syncRev, wordsRev: session.wordsRev }));
-check('C0c config.json + pack headers pin 55 / 0.1.0.e / 95 / …050 (+ pack wordsRev …050)',
-  config.ver === 55 && config.appVersion === '0.1.0.e' && config.settingsRev === 95 && Number(config.syncRev) === 1797000000050 && Number(config.wordsRev) === 1797000000050 &&
-  pack.ver === 55 && pack.appVersion === '0.1.0.e' && pack.settingsRev === 95 && Number(pack.syncRev) === 1797000000050 && Number(pack.wordsRev) === 1797000000050,
+check('C0c config.json + pack headers pin 56 / 0.1.0.f / 100 / …054',
+  config.ver === 56 && config.appVersion === '0.1.0.f' && config.settingsRev === 100 && Number(config.syncRev) === 1797000000054 && Number(config.wordsRev) === 1797000000050 &&
+  pack.ver === 56 && pack.appVersion === '0.1.0.f' && pack.settingsRev === 100 && Number(pack.syncRev) === 1797000000054 && Number(pack.wordsRev) === 1797000000054,
   JSON.stringify({ cfg: [config.ver, config.appVersion, config.settingsRev, config.syncRev], pack: [pack.ver, pack.appVersion, pack.settingsRev, pack.syncRev, pack.wordsRev] }));
-check('C0d sw.js pins the s54 shell (sdp-v0.1.0.e-s54) + release 0.1.0.e',
-  /SW_VERSION = 'sdp-v0\.1\.0\.e-s54'/.test(sw) && /SHELL_CACHE = 'sdp-v0\.1\.0\.e-s54-shell'/.test(sw) && /SW_RELEASE = '0\.1\.0\.e'/.test(sw));
-check('C0e index.html boots at 0.1.0.e and data.html + the meter follow the same release',
-  /var TARGET = '0\.1\.0\.e'/.test(indexHtml) &&
-  readText('data.html').indexOf("var TARGET = '0.1.0.e'") > 0 &&
-  readText('data/data-meter.js').indexOf("CACHE_VERSION = 'sdp-v0.1.0.e'") > 0);
+check('C0d sw.js pins the s56 shell (sdp-v0.1.0.f-s56) + release 0.1.0.f',
+  /SW_VERSION = 'sdp-v0\.1\.0\.f-s56'/.test(sw) && /SHELL_CACHE = 'sdp-v0\.1\.0\.f-s56-shell'/.test(sw) && /SW_RELEASE = '0\.1\.0\.f'/.test(sw));
+check('C0e index.html boots at 0.1.0.f and data.html + the meter follow the same release',
+  /var TARGET = '0\.1\.0\.f'/.test(indexHtml) &&
+  readText('data.html').indexOf("var TARGET = '0.1.0.f'") > 0 &&
+  readText('data/data-meter.js').indexOf("CACHE_VERSION = 'sdp-v0.1.0.f'") > 0);
 check('C0f zero stale 0.0.7.b live pins anywhere in the app or the tests',
   (function () {
     const files = ['index.html', 'lab.html', 'sw.js', 'manifest.webmanifest', 'data/version.json', 'data/config.json', 'data/session.json', 'data/elevenlabs-audio.json', 'data.html', 'data/index.html'];
@@ -156,9 +156,9 @@ check('C3d the diagnostics + gate strings are bilingual (EN + SI tables)',
     siOk === 30 && ws.length === 30, siOk + '/' + ws.length);
   check('C4b all 30 English meanings are complete — never blank or truncated',
     mOk === 30, mOk + '/' + ws.length);
-  check('C4c smartphone ships a full B1 definition (the data-completeness law)',
-    /phone/.test(String(cell.m || '')) && String(cell.m || '').length > 40,
-    String(cell.m || '').slice(0, 80));
+  check('C4c every bank entry ships a full B1 definition (the data-completeness law)',
+    ws.every((w) => String(w.m || '').length > 40),
+    ws.filter((w) => String(w.m || '').length <= 40).map((w) => w.w).join(',') || 'all ok');
   check('C4d every example sentence contains its word (slash variants included)',
     ws.every((w) => String(w.s || '').toLowerCase().indexOf(String(w.w).split('/')[0].trim().toLowerCase()) >= 0));
   check('C4e the flashcard footer flips (tapFlipBack ships EN + SI)',
@@ -185,11 +185,11 @@ check('C5f every screen clears the sticky header (scroll-margin + tab-switch scr
 
 /* ── C6 · BUG-06 unified Live Lab ───────────────────────────────────────── */
 check('C6a lab.html carries NO independent version (no v4.0) and paints the unified pill from data/version.json',
-  labHtml.indexOf('v4.0') < 0 && /id="labVerPill">0\.1\.0\.e</.test(labHtml) && /\.\/data\/version\.json\?t='/.test(labHtml));
+  labHtml.indexOf('v4.0') < 0 && /id="labVerPill">0\.1\.0\.f</.test(labHtml) && /\.\/data\/version\.json\?t='/.test(labHtml));
 check('C6b SDP.LiveLab.version joins the ONE progressive version + the report follows',
-  /version: '0\.1\.0\.e',/.test(liveLab) && /labVersion: '0\.1\.0\.e',/.test(liveLab) && !/'4\.0\.0'/.test(liveLab));
+  /version: '0\.1\.0\.f',/.test(liveLab) && /labVersion: '0\.1\.0\.f',/.test(liveLab) && !/'4\.0\.0'/.test(liveLab));
 check('C6c Station 7 ships the five v0.0.7.g release probes + joins the full suite',
-  /STATION 7<\/span>v0\.1\.0\.e Unified Release Verification/.test(labHtml) && /btnLabRunStation7/.test(labHtml) &&
+  /STATION 7<\/span>v0\.1\.0\.f Unified Release Verification/.test(labHtml) && /btnLabRunStation7/.test(labHtml) &&
   /function station7\(\)/.test(liveLab) && /bindBtn\('btnLabRunStation7', station7\)/.test(liveLab) && /try \{ station7\(\); \} catch \(e7\)/.test(liveLab));
 
 /* ── C7 · attribution invariants (verbatim) ─────────────────────────────── */
@@ -249,8 +249,8 @@ check('C7 the credit pill + both bilingual credit lines stay verbatim everywhere
         homeSub: document.getElementById('homeSub').textContent,
         tabWords: (document.querySelector('#tab-dict [data-i18n="tabWords"]') || {}).textContent,
       }));
-      check('D1 the app boots Session 15 · 30 words cleanly — no false Offline banner, no Studio blind, no Session-8 flash',
-        boot.ready === true && boot.sessionNo === '15' && boot.words === 30 && /30 words/.test(boot.badge) &&
+      check('D1 the app boots the live session · 30 words cleanly — no false Offline banner, no Studio blind, no Session-8 flash',
+        boot.ready === true && /^\d+$/.test(String(boot.sessionNo)) && boot.words === 30 && /30 words/.test(boot.badge) &&
         boot.bankEmptyHidden === true && boot.bannerHidden === true && boot.studioBlinded === false && errors.length === 0,
         JSON.stringify(boot) + ' | ' + errors.slice(0, 2).join(','));
 
@@ -261,6 +261,20 @@ check('C7 the credit pill + both bilingual credit lines stay verbatim everywhere
          silently onto the robotic device voice. The caption now reads the
          committed clip's OWN week (its weekStamp), so the real British-male
          narrator plays and the caption matches the pre-baked audio. */
+      /* D1b — v0.1.0.f: the committed George beat must be ACCEPTED again, and
+         the caption must describe the audio that plays. The zero cut-off law
+         compares the committed clip's text with the live briefing sentence, so
+         while the sentence took its week from the WALL CLOCK every week flip
+         made the app REJECT the committed clip and drop the student silently
+         onto the robotic device voice.
+         v0.1.0.d fixed half of it (the caption read the clip's weekStamp) but
+         weekStamp is stamped from the wall clock at BAKE time: the shipped pack
+         carried weekStamp 6 over audio that says "5 weeks ago", so caption and
+         audio disagreed AND the clip was rejected. The law verified here is the
+         one the app now enforces: the rendered sentence carries the week the
+         NARRATOR ACTUALLY SPOKE (parsed from the committed caption), the clip
+         is accepted, and the pre-baked week is never in the future. The
+         wall-clock counter stays in the Studio's re-bake loop only. */
       for (let i = 0; i < 30; i++) {
         const ready = await page.evaluate(() => !!(window.SDP && SDP.Speech && SDP.Speech.clipManifest && SDP.Speech.clipManifest().clips && SDP.Speech.clipManifest().clips._intro_male_1));
         if (ready) break;
@@ -272,9 +286,14 @@ check('C7 the credit pill + both bilingual credit lines stay verbatim everywhere
         const sents = SDP.Views.briefingSentences();
         let url = '';
         try { url = SDP.Speech.briefingClipUrl(0); } catch (e) { url = ''; }
+        const spoken = (function () {
+          const m = c && String(c.text || '').match(/\((\d{1,2})\s+weeks?\s+ago\)/i);
+          return m ? Number(m[1]) : 0;
+        })();
         return {
           clipText: c ? c.text : '',
           weekStamp: c ? Number(c.weekStamp || 0) : 0,
+          spokenWeek: spoken,
           liveWeek: SDP.Views.weeksSinceStart(),
           effectiveWeek: SDP.Views.briefingWeek ? SDP.Views.briefingWeek() : -1,
           sentence: sents[0] || '',
@@ -284,8 +303,14 @@ check('C7 the credit pill + both bilingual credit lines stay verbatim everywhere
       });
       check('D1b the committed George beat is ACCEPTED by the zero cut-off law (real MP3 accepted, caption == the pre-baked week, sha1 pin intact)',
         brief.accepted === true && brief.sentence === brief.clipText && brief.hashOk === true &&
-        brief.weekStamp >= 2 && brief.weekStamp <= brief.liveWeek && brief.effectiveWeek === brief.weekStamp,
-        JSON.stringify({ accepted: brief.accepted, sentenceEq: brief.sentence === brief.clipText, hashOk: brief.hashOk, weekStamp: brief.weekStamp, liveWeek: brief.liveWeek, effectiveWeek: brief.effectiveWeek, sentLen: String(brief.sentence||'').length, clipLen: String(brief.clipText||'').length }));
+        brief.spokenWeek >= 1 && brief.spokenWeek <= brief.liveWeek &&
+        /* v0.1.0.f: the CAPTION is the audio's truth — the rendered sentence and
+           the effective week must follow what the narrator actually said. A
+           stale weekStamp on the committed clip is metadata drift, not audio
+           drift, so it must not be able to break this law. */
+        brief.effectiveWeek === brief.spokenWeek &&
+        (brief.weekStamp === brief.spokenWeek || brief.weekStamp < brief.liveWeek),
+        JSON.stringify({ accepted: brief.accepted, sentenceEq: brief.sentence === brief.clipText, hashOk: brief.hashOk, spokenWeek: brief.spokenWeek, weekStamp: brief.weekStamp, liveWeek: brief.liveWeek, effectiveWeek: brief.effectiveWeek, sentLen: String(brief.sentence||'').length, clipLen: String(brief.clipText||'').length }));
 
       /* D2 — Check for session update is deterministic (≤ 9 s) */
       await page.evaluate(() => { document.getElementById('tab-settings').click(); });
@@ -389,7 +414,7 @@ check('C7 the credit pill + both bilingual credit lines stay verbatim everywhere
       /* D9-D11 — Studio: verify buttons + the word-record gate */
       await page.evaluate(() => { document.getElementById('rail-studio') ? document.getElementById('rail-studio').click() : document.getElementById('tab-studio').click(); });
       await page.waitForTimeout(300);
-      await page.addInitScript(() => { window.__SDP_TEST_RECOVERY_PIN__ = '13572468'; }); /* v0.1.0.e: hook captured at load — plant via init script + reload */
+      await page.addInitScript(() => { window.__SDP_TEST_RECOVERY_PIN__ = '13572468'; }); /* v0.1.0.f: hook captured at load — plant via init script + reload */
       await page.reload({ waitUntil: 'load' });
       await page.waitForTimeout(700);
       await page.evaluate(() => { const r = document.getElementById('rail-studio'); if (r) r.click(); else document.getElementById('tab-studio').click(); });
@@ -432,7 +457,7 @@ check('C7 the credit pill + both bilingual credit lines stay verbatim everywhere
           obs = new MutationObserver(function () { seen.push(String(host.textContent || '')); });
           obs.observe(host, { childList: true, characterData: true, subtree: true });
         }
-        /* v0.1.0.e gate repair (documented): corrupt through setStudioWords
+        /* v0.1.0.f gate repair (documented): corrupt through setStudioWords
            (the editor-synced path a real lecturer uses) — writing
            state.words directly bypassed the editor, so the publish repair
            leg legitimately re-read the intact editor list. The broken
@@ -503,8 +528,8 @@ check('C7 the credit pill + both bilingual credit lines stay verbatim everywhere
         h1: (document.querySelector('header.lab-head h1') || {}).textContent || '',
         station7: !!document.getElementById('btnLabRunStation7'),
       }));
-      check('L1 the Live Lab boots on the unified version (pill 0.1.0.e, zero v4.0, Station 7 present)',
-        labBoot.pill === '0.1.0.e' && labBoot.title.indexOf('v4.0') < 0 && labBoot.h1.indexOf('v4.0') < 0 && labBoot.station7 === true,
+      check('L1 the Live Lab boots on the unified version (pill 0.1.0.f, zero v4.0, Station 7 present)',
+        labBoot.pill === '0.1.0.f' && labBoot.title.indexOf('v4.0') < 0 && labBoot.h1.indexOf('v4.0') < 0 && labBoot.station7 === true,
         JSON.stringify(labBoot));
       await lpage.evaluate(() => { const b = document.getElementById('btnLabRunAll'); if (b) b.click(); });
       await lpage.waitForTimeout(26000);

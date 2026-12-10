@@ -123,7 +123,7 @@
   ];
 
   /* ── Tour engine state ───────────────────────────────────────────────── */
-  var G = { open: false, mode: 'simple', steps: [], index: 0, nodes: [], welcome: null, bound: false };
+  var G = { open: false, mode: 'simple', steps: [], index: 0, nodes: [], welcome: null, bound: false, decided: false, deferredAuto: false };
 
   function ensureDom() {
     if (G.nodes.length) return true;
@@ -158,7 +158,9 @@
       if (k === 'escape') {
         if (G.open) { close(true); return; }
         var w = byId('sdpGuideWelcome');
-        if (w) { try { w.parentNode.removeChild(w); } catch (e) {} G.welcome = null; saveSeen(); }
+        /* v0.1.0.f FIX-B: Escape tears down the ENTIRE guide DOM, not just
+           the welcome card (the same black-veil law as "Maybe later"). */
+        if (w) { try { w.parentNode.removeChild(w); } catch (e) {} G.welcome = null; G.decided = true; saveSeen(); removeDom(); }
         return;
       }
       if (!G.open) return;
@@ -203,6 +205,10 @@
   }
   function openChooser() {
     close(true);
+    /* v0.1.0.f FIX-B2: a deferred auto-prompt that fires after the lecturer
+       already answered the card re-mounts the shade over a clean Studio (the
+       "veil came back" symptom) — drop it once a choice was made. */
+    if (G.deferredAuto && G.decided) return false;
     ensureDom();
     var w = byId('sdpGuideWelcome');
     if (w) { try { w.parentNode.removeChild(w); } catch (e) {} }
@@ -224,8 +230,14 @@
       var m = ev && ev.target && ev.target.getAttribute ? ev.target.getAttribute('data-guide-mode') : null;
       if (!m) return;
       try { w.parentNode.removeChild(w); } catch (e) {}
+      G.decided = true;
       saveSeen();
+      /* v0.1.0.f FIX-B (black-veil symptom): every chooser answer ends with a
+         FULL teardown — "Maybe later" once removed only the welcome card and
+         left the spot's 9999px shadow darkening the Studio. Simple/Advanced
+         still run open(m), which re-creates the trio. */
       if (m === 'simple' || m === 'advanced') open(m);
+      else removeDom();
     }, false);
     G.welcome = w;
     return true;
@@ -237,6 +249,9 @@
   }
 
   function close(silent) {
+    /* only a REAL user decision seals the session; close(true) is the
+       programmatic teardown and must never suppress the first-run prompt. */
+    if (!silent) G.decided = true;
     var w = byId('sdpGuideWelcome');
     if (w) { try { w.parentNode.removeChild(w); } catch (e) {} }
     G.welcome = null;
@@ -340,10 +355,12 @@
       if (!cur || seen === cur) return false;
       /* a NEW release (or first run): offer the guide once, on the next tick
          so the studio markup is fully mounted first */
+      if (G.decided) return false;
       global.setTimeout(function () {
         try {
+          G.deferredAuto = true;
           if (SDP.Studio && SDP.Studio.isUnlocked && SDP.Studio.isUnlocked()) openChooser();
-        } catch (e) {}
+        } catch (e) {} finally { G.deferredAuto = false; }
       }, 600);
       return true;
     } catch (e) { return false; }

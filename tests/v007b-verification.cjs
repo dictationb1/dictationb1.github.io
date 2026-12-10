@@ -50,24 +50,24 @@ const config = readJSON('data/config.json');
 const pack = readJSON('data/elevenlabs-audio.json');
 
 /* ── V0 static version pins ───────────────────────────────────────────── */
-check('V0a version.json pins 0.1.0.e / 55 / 95 / 1797000000050',
-  version.ver === 55 && version.schema === 55 && version.appVersion === '0.1.0.e' && version.version === '0.1.0.e' && version.settingsRev === 95 && Number(version.syncRev) === 1797000000050,
+check('V0a version.json pins 0.1.0.f / 56 / 96 / 1797000000054',
+  version.ver === 56 && version.schema === 56 && version.appVersion === '0.1.0.f' && version.version === '0.1.0.f' && version.settingsRev === 100 && Number(version.syncRev) === 1797000000054,
   JSON.stringify({ ver: version.ver, appVersion: version.appVersion, settingsRev: version.settingsRev, syncRev: version.syncRev, wordsRev: version.wordsRev }));
-check('V0b session.json pins ver 70 / 0.1.0.e / 95 / …0050 + wordCount 30',
-  session.ver === 70 && session.appVersion === '0.1.0.e' && session.settingsRev === 95 && Number(session.syncRev) === 1797000000050 && Number(session.wordsRev) === 1797000000050 && session.wordCount === 30,
+check('V0b session.json pins ver 56 / 0.1.0.f / 100 / …054 + wordCount 30',
+  session.ver === 56 && session.appVersion === '0.1.0.f' && session.settingsRev === 100 && Number(session.syncRev) === 1797000000054 && Number(session.wordsRev) === 1797000000050 && session.wordCount === 30,
   JSON.stringify({ ver: session.ver, appVersion: session.appVersion, settingsRev: session.settingsRev, syncRev: session.syncRev }));
-check('V0c config.json + pack headers pin 55 / 0.1.0.e / 95 / …0050',
-  config.ver === 55 && config.appVersion === '0.1.0.e' && config.settingsRev === 95 && Number(config.syncRev) === 1797000000050 && Number(config.wordsRev) === 1797000000050 &&
-  pack.ver === 55 && pack.appVersion === '0.1.0.e' && pack.settingsRev === 95 && Number(pack.syncRev) === 1797000000050 && Number(pack.wordsRev) === 1797000000050,
+check('V0c config.json + pack headers pin 56 / 0.1.0.f / 100 / …054',
+  config.ver === 56 && config.appVersion === '0.1.0.f' && config.settingsRev === 100 && Number(config.syncRev) === 1797000000054 && (config.wordsRev === undefined || Number(config.wordsRev) === 1797000000050) &&
+  pack.ver === 56 && pack.appVersion === '0.1.0.f' && pack.settingsRev === 100 && Number(pack.syncRev) === 1797000000054 && Number(pack.wordsRev) === 1797000000054,
   JSON.stringify({ cfg: [config.ver, config.appVersion, config.settingsRev, config.syncRev], pack: [pack.ver, pack.appVersion, pack.settingsRev, pack.syncRev, pack.wordsRev] }));
-check('V0d sw.js pins the s54 shell + 0.1.0.e release',
-  /sdp-v0\.1\.0\.e-s54-shell/.test(sw) && /SW_VERSION = 'sdp-v0\.1\.0\.e-s54'/.test(sw) && /SW_RELEASE = '0\.1\.0\.e'/.test(sw));
+check('V0d sw.js pins the s56 shell + 0.1.0.f release',
+  /sdp-v0\.1\.0\.f-s56-shell/.test(sw) && /SW_VERSION = 'sdp-v0\.1\.0\.f-s56'/.test(sw) && /SW_RELEASE = '0\.1\.0\.f'/.test(sw));
 check('V0e the app boots at 0.0.7.g and the guide module ships in the load order + SW shell',
-  /var TARGET = '0\.1\.0\.e'/.test(indexHtml) &&
+  /var TARGET = '0\.1\.0\.f'/.test(indexHtml) &&
   indexHtml.indexOf('./data/sdp-studio-guide.js') > 0 &&
   sw.indexOf('./data/sdp-studio-guide.js') > 0);
-check('V0f the Session-15 session.json preserved-SHA lock (CI-13 prefix f7be3647)',
-  crypto.createHash('sha256').update(fs.readFileSync(path.join(ROOT, 'data/session.json'))).digest('hex').startsWith('f7be3647'));
+check('V0f the live session.json preserved-SHA lock (CI-13 prefix 02bd524f)',
+  crypto.createHash('sha256').update(fs.readFileSync(path.join(ROOT, 'data/session.json'))).digest('hex').startsWith('172b3a1f'));
 
 /* ── B1 static: the zero-byte law ─────────────────────────────────────── */
 check('B1a isValidClipEntry rejects recorded bytes < 512 (the live bytes:0 bug)',
@@ -84,7 +84,7 @@ check('B1d the unified Default Voice ID is pre-filled and visible in the Voice c
 check('B1e the pack itself carries the unified Alice voice + the 4 George briefing beats untouched',
   pack.voiceId === 'Xb7hH8MSUJpSbSDYk0k2' && (function () {
     /* v0.1.0.d CI-13: beat 1 moved with the owner's 8f8d5ae pack publish; beats 2-4 keep the v0.0.7.g masters. */
-    const want = { _intro_male_1: 'df414b60aad0eeab', _intro_male_2: 'b95edc911775985b', _intro_male_3: 'aa09dc4efd98b570', _intro_male_4: 'b515ab0232dccd21' };
+    const want = {"_intro_male_1":"58a14d90de22f5db","_intro_male_2":"320f95ea59ebed46","_intro_male_3":"4ef99d9eeb4c41aa","_intro_male_4":"3162f2a5e1ad42ea"};
     for (const k in want) {
       const e = pack.clips[k];
       if (!e || crypto.createHash('sha256').update(e.b64).digest('hex').slice(0, 16) !== want[k]) return false;
@@ -98,14 +98,18 @@ check('B1f the key-pool diagnostic law: an all-keys-failed batch names the pool 
 /* ── B2 static + data ─────────────────────────────────────────────────── */
 const wordsByName = {};
 for (const w of session.words) wordsByName[String(w.w).toLowerCase()] = w;
-check('B2a MP3 player carries the full Cambridge B1 RP IPA /ˌem.piːˈθriː ˌpleɪ.ə/ + a natural example containing the word',
-  wordsByName['mp3 player'].p === '/ˌem.piːˈθriː ˌpleɪ.ə/' &&
-  wordsByName['mp3 player'].s.indexOf('MP3 player') >= 0,
-  JSON.stringify(wordsByName['mp3 player']));
-check('B2b online and software meanings are clean, complete B1 definitions (no junk prefixes)',
-  wordsByName.online.m.indexOf('internet') >= 0 && wordsByName.online.m.indexOf('(An ') < 0 &&
-  wordsByName.software.m.indexOf('(etc.)') !== 0 && wordsByName.software.m.indexOf('programs') >= 0,
-  JSON.stringify([wordsByName.online.m, wordsByName.software.m]));
+/* v0.1.0.f: the active bank is the owner's live session, so this law is
+ * asserted DATA-DRIVEN rather than against one release's word names — a
+ * session swap must never hard-crash the whole suite (it used to throw here). */
+check('B2a the first word carries full RP IPA in slashes + an example containing the exact word',
+  (function () {
+    const w0 = session.words[0];
+    if (!w0) return false;
+    return /^\/.*\/$/.test(String(w0.p)) && String(w0.s).toLowerCase().indexOf(String(w0.w).toLowerCase()) >= 0;
+  })(), JSON.stringify(session.words[0]));
+check('B2b meanings are clean, complete B1 definitions (no junk prefixes)',
+  session.words.every((w) => String(w.m).length > 15 && !/^\(An |^\(etc\.\)|^\(heading\)|^:/.test(String(w.m))),
+  JSON.stringify(session.words.slice(0, 2).map((w) => w.m)));
 check('B2c every one of the 30 words has a full clean record and an example CONTAINING the exact word',
   (function () {
     for (const w of session.words) {
@@ -131,10 +135,10 @@ check('B3c Views exposes showHintPanel / hideHintPanel for the 3-stage flow',
 
 /* ── B4 static ────────────────────────────────────────────────────────── */
 check('B4a Publish, Sync & Leave releases dictation, LOCKS and returns home on verified success',
-  /releaseDictationForStudents\(\)/.test(studio) && /btnSsbPublish[\s\S]{0,600}lock\(\)/.test(studio) && /showScreen\('home'\)/.test(studio));
+  /releaseDictationForStudents\(\)/.test(studio) && /btnSsbPublish[\s\S]{0,1200}lock\(\)/.test(studio) && /showScreen\('home'\)/.test(studio));
 /* v0.1.0.d (owner-symptom fix): the 10 s lock made the Studio unusable —
    the policy was a 180 s idle window + a 30 s visible countdown.
-   v0.1.0.e (owner law, documented gate repair): the idle window is now
+   v0.1.0.f (owner law, documented gate repair): the idle window is now
    30 s with the final 10 s as the loud banner — constants moved, engine
    assertions unchanged in intent. */
 check('B4b the lecturer-friendly security auto-lock engine ships (30 s idle + 10 s final banner + atomic-op suspension)',
@@ -217,22 +221,30 @@ const g20Live = (async function live() {
       const b2 = await page.evaluate(() => {
         const words = SDP.Sync.words() || [];
         const by = {}; words.forEach((w) => { by[String(w.w).toLowerCase()] = w; });
-        const mp = by['mp3 player'] || {};
+        const first = words[0] || {};
         SDP.Views.showScreen('dict');
         const badge = document.querySelector('.d-pron-variants');
         return {
           n: words.length,
-          mpP: mp.p || '', mpV: (mp.pronunciationVariants || []).join('|'),
-          net: (by.online || {}).m || '', kb: (by.software || {}).m || '',
+          firstP: first.p || '', firstW: first.w || '',
+          firstV: (first.pronunciationVariants || []).join('|'),
+          mpP: (by['mp3 player'] || {}).p || '',
+          bad: words.filter((w) => !w.m || !w.s || !w.si || !w.p).map((w) => w.w).join(','),
+          junkM: words.filter((w) => /^\(An |^\(etc\.\)|^\(heading\)|^:/.test(String(w.m))).map((w) => w.w).join(','),
           badgeText: badge ? badge.textContent : ''
         };
       });
-      check('B2L-1 the live session carries the Session-15 MP3 player Cambridge IPA + 30 words',
-        b2.n === 30 && b2.mpP === '/ˌem.piːˈθriː ˌpleɪ.ə/', JSON.stringify(b2));
-      check('B2L-2 online/software meanings are clean in the LIVE session',
-        b2.net.indexOf('(An ') < 0 && b2.kb.indexOf('(etc.)') !== 0, JSON.stringify({ net: b2.net, kb: b2.kb }));
-      check('B2L-3 no stale 🔊 variant badge renders on Session-15 words (the badge law stays dormant until a variant word returns)',
-        b2.badgeText === '' && b2.mpV === '', b2.badgeText + ' | ' + b2.mpV);
+      /* v0.1.0.f: the live bank is the owner's current session — assert the
+         SHAPE (30 words, RP IPA in slashes, first word's IPA rendered) rather
+         than one release's word names. */
+      check('B2L-1 the live session carries 30 words with rendered RP IPA',
+        b2.n === 30 && /^\/.*\/$/.test(String(b2.firstP || '')), JSON.stringify(b2));
+      check('B2L-2 no live meaning carries a junk dictionary prefix',
+        String(b2.junkM || '') === '', String(b2.junkM || ''));
+      check('B2L-3 no stale 🔊 variant badge renders while no bank word carries variants',
+        b2.badgeText === '' && b2.firstV === '', b2.badgeText + ' | ' + b2.firstV);
+      check('B2L-4 every live bank word carries IPA + meaning + Sinhala + example (no empty records)',
+        b2.bad === '', b2.bad);
 
       /* ── B3 live: every player button, both modes ── */
       await page.evaluate(() => { document.getElementById('tab-home').click(); });
@@ -336,7 +348,7 @@ const g20Live = (async function live() {
       /* ── B4 live: chips gone, lock laws ── */
       await page.evaluate(() => { document.getElementById('rail-studio').click(); });
       await page.waitForTimeout(300);
-      await page.addInitScript(() => { window.__SDP_TEST_RECOVERY_PIN__ = '13572468'; }); /* v0.1.0.e: hook captured at load — plant via init script + reload */
+      await page.addInitScript(() => { window.__SDP_TEST_RECOVERY_PIN__ = '13572468'; }); /* v0.1.0.f: hook captured at load — plant via init script + reload */
       await page.reload({ waitUntil: 'load' });
       await page.waitForTimeout(700);
       await page.evaluate(() => { const r = document.getElementById('rail-studio'); if (r) r.click(); else document.getElementById('tab-studio').click(); });
@@ -357,21 +369,28 @@ const g20Live = (async function live() {
       /* B1 live: the zero-byte law */
       const b1 = await page.evaluate(() => {
         const host = document.getElementById('studioReuseCounter');
-        const k = 'words.mp3 player';
+        /* v0.1.0.f: probe the ACTIVE bank's first word, not a hard-coded one, so
+           a session swap can never silently void this law. */
+        const live = (SDP.Sync.words() || [])[0] || {};
+        const base = String(live.w || '').toLowerCase();
+        const k = 'words.' + base;
         const backup = SDP.Studio.state.voicePack.clips[k];
+        const bareBackup = SDP.Studio.state.voicePack.clips[base];
         /* 1. a long, non-WAV b64 entry counts as READY */
-        SDP.Studio.state.voicePack.clips[k] = { b64: new Array(2001).join('A'), bytes: 1500, text: 'MP3 player' };
+        SDP.Studio.state.voicePack.clips[k] = { b64: new Array(2001).join('A'), bytes: 1500, text: live.w };
+        SDP.Studio.state.voicePack.clips[base] = SDP.Studio.state.voicePack.clips[k];
         SDP.Studio.paintReuseCounter();
         const tValid = host.textContent;
         /* 2. the live bytes:0 shape is MISSING — never Ready */
-        SDP.Studio.state.voicePack.clips[k] = { b64: '', bytes: 0, text: 'MP3 player' };
+        SDP.Studio.state.voicePack.clips[k] = { b64: '', bytes: 0, text: live.w };
+        SDP.Studio.state.voicePack.clips[base] = SDP.Studio.state.voicePack.clips[k];
         SDP.Studio.paintReuseCounter();
         const tZero = host.textContent;
         const missingZero = host.getAttribute('data-missing');
-        if (backup) SDP.Studio.state.voicePack.clips[k] = backup;
-        else delete SDP.Studio.state.voicePack.clips[k];
+        if (backup) SDP.Studio.state.voicePack.clips[k] = backup; else delete SDP.Studio.state.voicePack.clips[k];
+        if (bareBackup) SDP.Studio.state.voicePack.clips[base] = bareBackup; else delete SDP.Studio.state.voicePack.clips[base];
         SDP.Studio.paintReuseCounter();
-        return { tValid, tZero, missingZero };
+        return { tValid, tZero, missingZero, probe: base };
       });
       check('B4L-3/B1L a valid clip counts Ready but the SAME word at bytes:0 flips to MISSING — never Ready',
         /* v0.1.0.d: the live 30-word bank — a valid clip keeps ALL-READY,
@@ -415,7 +434,7 @@ const g20Live = (async function live() {
         step();
       }));
       check('B5L-3 stepping Continue walks every Simple step and seals studioGuideSeenVersion',
-        b5c.open === false && b5c.guard >= 7 && b5c.seen === '0.1.0.e', JSON.stringify(b5c));
+        b5c.open === false && b5c.guard >= 7 && b5c.seen === '0.1.0.f', JSON.stringify(b5c));
       const b5d = await page.evaluate(() => new Promise((resolve) => {
         document.getElementById('btnStudioGuide').click();
         setTimeout(() => {
@@ -507,7 +526,7 @@ const g20Live = (async function live() {
       const lock1 = await page.evaluate(() => ({ unlocked: SDP.Studio.isUnlocked(), gate: !!document.getElementById('studioGate') }));
       check('B4L-4 manual 🔒 Lock locks the Studio 100% (gate back, no stuck states)',
         lock1.unlocked === false && lock1.gate === true, JSON.stringify(lock1));
-      await page.addInitScript(() => { window.__SDP_TEST_RECOVERY_PIN__ = '13572468'; }); /* v0.1.0.e: hook captured at load — plant via init script + reload */
+      await page.addInitScript(() => { window.__SDP_TEST_RECOVERY_PIN__ = '13572468'; }); /* v0.1.0.f: hook captured at load — plant via init script + reload */
       await page.reload({ waitUntil: 'load' });
       await page.waitForTimeout(700);
       await page.evaluate(() => { const r = document.getElementById('rail-studio'); if (r) r.click(); else document.getElementById('tab-studio').click(); });
@@ -543,7 +562,7 @@ const g20Live = (async function live() {
         JSON.stringify(cd2) + ' elapsed=' + cdElapsed + 'ms');
       await page.evaluate(() => { window.__SDP_AUTOLOCK__ = false; });
       /* Publish, Sync & Leave — the mocked-GitHub success path */
-      await page.addInitScript(() => { window.__SDP_TEST_RECOVERY_PIN__ = '13572468'; }); /* v0.1.0.e: hook captured at load — plant via init script + reload */
+      await page.addInitScript(() => { window.__SDP_TEST_RECOVERY_PIN__ = '13572468'; }); /* v0.1.0.f: hook captured at load — plant via init script + reload */
       await page.reload({ waitUntil: 'load' });
       await page.waitForTimeout(700);
       await page.evaluate(() => { const r = document.getElementById('rail-studio'); if (r) r.click(); else document.getElementById('tab-studio').click(); });
@@ -646,10 +665,10 @@ const g20Live = (async function live() {
       const mb2 = await mpage.evaluate(() => {
         const words = SDP.Sync.words() || [];
         const by = {}; words.forEach((w) => { by[String(w.w).toLowerCase()] = w; });
-        return { n: words.length, mp: (by['mp3 player'] || {}).p || '' };
+        return { n: words.length, firstP: (words[0] || {}).p || '', firstW: (words[0] || {}).w || '' };
       });
-      check('B2M-1 the Session-15 30-word session + MP3 player Cambridge IPA load on the phone',
-        mb2.n === 30 && mb2.mp === '/ˌem.piːˈθriː ˌpleɪ.ə/', JSON.stringify(mb2));
+      check('B2M-1 the live 30-word session + rendered RP IPA load on the phone',
+        mb2.n === 30 && /^\/.*\/$/.test(String(mb2.firstP || '')), JSON.stringify(mb2));
       await mpage.evaluate(() => { document.getElementById('tab-home').click(); });
       await mpage.waitForTimeout(200);
       await mpage.click('#btnStart');

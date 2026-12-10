@@ -418,7 +418,14 @@ var recoveryCredit = 0;
  function packedSystemClip(key) {
   var k = str(key);
   var entry = isObj(ST.voicePack.clips[k]) ? ST.voicePack.clips[k] : null;
-  if (entry || k.indexOf('_guide_') !== 0) return entry;
+  if (entry || k.indexOf('_guide_') !== 0) {
+   /* v0.1.0.f canonical-key law: a words.<w> probe falls back to the BARE
+      canonical key the disk ships (and vice versa), so clipExists() and the
+      generate queue are honest on both the canonical and hydrated maps. */
+   if (!entry && /^words./.test(k) && isObj(ST.voicePack.clips[k.slice(6)])) return ST.voicePack.clips[k.slice(6)];
+   if (!entry && !/^words./.test(k) && isObj(ST.voicePack.clips['words.' + k])) return ST.voicePack.clips['words.' + k];
+   return entry;
+  }
   var twin = 'guide.en.' + (Number(k.slice(7)) - 1);
   return isObj(ST.voicePack.clips[twin]) ? ST.voicePack.clips[twin] : null;
  }
@@ -1307,6 +1314,12 @@ var recoveryCredit = 0;
   base.persona = VOICE_PERSONA;
   base.hashAlgo = HASH_ALGO;
   base.clips = purgeStaleWordsFromPack(packClipsForDisk(), currentWords());
+  /* v0.1.0.f FIX-G: LAST-LINE CANONICAL GUARD on every disk-write leg. The
+     148-clip/16.16 MB shipped pack proved an alias map can reach disk when
+     a hydrated runtime map slips past an upstream leg; the publish-time
+     purge (purgeNonActiveWordClips) also runs here so the payload can only
+     ever carry canonical keys (74 for the full classroom set). */
+  try { purgeNonActiveWordClips(base); } catch (eCanon) {}
   base.updatedAt = new Date().toISOString();
   /* D19: same publish clock as */
   base.syncRev = Number(syncRev) || nextSyncRev();
@@ -3434,7 +3447,13 @@ var recoveryCredit = 0;
   return true;
  }
 
- /* v0.0.6.v — publish-time purge law: only the ACTIVE words.* keys ship. */
+ /* v0.0.6.v — publish-time purge law: only the ACTIVE words.* keys ship.
+    v0.1.0.f FIX-G (the alias-bloat root cause): this purge ALSO drops every
+    in-memory playback alias that packClipsForDisk() might have let through
+    on a future leg — bare word keys with a words.<k> twin and words.<system>
+    aliases — so ONLY canonical keys can ever reach the disk payload of a
+    publish (the v0.1.0.e 148-clip/16.16 MB pack came from exactly this
+    class of leak). */
  function purgeNonActiveWordClips(pack) {
   var clips = (pack && pack.clips) || (ST.voicePack && ST.voicePack.clips) || {};
   var active = {};
@@ -3442,9 +3461,14 @@ var recoveryCredit = 0;
   var i;
   for (i = 0; i < words.length; i++) active['words.' + str(words[i] && words[i].w).toLowerCase()] = 1;
   var removed = 0;
+  var SYS_KEY_RE = /^(num\.\d+|cmd\.[a-z]+|guide\.en\.\d|_guide_\d|_intro_male_[1-4])$/;
   for (var k in clips) {
    if (!Object.prototype.hasOwnProperty.call(clips, k)) continue;
-   if (k.indexOf('words.') === 0 && !active[k]) { delete clips[k]; removed += 1; }
+   if (k.indexOf('words.') === 0 && !active[k]) { delete clips[k]; removed += 1; continue; }
+   /* canonical-filter: a words.<system-key> alias never ships */
+   if (/^words\./.test(k) && SYS_KEY_RE.test(k.slice(6))) { delete clips[k]; removed += 1; continue; }
+   /* a bare non-system key that also exists as words.<k> is an alias */
+   if (!/^words\./.test(k) && !SYS_KEY_RE.test(k) && Object.prototype.hasOwnProperty.call(clips, 'words.' + k)) { delete clips[k]; removed += 1; }
   }
   return removed;
  }
@@ -3708,10 +3732,20 @@ var recoveryCredit = 0;
  }
 
  function clipCount() {
+  /* v0.1.0.f FIX-G: CANONICAL KEYS ONLY. hydrateClips() adds in-memory
+     playback aliases (bare word keys + words.<system-key> twins), so the
+     hydrated runtime map holds ~148 entries; counting it made every
+     dashboard and publish log say "148 clips" against a canonical 74-clip
+     pack. The count now filters with the same canonical law as
+     packClipsForDisk(), so the dashboard reads 74 while aliases still play. */
   var clips = isObj(ST.voicePack.clips) ? ST.voicePack.clips : {};
-  var n = 0, k;
+  var SYS_KEY_RE = /^(num\.\d+|cmd\.[a-z]+|guide\.en\.\d|_guide_\d|_intro_male_[1-4])$/;
+  var n = 0, k, kk;
   for (k in clips) {
    if (!Object.prototype.hasOwnProperty.call(clips, k)) continue;
+   kk = str(k);
+   if (/^words\./.test(kk) && SYS_KEY_RE.test(kk.slice(6))) continue;
+   if (!/^words\./.test(kk) && !SYS_KEY_RE.test(kk) && isObj(clips['words.' + kk])) continue;
    if (clipExists(k)) n += 1;
   }
   return n;
@@ -3728,6 +3762,12 @@ var recoveryCredit = 0;
  function paintPackDashboard() {
   var node = byId('studioPackDashboard');
   if (!node) return false;
+  /* v0.1.0.f FIX-D: honest loading state — the dashboard never paints a
+     fake "0/74 clips" while the pack is still fetching. */
+  if (!ST.voicePack.loaded) {
+   node.textContent = t('studioPackLoading', 'Clips: loading the classroom pack…');
+   return true;
+  }
   node.textContent = packDashboardText();
   return true;
  }
@@ -3796,8 +3836,15 @@ var recoveryCredit = 0;
      sub-512-byte entry is MISSING, never Ready, so the pill can never lie
      to the lecturer again while the player silently falls back. */
   var validAt = function (k) {
-   if (Object.prototype.hasOwnProperty.call(clips, k)) return isPlayableClipEntry(clips[k]);
-   if (Object.prototype.hasOwnProperty.call(manifestClips, k)) return isPlayableClipEntry(manifestClips[k]);
+   /* v0.1.0.f canonical-key law: the disk ships BARE word keys; the runtime
+      hydration adds words.<w> aliases. A word is READY when EITHER surface
+      resolves, so the pill counts 30/30 on both the canonical and the
+      hydrated map. */
+   var surfaces = [clips, manifestClips], si;
+   for (si = 0; si < surfaces.length; si++) {
+    if (Object.prototype.hasOwnProperty.call(surfaces[si], k) && isPlayableClipEntry(surfaces[si][k])) return true;
+    if (/^words./.test(k) && Object.prototype.hasOwnProperty.call(surfaces[si], k.slice(6)) && isPlayableClipEntry(surfaces[si][k.slice(6)])) return true;
+   }
    return false;
   };
   var count = function (test) {
@@ -3832,6 +3879,15 @@ var recoveryCredit = 0;
  function paintVoiceCoveragePill() {
   var pill = byId('studioVoiceCoveragePill');
   if (!pill) return false;
+  /* v0.1.0.f FIX-D (the owner's "fresh-profile Studio showed coverage 0/30
+     + manifest absent" symptom): while the pack has not finished loading the
+     pill paints an explicit LOADING state — never a false 0/30 that reads as
+     "everything missing". The honest counts paint once the pack lands. */
+  if (!ST.voicePack.loaded) {
+   pill.setAttribute('data-state', 'loading');
+   pill.textContent = '🔊 Voice Coverage: loading the classroom pack…';
+   return true;
+  }
   var c = voiceCoverageCounts();
   var segs = [
    c.words.ready + '/' + c.words.total + ' Words',
@@ -5058,9 +5114,19 @@ var recoveryCredit = 0;
      d();
      if (err) return; /* publishReason() already messaged the failure */
      try { releaseDictationForStudents(); } catch (eR) {}
+     /* v0.1.0.f FIX-H: the confirmation names the release and the exact
+        syncRev from the landed publish (ST.lastPublish), holds 6 s so it
+        is readable, and paints through the now-argument-aware
+        Views.showToast(). The Studio locks AFTER the toast is armed so
+        the line is never torn down by the lock repaint. */
+     var rev = 0;
+     try { rev = Number(ST.lastPublish && ST.lastPublish.syncRev) || 0; } catch (eRev) {}
+     var okLine = t('studioPublishLockOk', 'Published, synced & locked — students can start dictation now.') +
+       ' · v' + appVersion() + (rev ? ' · syncRev ' + rev : '');
+     try { if (SDP.Views && SDP.Views.showToast) SDP.Views.showToast(okLine, 6000); } catch (eTo) {}
      try { lock(); } catch (eL) {}
      try { if (SDP.Views && SDP.Views.showScreen) SDP.Views.showScreen('home'); } catch (eT) {}
-     try { if (SDP.Views && SDP.Views.showToast) SDP.Views.showToast(t('studioPublishLockOk', 'Published, synced & locked — students can start dictation now.')); } catch (eTo) {}
+     try { if (SDP.Views && SDP.Views.showToast) SDP.Views.showToast(okLine, 6000); } catch (eTo2) {}
     });
    });
   },
@@ -5797,18 +5863,37 @@ var recoveryCredit = 0;
  function missingWordTexts() {
   var words = currentWords(), out = [], i, k;
   for (i = 0; i < words.length; i++) {
-   k = 'words.' + str(words[i] && words[i].w).toLowerCase();
-   if (!isValidClipEntry(ST.voicePack.clips[k]) && !clipLibraryLookup(str(words[i] && words[i].w).toLowerCase(), '')) out.push(str(words[i] && words[i].w));
+   if (!wordClipEntry(words[i] && words[i].w) && !clipLibraryLookup(str(words[i] && words[i].w).toLowerCase(), '')) out.push(str(words[i] && words[i].w));
   }
   return out;
  }
+
+ /* v0.1.0.f canonical-key law: a word clip may live under words.<w> (the
+    hydrated alias) OR the bare <w> (the canonical disk key). This is the
+    one lookup every words.-only reader must use. */
+ function wordClipEntry(word) {
+  var w = str(word).toLowerCase();
+  var clips = isObj(ST.voicePack.clips) ? ST.voicePack.clips : {};
+  if (isValidClipEntry(clips['words.' + w])) return clips['words.' + w];
+  if (isValidClipEntry(clips[w])) return clips[w];
+  return null;
+ }
+
  function paintReuseCounter() {
   var host = byId('studioReuseCounter');
   if (!host) return false;
+  /* v0.1.0.f FIX-D (the "Reused 21 / Missing 9 vs Coverage 30/30"
+     contradiction): while the pack is still fetching, the counter paints an
+     explicit loading state — never a false "Missing 30" that contradicts the
+     coverage pill. The real counts paint once the pack lands. */
+  if (!ST.voicePack.loaded) {
+   setText(host, '♻️ Reused · ⚡ Missing — loading the classroom pack…');
+   host.setAttribute('data-missing', '');
+   return true;
+  }
   var words = currentWords(), reused = 0, missing = 0, i, k;
   for (i = 0; i < words.length; i++) {
-   k = 'words.' + str(words[i] && words[i].w).toLowerCase();
-   if (isValidClipEntry(ST.voicePack.clips[k])) reused += 1;
+   if (wordClipEntry(words[i] && words[i].w)) reused += 1;
    else if (clipLibraryLookup(str(words[i] && words[i].w).toLowerCase(), '')) reused += 1; /* restorable at 0 credits */
    else missing += 1;
   }
@@ -6531,7 +6616,13 @@ function priorIPAFor(w) {
    for (j = 0; j < slots.length; j++) out.push(slots[j].record);
    ST.enriching = false;
    ST.enrichStatus = t('studioEnriched') + ' · ' + out.length + (offlineCount ? ' · ' + t('studioAiOffline') : '');
-   setStudioWords(out);
+   /* v0.1.0.f FIX-F: enrichment NEVER rewrites the word list. The finish
+      line used setStudioWords(out) with the default source, which rewrote
+      #studioBulkWords from the enriched records — the owner's live defect:
+      manual Auto-Fill injected example sentences INTO the STEP 1 word list.
+      Source 'enrich' updates only the word RECORDS (p/pos/m/si/s); the typed
+      spellings stay byte-identical. */
+   setStudioWords(out, 'enrich');
    setText(byId('studioEnrichStatus'), ST.enrichStatus);
    msg(ST.enrichStatus, 'ok');
    testStatus(ST.enrichStatus + ' · ' + (provider === 'free_dict' ? 'free dictionary' : provider), 'ok');
@@ -7594,10 +7685,9 @@ function recoveryOpen(cb) {
  }
  function trimToReadyClips() {
   /* keep ONLY the words that already have a valid playable clip */
-  var words = currentWords(), keep = [], i, k;
+  var words = currentWords(), keep = [], i;
   for (i = 0; i < words.length; i++) {
-   k = 'words.' + str(words[i] && words[i].w).toLowerCase();
-   if (clipExists(k)) keep.push(words[i]);
+   if (wordClipEntry(words[i] && words[i].w)) keep.push(words[i]);
   }
   if (!keep.length) { msg('No words have ready voice clips yet — generate at least one clip first.', 'warn'); return false; }
   setStudioWords(keep, 'bulk');
@@ -7848,6 +7938,25 @@ function recoveryOpen(cb) {
    /* D4: quota/tier exhaustion is a WARNING */
    var warnLine = tierLimited ? tierWarning() : '';
    msg(t('studioGenerate') + ' ' + made.length + ' · ' + skipped + ' skipped' + (warnLine ? ' · ' + warnLine : ''), 'ok');
+   /* v0.1.0.f FIX-G: the honest zero-credit finish line. When every clip was
+      already ready (made 0, calls 0) the report used to still name the
+      character tail; it now says 0 ElevenLabs calls / 0 credits in plain
+      words, so an all-ready generate/publish is unmistakably free. */
+   if (!made.length && !calls) {
+    testStatus(' 0 ElevenLabs calls · 0 credits (all clips ready)', 'ok');
+    paintGenProgress(t('studioPackClips') + clipCount() + t('studioClipsUnit') + ' · 0 ElevenLabs calls · 0 credits (all clips ready)');
+    /* v0.1.0.f (self-learned D3-balance-refresh): the zero-credit finish used
+       to return BEFORE the balance refresh below, so an all-ready generate
+       left the "chars left" header and the key-pool chip showing whatever
+       they showed before the run. Refreshing costs 0 credits (GET
+       /v1/user/subscription) and keeps the lecturer's balance honest even
+       when another device spent credits meanwhile. */
+    try { refreshQuota(function () {}); } catch (eQ0) {}
+    try { keyPoolChipCache.at = 0; paintKeyPoolChip(); } catch (eK0) {}
+    try { paintStudioActionAuditBanner('Clip generation', '0 new · ' + skipped + ' cached · 0 credits'); } catch (eA5) {}
+    cb(null, { made: made, skipped: skipped, calls: calls, tierLimited: tierLimited, warning: warnLine, credits: 0 });
+    return;
+   }
    testStatus(warnLine ? ' ' + warnLine : ' ' + made.length + ' new · ' + skipped + ' already cached', warnLine ? '' : 'ok');
    if (made.length && !opts.noCommit) commitVoicePack();
    paintGenProgress(t('studioPackClips') + (made.length + skipped) + t('studioClipsUnit') + ' · ' + runningChars + t('studioGenCharsTail'));
@@ -7890,6 +7999,21 @@ function recoveryOpen(cb) {
    var e = isObj(ST.voicePack.clips[item.key]) ? ST.voicePack.clips[item.key] : null;
    return !!(e && e.ttsVerified === true);
   }
+  /* v0.1.0.f FIX-G: the SPEAKABLE-CONTENT MATCH LAW. synthesizeItem() hashed
+     the text it WOULD send ("mouse mat.") while the Studio stamps clip
+     hashes from the raw word ("mouse mat") in some legs — every all-ready
+     publish saw 30 phantom "changed" words and re-billed them (the owner's
+     live symptom: chars 7472 -> 6471 with Missing 0 and zero new clips).
+     A stored clip is content-READY when its hash matches OR its stored text
+     is the same speakable text (normalized: trim, case, trailing period). */
+  function speakableNorm(text) {
+   return str(text).replace(/\s+/g, ' ').replace(/^ | $/g, '').toLowerCase().replace(/\.$/, '');
+  }
+  function clipContentMatches(existing, text, voiceId, modelId) {
+   if (!isObj(existing)) return false;
+   if (str(existing.hash) === clipContentHash(text, voiceId, modelId)) return true;
+   return speakableNorm(existing.text) !== '' && speakableNorm(existing.text) === speakableNorm(text);
+  }
   function synthesizeItem(itemArg) {
    var item = itemArg || queue[Math.max(0, index - 1)];
    if (!item) { next(); return; }
@@ -7901,6 +8025,10 @@ function recoveryOpen(cb) {
     if (isStaticClipKey(item.key) && !(regenKeys && regenKeys.indexOf(item.key) >= 0)) { skipped += 1; next(); return; }
     var storedHash = isObj(existing) ? str(existing.hash) : '';
     if (!storedHash || storedHash === itemHash) { skipped += 1; next(); return; }
+    /* v0.1.0.f FIX-G: same speakable text (e.g. "mouse mat" vs "mouse mat.")
+       means the stored take IS the clip this run would synthesize — skip
+       it at 0 credits instead of re-billing 30 phantom deltas. */
+    if (clipContentMatches(existing, item.text, genVoiceId, genModel)) { skipped += 1; next(); return; }
    }
    calls += 1;
    var charsUsed = str(item.text).length;
@@ -8924,8 +9052,14 @@ function setStudioWords(list, source) {
   ST.rawParsedWords = Array.isArray(list) ? list.slice() : [];
   var editor = byId('studioWords');
   if (editor) editor.value = wordsToText(ST.words);
+  /* v0.1.0.f FIX-F: source 'enrich' NEVER rewrites the bulk word list —
+     enrichment only fills word-RECORD fields (p/pos/m/si/s). The old default
+     source repainted #studioBulkWords from the enriched records, so Auto-Fill
+     injected example sentences INTO the STEP 1 word list (the owner's live
+     corruption, restored before publish). 'bulk' stays the one source that
+     owns the textarea. */
   var bulk = byId('studioBulkWords');
-  if (bulk && source !== 'bulk') {
+  if (bulk && source !== 'bulk' && source !== 'enrich') {
    var names = [], i;
    for (i = 0; i < ST.words.length; i++) names.push(str(ST.words[i].w));
    bulk.value = names.join('\n');

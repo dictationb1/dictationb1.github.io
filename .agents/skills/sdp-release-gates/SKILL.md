@@ -1,7 +1,7 @@
 ---
 name: sdp-release-gates
 description: The release and gate-wall discipline for Smart Dictation Player — the monotonic lockstep bump checklist (0.1.0.x series), CI-13 SHA-256 lock movement, the Commit-First git add -A law, the 0-FAIL wall and flat root-overlay zip packaging.
-sdp-release: 0.1.0.e
+sdp-release: 0.1.0.f
 ---
 
 # sdp-release-gates — Lockstep, Locks and the 0-FAIL Wall

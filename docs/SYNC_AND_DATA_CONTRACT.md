@@ -341,7 +341,7 @@ while the Studio resolves its vault envelope.
 ```
 
 for the lecturer PIN (the former public bootstrap PIN was retired in
-v0.1.0.d LB-2 and scrubbed from these docs in v0.1.0.e — the owner rotates
+v0.1.0.d LB-2 and scrubbed from these docs in v0.1.0.f — the owner rotates
 it via Change PIN). While locked, the Studio renders only
 `#studioPin`, `#pinDots`, `#pinPad` (12 keys, 56 px), `#studioMsg` and the
 ask-your-lecturer hint. When `encVault` is the placeholder `SDP_ENC_V2:AAA=`

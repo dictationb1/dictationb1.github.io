@@ -37,8 +37,8 @@ check('A1 the root constitution ships: AGENTS.md + DESIGN.md, both tracked',
   exists('AGENTS.md') && exists('DESIGN.md') && tracked.includes('AGENTS.md') && tracked.includes('DESIGN.md'));
 const agents = exists('AGENTS.md') ? read('AGENTS.md') : '';
 const design = exists('DESIGN.md') ? read('DESIGN.md') : '';
-check('A2 both constitutions pin release v0.1.0.e',
-  /v0\.1\.0\.e/.test(agents) && /v0\.1\.0\.e/.test(design));
+check('A2 both constitutions pin release v0.1.0.f',
+  /v0\.1\.0\.f/.test(agents) && /v0\.1\.0\.f/.test(design));
 check('A3 AGENTS.md carries the twelve laws (L1..L12)',
   ['L1', 'L2', 'L3', 'L4', 'L5', 'L6', 'L7', 'L8', 'L9', 'L10', 'L11', 'L12']
     .every((l) => agents.indexOf('### ' + l + ' ') >= 0 || agents.indexOf('### ' + l + ' —') >= 0));
@@ -54,9 +54,9 @@ for (const f of skillFiles) {
   if (!/^---\n[\s\S]*?\n---\n/.test(t)) { frontOk = false; frontBad.push(f + ':no-fence'); continue; }
   const fm = t.slice(4, t.indexOf('\n---', 4));
   if (!/^name: [a-z0-9-]+$/m.test(fm) || !/^description: .{40,}$/m.test(fm) ||
-      !/^sdp-release: 0\.1\.0\.e$/m.test(fm)) { frontOk = false; frontBad.push(f + ':frontmatter'); }
+      !/^sdp-release: 0\.1\.0\.f$/m.test(fm)) { frontOk = false; frontBad.push(f + ':frontmatter'); }
 }
-check('A6 every SKILL.md carries clean YAML frontmatter (name, 40+ char description, sdp-release 0.1.0.e)',
+check('A6 every SKILL.md carries clean YAML frontmatter (name, 40+ char description, sdp-release 0.1.0.f)',
   frontOk, frontBad.join(','));
 const secretRe = /(sk_|xi-api-key["':= ]+[A-Za-z0-9_-]{16,}|ELEVENLABS_API_KEY["':= ]*["'][A-Za-z0-9_-]{16,})/;
 const injectRe = /\b(curl|wget)\s+-|curl\s+https?:\/\/|wget\s+https?:\/\/|\|\s*bash|bash -c|eval\(|npx\s|npm i |pip install|fetch\(/i;
@@ -92,13 +92,22 @@ const pack = JSON.parse(read('data/elevenlabs-audio.json'));
 const clips = pack.clips || {};
 const ids = Object.keys(clips);
 const fam = (pre) => ids.filter((i) => i.indexOf(pre) === 0);
-check('B1 the pack header is the unified v0.1.0.e lockstep (ver 55 / schema 55 / settingsRev 95 / sync+words 1797000000050)',
-  pack.version === '0.1.0.e' && pack.appVersion === '0.1.0.e' && pack.ver === 55 && pack.schema === 55 &&
-  pack.settingsRev === 95 && Number(pack.syncRev) === 1797000000050 && Number(pack.wordsRev) === 1797000000050,
+check('B1 the pack header is the unified v0.1.0.f lockstep (ver 56 / schema 56 / settingsRev 100 / sync+words 1797000000054)',
+  pack.version === '0.1.0.f' && pack.appVersion === '0.1.0.f' && pack.ver === 56 && pack.schema === 56 &&
+  pack.settingsRev === 100 && Number(pack.syncRev) === 1797000000054 && Number(pack.wordsRev) === 1797000000054,
   [pack.version, pack.ver, pack.schema, pack.settingsRev, pack.syncRev].join('/'));
+/* v0.1.0.f (self-learned B2-canonical-key): v0.1.0.f ships the 30 word clips
+   under their CANONICAL BARE keys — the same keyset the committed API manifest
+   uses (arena-pre-pr-verify T3c is the authority) — and the runtime hydrates
+   the words.<w> playback aliases. Counting only fam('words.') therefore
+   reported "0 words" for a complete pack. The split asserted here is the
+   authored one: 30 bare word keys + 30 num + 6 cmd + 4 guide + 4 beats. */
+const bareWords = ids.filter((i) => !/^(words\.|num\.|cmd\.|guide\.|_intro_male_)/.test(i));
+const bareAlias = fam('words.').filter((i) => !/^words\.(num\.|cmd\.|guide\.|_intro_male_)/.test(i));
 check('B2 the canonical classroom set ships: 30 words + 30 numbers + 6 commands + 4 guides + 4 George beats',
-  fam('words.').length === 30 && fam('num.').length === 30 && fam('cmd.').length === 6 &&
-  fam('guide.').length === 4 && fam('_intro_male_').length === 4, ids.length);
+  bareWords.length === 30 && bareAlias.length === 0 && fam('num.').length === 30 && fam('cmd.').length === 6 &&
+  fam('guide.').length === 4 && fam('_intro_male_').length === 4,
+  ids.length + ' / words=' + bareWords.length + ' alias=' + bareAlias.length);
 const classroom = ids.filter((i) => clips[i].voiceId !== GEORGE);
 check('B3 one unified classroom voice: all 70 classroom clips + pack header + config + studio pin the same canonical Alice voiceId',
   classroom.length === 70 && classroom.every((i) => clips[i].voiceId === pack.voiceId && clips[i].voiceId === CANONICAL) &&
@@ -147,7 +156,7 @@ check('C1 zero stale 0.1.0.a / 0.1.0.b / ...036 / ...037 live pins across every 
 const v4bad = D15.filter((f) => exists(f) && /v?4\.0\b/.test(read(f)));
 check('C2 zero v4.0-family stale version pins on shipped surfaces', v4bad.length === 0, v4bad.join(','));
 const sw = exists('sw.js') ? read('sw.js') : '';
-check('C3 the service worker pins the v0.1.0.e s54 caches', /sdp-v0\.1\.0\.e-s54/.test(sw));
+check('C3 the service worker pins the v0.1.0.f s54 caches', /sdp-v0\.1\.0\.f-s56/.test(sw));
 
 /* ── D. gate registration (this gate is part of the wall) ───────────────── */
 const pkg = exists('tests/package.json') ? read('tests/package.json') : '';

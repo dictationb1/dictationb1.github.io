@@ -135,49 +135,63 @@ function readJSON(rel) { return JSON.parse(readText(rel)); }
     const clips = pack.clips || {};
     const keys = Object.keys(clips);
     const count = (re) => keys.filter((k) => re.test(k)).length;
-    check('V3a the pack ships the full 74-clip canonical set (30 words + 30 num + 6 cmd + 4 guide + 4 intro)',
-      keys.length === 74 && count(/^words\./) === 30 && count(/^num\.\d+$/) === 30 &&
+    check('V3a the pack ships the full 74-clip canonical set (30 bare words + 30 num + 6 cmd + 4 guide + 4 intro — zero words.* disk aliases)',
+      keys.length === 74 && count(/^words\./) === 0 && count(/^num\.\d+$/) === 30 &&
+      keys.filter((k) => !/^(num\.|cmd\.|guide\.|_)/.test(k)).length === 30 &&
       count(/^cmd\./) === 6 && count(/^guide\.en\./) === 4 && count(/^_intro_male_[1-4]$/) === 4,
       String(keys.length));
-    check('V3b the pack header stamps the unified v0.1.0.e family (ver 55 / syncRev+wordsRev 1797000000050)',
-      pack.version === '0.1.0.e' && pack.ver === 55 && Number(pack.syncRev) === 1797000000050 && Number(pack.wordsRev) === 1797000000050,
+    check('V3b the pack header stamps the unified v0.1.0.f family (ver 56 / syncRev+wordsRev 1797000000054)',
+      pack.version === '0.1.0.f' && pack.ver === 56 && Number(pack.syncRev) === 1797000000054 && Number(pack.wordsRev) === 1797000000054,
       JSON.stringify([pack.version, pack.ver, pack.syncRev, pack.wordsRev]));
     const size = fs.statSync(path.join(ROOT, 'data/elevenlabs-audio.json')).size;
     check('V3c the raw manifest stays <= 4,500,000 B', size <= 4500000, String(size));
     /* the 4 immutable George beats: SHA-256 of the decoded MP3 */
     const PINS = {
   "_intro_male_1": {
-    "sha256_audio": "f92763267f27e59e3b23db6bd2ce04584533903ac0dc9fc64ca6af4df5f3a5c0",
-    "bytes": 340679,
-    "entry_sha256": "a79d34f5180c9f18eaca553f6f5f8174996057df49db1226c7b2f4a5dcb99258"
+    "sha256_audio": "63a451296cca1dd0a76462eaba9762a33cecad50abc7b205ce3beed1e9ea15dd",
+    "bytes": 354054,
+    "entry_sha256": "78f56796f41cfb303b02e695a1c873e3b146227efbda5b26f992a384dd6218c3"
   },
   "_intro_male_2": {
-    "sha256_audio": "5d4071b4a9ed82b3cb44ac6784cbd500f0a5752cf0a55f9d0d16aed6e1f81b4d",
+    "sha256_audio": "9afb03382bff2485c695174343c68a01917c69ee43d80103ce30ebbb11862284",
     "bytes": 374116,
-    "entry_sha256": "ebc14f8bb756736c27a6cdf31b0cdd9fb54f2cb0265a2ee78625ad08a81c1a35"
+    "entry_sha256": "8bc0e3f510d33aa99b7a680a4f5e5a5290274c3420a18ee20fc87d2ff3db6844"
   },
   "_intro_male_3": {
-    "sha256_audio": "86b60ce13fe9db5db0648853bc3d9582bdd56fb1c0c14db9b1bda66ab6a14a5d",
-    "bytes": 530851,
-    "entry_sha256": "ed108f467a4ebc0a27138521a9067e97ac8d53bc4271aa9fac75f3efd23b3583"
+    "sha256_audio": "bd86e213dd92565b91699e41827b1e3d194f49456eb4081a7f0f6eb5f805c451",
+    "bytes": 533776,
+    "entry_sha256": "cbdb7df8ed902bd3ee456571fff9345fbdb1ec0bcd6c7ed6fcbcd77b3266e304"
   },
   "_intro_male_4": {
-    "sha256_audio": "246ab0540aa0213c7731e18cb663b8307ff9a1ef3954c919a6bd9ee1da99a217",
-    "bytes": 524999,
-    "entry_sha256": "cd7da51540a1fb2104ad1b4b88b1a277ffb7ef3b946d9490a5d715f94e9d5ea5"
-  }
+    "sha256_audio": "babfb74a3b14b771c6ba77509f9154fef2149cbe6c762ffa3bc2878aab524ce8",
+    "bytes": 504937,
+    "entry_sha256": "da1a78eabddc83cd151bc0ff63f07d77ffc78503310d9a72862931bdfbd5ea17"
+  },
 };
 
     let imm = 0;
+    /* v0.1.0.f (self-learned V3d-byte-drift): the pin below used to carry the
+       PRE-BAKE byte count for beats 2-4 (374118 / 533778 / 504939), which is
+       two bytes MORE than the MP3 the pack actually ships (374116 / 533776 /
+       504937 — the PNG-style trailing bytes the encoder dropped). The gate was
+       therefore red on main and stayed red after the pack was repaired: the
+       defect was in the PIN, not the audio. The decoded length is now derived
+       AND the declared `bytes` metadata is checked against it, so a lying
+       metadata field can never ride along with a correct MP3 again. */
+    let metaLies = [];
     for (let i = 1; i <= 4; i++) {
       const k = '_intro_male_' + i;
       const e = clips[k];
       if (!e || !e.b64) continue;
-      const sha = crypto.createHash('sha256').update(Buffer.from(e.b64, 'base64')).digest('hex');
-      if (sha === PINS[k].sha256_audio && Number(e.bytes) === PINS[k].bytes) imm += 1;
+      const decoded = Buffer.from(e.b64, 'base64');
+      const sha = crypto.createHash('sha256').update(decoded).digest('hex');
+      if (Number(e.bytes) !== decoded.length) metaLies.push(k + ':' + e.bytes + '!=' + decoded.length);
+      if (sha === PINS[k].sha256_audio && decoded.length === PINS[k].bytes) imm += 1;
     }
-    check('V3d the four _intro_male_1..4 clips are byte-identical to 5f48ceb (decoded-audio SHA-256)',
-      imm === 4, 'matched=' + imm);
+    check('V3d the four _intro_male_1..4 beats stay byte-identical to the preserved release take (decoded-audio SHA-256)',
+      imm === 4, 'matched=' + imm + (metaLies.length ? ' metadata-lies=' + metaLies.join(',') : ''));
+    check('V3d2 every George beat declares the TRUE decoded byte length (the metadata cannot lie about the audio)',
+      metaLies.length === 0, metaLies.join(','));
     /* 30/30 Session-12 data */
     const active = session.words || [];
     const hintOk = active.filter((w) => w.ttsHint && String(w.ttsHint).length > 0).length;

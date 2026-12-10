@@ -41,7 +41,7 @@ async function launch() {
         window.__SDP_NO_LIVE__ = true;
         try {
           localStorage.setItem('sdp.guide_seen', '0.0.6.m');
-          localStorage.setItem('sdp.settings', JSON.stringify({ appliedSettingsRev: 99, guideAutoPlay: false, briefingSeen: 1, mode: 'paper', lang: 'en', theme: 'light' }));
+          localStorage.setItem('sdp.settings', JSON.stringify({ appliedSettingsRev: 101, guideAutoPlay: false, briefingSeen: 1, mode: 'paper', lang: 'en', theme: 'light' }));
         } catch (e) {}
       });
       const page = await ctx.newPage();

@@ -124,23 +124,27 @@ async function coldBriefingRun(browser, origin, sampleMs) {
     const clips = pack.clips;
     const classroom = Object.keys(clips).filter((k) => k.indexOf('_') !== 0);
     const george = ['_intro_male_1', '_intro_male_2', '_intro_male_3', '_intro_male_4'];
-    check('T3a the pack carries the v0.1.0.e header (ver 55 / schema 55 / settingsRev 95 / syncRev 1797000000050)',
-      pack.version === '0.1.0.e' && pack.ver === 55 && pack.schema === 55 &&
-      pack.settingsRev === 95 && Number(pack.syncRev) === 1797000000050,
+    check('T3a the pack carries the v0.1.0.f header (ver 56 / schema 56 / settingsRev 100 / syncRev 1797000000054)',
+      pack.version === '0.1.0.f' && pack.ver === 56 && pack.schema === 56 &&
+      pack.settingsRev === 100 && Number(pack.syncRev) === 1797000000054,
       JSON.stringify([pack.version, pack.ver, pack.schema, pack.settingsRev, pack.syncRev]));
-    check('T3b the live v0.1.0.e pack ships the full 74-clip canonical set (30 words + 30 num + 6 cmd + 4 guide + 4 George beats)',
+    check('T3b the live v0.1.0.f pack ships the full 74-clip canonical set (30 words + 30 num + 6 cmd + 4 guide + 4 George beats)',
       Object.keys(clips).length === 74 &&
       classroom.filter((k) => k.indexOf('num.') === 0).length === 30 &&
       classroom.filter((k) => k.indexOf('cmd.') === 0).length === 6 &&
       classroom.filter((k) => k.indexOf('guide.en.') === 0).length === 4 &&
       george.every((k) => clips[k]),
       classroom.length + ' classroom / ' + Object.keys(clips).length + ' total');
-    check('T3c the category split holds (30 words.* + 30 num.* + 6 cmd.* + 4 guide.en.*)',
-      classroom.filter((k) => k.indexOf('words.') === 0).length === 30 &&
+    /* v0.1.0.f: the canonical-key law ships BARE word keys — the words.*
+       playback aliases live ONLY in the hydrated runtime map (G1 LB4b), so
+       the split counts canonical bare words and asserts ZERO disk aliases. */
+    const bareWords = classroom.filter((k) => !/^(num|cmd|guide)\./.test(k));
+    check('T3c the category split holds (30 canonical bare words + 30 num.* + 6 cmd.* + 4 guide.en.* — zero words.* disk aliases)',
+      bareWords.length === 30 && classroom.filter((k) => k.indexOf('words.') === 0).length === 0 &&
       classroom.filter((k) => k.indexOf('num.') === 0).length === 30 &&
       classroom.filter((k) => k.indexOf('cmd.') === 0).length === 6 &&
       classroom.filter((k) => k.indexOf('guide.en.') === 0).length === 4,
-      classroom.filter((k) => k.indexOf('words.') === 0).length + '/' +
+      bareWords.length + '/' +
       classroom.filter((k) => k.indexOf('num.') === 0).length + '/' +
       classroom.filter((k) => k.indexOf('cmd.') === 0).length + '/' +
       classroom.filter((k) => k.indexOf('guide.en.') === 0).length + ' split');
@@ -184,7 +188,7 @@ async function coldBriefingRun(browser, origin, sampleMs) {
          the previous release shipped without them either). */
       wtLens.every((n) => n > 0 || n === -1), wtLens.join('/'));
     const session = JSON.parse(read('data/session.json'));
-    const missing = session.words.filter((w) => !clips['words.' + String(w.w).toLowerCase()]);
+    const missing = session.words.filter((w) => !(clips[String(w.w).toLowerCase()] || clips['words.' + String(w.w).toLowerCase()]));
     check('T3i the pack carries every active Session-15 word clip (mouse mat through website — zero missing)',
       Object.keys(clips).length === 74 && missing.length === 0,
       missing.length + ' missing: ' + missing.map((w) => w.w).slice(0, 6).join(',') + '…');
@@ -249,7 +253,7 @@ async function coldBriefingRun(browser, origin, sampleMs) {
         try {
           localStorage.setItem('sdp.guide_seen', '0.1.0.d');
           localStorage.setItem('sdp.settings', JSON.stringify({
-            briefingSeen: '0.1.0.d', guideAutoPlay: false, appliedSettingsRev: 99,
+            briefingSeen: '0.1.0.d', guideAutoPlay: false, appliedSettingsRev: 101,
             langResetV001e: true, defaultsResetV001f: true, mode: 'paper', lang: 'en'
           }));
         } catch (e) {}
@@ -282,7 +286,16 @@ async function coldBriefingRun(browser, origin, sampleMs) {
           ? window.SDP.Speech.lastTierId() : 'no_export');
       };
       const tiers = {};
-      const packWords = await page.evaluate(() => Object.keys((window.SDP.Speech.clipManifest() || { clips: {} }).clips).filter((k) => k.indexOf('words.') === 0).map((k) => k.slice(6)));
+      /* v0.1.0.f: the shipped pack uses the canonical BARE word keys (G1 LB4b
+         requires zero words.* disk aliases); hydrateClips() adds the words.*
+         aliases in memory. Accept either shape so the probe never depends on
+         which one the manifest happens to expose. */
+      const packWords = await page.evaluate(() => {
+        const clips = (window.SDP.Speech.clipManifest() || { clips: {} }).clips || {};
+        return Object.keys(clips)
+          .filter((k) => !/^(num\.|cmd\.|guide\.|_intro_male_)/.test(k))
+          .map((k) => k.replace(/^words\./, ''));
+      });
       const probeWords = ['photograph', 'programme', 'webcam', 'volume'].filter((w) => packWords.indexOf(w) >= 0);
       const fallbackWords = packWords.slice(0, Math.max(0, 4 - probeWords.length));
       for (const w of probeWords.concat(fallbackWords)) tiers[w] = await tierProbe(w);

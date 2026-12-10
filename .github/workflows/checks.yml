@@ -189,7 +189,7 @@ jobs:
           node -e '
             const fs=require("fs"),c=require("crypto");
             const want={
-              "data/session.json":"f7be3647","data/gas-source.txt":"e73f4513",
+              "data/session.json":"172b3a1f","data/gas-source.txt":"37c6d524",
               "assets/fonts/NotoSansSinhala-Regular.woff2":"23f1503e",
               "assets/fonts/NotoSansSinhala-Bold.woff2":"bf59c148"};
             let bad=0;
