@@ -26,7 +26,8 @@
         "pos": "noun.",
         "m": "The condition of your body and mind.",
         "si": "සෞඛ්යය",
-        "s": "Exercise is good for your health."
+        "s": "Exercise is good for your health.",
+        "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/health-1-uk.mp3"
       },
       {
         "w": "medicine",
@@ -34,7 +35,8 @@
         "pos": "noun.",
         "m": "A substance used to treat illness or pain.",
         "si": "ඖෂධය",
-        "s": "Take this medicine after meals."
+        "s": "Take this medicine after meals.",
+        "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/medicine-uk.mp3"
       },
       {
         "w": "exercise",
@@ -42,7 +44,8 @@
         "pos": "noun.",
         "m": "Physical activity that keeps you fit and healthy.",
         "si": "ව්යායාම",
-        "s": "Daily exercise keeps you fit."
+        "s": "Daily exercise keeps you fit.",
+        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=exercise"
       },
       {
         "w": "accident",
@@ -50,7 +53,8 @@
         "pos": "noun.",
         "m": "An unexpected event that causes injury or damage.",
         "si": "අනතුර",
-        "s": "He broke his leg in a car accident."
+        "s": "He broke his leg in a car accident.",
+        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=accident"
       },
       {
         "w": "aspirin",
@@ -58,7 +62,8 @@
         "pos": "noun.",
         "m": "A medicine used to reduce pain and fever.",
         "si": "ඇස්ප්රීන්",
-        "s": "She took an aspirin for her headache."
+        "s": "She took an aspirin for her headache.",
+        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=aspirin"
       },
       {
         "w": "bandage",
@@ -66,7 +71,8 @@
         "pos": "noun.",
         "m": "A strip of cloth used to cover a wound.",
         "si": "වෙළුම් පටියක්",
-        "s": "Put a bandage on the cut."
+        "s": "Put a bandage on the cut.",
+        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=bandage"
       },
       {
         "w": "bleed",
@@ -74,7 +80,8 @@
         "pos": "verb.",
         "m": "To lose blood from your body.",
         "si": "ලේ ගලනවා",
-        "s": "His finger began to bleed."
+        "s": "His finger began to bleed.",
+        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=bleed"
       },
       {
         "w": "brain",
@@ -82,7 +89,8 @@
         "pos": "noun.",
         "m": "The organ inside your head that controls thought and movement.",
         "si": "මොළය",
-        "s": "The brain controls the body."
+        "s": "The brain controls the body.",
+        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=brain"
       },
       {
         "w": "breathe",
@@ -90,7 +98,8 @@
         "pos": "verb.",
         "m": "To take air into your lungs and let it out.",
         "si": "හුස්ම ගන්න",
-        "s": "Breathe in slowly and relax."
+        "s": "Breathe in slowly and relax.",
+        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=breathe"
       },
       {
         "w": "chemist",
@@ -98,7 +107,8 @@
         "pos": "noun.",
         "m": "A person who prepares and sells medicines.",
         "si": "ඖෂධවේදියා",
-        "s": "The chemist gave me the medicine."
+        "s": "The chemist gave me the medicine.",
+        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=chemist"
       },
       {
         "w": "cough",
@@ -106,7 +116,8 @@
         "pos": "noun.",
         "m": "A sudden noisy sound from your throat when you are ill.",
         "si": "කැස්ස",
-        "s": "He has a bad cough."
+        "s": "He has a bad cough.",
+        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=cough"
       },
       {
         "w": "damage",
@@ -114,7 +125,8 @@
         "pos": "noun.",
         "m": "Harm or injury to a person or thing.",
         "si": "හානි",
-        "s": "The storm caused a lot of damage."
+        "s": "The storm caused a lot of damage.",
+        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=damage"
       },
       {
         "w": "dangerous",
@@ -122,7 +134,8 @@
         "pos": "adjective.",
         "m": "Likely to cause harm or injury.",
         "si": "භයානකයි",
-        "s": "Smoking is dangerous for your health."
+        "s": "Smoking is dangerous for your health.",
+        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=dangerous"
       },
       {
         "w": "diet",
@@ -130,7 +143,8 @@
         "pos": "noun.",
         "m": "The food and drink a person usually has.",
         "si": "ආහාර වේලක්",
-        "s": "A healthy diet includes fruit and vegetables."
+        "s": "A healthy diet includes fruit and vegetables.",
+        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=diet"
       },
       {
         "w": "earache",
@@ -138,7 +152,8 @@
         "pos": "noun.",
         "m": "Pain inside your ear.",
         "si": "කන් කැක්කුම",
-        "s": "She stayed home with an earache."
+        "s": "She stayed home with an earache.",
+        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=earache"
       },
       {
         "w": "emergency",
@@ -146,7 +161,8 @@
         "pos": "noun.",
         "m": "A serious situation that needs immediate action.",
         "si": "හදිසි",
-        "s": "Call an ambulance in an emergency."
+        "s": "Call an ambulance in an emergency.",
+        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=emergency"
       },
       {
         "w": "fever",
@@ -154,7 +170,8 @@
         "pos": "noun.",
         "m": "A body temperature that is higher than normal.",
         "si": "උණ",
-        "s": "The child has a high fever."
+        "s": "The child has a high fever.",
+        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=fever"
       },
       {
         "w": "headache",
@@ -162,7 +179,8 @@
         "pos": "noun.",
         "m": "Pain in your head.",
         "si": "හිසරදය",
-        "s": "I have a headache today."
+        "s": "I have a headache today.",
+        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=headache"
       },
       {
         "w": "illness",
@@ -170,7 +188,8 @@
         "pos": "noun.",
         "m": "A disease or period of being ill.",
         "si": "අසනීපය",
-        "s": "She missed school because of illness."
+        "s": "She missed school because of illness.",
+        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=illness"
       },
       {
         "w": "injury",
@@ -178,7 +197,8 @@
         "pos": "noun.",
         "m": "Physical harm to your body.",
         "si": "තුවාලය",
-        "s": "He suffered a leg injury."
+        "s": "He suffered a leg injury.",
+        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=injury"
       },
       {
         "w": "operate",
@@ -186,7 +206,8 @@
         "pos": "verb.",
         "m": "To perform surgery on a patient.",
         "si": "ශල්‍යකර්මය කරනවා",
-        "s": "The doctors will operate tomorrow."
+        "s": "The doctors will operate tomorrow.",
+        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=operate"
       },
       {
         "w": "operation",
@@ -194,7 +215,8 @@
         "pos": "noun.",
         "m": "Surgery to treat a medical problem.",
         "si": "ශල්‍යකර්මය",
-        "s": "She had an operation on her knee."
+        "s": "She had an operation on her knee.",
+        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=operation"
       },
       {
         "w": "patient",
@@ -202,7 +224,8 @@
         "pos": "noun.",
         "m": "A person who is receiving medical care.",
         "si": "රෝගියා",
-        "s": "The patient is resting in bed."
+        "s": "The patient is resting in bed.",
+        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=patient"
       },
       {
         "w": "pharmacy",
@@ -210,7 +233,8 @@
         "pos": "noun.",
         "m": "A shop where medicines are prepared and sold.",
         "si": "ෆාමසිය",
-        "s": "Buy the medicine at the pharmacy."
+        "s": "Buy the medicine at the pharmacy.",
+        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=pharmacy"
       },
       {
         "w": "prescription",
@@ -218,7 +242,8 @@
         "pos": "noun.",
         "m": "A written order for medicine from a doctor.",
         "si": "බෙහෙත් වට්ටෝරුව",
-        "s": "The doctor gave me a prescription."
+        "s": "The doctor gave me a prescription.",
+        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=prescription"
       },
       {
         "w": "recover",
@@ -226,7 +251,8 @@
         "pos": "verb.",
         "m": "To become well again after illness or injury.",
         "si": "යථා තත්ත්වයට පත් වෙනවා",
-        "s": "He is recovering well after the operation."
+        "s": "He is recovering well after the operation.",
+        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=recover"
       },
       {
         "w": "sore throat",
@@ -234,7 +260,8 @@
         "pos": "noun.",
         "m": "Pain in your throat.",
         "si": "උගුරේ වේදනාව",
-        "s": "She has a sore throat and a cough."
+        "s": "She has a sore throat and a cough.",
+        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=sore%20throat"
       },
       {
         "w": "stomach ache",
@@ -242,15 +269,17 @@
         "pos": "noun.",
         "m": "Pain in your stomach.",
         "si": "බඩේ කැක්කුම",
-        "s": "He has a stomach ache after lunch."
+        "s": "He has a stomach ache after lunch.",
+        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=stomach%20ache"
       },
       {
         "w": "temperature",
         "p": "/ˈtem.prə.tʃər/",
         "pos": "noun.",
-        "m": "How hot or cold something is.",
+        "m": "How hot or cold something is, or the heat of your body.",
         "si": "උෂ්ණත්වය",
-        "s": "The nurse took his temperature."
+        "s": "The nurse took his temperature.",
+        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=temperature"
       },
       {
         "w": "toothache",
@@ -258,7 +287,8 @@
         "pos": "noun.",
         "m": "Pain in a tooth.",
         "si": "දත් කැක්කුම",
-        "s": "She went to the dentist with a toothache."
+        "s": "She went to the dentist with a toothache.",
+        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=toothache"
       }
     ],
     "wordCount": 30,
@@ -280,7 +310,8 @@
           "pos": "noun.",
           "m": "The condition of your body and mind.",
           "si": "සෞඛ්යය",
-          "s": "Exercise is good for your health."
+          "s": "Exercise is good for your health.",
+          "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/health-1-uk.mp3"
         },
         {
           "w": "medicine",
@@ -288,7 +319,8 @@
           "pos": "noun.",
           "m": "A substance used to treat illness or pain.",
           "si": "ඖෂධය",
-          "s": "Take this medicine after meals."
+          "s": "Take this medicine after meals.",
+          "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/medicine-uk.mp3"
         },
         {
           "w": "exercise",
@@ -296,7 +328,8 @@
           "pos": "noun.",
           "m": "Physical activity that keeps you fit and healthy.",
           "si": "ව්යායාම",
-          "s": "Daily exercise keeps you fit."
+          "s": "Daily exercise keeps you fit.",
+          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=exercise"
         },
         {
           "w": "accident",
@@ -304,7 +337,8 @@
           "pos": "noun.",
           "m": "An unexpected event that causes injury or damage.",
           "si": "අනතුර",
-          "s": "He broke his leg in a car accident."
+          "s": "He broke his leg in a car accident.",
+          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=accident"
         },
         {
           "w": "aspirin",
@@ -312,7 +346,8 @@
           "pos": "noun.",
           "m": "A medicine used to reduce pain and fever.",
           "si": "ඇස්ප්රීන්",
-          "s": "She took an aspirin for her headache."
+          "s": "She took an aspirin for her headache.",
+          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=aspirin"
         },
         {
           "w": "bandage",
@@ -320,7 +355,8 @@
           "pos": "noun.",
           "m": "A strip of cloth used to cover a wound.",
           "si": "වෙළුම් පටියක්",
-          "s": "Put a bandage on the cut."
+          "s": "Put a bandage on the cut.",
+          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=bandage"
         },
         {
           "w": "bleed",
@@ -328,7 +364,8 @@
           "pos": "verb.",
           "m": "To lose blood from your body.",
           "si": "ලේ ගලනවා",
-          "s": "His finger began to bleed."
+          "s": "His finger began to bleed.",
+          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=bleed"
         },
         {
           "w": "brain",
@@ -336,7 +373,8 @@
           "pos": "noun.",
           "m": "The organ inside your head that controls thought and movement.",
           "si": "මොළය",
-          "s": "The brain controls the body."
+          "s": "The brain controls the body.",
+          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=brain"
         },
         {
           "w": "breathe",
@@ -344,7 +382,8 @@
           "pos": "verb.",
           "m": "To take air into your lungs and let it out.",
           "si": "හුස්ම ගන්න",
-          "s": "Breathe in slowly and relax."
+          "s": "Breathe in slowly and relax.",
+          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=breathe"
         },
         {
           "w": "chemist",
@@ -352,7 +391,8 @@
           "pos": "noun.",
           "m": "A person who prepares and sells medicines.",
           "si": "ඖෂධවේදියා",
-          "s": "The chemist gave me the medicine."
+          "s": "The chemist gave me the medicine.",
+          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=chemist"
         },
         {
           "w": "cough",
@@ -360,7 +400,8 @@
           "pos": "noun.",
           "m": "A sudden noisy sound from your throat when you are ill.",
           "si": "කැස්ස",
-          "s": "He has a bad cough."
+          "s": "He has a bad cough.",
+          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=cough"
         },
         {
           "w": "damage",
@@ -368,7 +409,8 @@
           "pos": "noun.",
           "m": "Harm or injury to a person or thing.",
           "si": "හානි",
-          "s": "The storm caused a lot of damage."
+          "s": "The storm caused a lot of damage.",
+          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=damage"
         },
         {
           "w": "dangerous",
@@ -376,7 +418,8 @@
           "pos": "adjective.",
           "m": "Likely to cause harm or injury.",
           "si": "භයානකයි",
-          "s": "Smoking is dangerous for your health."
+          "s": "Smoking is dangerous for your health.",
+          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=dangerous"
         },
         {
           "w": "diet",
@@ -384,7 +427,8 @@
           "pos": "noun.",
           "m": "The food and drink a person usually has.",
           "si": "ආහාර වේලක්",
-          "s": "A healthy diet includes fruit and vegetables."
+          "s": "A healthy diet includes fruit and vegetables.",
+          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=diet"
         },
         {
           "w": "earache",
@@ -392,7 +436,8 @@
           "pos": "noun.",
           "m": "Pain inside your ear.",
           "si": "කන් කැක්කුම",
-          "s": "She stayed home with an earache."
+          "s": "She stayed home with an earache.",
+          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=earache"
         },
         {
           "w": "emergency",
@@ -400,7 +445,8 @@
           "pos": "noun.",
           "m": "A serious situation that needs immediate action.",
           "si": "හදිසි",
-          "s": "Call an ambulance in an emergency."
+          "s": "Call an ambulance in an emergency.",
+          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=emergency"
         },
         {
           "w": "fever",
@@ -408,7 +454,8 @@
           "pos": "noun.",
           "m": "A body temperature that is higher than normal.",
           "si": "උණ",
-          "s": "The child has a high fever."
+          "s": "The child has a high fever.",
+          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=fever"
         },
         {
           "w": "headache",
@@ -416,7 +463,8 @@
           "pos": "noun.",
           "m": "Pain in your head.",
           "si": "හිසරදය",
-          "s": "I have a headache today."
+          "s": "I have a headache today.",
+          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=headache"
         },
         {
           "w": "illness",
@@ -424,7 +472,8 @@
           "pos": "noun.",
           "m": "A disease or period of being ill.",
           "si": "අසනීපය",
-          "s": "She missed school because of illness."
+          "s": "She missed school because of illness.",
+          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=illness"
         },
         {
           "w": "injury",
@@ -432,7 +481,8 @@
           "pos": "noun.",
           "m": "Physical harm to your body.",
           "si": "තුවාලය",
-          "s": "He suffered a leg injury."
+          "s": "He suffered a leg injury.",
+          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=injury"
         },
         {
           "w": "operate",
@@ -440,7 +490,8 @@
           "pos": "verb.",
           "m": "To perform surgery on a patient.",
           "si": "ශල්‍යකර්මය කරනවා",
-          "s": "The doctors will operate tomorrow."
+          "s": "The doctors will operate tomorrow.",
+          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=operate"
         },
         {
           "w": "operation",
@@ -448,7 +499,8 @@
           "pos": "noun.",
           "m": "Surgery to treat a medical problem.",
           "si": "ශල්‍යකර්මය",
-          "s": "She had an operation on her knee."
+          "s": "She had an operation on her knee.",
+          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=operation"
         },
         {
           "w": "patient",
@@ -456,7 +508,8 @@
           "pos": "noun.",
           "m": "A person who is receiving medical care.",
           "si": "රෝගියා",
-          "s": "The patient is resting in bed."
+          "s": "The patient is resting in bed.",
+          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=patient"
         },
         {
           "w": "pharmacy",
@@ -464,7 +517,8 @@
           "pos": "noun.",
           "m": "A shop where medicines are prepared and sold.",
           "si": "ෆාමසිය",
-          "s": "Buy the medicine at the pharmacy."
+          "s": "Buy the medicine at the pharmacy.",
+          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=pharmacy"
         },
         {
           "w": "prescription",
@@ -472,7 +526,8 @@
           "pos": "noun.",
           "m": "A written order for medicine from a doctor.",
           "si": "බෙහෙත් වට්ටෝරුව",
-          "s": "The doctor gave me a prescription."
+          "s": "The doctor gave me a prescription.",
+          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=prescription"
         },
         {
           "w": "recover",
@@ -480,7 +535,8 @@
           "pos": "verb.",
           "m": "To become well again after illness or injury.",
           "si": "යථා තත්ත්වයට පත් වෙනවා",
-          "s": "He is recovering well after the operation."
+          "s": "He is recovering well after the operation.",
+          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=recover"
         },
         {
           "w": "sore throat",
@@ -488,7 +544,8 @@
           "pos": "noun.",
           "m": "Pain in your throat.",
           "si": "උගුරේ වේදනාව",
-          "s": "She has a sore throat and a cough."
+          "s": "She has a sore throat and a cough.",
+          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=sore%20throat"
         },
         {
           "w": "stomach ache",
@@ -496,15 +553,17 @@
           "pos": "noun.",
           "m": "Pain in your stomach.",
           "si": "බඩේ කැක්කුම",
-          "s": "He has a stomach ache after lunch."
+          "s": "He has a stomach ache after lunch.",
+          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=stomach%20ache"
         },
         {
           "w": "temperature",
           "p": "/ˈtem.prə.tʃər/",
           "pos": "noun.",
-          "m": "How hot or cold something is.",
+          "m": "How hot or cold something is, or the heat of your body.",
           "si": "උෂ්ණත්වය",
-          "s": "The nurse took his temperature."
+          "s": "The nurse took his temperature.",
+          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=temperature"
         },
         {
           "w": "toothache",
@@ -512,7 +571,8 @@
           "pos": "noun.",
           "m": "Pain in a tooth.",
           "si": "දත් කැක්කුම",
-          "s": "She went to the dentist with a toothache."
+          "s": "She went to the dentist with a toothache.",
+          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=toothache"
         }
       ]
     },
@@ -819,10 +879,10 @@
   "announcement": null,
   "comments": [],
   "appVersion": "0.1.0.f",
-  "updatedAt": "2026-12-10T02:33:23.859Z",
+  "updatedAt": "2026-12-10T02:41:00.767Z",
   "version": "0.1.0.f",
   "buildDate": "2026-12-02",
-  "settingsRev": 104,
+  "settingsRev": 105,
   "keyboard": {
     "engine": "native system keyboard only (type=text, single-space IME buffer reset)",
     "suggestions": "The single-space IME sentinel reduces suggestions; keyboard behavior varies by device",
@@ -1131,7 +1191,7 @@
   "modelId": "eleven_flash_v2_5",
   "repoOwner": "dictationb1",
   "repoName": "dictationb1.github.io",
-  "syncRev": 1797000000058,
+  "syncRev": 1797000000059,
   "words": [
     {
       "w": "health",
@@ -1139,7 +1199,8 @@
       "pos": "noun.",
       "m": "The condition of your body and mind.",
       "si": "සෞඛ්යය",
-      "s": "Exercise is good for your health."
+      "s": "Exercise is good for your health.",
+      "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/health-1-uk.mp3"
     },
     {
       "w": "medicine",
@@ -1147,7 +1208,8 @@
       "pos": "noun.",
       "m": "A substance used to treat illness or pain.",
       "si": "ඖෂධය",
-      "s": "Take this medicine after meals."
+      "s": "Take this medicine after meals.",
+      "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/medicine-uk.mp3"
     },
     {
       "w": "exercise",
@@ -1155,7 +1217,8 @@
       "pos": "noun.",
       "m": "Physical activity that keeps you fit and healthy.",
       "si": "ව්යායාම",
-      "s": "Daily exercise keeps you fit."
+      "s": "Daily exercise keeps you fit.",
+      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=exercise"
     },
     {
       "w": "accident",
@@ -1163,7 +1226,8 @@
       "pos": "noun.",
       "m": "An unexpected event that causes injury or damage.",
       "si": "අනතුර",
-      "s": "He broke his leg in a car accident."
+      "s": "He broke his leg in a car accident.",
+      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=accident"
     },
     {
       "w": "aspirin",
@@ -1171,7 +1235,8 @@
       "pos": "noun.",
       "m": "A medicine used to reduce pain and fever.",
       "si": "ඇස්ප්රීන්",
-      "s": "She took an aspirin for her headache."
+      "s": "She took an aspirin for her headache.",
+      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=aspirin"
     },
     {
       "w": "bandage",
@@ -1179,7 +1244,8 @@
       "pos": "noun.",
       "m": "A strip of cloth used to cover a wound.",
       "si": "වෙළුම් පටියක්",
-      "s": "Put a bandage on the cut."
+      "s": "Put a bandage on the cut.",
+      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=bandage"
     },
     {
       "w": "bleed",
@@ -1187,7 +1253,8 @@
       "pos": "verb.",
       "m": "To lose blood from your body.",
       "si": "ලේ ගලනවා",
-      "s": "His finger began to bleed."
+      "s": "His finger began to bleed.",
+      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=bleed"
     },
     {
       "w": "brain",
@@ -1195,7 +1262,8 @@
       "pos": "noun.",
       "m": "The organ inside your head that controls thought and movement.",
       "si": "මොළය",
-      "s": "The brain controls the body."
+      "s": "The brain controls the body.",
+      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=brain"
     },
     {
       "w": "breathe",
@@ -1203,7 +1271,8 @@
       "pos": "verb.",
       "m": "To take air into your lungs and let it out.",
       "si": "හුස්ම ගන්න",
-      "s": "Breathe in slowly and relax."
+      "s": "Breathe in slowly and relax.",
+      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=breathe"
     },
     {
       "w": "chemist",
@@ -1211,7 +1280,8 @@
       "pos": "noun.",
       "m": "A person who prepares and sells medicines.",
       "si": "ඖෂධවේදියා",
-      "s": "The chemist gave me the medicine."
+      "s": "The chemist gave me the medicine.",
+      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=chemist"
     },
     {
       "w": "cough",
@@ -1219,7 +1289,8 @@
       "pos": "noun.",
       "m": "A sudden noisy sound from your throat when you are ill.",
       "si": "කැස්ස",
-      "s": "He has a bad cough."
+      "s": "He has a bad cough.",
+      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=cough"
     },
     {
       "w": "damage",
@@ -1227,7 +1298,8 @@
       "pos": "noun.",
       "m": "Harm or injury to a person or thing.",
       "si": "හානි",
-      "s": "The storm caused a lot of damage."
+      "s": "The storm caused a lot of damage.",
+      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=damage"
     },
     {
       "w": "dangerous",
@@ -1235,7 +1307,8 @@
       "pos": "adjective.",
       "m": "Likely to cause harm or injury.",
       "si": "භයානකයි",
-      "s": "Smoking is dangerous for your health."
+      "s": "Smoking is dangerous for your health.",
+      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=dangerous"
     },
     {
       "w": "diet",
@@ -1243,7 +1316,8 @@
       "pos": "noun.",
       "m": "The food and drink a person usually has.",
       "si": "ආහාර වේලක්",
-      "s": "A healthy diet includes fruit and vegetables."
+      "s": "A healthy diet includes fruit and vegetables.",
+      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=diet"
     },
     {
       "w": "earache",
@@ -1251,7 +1325,8 @@
       "pos": "noun.",
       "m": "Pain inside your ear.",
       "si": "කන් කැක්කුම",
-      "s": "She stayed home with an earache."
+      "s": "She stayed home with an earache.",
+      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=earache"
     },
     {
       "w": "emergency",
@@ -1259,7 +1334,8 @@
       "pos": "noun.",
       "m": "A serious situation that needs immediate action.",
       "si": "හදිසි",
-      "s": "Call an ambulance in an emergency."
+      "s": "Call an ambulance in an emergency.",
+      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=emergency"
     },
     {
       "w": "fever",
@@ -1267,7 +1343,8 @@
       "pos": "noun.",
       "m": "A body temperature that is higher than normal.",
       "si": "උණ",
-      "s": "The child has a high fever."
+      "s": "The child has a high fever.",
+      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=fever"
     },
     {
       "w": "headache",
@@ -1275,7 +1352,8 @@
       "pos": "noun.",
       "m": "Pain in your head.",
       "si": "හිසරදය",
-      "s": "I have a headache today."
+      "s": "I have a headache today.",
+      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=headache"
     },
     {
       "w": "illness",
@@ -1283,7 +1361,8 @@
       "pos": "noun.",
       "m": "A disease or period of being ill.",
       "si": "අසනීපය",
-      "s": "She missed school because of illness."
+      "s": "She missed school because of illness.",
+      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=illness"
     },
     {
       "w": "injury",
@@ -1291,7 +1370,8 @@
       "pos": "noun.",
       "m": "Physical harm to your body.",
       "si": "තුවාලය",
-      "s": "He suffered a leg injury."
+      "s": "He suffered a leg injury.",
+      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=injury"
     },
     {
       "w": "operate",
@@ -1299,7 +1379,8 @@
       "pos": "verb.",
       "m": "To perform surgery on a patient.",
       "si": "ශල්‍යකර්මය කරනවා",
-      "s": "The doctors will operate tomorrow."
+      "s": "The doctors will operate tomorrow.",
+      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=operate"
     },
     {
       "w": "operation",
@@ -1307,7 +1388,8 @@
       "pos": "noun.",
       "m": "Surgery to treat a medical problem.",
       "si": "ශල්‍යකර්මය",
-      "s": "She had an operation on her knee."
+      "s": "She had an operation on her knee.",
+      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=operation"
     },
     {
       "w": "patient",
@@ -1315,7 +1397,8 @@
       "pos": "noun.",
       "m": "A person who is receiving medical care.",
       "si": "රෝගියා",
-      "s": "The patient is resting in bed."
+      "s": "The patient is resting in bed.",
+      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=patient"
     },
     {
       "w": "pharmacy",
@@ -1323,7 +1406,8 @@
       "pos": "noun.",
       "m": "A shop where medicines are prepared and sold.",
       "si": "ෆාමසිය",
-      "s": "Buy the medicine at the pharmacy."
+      "s": "Buy the medicine at the pharmacy.",
+      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=pharmacy"
     },
     {
       "w": "prescription",
@@ -1331,7 +1415,8 @@
       "pos": "noun.",
       "m": "A written order for medicine from a doctor.",
       "si": "බෙහෙත් වට්ටෝරුව",
-      "s": "The doctor gave me a prescription."
+      "s": "The doctor gave me a prescription.",
+      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=prescription"
     },
     {
       "w": "recover",
@@ -1339,7 +1424,8 @@
       "pos": "verb.",
       "m": "To become well again after illness or injury.",
       "si": "යථා තත්ත්වයට පත් වෙනවා",
-      "s": "He is recovering well after the operation."
+      "s": "He is recovering well after the operation.",
+      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=recover"
     },
     {
       "w": "sore throat",
@@ -1347,7 +1433,8 @@
       "pos": "noun.",
       "m": "Pain in your throat.",
       "si": "උගුරේ වේදනාව",
-      "s": "She has a sore throat and a cough."
+      "s": "She has a sore throat and a cough.",
+      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=sore%20throat"
     },
     {
       "w": "stomach ache",
@@ -1355,15 +1442,17 @@
       "pos": "noun.",
       "m": "Pain in your stomach.",
       "si": "බඩේ කැක්කුම",
-      "s": "He has a stomach ache after lunch."
+      "s": "He has a stomach ache after lunch.",
+      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=stomach%20ache"
     },
     {
       "w": "temperature",
       "p": "/ˈtem.prə.tʃər/",
       "pos": "noun.",
-      "m": "How hot or cold something is.",
+      "m": "How hot or cold something is, or the heat of your body.",
       "si": "උෂ්ණත්වය",
-      "s": "The nurse took his temperature."
+      "s": "The nurse took his temperature.",
+      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=temperature"
     },
     {
       "w": "toothache",
@@ -1371,7 +1460,8 @@
       "pos": "noun.",
       "m": "Pain in a tooth.",
       "si": "දත් කැක්කුම",
-      "s": "She went to the dentist with a toothache."
+      "s": "She went to the dentist with a toothache.",
+      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=toothache"
     }
   ],
   "versionFamily": "9.0.0",
