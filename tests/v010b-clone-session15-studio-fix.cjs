@@ -35,21 +35,21 @@ const pack = JSON.parse(read('data/elevenlabs-audio.json'));
 const config = JSON.parse(read('data/config.json'));
 
 /* ── A. Pillar 1 — the exact Session-15 payload ────────────────────────── */
-check('A1 session.json pins the v0.1.0.e Session-15 header (no 15 · 2026-11-26 · 30 words · ver 70 / settingsRev 95 / sync+words 1797000000050)',
-  session.session.no === '15' && session.session.date === '2026-11-26' &&
-  session.session.title === 'Session 15 - Communications & Technology' &&
+check('A1 session.json pins the v0.1.0.f live Session-18 header (no 18 · 2026-12-08 · 30 words · ver 56 / settingsRev 100 / sync+words …054)',
+  session.session.no === '18' && session.session.date === '2026-12-08' &&
+  session.session.title === 'Health, Medicine & Exercise' &&
   Number(session.session.wordCount) === 30 &&
-  session.appVersion === '0.1.0.e' && session.version === '0.1.0.e' &&
-  session.ver === 70 && session.settingsRev === 95 &&
-  Number(session.syncRev) === 1797000000050 && Number(session.wordsRev) === 1797000000050,
+  session.appVersion === '0.1.0.f' && session.version === '0.1.0.f' &&
+  session.ver === 56 && session.settingsRev === 100 &&
+  Number(session.syncRev) === 1797000000054 && Number(session.wordsRev) === 1797000000050,
   [session.session.no, session.session.date, session.appVersion, session.ver, session.settingsRev, session.syncRev].join('/'));
 
 /* The 30 exact words, verbatim, in the master prompt's order. */
-const WORDS15 = ['mouse mat', 'MP3 player', 'online', 'operator', 'parcel', 'password', 'photograph',
-  'photography', 'podcast', 'postcard', 'printer', 'programme', 'reply', 'ring up', 'robot', 'screen',
-  'server', 'sign up', 'smartphone', 'social media', 'software', 'switch off', 'telephone',
-  'text message', 'upload', 'video clip', 'volume', 'webcam', 'web page', 'website'];
-check('A2 the 30 Session-15 words ship verbatim, in order, zero missing or misspelled',
+const WORDS15 = ['health', 'medicine', 'exercise', 'accident', 'aspirin', 'bandage', 'bleed', 'brain',
+  'breathe', 'chemist', 'cough', 'damage', 'dangerous', 'diet', 'earache', 'emergency', 'fever',
+  'headache', 'illness', 'injury', 'operate', 'operation', 'patient', 'pharmacy', 'prescription',
+  'recover', 'sore throat', 'stomach ache', 'temperature', 'toothache'];
+check('A2 the 30 live Session-18 words ship verbatim, in order, zero missing or misspelled',
   session.words.length === 30 && session.words.every((w, i) => String(w.w) === WORDS15[i]),
   session.words.map((w) => w.w).join(','));
 
@@ -71,11 +71,12 @@ check('A4 the Session-7 travel archive stays fully preserved inside session.json
     String(l.words[0].w) === 'guidebook' && String(l.words[l.words.length - 1].w) === 'windscreen'),
   session.lists.map((l) => l.id + ':' + l.words.length + ':' + (l.words[0] && l.words[0].w)).join(','));
 
-check('A5 the 5-file lockstep: SESSION_BYTES pins the real 61,604 B payload on BOTH /data pages (byte twins)',
+const SESSION_BYTES_PIN = 60354; /* the live Session-18 payload */
+check('A5 the 5-file lockstep: SESSION_BYTES pins the real ' + SESSION_BYTES_PIN + ' B payload on BOTH /data pages (byte twins)',
   read('data.html') === read('data/index.html') &&
-  /var SESSION_BYTES = 61605;/.test(read('data.html')) &&
-  /var SESSION_BYTES = 61605;/.test(read('data/index.html')) &&
-  bytes('data/session.json') === 61605,
+  new RegExp('var SESSION_BYTES = ' + SESSION_BYTES_PIN + ';').test(read('data.html')) &&
+  new RegExp('var SESSION_BYTES = ' + SESSION_BYTES_PIN + ';').test(read('data/index.html')) &&
+  bytes('data/session.json') === SESSION_BYTES_PIN,
   bytes('data/session.json') + ' B');
 
 (function threeTablesAgree() {
@@ -104,7 +105,8 @@ const GEORGE = 'JBFqnCBsd6RMkjVDRZzb';
 const classroom = ids.filter((i) => pack.clips[i].voiceId !== GEORGE);
 check('B1 the 74-clip ledger ships 70 classroom + 4 untouched George beats (30 words + 30 num + 6 cmd + 4 guide)',
   ids.length === 74 && classroom.length === 70 &&
-  fam('words.').length === 30 && fam('num.').length === 30 && fam('cmd.').length === 6 &&
+  /* v0.1.0.f canonical-key law: BARE word keys ship; words.* aliases live only in the hydrated runtime map */
+  fam('words.').length === 0 && ids.filter((k) => !/^(num\.|cmd\.|guide\.|_)/.test(k)).length === 30 && fam('num.').length === 30 && fam('cmd.').length === 6 &&
   fam('guide.').length === 4 && fam('_intro_male_').length === 4,
   ids.length + '/' + classroom.length);
 
@@ -113,7 +115,7 @@ check('B2 one unified engine: every classroom clip pins voiceId Xb7hH8MSUJpSbSDY
   classroom.filter((i) => pack.clips[i].modelId !== 'eleven_flash_v2_5').slice(0, 4).join(','));
 
 check('B3 the case-law clip resolution: every Session-15 word reaches its clip via the app\'s lowercased words.<w> key (the MP3 player lesson)',
-  session.words.every((w) => !!pack.clips['words.' + String(w.w).toLowerCase()]),
+  session.words.every((w) => !!(pack.clips[String(w.w).toLowerCase()] || pack.clips['words.' + String(w.w).toLowerCase()])),
   session.words.filter((w) => !pack.clips['words.' + String(w.w).toLowerCase()]).map((w) => w.w).slice(0, 4).join(','));
 
 check('B4 the real-source wiring: config.json + studio.js + the pack header all pin Alice (voiceId / Alice / eleven_flash_v2_5)',
@@ -153,8 +155,8 @@ check('B7 provenance: every clip hash is exactly sha1(text|voiceId|modelId) and 
 
 /* ── C. Pillar 3 — the frozen Studio / Live Lab fix ────────────────────── */
 const sw = read('sw.js');
-check('C1 the service worker pins the v0.1.0.e s54 caches and every stale s50/s51 shell reference is gone (the mixed-version cache-drift fix)',
-  /SW_VERSION = 'sdp-v0\.1\.0\.e-s54'/.test(sw) && /SHELL_CACHE = 'sdp-v0\.1\.0\.e-s54-shell'/.test(sw) &&
+check('C1 the service worker pins the v0.1.0.f s54 caches and every stale s50/s51 shell reference is gone (the mixed-version cache-drift fix)',
+  /SW_VERSION = 'sdp-v0\.1\.0\.f-s56'/.test(sw) && /SHELL_CACHE = 'sdp-v0\.1\.0\.f-s56-shell'/.test(sw) &&
   !/sdp-v0\.1\.0\.[ab]-s5[01]/.test(sw),
   'stale s50/s51 present');
 
@@ -192,8 +194,8 @@ const pkg = read('tests/package.json');
 const pkgObj = JSON.parse(pkg);
 const chain = String(pkgObj.scripts.gates || '');
 const suites = chain.split('&&').map((s) => s.trim()).filter((s) => /^node /.test(s));
-check('D1 the chained gates script carries EXACTLY the 34 suites — including v006v, v006z, this G32 file and G33',
-  suites.length === 34 &&
+check('D1 the chained gates script carries EXACTLY the 38 suites — the 34-suite wall plus the v0.1.0.f defect-regression + tapmatrix/credits/oldclient members',
+  suites.length === 38 &&
   suites.some((s) => /v006v-verification\.cjs/.test(s)) &&
   suites.some((s) => /v006z-verification\.cjs/.test(s)) &&
   suites.some((s) => /v010b-clone-session15-studio-fix\.cjs/.test(s)) &&

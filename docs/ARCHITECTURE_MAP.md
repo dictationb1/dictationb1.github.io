@@ -42,7 +42,7 @@ a change needs a new file, it needs a new row in §H1 and a new budget in
 | `data/sdp-audio-speech.js` | ≤ 63,000 B | `SDP.Speech`: `say()` normaliser, 4-tier `playWord()`, shared `<audio>` |
 | `data/sdp-dictation-engine.js` | ≤ 78,000 B | `SDP.Engine`: beat machine, ring/bar timer, glyph transport deck + 30-pill `#sessionPills`, verbatim phase lines, Paper/Typing, hints, 30-row self-check |
 | `data/sdp-ui-views.js` | ≤ 226,000 B | `SDP.Views`: `STRINGS_EN`/`STRINGS_SI`, 6-tab router, Home, Guide 4.0 spotlight, Words (`#01..#30`), Practice, Settings, Studio mounts, cues, toast |
-| `data/studio.js` | ≤ 514,000 B | `SDP.Studio`: PIN vault (test-hook recovery + atomic re-seal), the unlocked studio (security bar, words card, session details, drawers A/B/C), the **74-clip** pack dashboard + one-click flow, `sha1Hex` clip hashes, key pool + rotation, delta retry, session editor, recorder, ElevenLabs, publish + the v0.1.0.e 30-second auto-lock law + draft-restore offer + one-tap publish repair |
+| `data/studio.js` | ≤ 514,000 B | `SDP.Studio`: PIN vault (test-hook recovery + atomic re-seal), the unlocked studio (security bar, words card, session details, drawers A/B/C), the **74-clip** pack dashboard + one-click flow, `sha1Hex` clip hashes, key pool + rotation, delta retry, session editor, recorder, ElevenLabs, publish + the v0.1.0.f 30-second auto-lock law + draft-restore offer + one-tap publish repair |
 | `data/data-meter.js` | ≤ 24,000 B | Preserved metering engine, `METER_VERSION = '0.0.1.a'`, `SCHEMA = 1` |
 | `data/session.json` | exactly 44885 B (SHA `b1d178d3…`, v0.0.6.a real British IPA) | **Preserved read-only**: 30 Session 8 words + 30 archived Session 7 words + plan |
 | `data/config.json` | ≤ 36,000 B | Preserved backend payload; only `ver/appVersion/version/schema/settingsRev` are ours |
@@ -587,7 +587,7 @@ only sanctioned way to buy room: **never raise a ceiling to fit a change.**
 
 `tests/check.cjs` `BUDGET` and `tests/audit-v42.cjs` §G9.2 hold the same numbers
 (`data/sdp-data-sync.js` 86,000 · `data/sdp-ui-views.js` 128,000 ·
-`data/studio.js` 176,000 · `data/session.json` 44,881). Bumping one and not the
+`data/studio.js` 176,000 · `data/session.json` 61,916). Bumping one and not the
 other is exactly what turned G9.2a red on this release; both were re-pinned in the
 same commit. G9.3a is a third, independent line: any single `data/*.js` over
 120,000 B fails it, and the 128,000 B ceiling above it is not an exemption. The
@@ -675,8 +675,8 @@ same ceilings; a ceiling that exists in only one of them fails the release.
 ### §H6.3 What a release must never move
 
 `config.encVault` (`SDP_ENC_V2:…`, 487 chars) and `config.pinVerifier` (`VlIxxCOF1…`, for the retired bootstrap PIN —
-value scrubbed from docs in v0.1.0.e; owner rotates via Change PIN) are never rewritten; `data/session.json` (44,881 B), `data/gas-source.txt`
-(13,764 B) and both Sinhala fonts stay byte-identical; the five localStorage keys stay five;
+value scrubbed from docs in v0.1.0.f; owner rotates via Change PIN) are never rewritten; `data/session.json` (61,916 B), `data/gas-source.txt`
+(66,710 B) and both Sinhala fonts stay byte-identical; the five localStorage keys stay five;
 strict ES5 with no build step; `/v1/text-to-speech` only from a human click inside
 `data/studio.js`; `version.json` commits last, off one monotonic `syncRev`.
 
@@ -810,6 +810,32 @@ Stations (all real browser APIs — zero mocks):
    matrix + the 1-click 🧹 Force Purge All Audio Caches & Pull Latest button.
 6. **1-Click Full Diagnostic Run & Report Exporter** — all stations, a
    PASS/WARN/FAIL scorecard, and the ⬇ .json / .zip live lab report.
+
+## §R-GATE-WALL (v0.1.0.f)
+
+The release wall is `tests/package.json` `gates` — 38 suite invocations, the
+same list `.github/workflows/checks.yml` runs step-for-step. Three of them are
+the v0.1.0.f Arena suites, kept permanent:
+
+| Suite | Mode | What it proves |
+| --- | --- | --- |
+| `tests/v010f-verify.cjs` | `tapmatrix` | real-Chromium taps on Home/Dictation/Words/Practice/Settings + Studio locked/unlocked at 360/390/412/768/1280 × EN/SI, `elementFromPoint` hit-tests, zero literal `&amp;`, zero horizontal overflow |
+| `tests/v010f-verify.cjs` | `credits` | mocked ElevenLabs/GitHub: all-ready generate = 0 TTS calls / 0 credits, quota UNKNOWN ≠ EXHAUSTED, publish writes `version.json` LAST |
+| `tests/v010f-verify.cjs` | `oldclient` | an OLD `sw.js` controls the page over an old shell + old data; ONE normal reload converges to the new build with student progress/vault intact and ≤ 1 SW reload |
+| `tests/defect-regression.cjs` | — | the owner's five live defects: the guide veil on every close path, pause/resume/replay audio law, single-truth counts, Auto-Fill never mutating STEP 1, honest publish feedback |
+
+## §R-BRIEFING-WEEK (v0.1.0.f)
+
+Beat 1 is a pre-baked recording whose caption freezes the week it was spoken in
+("started on October 22 (5 weeks ago)"). The rendered sentence therefore takes
+its week from the COMMITTED CAPTION (`parseBriefingAudioWeek` → `briefingWeek`),
+never from the wall clock and never from `weekStamp` metadata alone — that
+metadata is a bake timestamp, and trusting it let caption and audio disagree
+(pack carried `weekStamp` 6 over audio saying 5), which made the zero cut-off
+law reject the genuine narrator and drop students onto the device voice. The
+wall-clock counter still drives the Studio's weekly re-bake
+(`briefingVoiceDelta`), and `weekStamp` is only trusted while it equals that
+live counter. G21 D1b, G1 LB1b and the pack header assert the law.
 
 ## §R-NO-BOOT-BRIEFING (v0.0.6.w)
 

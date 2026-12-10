@@ -6,15 +6,15 @@
   'use strict';
 
   var SDP = global.SDP = global.SDP || {};
-  SDP.version = '0.1.0.e';
-  SDP.build = '2026-12-07';
-  SDP.ver = 55; /* v0.1.0.e */
+  SDP.version = '0.1.0.f';
+  SDP.build = '2026-12-09';
+  SDP.ver = 56; /* v0.1.0.f */
   global.SDPCore = SDP;
 
   var doc = global.document;
-  var APP_VERSION = '0.1.0.e'; /* v0.1.0.e lockstep */
-  var SCHEMA = 55; /* v0.1.0.e lockstep */
-  var SETTINGS_REV = 95; /* v0.1.0.e lockstep */
+  var APP_VERSION = '0.1.0.f'; /* v0.1.0.f lockstep */
+  var SCHEMA = 56; /* v0.1.0.f lockstep */
+  var SETTINGS_REV = 100; /* v0.1.0.f lockstep */
   /* D1 guard: the in-session upgrade reload fires at most once per version. */
   var appVersionChanged = false;
   /* D5 guard: visibilitychange / focus are registered at most once per load. */
@@ -3268,7 +3268,46 @@
         var host = str(loc.hostname);
         var secure = loc.protocol === 'https:' || host === 'localhost' || host === '127.0.0.1';
         if (!secure || !global.navigator || !global.navigator.serviceWorker) return false;
-        global.navigator.serviceWorker.register('./sw.js');
+        /* v0.1.0.f FIX-A (the old-device cure): the registration now DRIVES
+           the update handshake instead of waiting for the browser's own
+           re-check (up to 24 h on a phone). updatefound -> the installing
+           worker is asked to skipWaiting at once (sw.js already calls
+           skipWaiting() on install + clients.claim() on activate); the first
+           controllerchange reloads EXACTLY ONCE — the sdp_upgraded_to guard
+           is shared with the boot version check, and the listener is only
+           bound when a controller already existed (the first-visit claim()
+           is not an upgrade), so there is never a reload loop. */
+        var hadController = false;
+        try { hadController = !!global.navigator.serviceWorker.controller; } catch (eC) { hadController = false; }
+        global.navigator.serviceWorker.register('./sw.js').then(function (reg) {
+          try {
+            reg.addEventListener('updatefound', function () {
+              var installing = reg.installing;
+              if (!installing) return;
+              installing.addEventListener('statechange', function () {
+                try { if (installing.state === 'installed' && global.navigator.serviceWorker.controller) installing.postMessage('sdp:skip-waiting'); } catch (eM) {}
+              });
+            });
+          } catch (eU) {}
+          /* an immediate check: a returning phone converges on THIS open */
+          try { if (reg.update) reg.update(); } catch (eUpd) {}
+        }).catch(function () {});
+        if (hadController) {
+          var reloadedBySW = false;
+          global.navigator.serviceWorker.addEventListener('controllerchange', function () {
+            try {
+              var next = str(global.sessionStorage.getItem('sdp_upgraded_to') || '');
+              var cur = str(APP_VERSION);
+              if (next && next !== cur) return; /* the boot check owns it */
+              /* the once-per-load latch: a claim() storm or a second
+                 controllerchange can never trigger a reload loop */
+              if (reloadedBySW) return;
+              reloadedBySW = true;
+              global.sessionStorage.setItem('sdp_sw_reloaded', '1');
+              global.location.reload();
+            } catch (eR) {}
+          });
+        }
         return true;
       } catch (e) { return false; }
     }

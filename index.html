@@ -9,7 +9,7 @@
    may switch to the native dark theme. -->
 <meta name="darkreader-lock">
 <meta name="color-scheme" content="only light">
-<meta name="description" content="Smart Dictation Player 0.1.0.e — CCBE Galle Branch B1 English class dictation cockpit by Hansana.">
+<meta name="description" content="Smart Dictation Player 0.1.0.f — CCBE Galle Branch B1 English class dictation cockpit by Hansana.">
 <title>Smart Dictation · CCBE B1</title>
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="canonical" href="https://dictationb1.github.io/">
@@ -582,7 +582,7 @@ if(window.MutationObserver){try{new MutationObserver(function(){shield();syncSch
         status bar stays ultra-clean, while every secondary control keeps
         its DOM id contract (tests + the Lecturer tab still bind them). -->
      <div class="about-tools">
-      <span id="sdpVerPill">0.1.0.e</span>
+      <span id="sdpVerPill">0.1.0.f</span>
       <button id="syncBadge" class="hbtn sync-badge" type="button" aria-live="polite" data-i18n="syncBadgeSynced">Synced</button>
      </div>
      <div class="chip-row about-links-row">
@@ -592,13 +592,13 @@ if(window.MutationObserver){try{new MutationObserver(function(){shield();syncSch
       <button id="btnStudioQuick" type="button" class="btn btn-sm" aria-label="Open the Lecturer Admin Studio"><svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 018 0v3"/></svg> <span class="studio-quick-label">Lecturer Admin</span></button>
      </div>
      <ul class="about-list">
-      <li><span data-i18n="aboutVersionLabel">Version</span>: <span id="aboutVersion">0.1.0.e</span></li>
+      <li><span data-i18n="aboutVersionLabel">Version</span>: <span id="aboutVersion">0.1.0.f</span></li>
       <li><span data-i18n="aboutBuiltLabel">Built</span>: <span id="aboutBuilt">2026-11-20</span></li>
       <!-- 0.0.6.q Pillar 1: the weekly release note lives HERE in About —
          changelog information — so it takes 0px away from the spacious
          #briefingLyrics reading stage. The DOM id contract is preserved. -->
       <li id="briefingUpdateBadge" class="about-release-note">
-      📦 Latest Weekly Update (0.1.0.e) ·
+      📦 Latest Weekly Update (0.1.0.f) ·
       NEW: Session 15 — Communications &amp; Technology (26 Nov) ·
       Ms. Sumodya Sewmini's own classroom voice: a $0 open-source zero-shot clone (Coqui XTTS-v2) baked once into the pre-baked 74-clip pack at −21 LUFS — no paid API, no ElevenLabs plan needed ·
       the frozen Lecturer Studio / Live Lab buttons fixed for good: the service worker now installs the shell ATOMICALLY (a weak-mobile-data install can never leave a half-cached dead Studio again) and the unlocked Studio keeps the mobile zero-overflow law — plus the full Station 8 + Zero-Spam Telegram Command Center + Auto-Healing Relay + Connection Doctor —
@@ -845,8 +845,35 @@ if(window.MutationObserver){try{new MutationObserver(function(){shield();syncSch
 
 <script>
 (function () {
- var TARGET = '0.1.0.e';
+ var TARGET = '0.1.0.f';
  window.__SDP_BOOT_VERSION__ = TARGET;
+ /* v0.1.0.f FIX-A: the boot upgrade NEVER interrupts live work. Mid-word
+   dictation or a mid-flight Studio publish/enrich/generate defers the
+   reload behind an unmistakable prompt (the sdpUpdateBanner card with an
+   Update Now button) instead of reloading under the user's thumbs. */
+ var midWork = function () {
+  try {
+   var s = window.SDP && SDP.Studio ? SDP.Studio : null;
+   if (s && (s.isBusy ? s.isBusy() : false)) return true;
+   var e = window.SDP && SDP.Engine ? SDP.Engine : null;
+   if (e && e.isActive && e.isActive() && !e.isPaused()) return true;
+  } catch (e) {}
+  return false;
+ };
+ var paintDeferredPrompt = function (remoteVersion) {
+  try {
+   var card = document.getElementById('sdpUpdateCard');
+   if (!card) return;
+   card.hidden = false;
+   var text = document.getElementById('sdpUpdateText');
+   if (text) text.textContent = '🔄 A new version (v' + remoteVersion + ') is ready — it installs the moment this word/publish finishes. Tap Update Now to install it immediately.';
+   var now = document.getElementById('sdpUpdateNowBtn');
+   if (now) now.hidden = false;
+   var later = document.getElementById('sdpUpdateLaterBtn');
+   if (later) later.hidden = false;
+   if (now) now.onclick = function () { doReload(remoteVersion); return false; };
+  } catch (e) {}
+ };
  var doReload = function (remoteVersion) {
   try { sessionStorage.setItem('sdp_upgraded_to', remoteVersion); } catch (e) {}
   var node = document.getElementById && document.getElementById('sdpDataToast');
@@ -877,6 +904,7 @@ if(window.MutationObserver){try{new MutationObserver(function(){shield();syncSch
     .then(function (v) {
      if (!v || !v.appVersion || v.appVersion === TARGET) return;
      if (sessionStorage.getItem('sdp_upgraded_to') === v.appVersion) return;
+     if (midWork()) { paintDeferredPrompt(v.appVersion); return; }
      doReload(v.appVersion);
     })
     .catch(function () {});

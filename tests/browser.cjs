@@ -58,7 +58,7 @@ async function bootSettings(page, settings) {
   /* contract: docs/SYNC_AND_DATA_CONTRACT.md §R11.2 — appliedSettingsRev pins
      the test's own pacing against a classSettings adoption, and guideAutoPlay
      keeps Start on the fast path (the quick guide is G3/G7's job). */
-  const seed = Object.assign({ appliedSettingsRev: 99, langResetV001e: true, defaultsResetV001f: true, guideAutoPlay: false, briefingSeen: '0.0.6.z' }, settings);
+  const seed = Object.assign({ appliedSettingsRev: 101, langResetV001e: true, defaultsResetV001f: true, guideAutoPlay: false, briefingSeen: '0.0.6.z' }, settings);
   await page.evaluate((s) => {
     localStorage.setItem('sdp.settings', JSON.stringify(s));
     localStorage.setItem('sdp.guide_seen', '0.0.6.z');
@@ -410,7 +410,7 @@ async function bootSettings(page, settings) {
         window.__SDP_NO_LIVE__ = true;
         try {
           localStorage.setItem('sdp.guide_seen', '0.0.6.z');
-          localStorage.setItem('sdp.settings', JSON.stringify({ appliedSettingsRev: 99, langResetV001e: true, defaultsResetV001f: true, guideAutoPlay: false, briefingSeen: '0.0.6.z', mode: 'paper', writeSecs: 8, repeats: 1, pauseSecs: 1, autoAdvance: true, lang: 'en', theme: 'light' }));
+          localStorage.setItem('sdp.settings', JSON.stringify({ appliedSettingsRev: 101, langResetV001e: true, defaultsResetV001f: true, guideAutoPlay: false, briefingSeen: '0.0.6.z', mode: 'paper', writeSecs: 8, repeats: 1, pauseSecs: 1, autoAdvance: true, lang: 'en', theme: 'light' }));
         } catch (e) {}
       });
       const page = await context.newPage();
@@ -539,7 +539,7 @@ async function bootSettings(page, settings) {
         };
       });
       check('G5.12g the studio bar stays a compact header-pinned wrapping bar under the header',
-        /* v0.1.0.e (VIS-6): the mobile bar WRAPS (badge row + button rows) so no control is clipped. */
+        /* v0.1.0.f (VIS-6): the mobile bar WRAPS (badge row + button rows) so no control is clipped. */
       studio.bar && studio.h <= 170 && Math.abs(studio.gap) <= 1, JSON.stringify(studio));
       check('G5.12h the data toast whispers from the bottom edge on phones',
         parseInt(studio.toastBottomCss, 10) > 0 && studio.toastBottomPx > studio.viewportH - 120, JSON.stringify(studio));
@@ -561,7 +561,7 @@ async function bootSettings(page, settings) {
         window.__SDP_NO_LIVE__ = true;
         try {
           localStorage.setItem('sdp.guide_seen', '0.0.6.z');
-          localStorage.setItem('sdp.settings', JSON.stringify({ appliedSettingsRev: 99, langResetV001e: true, defaultsResetV001f: true, guideAutoPlay: false, mode: 'paper', lang: 'en', theme: 'light', briefingSeen: '0.0.6.z' }));
+          localStorage.setItem('sdp.settings', JSON.stringify({ appliedSettingsRev: 101, langResetV001e: true, defaultsResetV001f: true, guideAutoPlay: false, mode: 'paper', lang: 'en', theme: 'light', briefingSeen: '0.0.6.z' }));
         } catch (e) {}
       });
       const page = await context.newPage();
@@ -590,7 +590,7 @@ async function bootSettings(page, settings) {
       const tag = flag || '(clean url)';
       const wantsBeta = flag === '?beta' || flag === '#beta';
       check('G5.13a ' + tag + ' the governed Beta channel state matches the URL',
-        main.betaActive === wantsBeta && main.betaSub === '0.1.0.e.beta',
+        main.betaActive === wantsBeta && main.betaSub === '0.1.0.f.beta',
         JSON.stringify(main));
       check('G5.13a2 ' + tag + ' the Beta channel replays the Project Briefing',
         main.briefingOpen === wantsBeta, JSON.stringify(main));
@@ -602,7 +602,7 @@ async function bootSettings(page, settings) {
         !/Beta|Creator Note|Guide|Synced|Lecturer Admin|v0\.0\.6/.test(main.headerText),
         JSON.stringify(main));
       check('G5.13c ' + tag + ' the relocated triggers live inside the About card',
-        main.aboutTools && main.aboutRelocated && main.verPill === 'v0.1.0.e', JSON.stringify(main));
+        main.aboutTools && main.aboutRelocated && main.verPill === 'v0.1.0.f', JSON.stringify(main));
       check('G5.13d ' + tag + ' the release fixes are live on the main UI', main.fixLive, JSON.stringify(main));
       await context.close();
     }

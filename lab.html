@@ -34,7 +34,7 @@ input.lab-input{width:100%;max-width:420px;border:1px solid var(--line);border-r
 table.lab-table{border-collapse:collapse;width:100%;font-size:12px;min-width:640px}
 table.lab-table th{position:sticky;top:0;background:#E0F2FE;text-align:left;padding:7px 8px;font-size:11px;text-transform:uppercase;letter-spacing:.04em}
 table.lab-table td{padding:6px 8px;border-top:1px solid var(--line);white-space:nowrap}
-/* Constitution card (v0.1.0.e): long skill paths + hygiene verdicts wrap instead of
+/* Constitution card (v0.1.0.f): long skill paths + hygiene verdicts wrap instead of
    forcing the grid track wide (the 375x812 / 390x844 zero-overflow law, DESIGN.md §5) */
 #labSkillsBody td{white-space:normal;word-break:break-word;min-width:64px}
 #labSkillsWrap table.lab-table{min-width:0}
@@ -77,7 +77,7 @@ footer.lab-foot{max-width:1080px;margin:12px auto 0;color:var(--mut);font-size:1
 </head>
 <body>
 <header class="lab-head">
- <h1>🔬 Live Lab — Real-Time Voice &amp; Clone Lab — Smart Dictation <span id="labVerPill">0.1.0.e</span></h1>
+ <h1>🔬 Live Lab — Real-Time Voice &amp; Clone Lab — Smart Dictation <span id="labVerPill">0.1.0.f</span></h1>
  <p>https://dictationb1.github.io/lab.html · live AudioContext · real &lt;audio&gt; playback · real fetch — zero mocks · CREDITS GOES TO Hansana · Ms. Sumodya Sewmini · Ayya01 (Lesandu)</p>
  <span id="labScoreBadge" data-state="pass">✓ ALL PASS</span>
  <span class="score" style="margin-left:10px"><span id="labScorePass">0</span> PASS · <span id="labScoreWarn">0</span> WARN · <span id="labScoreFail">0</span> FAIL</span>
@@ -183,17 +183,17 @@ footer.lab-foot{max-width:1080px;margin:12px auto 0;color:var(--mut);font-size:1
 </section>
 
 <section class="card">
- <h2><span class="st">STATION 7</span>v0.1.0.e Unified Release Verification (5 Probes)</h2>
- <p class="hint">Verifies THIS release live in the browser: (1) Version Lockstep — the Lab pill, SDP.version, data/version.json and the service-worker cache all carry the ONE unified v0.1.0.e / s54 stamp; (2) Online Probe Accuracy — a reachable data/version.json can never mean Offline Mode (no false offline banner, Studio never falsely blinded); (3) the 74/74 −21 LUFS unified audio family gate (genuine MP3 · ≥512 bytes · 44.1 kHz · mono · −23.5…−19.0 LUFS); (4) Bilingual Data Integrity — every active word carries a complete English meaning, a real Sinhala meaning, IPA, part of speech and a matching example; (5) the Dynamic Count Gate — zero stale hardcoded “30” strings while the session word count differs.</p>
+ <h2><span class="st">STATION 7</span>v0.1.0.f Unified Release Verification (5 Probes)</h2>
+ <p class="hint">Verifies THIS release live in the browser: (1) Version Lockstep — the Lab pill, SDP.version, data/version.json and the service-worker cache all carry the ONE unified v0.1.0.f / s54 stamp; (2) Online Probe Accuracy — a reachable data/version.json can never mean Offline Mode (no false offline banner, Studio never falsely blinded); (3) the 74/74 −21 LUFS unified audio family gate (genuine MP3 · ≥512 bytes · 44.1 kHz · mono · −23.5…−19.0 LUFS); (4) Bilingual Data Integrity — every active word carries a complete English meaning, a real Sinhala meaning, IPA, part of speech and a matching example; (5) the Dynamic Count Gate — zero stale hardcoded “30” strings while the session word count differs.</p>
  <div class="btnrow">
-  <button id="btnLabRunStation7" class="lab-btn lab-btn--go" type="button">🧪 Run v0.1.0.e Release Verification</button>
+  <button id="btnLabRunStation7" class="lab-btn lab-btn--go" type="button">🧪 Run v0.1.0.f Release Verification</button>
  </div>
  <p class="status" id="labS7Status">idle — click to verify this release, or run the full suite below (Station 7 is included).</p>
  <div id="labS7Trace"></div>
 </section>
 
 <section class="card">
- <h2><span class="st">STATION 8</span>v0.1.0.e Live Apps Script Relay, Access Lock, Password &amp; Telegram Interactive Verification Lab (8 Probes)</h2>
+ <h2><span class="st">STATION 8</span>v0.1.0.f Live Apps Script Relay, Access Lock, Password &amp; Telegram Interactive Verification Lab (8 Probes)</h2>
  <p class="hint">Runs 100% live against YOUR real Apps Script /exec URL: version &amp; cache, URL &amp; deployment, ping + auto-sheet health + the 5 Script Properties, admin PIN auth, password / break-glass PIN unlock, single-use burnable code round-trip (2nd-device anti-sharing), student access_request → access_decision → check_device firstGrant token, and the Telegram webhook + phone alert. The Admin PIN and test password live ONLY in this page's memory — they are never saved, cached or committed.</p>
  <div class="btnrow">
   <label class="lab-s8lbl" for="labS8Url">Apps Script /exec URL</label>
@@ -223,7 +223,7 @@ footer.lab-foot{max-width:1080px;margin:12px auto 0;color:var(--mut);font-size:1
 
 <section class="card">
  <h2><span class="st">CONSTITUTION</span>Agent Skills &amp; Repo Constitution Inspector (read-only)</h2>
- <p class="hint">Read-only inspector for the curated v0.1.0.e skills architecture: verifies AGENTS.md, DESIGN.md and the six .agents/skills/*/SKILL.md playbooks are present, non-empty, pinned to the 0.1.0.e release, and clean — zero secrets, zero external download instructions, zero injection vectors. Zero writes, zero keys, zero runtime bytes on student phones (.agents/** is ignored by every student-app byte budget and by Firebase Hosting).</p>
+ <p class="hint">Read-only inspector for the curated v0.1.0.f skills architecture: verifies AGENTS.md, DESIGN.md and the six .agents/skills/*/SKILL.md playbooks are present, non-empty, pinned to the 0.1.0.f release, and clean — zero secrets, zero external download instructions, zero injection vectors. Zero writes, zero keys, zero runtime bytes on student phones (.agents/** is ignored by every student-app byte budget and by Firebase Hosting).</p>
  <div class="btnrow">
   <button id="btnLabSkills" class="lab-btn lab-btn--go" type="button">🛡️ Inspect Skills &amp; Constitution (read-only)</button>
  </div>
@@ -256,12 +256,12 @@ footer.lab-foot{max-width:1080px;margin:12px auto 0;color:var(--mut);font-size:1
 <script src="./data/studio.js" defer></script>
 <script src="./data/sdp-live-lab.js" defer></script>
 <script>
-/* Pillar 1 (v0.1.0.e) — read-only Agent Skills and Repo Constitution Inspector.
+/* Pillar 1 (v0.1.0.f) — read-only Agent Skills and Repo Constitution Inspector.
    Verifies AGENTS.md, DESIGN.md and the six curated .agents playbooks
-   (skills/<name>/SKILL.md): present, non-empty, pinned to 0.1.0.e, and
+   (skills/<name>/SKILL.md): present, non-empty, pinned to 0.1.0.f, and
    clean (zero secrets, zero external download instructions). Read-only:
    fetches only, never writes. */
-var SKILLS_RELEASE = '0.1.0.e';
+var SKILLS_RELEASE = '0.1.0.f';
 var SKILLS_FILES = ['AGENTS.md', 'DESIGN.md',
   '.agents/skills/sdp-bug-diagnosis/SKILL.md',
   '.agents/skills/sdp-frontend-design/SKILL.md',
@@ -304,7 +304,7 @@ function labSkillsInspect() {
         if (!ok) bad += 1;
         var tr = document.createElement('tr');
         tr.innerHTML = '<td><code>' + p + '</code></td><td>' + text.length + '</td>' +
-          '<td>' + (pinned ? 'PASS 0.1.0.e' : 'FAIL') + '</td><td>' + hyg + '</td>' +
+          '<td>' + (pinned ? 'PASS 0.1.0.f' : 'FAIL') + '</td><td>' + hyg + '</td>' +
           '<td>' + (ok ? '✓ PASS' : '✗ FAIL') + '</td>';
         if (body) body.appendChild(tr);
       })

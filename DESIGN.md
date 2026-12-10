@@ -1,6 +1,6 @@
 # DESIGN.md — Smart Dictation Player Visual Design System
 
-> Release pin: **v0.1.0.e** · authority: `assets/css/sdp-ui.css`,
+> Release pin: **v0.1.0.f** · authority: `assets/css/sdp-ui.css`,
 > `index.html`, `lab.html` (the tokens below are the LIVE values, not ideals)
 > Companion to `AGENTS.md` (engineering constitution). Every visual change is
 > governed by the `sdp-frontend-design` skill.
@@ -146,7 +146,7 @@ min-width to 560px. It stays **only light** like the app.
 
 ---
 
-Release pin: v0.1.0.e · authority files: `assets/css/sdp-ui.css`,
+Release pin: v0.1.0.f · authority files: `assets/css/sdp-ui.css`,
 `index.html`, `lab.html`, `manifest.webmanifest`.
 CREDITS GOES TO Hansana · Lecturer in Charge: Ms. Sumodya Sewmini ·
 Creator: Hansana · Concept: Ayya01 (Lesandu)

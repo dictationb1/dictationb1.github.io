@@ -79,12 +79,12 @@ function mp3Signature(buf) {
     const clips = pack.clips || {};
     const keys = Object.keys(clips);
     const count = (re) => keys.filter((k) => re.test(k)).length;
-    check('X3a the pack ships exactly the 74 canonical clips (30 words + 30 num + 6 cmd + 4 guide + 4 intro)',
-      keys.length === 74 && count(/^words\./) === 30 && count(/^num\.\d+$/) === 30 &&
+    check('X3a the pack ships exactly the 74 canonical clips (30 bare words + 30 num + 6 cmd + 4 guide + 4 intro — zero words.* disk aliases)',
+      keys.length === 74 && count(/^words\./) === 0 && keys.filter((k) => !/^(num\.|cmd\.|guide\.|_)/.test(k)).length === 30 && count(/^num\.\d+$/) === 30 &&
       count(/^cmd\./) === 6 && count(/^guide\.en\./) === 4 && count(/^_intro_male_[1-4]$/) === 4,
       String(keys.length));
     const sessionWords = session.words.map((w) => String(w.w).toLowerCase());
-    const missing = sessionWords.filter((w) => !clips['words.' + w]);
+    const missing = sessionWords.filter((w) => !(clips[w] || clips['words.' + w]));
     check('X3b every one of the 30 active Session-15 words has a clip (mouse mat through website)',
       missing.length === 0, missing.join(','));
     let badSig = [], badHash = [], badVoice = [];
@@ -141,8 +141,8 @@ function mp3Signature(buf) {
     /caches\.open\('sdp-audio-clips'\)/.test(studio) &&
     /generateClips\(\{ force: true, keys: wk \}/.test(studio),
     'force regen');
-  check('X4d the pack header advances wordsRev (1797000000050) so older packs purge their stale words',
-    Number(pack.wordsRev) === 1797000000050 && Number(pack.syncRev) === 1797000000050,
+  check('X4d the pack header advances wordsRev (1797000000054) so older packs purge their stale words',
+    Number(pack.wordsRev) === 1797000000054 && Number(pack.syncRev) === 1797000000054,
     String(pack.wordsRev));
 
   /* ── X5 — the unified Voice & Clone Control Center ───────────────────── */
@@ -185,7 +185,7 @@ function mp3Signature(buf) {
   }
 
   /* ── X6 — Live Lab v2.0 ──────────────────────────────────────────────── */
-  check('X6a lab.html ships 10 stations (unified 0.1.0.e: +Station 2B +Station 3B +Station 7 +Station 8) + the 1-click batch word repair tool + the v0.1.0.e read-only Skills & Constitution inspector card (11 card sections)',
+  check('X6a lab.html ships 10 stations (unified 0.1.0.f: +Station 2B +Station 3B +Station 7 +Station 8) + the 1-click batch word repair tool + the v0.1.0.f read-only Skills & Constitution inspector card (11 card sections)',
     (labHtml.match(/<section class="card">/g) || []).length === 11 && /STATION 2B/.test(labHtml) && /STATION 3B/.test(labHtml) && /STATION 8/.test(labHtml) &&
     /btnLabBatchRepairWords/.test(labHtml) && /labBatchStatus/.test(labHtml) && /STATION 7/.test(labHtml) &&
     /btnLabSkills/.test(labHtml) && /labSkillsBody/.test(labHtml) &&
@@ -207,12 +207,12 @@ function mp3Signature(buf) {
     /caches\.open\('sdp-audio-clips'\)/.test(labJs) &&
     /raw offline is informational/.test(labJs),
     'station5');
-  check('X6e SDP.LiveLab exports the unified 0.1.0.e with the low-credit verifier + batch repair + the no-key legs are informational (never a fresh-visit FAIL)',
-    /version: '0\.1\.0\.e'/.test(labJs) && /lowCreditVerify: lowCreditVerify/.test(labJs) && /labBatchRepairWords: labBatchRepairWords/.test(labJs) && /labStaleSimulator: labStaleSimulator/.test(labJs) && /labSimulateSample: labSimulateSample/.test(labJs) &&
+  check('X6e SDP.LiveLab exports the unified 0.1.0.f with the low-credit verifier + batch repair + the no-key legs are informational (never a fresh-visit FAIL)',
+    /version: '0\.1\.0\.f'/.test(labJs) && /lowCreditVerify: lowCreditVerify/.test(labJs) && /labBatchRepairWords: labBatchRepairWords/.test(labJs) && /labStaleSimulator: labStaleSimulator/.test(labJs) && /labSimulateSample: labSimulateSample/.test(labJs) &&
     /no key on this device — the live \/v1\/voices leg stays informational/.test(labJs),
     'exports');
-  check('X6f sw.js precaches the lab files and pins the sdp-v0.1.0.e-s54 shell',
-    /'\.\/data\/sdp-live-lab\.js'/.test(sw) && /SW_VERSION = 'sdp-v0\.1\.0\.e-s54'/.test(sw),
+  check('X6f sw.js precaches the lab files and pins the sdp-v0.1.0.f-s56 shell',
+    /'\.\/data\/sdp-live-lab\.js'/.test(sw) && /SW_VERSION = 'sdp-v0\.1\.0\.f-s56'/.test(sw),
     'sw pin');
 
   /* X6g — the real-Chromium boot: lab.html opens ✓ ALL PASS (0 FAIL) */

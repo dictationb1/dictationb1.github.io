@@ -1,6 +1,6 @@
 # AGENTS.md — Smart Dictation Player Engineering Constitution
 
-> Release pin: **v0.1.0.e** (0.1.0.x series) · repo: `dictationb1/dictationb1.github.io`
+> Release pin: **v0.1.0.f** (0.1.0.x series) · repo: `dictationb1/dictationb1.github.io`
 > Read this file fully before touching any byte. It is the single authoritative
 > constitution for every AI agent (Z.ai, Arena.ai, Codex, Claude Code, Gemini)
 > and every human contributor working on this repository.
@@ -42,21 +42,21 @@ tracked suite bytes.
 ### L3 — Unified monotonic lockstep versioning
 One release, one stamp, everywhere — **never partial, never regressing**:
 
-| Surface | v0.1.0.d (previous main) | v0.1.0.e (current main) |
+| Surface | v0.1.0.e (previous main) | v0.1.0.f (current main) |
 | --- | --- | --- |
-| appVersion / version | 0.1.0.d | 0.1.0.e |
-| ver / schema | 54 | 55 |
-| settingsRev | 91 | 95 |
-| syncRev / wordsRev | 1797000000040 | 1797000000050 |
-| Service Worker | sdp-v0.1.0.d-s53 | sdp-v0.1.0.e-s54 |
-| gas pin (pingReport) | v0.1.0.d | v0.1.0.e |
+| appVersion / version | 0.1.0.e | 0.1.0.f |
+| ver / schema | 55 | 56 |
+| settingsRev | 95 (shipped pin; a live owner publish had reached 97) | 96 |
+| syncRev / wordsRev | 1797000000051 / 1797000000050 | 1797000000060 |
+| Service Worker | sdp-v0.1.0.e-s54 | sdp-v0.1.0.f-s56 |
+| gas pin (pingReport) | v0.1.0.e | v0.1.0.f |
 | Live Lab pill | painted from data/version.json | painted from data/version.json |
 
 The D15 surfaces (`index.html`, `data.html` + twin, `data/sdp-data-sync.js`,
 `sw.js`, `manifest.webmanifest`, `data/version.json`, `data/config.json`)
 plus the voice-pack header, `data/session.json` header, `data/gas-source.txt`
 `pingReport()` gas pin and every test-side asserted literal move in ONE
-commit. The version series advances monotonically: 0.1.0.b → 0.1.0.d → ….
+commit. The version series advances monotonically: 0.1.0.b → 0.1.0.d → 0.1.0.e → 0.1.0.f → ….
 
 ### L4 — CI-13 SHA-256 locks
 Four preserved payloads are hash-locked in **three tables that must agree**:
@@ -64,8 +64,8 @@ Four preserved payloads are hash-locked in **three tables that must agree**:
 `tests/audit-v42.cjs`) and `want{}` (8-hex prefix, `.github/workflows/checks.yml`):
 `data/session.json`, `data/gas-source.txt`, both
 `assets/fonts/NotoSansSinhala-*.woff2`. `data/session.json` and
-`data/gas-source.txt` are additionally **EXACT-byte pinned** (61605 /
-66710 B at v0.1.0.e — the Session-15 payload moved its voice pins to
+`data/gas-source.txt` are additionally **EXACT-byte pinned** (61916 /
+66710 B at v0.1.0.f — the Session-15 payload moved its voice pins to
 Alice, the gas source kept its byte size through the same-length version
 swap). Any intentional change moves: the file, its byte pin,
 all three SHA tables, and `SESSION_BYTES` on BOTH `/data` pages — one
