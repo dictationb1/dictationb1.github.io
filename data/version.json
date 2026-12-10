@@ -4,12 +4,14 @@
   "version": "0.1.0.f",
   "buildDate": "2026-12-10",
   "schema": 56,
-  "settingsRev": 101,
+  "settingsRev": 102,
   "session": "18",
   "title": "Health, Medicine & Exercise",
-  "updatedAt": "2026-12-10T02:10:28.204Z",
-  "syncRev": 1797000000055,
+  "updatedAt": "2026-12-10T02:25:47.277Z",
+  "syncRev": 1797000000056,
   "payloadFiles": [
+    "data/session.json",
+    "data/config.json",
     "data/elevenlabs-audio.json",
     "data/version.json"
   ]
