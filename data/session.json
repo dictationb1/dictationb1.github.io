@@ -879,10 +879,10 @@
   "announcement": null,
   "comments": [],
   "appVersion": "0.1.0.f",
-  "updatedAt": "2026-12-13T08:22:42.651Z",
+  "updatedAt": "2026-12-13T08:27:28.304Z",
   "version": "0.1.0.f",
   "buildDate": "2026-12-02",
-  "settingsRev": 105,
+  "settingsRev": 106,
   "keyboard": {
     "engine": "native system keyboard only (type=text, single-space IME buffer reset)",
     "suggestions": "The single-space IME sentinel reduces suggestions; keyboard behavior varies by device",
@@ -1191,7 +1191,7 @@
   "modelId": "eleven_flash_v2_5",
   "repoOwner": "dictationb1",
   "repoName": "dictationb1.github.io",
-  "syncRev": 1797150162649,
+  "syncRev": 1797150448300,
   "words": [
     {
       "w": "health",
