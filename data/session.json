@@ -2,10 +2,10 @@
   "ok": true,
   "ver": 56,
   "session": {
-    "no": "19",
+    "no": "18",
     "day": "Tuesday",
     "date": "2026-12-08",
-    "display": "SESSION 19 · 08/12/2026 ● CCBE GALLE BRANCH",
+    "display": "SESSION 18 · 08/12/2026 ● CCBE GALLE BRANCH",
     "title": "No dictation next week — no dictation words",
     "listId": "list_session_8_feelings",
     "classInfo": "TUE/THU/IPET015/Ms.Sumodya",
@@ -879,10 +879,10 @@
   "announcement": null,
   "comments": [],
   "appVersion": "0.1.0.f",
-  "updatedAt": "2026-12-13T08:29:09.086Z",
+  "updatedAt": "2026-12-13T08:39:02.684Z",
   "version": "0.1.0.f",
   "buildDate": "2026-12-02",
-  "settingsRev": 107,
+  "settingsRev": 108,
   "keyboard": {
     "engine": "native system keyboard only (type=text, single-space IME buffer reset)",
     "suggestions": "The single-space IME sentinel reduces suggestions; keyboard behavior varies by device",
@@ -1191,7 +1191,7 @@
   "modelId": "eleven_flash_v2_5",
   "repoOwner": "dictationb1",
   "repoName": "dictationb1.github.io",
-  "syncRev": 1797150549083,
+  "syncRev": 1797151142682,
   "words": [
     {
       "w": "health",
@@ -1468,11 +1468,11 @@
   "wordsRev": 1797000000050,
   "wordCount": 30,
   "wordCountMode": "custom",
-  "no": "19",
+  "no": "18",
   "title": "No dictation next week — no dictation words",
   "date": "2026-12-08",
   "day": "Tuesday",
   "branch": "CCBE Galle Branch",
   "classInfo": "TUE/THU/IPET015/Ms.Sumodya",
-  "display": "SESSION 19 · 08/12/2026 ● CCBE GALLE BRANCH"
+  "display": "SESSION 18 · 08/12/2026 ● CCBE GALLE BRANCH"
 }
