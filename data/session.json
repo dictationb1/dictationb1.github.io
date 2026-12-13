@@ -879,7 +879,7 @@
   "announcement": null,
   "comments": [],
   "appVersion": "0.1.0.f",
-  "updatedAt": "2026-12-13T08:21:27.236Z",
+  "updatedAt": "2026-12-13T08:22:42.651Z",
   "version": "0.1.0.f",
   "buildDate": "2026-12-02",
   "settingsRev": 105,
@@ -1191,7 +1191,7 @@
   "modelId": "eleven_flash_v2_5",
   "repoOwner": "dictationb1",
   "repoName": "dictationb1.github.io",
-  "syncRev": 1797150087235,
+  "syncRev": 1797150162649,
   "words": [
     {
       "w": "health",
