@@ -879,7 +879,7 @@
   "announcement": null,
   "comments": [],
   "appVersion": "0.1.0.g",
-  "updatedAt": "2026-12-16T18:26:55.839Z",
+  "updatedAt": "2026-12-16T18:32:29.513Z",
   "version": "0.1.0.g",
   "buildDate": "2026-12-16",
   "settingsRev": 108,
@@ -1191,7 +1191,7 @@
   "modelId": "eleven_flash_v2_5",
   "repoOwner": "dictationb1",
   "repoName": "dictationb1.github.io",
-  "syncRev": 1797445615825,
+  "syncRev": 1797445949487,
   "words": [
     {
       "w": "bargain",
@@ -1465,11 +1465,11 @@
     }
   ],
   "versionFamily": "10.0.0",
-  "wordsRev": 1797445615825,
+  "wordsRev": 1797445949487,
   "wordCount": 30,
   "wordCountMode": "custom",
   "no": "19",
-  "title": "Shopping: Clothes & Accessories",
+  "title": "Shopping; Clothes & Accessories",
   "date": "2026-12-10",
   "day": "Thursday",
   "branch": "CCBE Galle Branch",
