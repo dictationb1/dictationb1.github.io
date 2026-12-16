@@ -13,6 +13,7 @@ const crypto = require('node:crypto');
 const vm = require('node:vm');
 const acorn = require('acorn');
 const { createApp } = require('./app-harness.cjs');
+const { PINS } = require('./shipped-pins.cjs'); /* v0.1.0.g: publish scalars are READ, never re-typed */
 
 const ROOT = path.resolve(__dirname, '..');
 const results = [];
@@ -169,7 +170,7 @@ function readJSON(rel) { return JSON.parse(readText(rel)); }
   /* ── W4 — the Real-Time Live Lab ════════════════════════════════════════ */
   const labHtml = readText('lab.html');
   const labJs = readText('data/sdp-live-lab.js');
-  check('W4a lab.html ships at the repo root (≤ 26000 B, unified Live Lab) with the 9 station sections + the v0.1.0.f Constitution inspector card (11 card sections)',
+  check('W4a lab.html ships at the repo root (≤ 26000 B, unified Live Lab) with the 9 station sections + the v0.1.0.g Constitution inspector card (11 card sections)',
     labHtml.length <= 26000 && (labHtml.match(/<section class="card">/g) || []).length === 11,
     String(labHtml.length));
   check('W4b data/sdp-live-lab.js ships (≤ 132000 B, unified 0.0.7.g Live Lab + Station 7) and parses as strict ES5 (acorn ecmaVersion 5)',
@@ -196,12 +197,12 @@ function readJSON(rel) { return JSON.parse(readText(rel)); }
     /forcePurgeAndResync/.test(labJs), 'station5');
   check('W4i Station 6 runs the full suite + .json/.zip exports',
     /Run Full Live Diagnostic Suite/.test(labHtml) && /Download Full Live Lab Report/.test(labHtml), 'station6');
-  check('W4j sw.js precaches the lab files and pins the sdp-v0.1.0.f-s56 shell',
+  check('W4j sw.js precaches the lab files and pins the sdp-v0.1.0.g-s57 shell',
     /'\.\/data\/sdp-live-lab\.js'/.test(readText('sw.js')) &&
-    /SW_VERSION = 'sdp-v0\.1\.0\.f-s56'/.test(readText('sw.js')), 'sw precache');
-  check('W4k the pack header carries the unified v0.1.0.f / ver 56 / schema 56 / settingsRev 100 / syncRev 1797000000054',
-    pack.version === '0.1.0.f' && pack.ver === 56 && pack.schema === 56 &&
-    pack.settingsRev === 100 && Number(pack.syncRev) === 1797000000054,
+    /SW_VERSION = 'sdp-v0\.1\.0\.g-s57'/.test(readText('sw.js')), 'sw precache');
+  check('W4k the pack header carries the unified v0.1.0.g / ver 56 / schema 56 / settingsRev ' + PINS.settingsRev + ' / syncRev ' + PINS.syncRev + '',
+    pack.version === '0.1.0.g' && pack.ver === 56 && pack.schema === 56 &&
+    pack.settingsRev === PINS.settingsRev && Number(pack.syncRev) === PINS.syncRev,
     JSON.stringify([pack.version, pack.ver, pack.schema, pack.settingsRev, pack.syncRev]));
 
   /* ── report ───────────────────────────────────────────────────────────── */

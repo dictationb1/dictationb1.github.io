@@ -2,11 +2,11 @@
   "ok": true,
   "ver": 56,
   "session": {
-    "no": "18",
-    "day": "Tuesday",
-    "date": "2026-12-08",
-    "display": "SESSION 18 · 08/12/2026 ● CCBE GALLE BRANCH",
-    "title": "No dictation next week — no dictation words",
+    "no": "19",
+    "day": "Thursday",
+    "date": "2026-12-10",
+    "display": "SESSION 19 · 10/12/2026 ● CCBE GALLE BRANCH",
+    "title": "Shopping: Clothes & Accessories",
     "listId": "list_session_8_feelings",
     "classInfo": "TUE/THU/IPET015/Ms.Sumodya",
     "branch": "CCBE Galle Branch",
@@ -21,274 +21,274 @@
     "wallpaperVideo": false,
     "words": [
       {
-        "w": "health",
-        "p": "/helθ/",
+        "w": "bargain",
+        "p": "/ˈbɑː.ɡən/",
         "pos": "noun.",
-        "m": "The condition of your body and mind.",
-        "si": "සෞඛ්යය",
-        "s": "Exercise is good for your health.",
-        "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/health-1-uk.mp3"
+        "m": "Something you buy for less than its usual price.",
+        "si": "ලාභදායී මිලදී ගැනීම",
+        "s": "I got this jacket for only ten pounds — it was a real bargain.",
+        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=bargain"
       },
       {
-        "w": "medicine",
-        "p": "/ˈmed.ɪ.sɪn/",
-        "pos": "noun.",
-        "m": "A substance used to treat illness or pain.",
-        "si": "ඖෂධය",
-        "s": "Take this medicine after meals.",
-        "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/medicine-uk.mp3"
+        "w": "cheap",
+        "p": "/tʃiːp/",
+        "pos": "adj.",
+        "m": "Costing little money or less than you expected.",
+        "si": "මිල අඩු",
+        "s": "The market sells cheap vegetables every morning.",
+        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=cheap"
       },
       {
-        "w": "exercise",
-        "p": "/ˈek.sə.saɪz/",
+        "w": "cheque",
+        "p": "/tʃek/",
         "pos": "noun.",
-        "m": "Physical activity that keeps you fit and healthy.",
-        "si": "ව්යායාම",
-        "s": "Daily exercise keeps you fit.",
-        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=exercise"
+        "m": "A printed paper slip you sign to pay money from your bank account.",
+        "si": "චෙක්පත",
+        "s": "She paid the shop assistant with a cheque.",
+        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=cheque"
       },
       {
-        "w": "accident",
-        "p": "/ˈæk.sɪ.dənt/",
-        "pos": "noun.",
-        "m": "An unexpected event that causes injury or damage.",
-        "si": "අනතුර",
-        "s": "He broke his leg in a car accident.",
-        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=accident"
-      },
-      {
-        "w": "aspirin",
-        "p": "/ˈæs.pɪ.rɪn/",
-        "pos": "noun.",
-        "m": "A medicine used to reduce pain and fever.",
-        "si": "ඇස්ප්රීන්",
-        "s": "She took an aspirin for her headache.",
-        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=aspirin"
-      },
-      {
-        "w": "bandage",
-        "p": "/ˈbæn.dɪdʒ/",
-        "pos": "noun.",
-        "m": "A strip of cloth used to cover a wound.",
-        "si": "වෙළුම් පටියක්",
-        "s": "Put a bandage on the cut.",
-        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=bandage"
-      },
-      {
-        "w": "bleed",
-        "p": "/bliːd/",
+        "w": "complain",
+        "p": "/kəmˈpleɪn/",
         "pos": "verb.",
-        "m": "To lose blood from your body.",
-        "si": "ලේ ගලනවා",
-        "s": "His finger began to bleed.",
-        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=bleed"
+        "m": "To say that you are not happy about something.",
+        "si": "පැමිණිලි කරනවා",
+        "s": "I had to complain about the broken radio.",
+        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=complain"
       },
       {
-        "w": "brain",
-        "p": "/breɪn/",
+        "w": "credit card",
+        "p": "/ˈkred.ɪt kɑːd/",
         "pos": "noun.",
-        "m": "The organ inside your head that controls thought and movement.",
-        "si": "මොළය",
-        "s": "The brain controls the body.",
-        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=brain"
+        "m": "A small plastic card you use to buy things and pay for them later.",
+        "si": "ණය කාඩ්පත",
+        "s": "He paid for the shoes with his credit card.",
+        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=credit%20card"
       },
       {
-        "w": "breathe",
-        "p": "/briːð/",
+        "w": "exchange",
+        "p": "/ɪksˈtʃeɪndʒ/",
         "pos": "verb.",
-        "m": "To take air into your lungs and let it out.",
-        "si": "හුස්ම ගන්න",
-        "s": "Breathe in slowly and relax.",
-        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=breathe"
+        "m": "To give something back to a shop and take something else instead.",
+        "si": "හුවමාරු කරනවා",
+        "s": "Can I exchange this shirt for a larger size?",
+        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=exchange"
       },
       {
-        "w": "chemist",
-        "p": "/ˈkem.ɪst/",
+        "w": "inexpensive",
+        "p": "/ˌɪn.ɪkˈspen.sɪv/",
+        "pos": "adj.",
+        "m": "Costing little money; a polite way to say cheap.",
+        "si": "මිල අඩු",
+        "s": "We found an inexpensive restaurant near the market.",
+        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=inexpensive"
+      },
+      {
+        "w": "luxury",
+        "p": "/ˈlʌk.ʃər.i/",
         "pos": "noun.",
-        "m": "A person who prepares and sells medicines.",
-        "si": "ඖෂධවේදියා",
-        "s": "The chemist gave me the medicine.",
-        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=chemist"
+        "m": "Something expensive and pleasant that you do not really need.",
+        "si": "සුඛෝපභෝගී දෙයක්",
+        "s": "A silk scarf is a small luxury for me.",
+        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=luxury"
       },
       {
-        "w": "cough",
-        "p": "/kɒf/",
+        "w": "reasonable",
+        "p": "/ˈriː.zən.ə.bəl/",
+        "pos": "adj.",
+        "m": "Fair in price; not too expensive for what you get.",
+        "si": "සාධාරණ මිලක්",
+        "s": "The price of this bag is very reasonable.",
+        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=reasonable"
+      },
+      {
+        "w": "receipt",
+        "p": "/rɪˈsiːt/",
         "pos": "noun.",
-        "m": "A sudden noisy sound from your throat when you are ill.",
-        "si": "කැස්ස",
-        "s": "He has a bad cough.",
-        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=cough"
+        "m": "A piece of paper from a shop that proves you paid.",
+        "si": "රිසිට් පත",
+        "s": "Keep the receipt in case you want a refund.",
+        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=receipt"
       },
       {
-        "w": "damage",
-        "p": "/ˈdæm.ɪdʒ/",
+        "w": "shop assistant",
+        "p": "/ˈʃɒp əˌsɪs.tənt/",
         "pos": "noun.",
-        "m": "Harm or injury to a person or thing.",
-        "si": "හානි",
-        "s": "The storm caused a lot of damage.",
-        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=damage"
+        "m": "A person who serves customers inside a shop.",
+        "si": "වෙළඳසැල් සහායක",
+        "s": "The shop assistant helped me find my size.",
+        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=shop%20assistant"
       },
       {
-        "w": "dangerous",
-        "p": "/ˈdeɪn.dʒər.əs/",
-        "pos": "adjective.",
-        "m": "Likely to cause harm or injury.",
-        "si": "භයානකයි",
-        "s": "Smoking is dangerous for your health.",
-        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=dangerous"
-      },
-      {
-        "w": "diet",
-        "p": "/ˈdaɪ.ət/",
+        "w": "accessories",
+        "p": "/əkˈses.ər.iz/",
         "pos": "noun.",
-        "m": "The food and drink a person usually has.",
-        "si": "ආහාර වේලක්",
-        "s": "A healthy diet includes fruit and vegetables.",
-        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=diet"
+        "m": "Small extra items such as belts and scarves that complete your clothes.",
+        "si": "ඇඳුම් උපාංග",
+        "s": "She sells bags and other fashion accessories.",
+        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=accessories"
       },
       {
-        "w": "earache",
-        "p": "/ˈɪər.eɪk/",
+        "w": "bracelet",
+        "p": "/ˈbreɪs.lət/",
         "pos": "noun.",
-        "m": "Pain inside your ear.",
-        "si": "කන් කැක්කුම",
-        "s": "She stayed home with an earache.",
-        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=earache"
+        "m": "A piece of jewellery that you wear around your wrist.",
+        "si": "වළලු කර",
+        "s": "He bought a silver bracelet for his sister.",
+        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=bracelet"
       },
       {
-        "w": "emergency",
-        "p": "/ɪˈmɜː.dʒən.si/",
-        "pos": "noun.",
-        "m": "A serious situation that needs immediate action.",
-        "si": "හදිසි",
-        "s": "Call an ambulance in an emergency.",
-        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=emergency"
-      },
-      {
-        "w": "fever",
-        "p": "/ˈfiː.vər/",
-        "pos": "noun.",
-        "m": "A body temperature that is higher than normal.",
-        "si": "උණ",
-        "s": "The child has a high fever.",
-        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=fever"
-      },
-      {
-        "w": "headache",
-        "p": "/ˈhed.eɪk/",
-        "pos": "noun.",
-        "m": "Pain in your head.",
-        "si": "හිසරදය",
-        "s": "I have a headache today.",
-        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=headache"
-      },
-      {
-        "w": "illness",
-        "p": "/ˈɪl.nəs/",
-        "pos": "noun.",
-        "m": "A disease or period of being ill.",
-        "si": "අසනීපය",
-        "s": "She missed school because of illness.",
-        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=illness"
-      },
-      {
-        "w": "injury",
-        "p": "/ˈɪn.dʒər.i/",
-        "pos": "noun.",
-        "m": "Physical harm to your body.",
-        "si": "තුවාලය",
-        "s": "He suffered a leg injury.",
-        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=injury"
-      },
-      {
-        "w": "operate",
-        "p": "/ˈɒp.ə.reɪt/",
+        "w": "fasten",
+        "p": "/ˈfɑː.sən/",
         "pos": "verb.",
-        "m": "To perform surgery on a patient.",
-        "si": "ශල්‍යකර්මය කරනවා",
-        "s": "The doctors will operate tomorrow.",
-        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=operate"
+        "m": "To close or join something so that it stays tight.",
+        "si": "සවි කරනවා",
+        "s": "Please fasten the buttons of your coat.",
+        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=fasten"
       },
       {
-        "w": "operation",
-        "p": "/ˌɒp.əˈreɪ.ʃən/",
+        "w": "handkerchief",
+        "p": "/ˈhæŋ.kə.tʃiːf/",
         "pos": "noun.",
-        "m": "Surgery to treat a medical problem.",
-        "si": "ශල්‍යකර්මය",
-        "s": "She had an operation on her knee.",
-        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=operation"
+        "m": "A small square cloth that you use to wipe your nose or face.",
+        "si": "අත රුමාල්",
+        "s": "My grandfather always carries a white handkerchief.",
+        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=handkerchief"
       },
       {
-        "w": "patient",
-        "p": "/ˈpeɪ.ʃənt/",
+        "w": "jewellery",
+        "p": "/ˈdʒuː.əl.ri/",
         "pos": "noun.",
-        "m": "A person who is receiving medical care.",
-        "si": "රෝගියා",
-        "s": "The patient is resting in bed.",
-        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=patient"
+        "m": "Objects such as rings and necklaces that people wear to look nice.",
+        "si": "ආභරණ",
+        "s": "The shop keeps the gold jewellery in a glass case.",
+        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=jewellery"
       },
       {
-        "w": "pharmacy",
-        "p": "/ˈfɑː.mə.si/",
+        "w": "laundry",
+        "p": "/ˈlɔːn.dri/",
         "pos": "noun.",
-        "m": "A shop where medicines are prepared and sold.",
-        "si": "ෆාමසිය",
-        "s": "Buy the medicine at the pharmacy.",
-        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=pharmacy"
+        "m": "Clothes that must be washed, or the place where they are washed.",
+        "si": "ඇඳුම් සේදීම",
+        "s": "I put my dirty shirts in the laundry basket.",
+        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=laundry"
       },
       {
-        "w": "prescription",
-        "p": "/prɪˈskrɪp.ʃən/",
+        "w": "leather",
+        "p": "/ˈleð.ər/",
         "pos": "noun.",
-        "m": "A written order for medicine from a doctor.",
-        "si": "බෙහෙත් වට්ටෝරුව",
-        "s": "The doctor gave me a prescription.",
-        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=prescription"
+        "m": "A strong material made from the skin of animals.",
+        "si": "හම්",
+        "s": "This belt is made of brown leather.",
+        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=leather"
       },
       {
-        "w": "recover",
-        "p": "/rɪˈkʌv.ər/",
-        "pos": "verb.",
-        "m": "To become well again after illness or injury.",
-        "si": "යථා තත්ත්වයට පත් වෙනවා",
-        "s": "He is recovering well after the operation.",
-        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=recover"
-      },
-      {
-        "w": "sore throat",
-        "p": "/ˌsɔː ˈθrəʊt/",
+        "w": "material",
+        "p": "/məˈtɪə.ri.əl/",
         "pos": "noun.",
-        "m": "Pain in your throat.",
-        "si": "උගුරේ වේදනාව",
-        "s": "She has a sore throat and a cough.",
-        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=sore%20throat"
+        "m": "A substance such as cloth, used to make clothes and other things.",
+        "si": "ද්‍රව්‍යය",
+        "s": "The material of this dress feels very soft.",
+        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=material"
       },
       {
-        "w": "stomach ache",
-        "p": "/ˈstʌm.ək eɪk/",
-        "pos": "noun.",
-        "m": "Pain in your stomach.",
-        "si": "බඩේ කැක්කුම",
-        "s": "He has a stomach ache after lunch.",
-        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=stomach%20ache"
+        "w": "old-fashioned",
+        "p": "/ˌəʊldˈfæʃ.ənd/",
+        "pos": "adj.",
+        "m": "Belonging to the style of the past; not modern.",
+        "si": "පැරණි අන්දමේ",
+        "s": "My mother loves old-fashioned hats.",
+        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=old-fashioned"
       },
       {
-        "w": "temperature",
-        "p": "/ˈtem.prə.tʃər/",
+        "w": "perfume",
+        "p": "/ˈpɜː.fjuːm/",
         "pos": "noun.",
-        "m": "How hot or cold something is, or the heat of your body.",
-        "si": "උෂ්ණත්වය",
-        "s": "The nurse took his temperature.",
-        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=temperature"
+        "m": "A liquid with a pleasant smell that you put on your skin.",
+        "si": "සුවඳ විලවුන්",
+        "s": "She wears a light perfume every day.",
+        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=perfume"
       },
       {
-        "w": "toothache",
-        "p": "/ˈtuːθ.eɪk/",
+        "w": "plastic",
+        "p": "/ˈplæs.tɪk/",
         "pos": "noun.",
-        "m": "Pain in a tooth.",
-        "si": "දත් කැක්කුම",
-        "s": "She went to the dentist with a toothache.",
-        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=toothache"
+        "m": "A light artificial material used to make bags and bottles.",
+        "si": "ප්ලාස්ටික්",
+        "s": "The shop stopped giving plastic bags.",
+        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=plastic"
+      },
+      {
+        "w": "scarf",
+        "p": "/skɑːf/",
+        "pos": "noun.",
+        "m": "A long piece of cloth that you wear around your neck.",
+        "si": "දුප්පට",
+        "s": "She wore a red scarf in the cold wind.",
+        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=scarf"
+      },
+      {
+        "w": "size",
+        "p": "/saɪz/",
+        "pos": "noun.",
+        "m": "How big or small something is, especially a piece of clothing.",
+        "si": "ප්‍රමාණය",
+        "s": "Do you have these shoes in size seven?",
+        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=size"
+      },
+      {
+        "w": "sleeve",
+        "p": "/sliːv/",
+        "pos": "noun.",
+        "m": "The part of a shirt or dress that covers your arm.",
+        "si": "අත්",
+        "s": "The sleeve of my shirt is too long.",
+        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=sleeve"
+      },
+      {
+        "w": "sweater",
+        "p": "/ˈswet.ər/",
+        "pos": "noun.",
+        "m": "A warm knitted piece of clothing for the upper body.",
+        "si": "ස්වෙටර් ඇඳුම",
+        "s": "Put on a sweater before you go out.",
+        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=sweater"
+      },
+      {
+        "w": "tights",
+        "p": "/taɪts/",
+        "pos": "noun.",
+        "m": "A thin tight piece of clothing that covers the legs and feet.",
+        "si": "ටයිට්ස් (පටි මේස්)",
+        "s": "She wore black tights under her skirt.",
+        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=tights"
+      },
+      {
+        "w": "trousers",
+        "p": "/ˈtraʊ.zəz/",
+        "pos": "noun.",
+        "m": "Clothing that covers the legs and the lower part of the body.",
+        "si": "කලිසම",
+        "s": "These trousers are too tight for me.",
+        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=trousers"
+      },
+      {
+        "w": "umbrella",
+        "p": "/ʌmˈbrel.ə/",
+        "pos": "noun.",
+        "m": "A folding cover that you hold above your head in the rain.",
+        "si": "කුඩය",
+        "s": "Take an umbrella — it is going to rain.",
+        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=umbrella"
+      },
+      {
+        "w": "uniform",
+        "p": "/ˈjuː.nɪ.fɔːm/",
+        "pos": "noun.",
+        "m": "Special clothes that everyone at a school or workplace wears.",
+        "si": "නිල ඇඳුම",
+        "s": "Students must wear the school uniform.",
+        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=uniform"
       }
     ],
     "wordCount": 30,
@@ -297,282 +297,282 @@
   "lists": [
     {
       "id": "list_session_8_feelings",
-      "name": "Session 15 - Communications & Technology",
-      "version": "0.1.0.f",
+      "name": "Session 19 - Shopping: Clothes & Accessories",
+      "version": "0.1.0.g",
       "published": true,
-      "session": "Session 15",
-      "date": "2026-11-26",
+      "session": "Session 19",
+      "date": "2026-12-10",
       "active": true,
       "words": [
         {
-          "w": "health",
-          "p": "/helθ/",
+          "w": "bargain",
+          "p": "/ˈbɑː.ɡən/",
           "pos": "noun.",
-          "m": "The condition of your body and mind.",
-          "si": "සෞඛ්යය",
-          "s": "Exercise is good for your health.",
-          "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/health-1-uk.mp3"
+          "m": "Something you buy for less than its usual price.",
+          "si": "ලාභදායී මිලදී ගැනීම",
+          "s": "I got this jacket for only ten pounds — it was a real bargain.",
+          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=bargain"
         },
         {
-          "w": "medicine",
-          "p": "/ˈmed.ɪ.sɪn/",
-          "pos": "noun.",
-          "m": "A substance used to treat illness or pain.",
-          "si": "ඖෂධය",
-          "s": "Take this medicine after meals.",
-          "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/medicine-uk.mp3"
+          "w": "cheap",
+          "p": "/tʃiːp/",
+          "pos": "adj.",
+          "m": "Costing little money or less than you expected.",
+          "si": "මිල අඩු",
+          "s": "The market sells cheap vegetables every morning.",
+          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=cheap"
         },
         {
-          "w": "exercise",
-          "p": "/ˈek.sə.saɪz/",
+          "w": "cheque",
+          "p": "/tʃek/",
           "pos": "noun.",
-          "m": "Physical activity that keeps you fit and healthy.",
-          "si": "ව්යායාම",
-          "s": "Daily exercise keeps you fit.",
-          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=exercise"
+          "m": "A printed paper slip you sign to pay money from your bank account.",
+          "si": "චෙක්පත",
+          "s": "She paid the shop assistant with a cheque.",
+          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=cheque"
         },
         {
-          "w": "accident",
-          "p": "/ˈæk.sɪ.dənt/",
-          "pos": "noun.",
-          "m": "An unexpected event that causes injury or damage.",
-          "si": "අනතුර",
-          "s": "He broke his leg in a car accident.",
-          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=accident"
-        },
-        {
-          "w": "aspirin",
-          "p": "/ˈæs.pɪ.rɪn/",
-          "pos": "noun.",
-          "m": "A medicine used to reduce pain and fever.",
-          "si": "ඇස්ප්රීන්",
-          "s": "She took an aspirin for her headache.",
-          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=aspirin"
-        },
-        {
-          "w": "bandage",
-          "p": "/ˈbæn.dɪdʒ/",
-          "pos": "noun.",
-          "m": "A strip of cloth used to cover a wound.",
-          "si": "වෙළුම් පටියක්",
-          "s": "Put a bandage on the cut.",
-          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=bandage"
-        },
-        {
-          "w": "bleed",
-          "p": "/bliːd/",
+          "w": "complain",
+          "p": "/kəmˈpleɪn/",
           "pos": "verb.",
-          "m": "To lose blood from your body.",
-          "si": "ලේ ගලනවා",
-          "s": "His finger began to bleed.",
-          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=bleed"
+          "m": "To say that you are not happy about something.",
+          "si": "පැමිණිලි කරනවා",
+          "s": "I had to complain about the broken radio.",
+          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=complain"
         },
         {
-          "w": "brain",
-          "p": "/breɪn/",
+          "w": "credit card",
+          "p": "/ˈkred.ɪt kɑːd/",
           "pos": "noun.",
-          "m": "The organ inside your head that controls thought and movement.",
-          "si": "මොළය",
-          "s": "The brain controls the body.",
-          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=brain"
+          "m": "A small plastic card you use to buy things and pay for them later.",
+          "si": "ණය කාඩ්පත",
+          "s": "He paid for the shoes with his credit card.",
+          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=credit%20card"
         },
         {
-          "w": "breathe",
-          "p": "/briːð/",
+          "w": "exchange",
+          "p": "/ɪksˈtʃeɪndʒ/",
           "pos": "verb.",
-          "m": "To take air into your lungs and let it out.",
-          "si": "හුස්ම ගන්න",
-          "s": "Breathe in slowly and relax.",
-          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=breathe"
+          "m": "To give something back to a shop and take something else instead.",
+          "si": "හුවමාරු කරනවා",
+          "s": "Can I exchange this shirt for a larger size?",
+          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=exchange"
         },
         {
-          "w": "chemist",
-          "p": "/ˈkem.ɪst/",
+          "w": "inexpensive",
+          "p": "/ˌɪn.ɪkˈspen.sɪv/",
+          "pos": "adj.",
+          "m": "Costing little money; a polite way to say cheap.",
+          "si": "මිල අඩු",
+          "s": "We found an inexpensive restaurant near the market.",
+          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=inexpensive"
+        },
+        {
+          "w": "luxury",
+          "p": "/ˈlʌk.ʃər.i/",
           "pos": "noun.",
-          "m": "A person who prepares and sells medicines.",
-          "si": "ඖෂධවේදියා",
-          "s": "The chemist gave me the medicine.",
-          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=chemist"
+          "m": "Something expensive and pleasant that you do not really need.",
+          "si": "සුඛෝපභෝගී දෙයක්",
+          "s": "A silk scarf is a small luxury for me.",
+          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=luxury"
         },
         {
-          "w": "cough",
-          "p": "/kɒf/",
+          "w": "reasonable",
+          "p": "/ˈriː.zən.ə.bəl/",
+          "pos": "adj.",
+          "m": "Fair in price; not too expensive for what you get.",
+          "si": "සාධාරණ මිලක්",
+          "s": "The price of this bag is very reasonable.",
+          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=reasonable"
+        },
+        {
+          "w": "receipt",
+          "p": "/rɪˈsiːt/",
           "pos": "noun.",
-          "m": "A sudden noisy sound from your throat when you are ill.",
-          "si": "කැස්ස",
-          "s": "He has a bad cough.",
-          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=cough"
+          "m": "A piece of paper from a shop that proves you paid.",
+          "si": "රිසිට් පත",
+          "s": "Keep the receipt in case you want a refund.",
+          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=receipt"
         },
         {
-          "w": "damage",
-          "p": "/ˈdæm.ɪdʒ/",
+          "w": "shop assistant",
+          "p": "/ˈʃɒp əˌsɪs.tənt/",
           "pos": "noun.",
-          "m": "Harm or injury to a person or thing.",
-          "si": "හානි",
-          "s": "The storm caused a lot of damage.",
-          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=damage"
+          "m": "A person who serves customers inside a shop.",
+          "si": "වෙළඳසැල් සහායක",
+          "s": "The shop assistant helped me find my size.",
+          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=shop%20assistant"
         },
         {
-          "w": "dangerous",
-          "p": "/ˈdeɪn.dʒər.əs/",
-          "pos": "adjective.",
-          "m": "Likely to cause harm or injury.",
-          "si": "භයානකයි",
-          "s": "Smoking is dangerous for your health.",
-          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=dangerous"
-        },
-        {
-          "w": "diet",
-          "p": "/ˈdaɪ.ət/",
+          "w": "accessories",
+          "p": "/əkˈses.ər.iz/",
           "pos": "noun.",
-          "m": "The food and drink a person usually has.",
-          "si": "ආහාර වේලක්",
-          "s": "A healthy diet includes fruit and vegetables.",
-          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=diet"
+          "m": "Small extra items such as belts and scarves that complete your clothes.",
+          "si": "ඇඳුම් උපාංග",
+          "s": "She sells bags and other fashion accessories.",
+          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=accessories"
         },
         {
-          "w": "earache",
-          "p": "/ˈɪər.eɪk/",
+          "w": "bracelet",
+          "p": "/ˈbreɪs.lət/",
           "pos": "noun.",
-          "m": "Pain inside your ear.",
-          "si": "කන් කැක්කුම",
-          "s": "She stayed home with an earache.",
-          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=earache"
+          "m": "A piece of jewellery that you wear around your wrist.",
+          "si": "වළලු කර",
+          "s": "He bought a silver bracelet for his sister.",
+          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=bracelet"
         },
         {
-          "w": "emergency",
-          "p": "/ɪˈmɜː.dʒən.si/",
-          "pos": "noun.",
-          "m": "A serious situation that needs immediate action.",
-          "si": "හදිසි",
-          "s": "Call an ambulance in an emergency.",
-          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=emergency"
-        },
-        {
-          "w": "fever",
-          "p": "/ˈfiː.vər/",
-          "pos": "noun.",
-          "m": "A body temperature that is higher than normal.",
-          "si": "උණ",
-          "s": "The child has a high fever.",
-          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=fever"
-        },
-        {
-          "w": "headache",
-          "p": "/ˈhed.eɪk/",
-          "pos": "noun.",
-          "m": "Pain in your head.",
-          "si": "හිසරදය",
-          "s": "I have a headache today.",
-          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=headache"
-        },
-        {
-          "w": "illness",
-          "p": "/ˈɪl.nəs/",
-          "pos": "noun.",
-          "m": "A disease or period of being ill.",
-          "si": "අසනීපය",
-          "s": "She missed school because of illness.",
-          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=illness"
-        },
-        {
-          "w": "injury",
-          "p": "/ˈɪn.dʒər.i/",
-          "pos": "noun.",
-          "m": "Physical harm to your body.",
-          "si": "තුවාලය",
-          "s": "He suffered a leg injury.",
-          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=injury"
-        },
-        {
-          "w": "operate",
-          "p": "/ˈɒp.ə.reɪt/",
+          "w": "fasten",
+          "p": "/ˈfɑː.sən/",
           "pos": "verb.",
-          "m": "To perform surgery on a patient.",
-          "si": "ශල්‍යකර්මය කරනවා",
-          "s": "The doctors will operate tomorrow.",
-          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=operate"
+          "m": "To close or join something so that it stays tight.",
+          "si": "සවි කරනවා",
+          "s": "Please fasten the buttons of your coat.",
+          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=fasten"
         },
         {
-          "w": "operation",
-          "p": "/ˌɒp.əˈreɪ.ʃən/",
+          "w": "handkerchief",
+          "p": "/ˈhæŋ.kə.tʃiːf/",
           "pos": "noun.",
-          "m": "Surgery to treat a medical problem.",
-          "si": "ශල්‍යකර්මය",
-          "s": "She had an operation on her knee.",
-          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=operation"
+          "m": "A small square cloth that you use to wipe your nose or face.",
+          "si": "අත රුමාල්",
+          "s": "My grandfather always carries a white handkerchief.",
+          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=handkerchief"
         },
         {
-          "w": "patient",
-          "p": "/ˈpeɪ.ʃənt/",
+          "w": "jewellery",
+          "p": "/ˈdʒuː.əl.ri/",
           "pos": "noun.",
-          "m": "A person who is receiving medical care.",
-          "si": "රෝගියා",
-          "s": "The patient is resting in bed.",
-          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=patient"
+          "m": "Objects such as rings and necklaces that people wear to look nice.",
+          "si": "ආභරණ",
+          "s": "The shop keeps the gold jewellery in a glass case.",
+          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=jewellery"
         },
         {
-          "w": "pharmacy",
-          "p": "/ˈfɑː.mə.si/",
+          "w": "laundry",
+          "p": "/ˈlɔːn.dri/",
           "pos": "noun.",
-          "m": "A shop where medicines are prepared and sold.",
-          "si": "ෆාමසිය",
-          "s": "Buy the medicine at the pharmacy.",
-          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=pharmacy"
+          "m": "Clothes that must be washed, or the place where they are washed.",
+          "si": "ඇඳුම් සේදීම",
+          "s": "I put my dirty shirts in the laundry basket.",
+          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=laundry"
         },
         {
-          "w": "prescription",
-          "p": "/prɪˈskrɪp.ʃən/",
+          "w": "leather",
+          "p": "/ˈleð.ər/",
           "pos": "noun.",
-          "m": "A written order for medicine from a doctor.",
-          "si": "බෙහෙත් වට්ටෝරුව",
-          "s": "The doctor gave me a prescription.",
-          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=prescription"
+          "m": "A strong material made from the skin of animals.",
+          "si": "හම්",
+          "s": "This belt is made of brown leather.",
+          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=leather"
         },
         {
-          "w": "recover",
-          "p": "/rɪˈkʌv.ər/",
-          "pos": "verb.",
-          "m": "To become well again after illness or injury.",
-          "si": "යථා තත්ත්වයට පත් වෙනවා",
-          "s": "He is recovering well after the operation.",
-          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=recover"
-        },
-        {
-          "w": "sore throat",
-          "p": "/ˌsɔː ˈθrəʊt/",
+          "w": "material",
+          "p": "/məˈtɪə.ri.əl/",
           "pos": "noun.",
-          "m": "Pain in your throat.",
-          "si": "උගුරේ වේදනාව",
-          "s": "She has a sore throat and a cough.",
-          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=sore%20throat"
+          "m": "A substance such as cloth, used to make clothes and other things.",
+          "si": "ද්‍රව්‍යය",
+          "s": "The material of this dress feels very soft.",
+          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=material"
         },
         {
-          "w": "stomach ache",
-          "p": "/ˈstʌm.ək eɪk/",
-          "pos": "noun.",
-          "m": "Pain in your stomach.",
-          "si": "බඩේ කැක්කුම",
-          "s": "He has a stomach ache after lunch.",
-          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=stomach%20ache"
+          "w": "old-fashioned",
+          "p": "/ˌəʊldˈfæʃ.ənd/",
+          "pos": "adj.",
+          "m": "Belonging to the style of the past; not modern.",
+          "si": "පැරණි අන්දමේ",
+          "s": "My mother loves old-fashioned hats.",
+          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=old-fashioned"
         },
         {
-          "w": "temperature",
-          "p": "/ˈtem.prə.tʃər/",
+          "w": "perfume",
+          "p": "/ˈpɜː.fjuːm/",
           "pos": "noun.",
-          "m": "How hot or cold something is, or the heat of your body.",
-          "si": "උෂ්ණත්වය",
-          "s": "The nurse took his temperature.",
-          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=temperature"
+          "m": "A liquid with a pleasant smell that you put on your skin.",
+          "si": "සුවඳ විලවුන්",
+          "s": "She wears a light perfume every day.",
+          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=perfume"
         },
         {
-          "w": "toothache",
-          "p": "/ˈtuːθ.eɪk/",
+          "w": "plastic",
+          "p": "/ˈplæs.tɪk/",
           "pos": "noun.",
-          "m": "Pain in a tooth.",
-          "si": "දත් කැක්කුම",
-          "s": "She went to the dentist with a toothache.",
-          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=toothache"
+          "m": "A light artificial material used to make bags and bottles.",
+          "si": "ප්ලාස්ටික්",
+          "s": "The shop stopped giving plastic bags.",
+          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=plastic"
+        },
+        {
+          "w": "scarf",
+          "p": "/skɑːf/",
+          "pos": "noun.",
+          "m": "A long piece of cloth that you wear around your neck.",
+          "si": "දුප්පට",
+          "s": "She wore a red scarf in the cold wind.",
+          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=scarf"
+        },
+        {
+          "w": "size",
+          "p": "/saɪz/",
+          "pos": "noun.",
+          "m": "How big or small something is, especially a piece of clothing.",
+          "si": "ප්‍රමාණය",
+          "s": "Do you have these shoes in size seven?",
+          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=size"
+        },
+        {
+          "w": "sleeve",
+          "p": "/sliːv/",
+          "pos": "noun.",
+          "m": "The part of a shirt or dress that covers your arm.",
+          "si": "අත්",
+          "s": "The sleeve of my shirt is too long.",
+          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=sleeve"
+        },
+        {
+          "w": "sweater",
+          "p": "/ˈswet.ər/",
+          "pos": "noun.",
+          "m": "A warm knitted piece of clothing for the upper body.",
+          "si": "ස්වෙටර් ඇඳුම",
+          "s": "Put on a sweater before you go out.",
+          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=sweater"
+        },
+        {
+          "w": "tights",
+          "p": "/taɪts/",
+          "pos": "noun.",
+          "m": "A thin tight piece of clothing that covers the legs and feet.",
+          "si": "ටයිට්ස් (පටි මේස්)",
+          "s": "She wore black tights under her skirt.",
+          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=tights"
+        },
+        {
+          "w": "trousers",
+          "p": "/ˈtraʊ.zəz/",
+          "pos": "noun.",
+          "m": "Clothing that covers the legs and the lower part of the body.",
+          "si": "කලිසම",
+          "s": "These trousers are too tight for me.",
+          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=trousers"
+        },
+        {
+          "w": "umbrella",
+          "p": "/ʌmˈbrel.ə/",
+          "pos": "noun.",
+          "m": "A folding cover that you hold above your head in the rain.",
+          "si": "කුඩය",
+          "s": "Take an umbrella — it is going to rain.",
+          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=umbrella"
+        },
+        {
+          "w": "uniform",
+          "p": "/ˈjuː.nɪ.fɔːm/",
+          "pos": "noun.",
+          "m": "Special clothes that everyone at a school or workplace wears.",
+          "si": "නිල ඇඳුම",
+          "s": "Students must wear the school uniform.",
+          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=uniform"
         }
       ]
     },
@@ -878,10 +878,10 @@
   ],
   "announcement": null,
   "comments": [],
-  "appVersion": "0.1.0.f",
-  "updatedAt": "2026-12-13T08:39:02.684Z",
-  "version": "0.1.0.f",
-  "buildDate": "2026-12-02",
+  "appVersion": "0.1.0.g",
+  "updatedAt": "2026-12-16T14:28:41.026Z",
+  "version": "0.1.0.g",
+  "buildDate": "2026-12-16",
   "settingsRev": 108,
   "keyboard": {
     "engine": "native system keyboard only (type=text, single-space IME buffer reset)",
@@ -981,8 +981,8 @@
   "guideLang": "en",
   "voice": "Amy",
   "lockedVoice": "Amy",
-  "updatedAtMs": 1794052800000,
-  "schema": 65,
+  "updatedAtMs": 1797431321027,
+  "schema": 56,
   "pastSessions": [
     {
       "no": "7",
@@ -1191,288 +1191,288 @@
   "modelId": "eleven_flash_v2_5",
   "repoOwner": "dictationb1",
   "repoName": "dictationb1.github.io",
-  "syncRev": 1797151142682,
+  "syncRev": 1797431321027,
   "words": [
     {
-      "w": "health",
-      "p": "/helθ/",
+      "w": "bargain",
+      "p": "/ˈbɑː.ɡən/",
       "pos": "noun.",
-      "m": "The condition of your body and mind.",
-      "si": "සෞඛ්යය",
-      "s": "Exercise is good for your health.",
-      "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/health-1-uk.mp3"
+      "m": "Something you buy for less than its usual price.",
+      "si": "ලාභදායී මිලදී ගැනීම",
+      "s": "I got this jacket for only ten pounds — it was a real bargain.",
+      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=bargain"
     },
     {
-      "w": "medicine",
-      "p": "/ˈmed.ɪ.sɪn/",
-      "pos": "noun.",
-      "m": "A substance used to treat illness or pain.",
-      "si": "ඖෂධය",
-      "s": "Take this medicine after meals.",
-      "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/medicine-uk.mp3"
+      "w": "cheap",
+      "p": "/tʃiːp/",
+      "pos": "adj.",
+      "m": "Costing little money or less than you expected.",
+      "si": "මිල අඩු",
+      "s": "The market sells cheap vegetables every morning.",
+      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=cheap"
     },
     {
-      "w": "exercise",
-      "p": "/ˈek.sə.saɪz/",
+      "w": "cheque",
+      "p": "/tʃek/",
       "pos": "noun.",
-      "m": "Physical activity that keeps you fit and healthy.",
-      "si": "ව්යායාම",
-      "s": "Daily exercise keeps you fit.",
-      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=exercise"
+      "m": "A printed paper slip you sign to pay money from your bank account.",
+      "si": "චෙක්පත",
+      "s": "She paid the shop assistant with a cheque.",
+      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=cheque"
     },
     {
-      "w": "accident",
-      "p": "/ˈæk.sɪ.dənt/",
-      "pos": "noun.",
-      "m": "An unexpected event that causes injury or damage.",
-      "si": "අනතුර",
-      "s": "He broke his leg in a car accident.",
-      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=accident"
-    },
-    {
-      "w": "aspirin",
-      "p": "/ˈæs.pɪ.rɪn/",
-      "pos": "noun.",
-      "m": "A medicine used to reduce pain and fever.",
-      "si": "ඇස්ප්රීන්",
-      "s": "She took an aspirin for her headache.",
-      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=aspirin"
-    },
-    {
-      "w": "bandage",
-      "p": "/ˈbæn.dɪdʒ/",
-      "pos": "noun.",
-      "m": "A strip of cloth used to cover a wound.",
-      "si": "වෙළුම් පටියක්",
-      "s": "Put a bandage on the cut.",
-      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=bandage"
-    },
-    {
-      "w": "bleed",
-      "p": "/bliːd/",
+      "w": "complain",
+      "p": "/kəmˈpleɪn/",
       "pos": "verb.",
-      "m": "To lose blood from your body.",
-      "si": "ලේ ගලනවා",
-      "s": "His finger began to bleed.",
-      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=bleed"
+      "m": "To say that you are not happy about something.",
+      "si": "පැමිණිලි කරනවා",
+      "s": "I had to complain about the broken radio.",
+      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=complain"
     },
     {
-      "w": "brain",
-      "p": "/breɪn/",
+      "w": "credit card",
+      "p": "/ˈkred.ɪt kɑːd/",
       "pos": "noun.",
-      "m": "The organ inside your head that controls thought and movement.",
-      "si": "මොළය",
-      "s": "The brain controls the body.",
-      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=brain"
+      "m": "A small plastic card you use to buy things and pay for them later.",
+      "si": "ණය කාඩ්පත",
+      "s": "He paid for the shoes with his credit card.",
+      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=credit%20card"
     },
     {
-      "w": "breathe",
-      "p": "/briːð/",
+      "w": "exchange",
+      "p": "/ɪksˈtʃeɪndʒ/",
       "pos": "verb.",
-      "m": "To take air into your lungs and let it out.",
-      "si": "හුස්ම ගන්න",
-      "s": "Breathe in slowly and relax.",
-      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=breathe"
+      "m": "To give something back to a shop and take something else instead.",
+      "si": "හුවමාරු කරනවා",
+      "s": "Can I exchange this shirt for a larger size?",
+      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=exchange"
     },
     {
-      "w": "chemist",
-      "p": "/ˈkem.ɪst/",
+      "w": "inexpensive",
+      "p": "/ˌɪn.ɪkˈspen.sɪv/",
+      "pos": "adj.",
+      "m": "Costing little money; a polite way to say cheap.",
+      "si": "මිල අඩු",
+      "s": "We found an inexpensive restaurant near the market.",
+      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=inexpensive"
+    },
+    {
+      "w": "luxury",
+      "p": "/ˈlʌk.ʃər.i/",
       "pos": "noun.",
-      "m": "A person who prepares and sells medicines.",
-      "si": "ඖෂධවේදියා",
-      "s": "The chemist gave me the medicine.",
-      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=chemist"
+      "m": "Something expensive and pleasant that you do not really need.",
+      "si": "සුඛෝපභෝගී දෙයක්",
+      "s": "A silk scarf is a small luxury for me.",
+      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=luxury"
     },
     {
-      "w": "cough",
-      "p": "/kɒf/",
+      "w": "reasonable",
+      "p": "/ˈriː.zən.ə.bəl/",
+      "pos": "adj.",
+      "m": "Fair in price; not too expensive for what you get.",
+      "si": "සාධාරණ මිලක්",
+      "s": "The price of this bag is very reasonable.",
+      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=reasonable"
+    },
+    {
+      "w": "receipt",
+      "p": "/rɪˈsiːt/",
       "pos": "noun.",
-      "m": "A sudden noisy sound from your throat when you are ill.",
-      "si": "කැස්ස",
-      "s": "He has a bad cough.",
-      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=cough"
+      "m": "A piece of paper from a shop that proves you paid.",
+      "si": "රිසිට් පත",
+      "s": "Keep the receipt in case you want a refund.",
+      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=receipt"
     },
     {
-      "w": "damage",
-      "p": "/ˈdæm.ɪdʒ/",
+      "w": "shop assistant",
+      "p": "/ˈʃɒp əˌsɪs.tənt/",
       "pos": "noun.",
-      "m": "Harm or injury to a person or thing.",
-      "si": "හානි",
-      "s": "The storm caused a lot of damage.",
-      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=damage"
+      "m": "A person who serves customers inside a shop.",
+      "si": "වෙළඳසැල් සහායක",
+      "s": "The shop assistant helped me find my size.",
+      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=shop%20assistant"
     },
     {
-      "w": "dangerous",
-      "p": "/ˈdeɪn.dʒər.əs/",
-      "pos": "adjective.",
-      "m": "Likely to cause harm or injury.",
-      "si": "භයානකයි",
-      "s": "Smoking is dangerous for your health.",
-      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=dangerous"
-    },
-    {
-      "w": "diet",
-      "p": "/ˈdaɪ.ət/",
+      "w": "accessories",
+      "p": "/əkˈses.ər.iz/",
       "pos": "noun.",
-      "m": "The food and drink a person usually has.",
-      "si": "ආහාර වේලක්",
-      "s": "A healthy diet includes fruit and vegetables.",
-      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=diet"
+      "m": "Small extra items such as belts and scarves that complete your clothes.",
+      "si": "ඇඳුම් උපාංග",
+      "s": "She sells bags and other fashion accessories.",
+      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=accessories"
     },
     {
-      "w": "earache",
-      "p": "/ˈɪər.eɪk/",
+      "w": "bracelet",
+      "p": "/ˈbreɪs.lət/",
       "pos": "noun.",
-      "m": "Pain inside your ear.",
-      "si": "කන් කැක්කුම",
-      "s": "She stayed home with an earache.",
-      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=earache"
+      "m": "A piece of jewellery that you wear around your wrist.",
+      "si": "වළලු කර",
+      "s": "He bought a silver bracelet for his sister.",
+      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=bracelet"
     },
     {
-      "w": "emergency",
-      "p": "/ɪˈmɜː.dʒən.si/",
-      "pos": "noun.",
-      "m": "A serious situation that needs immediate action.",
-      "si": "හදිසි",
-      "s": "Call an ambulance in an emergency.",
-      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=emergency"
-    },
-    {
-      "w": "fever",
-      "p": "/ˈfiː.vər/",
-      "pos": "noun.",
-      "m": "A body temperature that is higher than normal.",
-      "si": "උණ",
-      "s": "The child has a high fever.",
-      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=fever"
-    },
-    {
-      "w": "headache",
-      "p": "/ˈhed.eɪk/",
-      "pos": "noun.",
-      "m": "Pain in your head.",
-      "si": "හිසරදය",
-      "s": "I have a headache today.",
-      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=headache"
-    },
-    {
-      "w": "illness",
-      "p": "/ˈɪl.nəs/",
-      "pos": "noun.",
-      "m": "A disease or period of being ill.",
-      "si": "අසනීපය",
-      "s": "She missed school because of illness.",
-      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=illness"
-    },
-    {
-      "w": "injury",
-      "p": "/ˈɪn.dʒər.i/",
-      "pos": "noun.",
-      "m": "Physical harm to your body.",
-      "si": "තුවාලය",
-      "s": "He suffered a leg injury.",
-      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=injury"
-    },
-    {
-      "w": "operate",
-      "p": "/ˈɒp.ə.reɪt/",
+      "w": "fasten",
+      "p": "/ˈfɑː.sən/",
       "pos": "verb.",
-      "m": "To perform surgery on a patient.",
-      "si": "ශල්‍යකර්මය කරනවා",
-      "s": "The doctors will operate tomorrow.",
-      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=operate"
+      "m": "To close or join something so that it stays tight.",
+      "si": "සවි කරනවා",
+      "s": "Please fasten the buttons of your coat.",
+      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=fasten"
     },
     {
-      "w": "operation",
-      "p": "/ˌɒp.əˈreɪ.ʃən/",
+      "w": "handkerchief",
+      "p": "/ˈhæŋ.kə.tʃiːf/",
       "pos": "noun.",
-      "m": "Surgery to treat a medical problem.",
-      "si": "ශල්‍යකර්මය",
-      "s": "She had an operation on her knee.",
-      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=operation"
+      "m": "A small square cloth that you use to wipe your nose or face.",
+      "si": "අත රුමාල්",
+      "s": "My grandfather always carries a white handkerchief.",
+      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=handkerchief"
     },
     {
-      "w": "patient",
-      "p": "/ˈpeɪ.ʃənt/",
+      "w": "jewellery",
+      "p": "/ˈdʒuː.əl.ri/",
       "pos": "noun.",
-      "m": "A person who is receiving medical care.",
-      "si": "රෝගියා",
-      "s": "The patient is resting in bed.",
-      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=patient"
+      "m": "Objects such as rings and necklaces that people wear to look nice.",
+      "si": "ආභරණ",
+      "s": "The shop keeps the gold jewellery in a glass case.",
+      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=jewellery"
     },
     {
-      "w": "pharmacy",
-      "p": "/ˈfɑː.mə.si/",
+      "w": "laundry",
+      "p": "/ˈlɔːn.dri/",
       "pos": "noun.",
-      "m": "A shop where medicines are prepared and sold.",
-      "si": "ෆාමසිය",
-      "s": "Buy the medicine at the pharmacy.",
-      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=pharmacy"
+      "m": "Clothes that must be washed, or the place where they are washed.",
+      "si": "ඇඳුම් සේදීම",
+      "s": "I put my dirty shirts in the laundry basket.",
+      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=laundry"
     },
     {
-      "w": "prescription",
-      "p": "/prɪˈskrɪp.ʃən/",
+      "w": "leather",
+      "p": "/ˈleð.ər/",
       "pos": "noun.",
-      "m": "A written order for medicine from a doctor.",
-      "si": "බෙහෙත් වට්ටෝරුව",
-      "s": "The doctor gave me a prescription.",
-      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=prescription"
+      "m": "A strong material made from the skin of animals.",
+      "si": "හම්",
+      "s": "This belt is made of brown leather.",
+      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=leather"
     },
     {
-      "w": "recover",
-      "p": "/rɪˈkʌv.ər/",
-      "pos": "verb.",
-      "m": "To become well again after illness or injury.",
-      "si": "යථා තත්ත්වයට පත් වෙනවා",
-      "s": "He is recovering well after the operation.",
-      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=recover"
-    },
-    {
-      "w": "sore throat",
-      "p": "/ˌsɔː ˈθrəʊt/",
+      "w": "material",
+      "p": "/məˈtɪə.ri.əl/",
       "pos": "noun.",
-      "m": "Pain in your throat.",
-      "si": "උගුරේ වේදනාව",
-      "s": "She has a sore throat and a cough.",
-      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=sore%20throat"
+      "m": "A substance such as cloth, used to make clothes and other things.",
+      "si": "ද්‍රව්‍යය",
+      "s": "The material of this dress feels very soft.",
+      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=material"
     },
     {
-      "w": "stomach ache",
-      "p": "/ˈstʌm.ək eɪk/",
-      "pos": "noun.",
-      "m": "Pain in your stomach.",
-      "si": "බඩේ කැක්කුම",
-      "s": "He has a stomach ache after lunch.",
-      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=stomach%20ache"
+      "w": "old-fashioned",
+      "p": "/ˌəʊldˈfæʃ.ənd/",
+      "pos": "adj.",
+      "m": "Belonging to the style of the past; not modern.",
+      "si": "පැරණි අන්දමේ",
+      "s": "My mother loves old-fashioned hats.",
+      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=old-fashioned"
     },
     {
-      "w": "temperature",
-      "p": "/ˈtem.prə.tʃər/",
+      "w": "perfume",
+      "p": "/ˈpɜː.fjuːm/",
       "pos": "noun.",
-      "m": "How hot or cold something is, or the heat of your body.",
-      "si": "උෂ්ණත්වය",
-      "s": "The nurse took his temperature.",
-      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=temperature"
+      "m": "A liquid with a pleasant smell that you put on your skin.",
+      "si": "සුවඳ විලවුන්",
+      "s": "She wears a light perfume every day.",
+      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=perfume"
     },
     {
-      "w": "toothache",
-      "p": "/ˈtuːθ.eɪk/",
+      "w": "plastic",
+      "p": "/ˈplæs.tɪk/",
       "pos": "noun.",
-      "m": "Pain in a tooth.",
-      "si": "දත් කැක්කුම",
-      "s": "She went to the dentist with a toothache.",
-      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=toothache"
+      "m": "A light artificial material used to make bags and bottles.",
+      "si": "ප්ලාස්ටික්",
+      "s": "The shop stopped giving plastic bags.",
+      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=plastic"
+    },
+    {
+      "w": "scarf",
+      "p": "/skɑːf/",
+      "pos": "noun.",
+      "m": "A long piece of cloth that you wear around your neck.",
+      "si": "දුප්පට",
+      "s": "She wore a red scarf in the cold wind.",
+      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=scarf"
+    },
+    {
+      "w": "size",
+      "p": "/saɪz/",
+      "pos": "noun.",
+      "m": "How big or small something is, especially a piece of clothing.",
+      "si": "ප්‍රමාණය",
+      "s": "Do you have these shoes in size seven?",
+      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=size"
+    },
+    {
+      "w": "sleeve",
+      "p": "/sliːv/",
+      "pos": "noun.",
+      "m": "The part of a shirt or dress that covers your arm.",
+      "si": "අත්",
+      "s": "The sleeve of my shirt is too long.",
+      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=sleeve"
+    },
+    {
+      "w": "sweater",
+      "p": "/ˈswet.ər/",
+      "pos": "noun.",
+      "m": "A warm knitted piece of clothing for the upper body.",
+      "si": "ස්වෙටර් ඇඳුම",
+      "s": "Put on a sweater before you go out.",
+      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=sweater"
+    },
+    {
+      "w": "tights",
+      "p": "/taɪts/",
+      "pos": "noun.",
+      "m": "A thin tight piece of clothing that covers the legs and feet.",
+      "si": "ටයිට්ස් (පටි මේස්)",
+      "s": "She wore black tights under her skirt.",
+      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=tights"
+    },
+    {
+      "w": "trousers",
+      "p": "/ˈtraʊ.zəz/",
+      "pos": "noun.",
+      "m": "Clothing that covers the legs and the lower part of the body.",
+      "si": "කලිසම",
+      "s": "These trousers are too tight for me.",
+      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=trousers"
+    },
+    {
+      "w": "umbrella",
+      "p": "/ʌmˈbrel.ə/",
+      "pos": "noun.",
+      "m": "A folding cover that you hold above your head in the rain.",
+      "si": "කුඩය",
+      "s": "Take an umbrella — it is going to rain.",
+      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=umbrella"
+    },
+    {
+      "w": "uniform",
+      "p": "/ˈjuː.nɪ.fɔːm/",
+      "pos": "noun.",
+      "m": "Special clothes that everyone at a school or workplace wears.",
+      "si": "නිල ඇඳුම",
+      "s": "Students must wear the school uniform.",
+      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=uniform"
     }
   ],
-  "versionFamily": "9.0.0",
-  "wordsRev": 1797000000050,
+  "versionFamily": "10.0.0",
+  "wordsRev": 1797431321027,
   "wordCount": 30,
   "wordCountMode": "custom",
-  "no": "18",
-  "title": "No dictation next week — no dictation words",
-  "date": "2026-12-08",
-  "day": "Tuesday",
+  "no": "19",
+  "title": "Shopping: Clothes & Accessories",
+  "date": "2026-12-10",
+  "day": "Thursday",
   "branch": "CCBE Galle Branch",
   "classInfo": "TUE/THU/IPET015/Ms.Sumodya",
-  "display": "SESSION 18 · 08/12/2026 ● CCBE GALLE BRANCH"
+  "display": "SESSION 19 · 10/12/2026 ● CCBE GALLE BRANCH"
 }

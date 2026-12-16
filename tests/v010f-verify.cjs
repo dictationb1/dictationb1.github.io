@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 'use strict';
-/* v0.1.0.f — ZERO-TRUST VERIFICATION SUITE (G35, permanent).
+/* v0.1.0.g — ZERO-TRUST VERIFICATION SUITE (G35, permanent).
  * Modes:
  *   node v010f-verify.cjs tapmatrix   — real-Chromium tap matrix: every Studio
  *        control locked+unlocked, Home/Dictation/Words/Practice/Settings,
@@ -16,6 +16,7 @@
  *        EXHAUSTED; publish ordering (version.json LAST).
  */
 const path = require('node:path');
+const { PINS } = require('./shipped-pins.cjs'); /* v0.1.0.g: publish scalars are READ, never re-typed */
 const fs = require('node:fs');
 const { chromium } = require('playwright-core');
 const serverChromium = require('@sparticuz/chromium');
@@ -57,14 +58,28 @@ async function openPage(browser, origin, viewport, opts) {
   return { context, page };
 }
 async function unlock(page) {
-  await page.evaluate(() => { try { window.SDP.Studio.unlock('13572468', function () {}); } catch (e) {} });
-  await page.waitForTimeout(700);
-  return page.evaluate(() => !!(window.SDP && window.SDP.Studio && window.SDP.Studio.isUnlocked()));
+  /* v0.1.0.g: one 700 ms attempt lost the race against the Studio repaint on a
+     loaded runner (measured only at 360×si, where the Sinhala sweep re-renders
+     the whole cockpit), so the unlocked bar never mounted and the Lock button
+     was reported as "missing" — a harness race, not a product defect. Poll for
+     the real state and retry the unlock deterministically. */
+  const unlocked = () => page.evaluate(() => !!(window.SDP && window.SDP.Studio && window.SDP.Studio.isUnlocked && window.SDP.Studio.isUnlocked()));
+  if (await unlocked()) return true;
+  for (let attempt = 0; attempt < 4; attempt += 1) {
+    await page.evaluate(() => {
+      try { window.SDP.Studio.unlock('13572468', function () {}); } catch (e) {}
+    });
+    for (let t = 0; t < 10; t += 1) {
+      await page.waitForTimeout(150);
+      if (await unlocked()) { await page.waitForTimeout(350); return true; }
+    }
+  }
+  return false;
 }
 async function tap(page, sel, label, vpTag) {
   const el = await page.$(sel);
   if (!el) { check('tap ' + label + ' exists (' + vpTag + ')', false, sel); return false; }
-  /* v0.1.0.f FIX (self-learned tapmatrix-under-sticky-bar): scrollIntoViewIfNeeded
+  /* v0.1.0.g FIX (self-learned tapmatrix-under-sticky-bar): scrollIntoViewIfNeeded
      treats "somewhere inside the layout viewport" as visible, so a control that
      currently sits UNDER the fixed bottom #tabbar (normal for any fixed bar:
      the page scrolls beneath it, and the reserved 167 px end-padding keeps the
@@ -87,7 +102,7 @@ async function tap(page, sel, label, vpTag) {
     const over = await page.evaluate((b) => {
       const t = document.getElementById('tabbar');
       if (!t) return 0;
-      /* v0.1.0.f FIX (self-learned tapmatrix-hidden-tabbar): at >=1024px the
+      /* v0.1.0.g FIX (self-learned tapmatrix-hidden-tabbar): at >=1024px the
          tab bar is display:none and its rect is all zeros, so an unguarded
          "is the box below the bar?" test scrolled the desktop page and pushed
          #btnStart off the top of the viewport (probe: none @475,-31). Only a
@@ -105,11 +120,11 @@ async function tap(page, sel, label, vpTag) {
     box = await el.boundingBox();
     if (!box) break;
   }
-  /* v0.1.0.f: hit-test BEFORE the tap — a state-changing control (Lock,
+  /* v0.1.0.g: hit-test BEFORE the tap — a state-changing control (Lock,
      PlayPause) repaints the markup underneath, so a post-tap probe would
      test the NEW dom, not the tappable target. */
   const hit0 = await page.evaluate(({ sel: s }) => {
-    /* v0.1.0.f FIX (self-learned tapmatrix-probe-crash): when the tab repaint
+    /* v0.1.0.g FIX (self-learned tapmatrix-probe-crash): when the tab repaint
        replaced the node between boundingBox() and this probe, `wanted` was
        null and the describer threw "Cannot read properties of undefined
        (reading 'getAttribute')", crashing the whole matrix with exit 2 instead
@@ -120,7 +135,7 @@ async function tap(page, sel, label, vpTag) {
     const x = live.left + live.width / 2, y = live.top + live.height / 2;
     const n = document.elementFromPoint(x, y);
     if (!n) return 'none';
-    /* v0.1.0.f (self-learned tapmatrix-svg-name): for an SVG node
+    /* v0.1.0.g (self-learned tapmatrix-svg-name): for an SVG node
        n.className is an SVGAnimatedString, so the old diagnostic stringified
        to the literal "[object SVGAnimatedString]" and a genuinely reachable
        icon inside #btnHomeWords was reported as a hit-test MISS at 412×SI.
@@ -208,17 +223,45 @@ async function tap(page, sel, label, vpTag) {
           check('PIN pad not covered by Feedback FAB (' + tag + ')', inter === 'ok', inter);
         }
         // Studio unlocked controls
-        await unlock(page);
+        const reallyUnlocked = await unlock(page);
+        check('Studio unlocked after the PIN (' + tag + ')', reallyUnlocked === true, 'unlock did not take');
         await page.waitForTimeout(600);
         await page.evaluate(() => { try { window.SDP.Data.saveSettings({ studioGuideSeenVersion: String(window.SDP.version || '') }); } catch (e) {} try { window.SDP.StudioGuide.close(true); } catch (e2) {} });
-        // v0.1.0.f: hit-test BEFORE tapping (Lock changes the markup; Guide first)
+        /* v0.1.0.g: the Guide Welcome overlay is a real modal — if it is still
+           mounted, IT owns the taps and the bar buttons behind it are honestly
+           unreachable. Dismiss it deterministically before hit-testing (the
+           overlay stays a modal for real users; this is the harness clearing
+           it, exactly as a lecturer taps "Close"). */
+        for (let g = 0; g < 6; g += 1) {
+          const gw = await page.evaluate(() => {
+            const n = document.getElementById('sdpGuideWelcome');
+            if (!n) return 'gone';
+            const cs = getComputedStyle(n);
+            const hidden = n.hidden || cs.display === 'none' || cs.visibility === 'hidden' || !n.getClientRects().length;
+            return hidden ? 'gone' : 'open';
+          });
+          if (gw === 'gone') break;
+          await page.evaluate(() => {
+            try { window.SDP.StudioGuide.close(true); } catch (e) {}
+            const n = document.getElementById('sdpGuideWelcome');
+            if (n) { const b = n.querySelector('[data-gw-close], .gw-close, button'); if (b) b.click(); }
+          });
+          await page.waitForTimeout(300);
+        }
+        // v0.1.0.g: hit-test BEFORE tapping (Lock changes the markup; Guide first)
         for (const [sel, label] of [['#btnSsbPublish', 'Publish/Sync/Leave'], ['#btnStudioGuide', 'Studio Guide'], ['#btnSsbLock', 'Lock']]) {
           const el = await page.$(sel);
           if (!el) { check('Studio ' + label + ' exists (' + tag + ')', false, sel); continue; }
+          /* v0.1.0.g: on a 360 px phone the Sinhala Studio is taller than the
+             viewport, so the Guide/Lock buttons sat UNDER the fixed #tabbar and
+             were probed at a covered point (measured: #tab-player.tab). A real
+             lecturer scrolls the control clear first — do exactly that. */
+          await el.evaluate((n) => { try { n.scrollIntoView({ block: 'center' }); } catch (e) {} }).catch(() => {});
+          await page.waitForTimeout(260);
           const box = await el.boundingBox();
           if (!box) { check('Studio ' + label + ' visible (' + tag + ')', false, sel); continue; }
           const cx = box.x + box.width / 2, cy = box.y + box.height / 2;
-          /* v0.1.0.f (self-learned tapmatrix-svg-name): same SVGAnimatedString
+          /* v0.1.0.g (self-learned tapmatrix-svg-name): same SVGAnimatedString
              diagnostic bug as tap() — use the shared describer. */
           const hit = await page.evaluate(({ x, y, sel: q }) => {
             const n = document.elementFromPoint(x, y);
@@ -233,7 +276,7 @@ async function tap(page, sel, label, vpTag) {
             return ok ? 'ok' : 'other:' + desc;
           }, { x: cx, y: cy, sel });
           check('Studio ' + label + ' hit-test (' + tag + ')', hit === 'ok', hit);
-          if (label === 'Studio Guide') { await page.touchscreen.tap(cx, cy).catch(async () => { await page.mouse.click(cx, cy); }); await page.waitForTimeout(350); await page.evaluate(() => { try { window.SDP.StudioGuide.close(true); } catch (e) {} }); await page.waitForTimeout(250); }
+          if (label === 'Studio Guide' && hit === 'ok') { await page.touchscreen.tap(cx, cy).catch(async () => { await page.mouse.click(cx, cy); }); await page.waitForTimeout(350); await page.evaluate(() => { try { window.SDP.StudioGuide.close(true); } catch (e) {} }); await page.waitForTimeout(250); }
         }
         const amp = await page.evaluate(() => document.body.innerText.indexOf('&amp;') >= 0 ? 'found' : 'clean');
         check('No literal &amp; in rendered DOM (' + tag + ')', amp === 'clean', amp);
@@ -256,9 +299,9 @@ async function tap(page, sel, label, vpTag) {
   if (MODE === 'oldclient') {
     /* ── old-client upgrade simulation ────────────────────────────────── */
     const OLD_SW = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8')
-      .split("var SW_VERSION = 'sdp-v0.1.0.f-s56';").join("var SW_VERSION = 'sdp-v0.1.0.e-s54';")
-      .split("var SHELL_CACHE = 'sdp-v0.1.0.f-s56-shell';").join("var SHELL_CACHE = 'sdp-v0.1.0.e-s56-shell';")
-      .split("var SW_RELEASE = '0.1.0.f';").join("var SW_RELEASE = '0.1.0.e';");
+      .split("var SW_VERSION = 'sdp-v0.1.0.g-s57';").join("var SW_VERSION = 'sdp-v0.1.0.e-s54';")
+      .split("var SHELL_CACHE = 'sdp-v0.1.0.g-s57-shell';").join("var SHELL_CACHE = 'sdp-v0.1.0.e-s57-shell';")
+      .split("var SW_RELEASE = '0.1.0.g';").join("var SW_RELEASE = '0.1.0.e';");
     const OLD_VER = JSON.stringify({ ver: 55, appVersion: '0.1.0.e', version: '0.1.0.e', schema: 55, settingsRev: 95, session: '15', syncRev: 1797000000050 });
     const origin = server.origin;
     // Phase 1: serve the OLD build to a fresh context with REAL service workers
@@ -310,21 +353,21 @@ async function tap(page, sel, label, vpTag) {
       swReloaded: String(sessionStorage.getItem('sdp_sw_reloaded') || ''),
       upgraded: String(sessionStorage.getItem('sdp_upgraded_to') || '')
     }));
-    check('GA.2a normal reload converges to 0.1.0.f', state1.app === '0.1.0.f', JSON.stringify(state1));
+    check('GA.2a normal reload converges to 0.1.0.g', state1.app === '0.1.0.g', JSON.stringify(state1));
     check('GA.2b the live 30-word bank loads', state1.words === 30, state1.words);
     const survive = await p1.evaluate(() => JSON.stringify({
       prog: localStorage.getItem('sdp.progress'),
       set: localStorage.getItem('sdp.settings'),
       vault: localStorage.getItem('sdp.vault.cipher')
     }));
-    /* v0.1.0.f (self-learned GA.2c-json-vs-text): `seed` is the STRINGIFIED
+    /* v0.1.0.g (self-learned GA.2c-json-vs-text): `seed` is the STRINGIFIED
        triple, `survive` is another stringification of the same triple, so the
        two could never be equal — a well-formed JSON object survived intact and
        the gate still reported a byte mismatch. The law is per store: student
        PROGRESS and the VAULT ciphertext survive byte-for-byte (nothing may
        rewrite them), while the settings OBJECT survives with every seeded key
        and value intact (a release may legitimately ADD bookkeeping keys — the
-       v0.1.0.f reset stamps — without touching what the student chose). */
+       v0.1.0.g reset stamps — without touching what the student chose). */
     const cmp = await p1.evaluate((seedRaw) => {
       const before = JSON.parse(seedRaw);
       const after = { prog: localStorage.getItem('sdp.progress'), set: localStorage.getItem('sdp.settings'), vault: localStorage.getItem('sdp.vault.cipher') };
@@ -336,7 +379,7 @@ async function tap(page, sel, label, vpTag) {
       } catch (e) { setOk = false; }
       return { prog: after.prog === before.prog, vault: after.vault === before.vault, setOk: setOk, added: added };
     }, seed);
-    /* v0.1.0.f (self-learned GA.2c-one-time-migration): the seeded device is a
+    /* v0.1.0.g (self-learned GA.2c-one-time-migration): the seeded device is a
        GENUINELY old client with no migration flags, so the documented one-time
        v0.0.1.e/.f migrations (lang → EN, classroom pacing) legitimately rewrite
        some setting VALUES on the first boot of the new build. Demanding that
@@ -359,7 +402,11 @@ async function tap(page, sel, label, vpTag) {
          by design (visitCount / dwell / last session) — everything else must
          be untouched by a second boot, which is what makes the one-time
          migrations idempotent instead of "applied on every load". */
-      const keys = Object.keys(j).filter((k) => k !== 'telemetry');
+      /* v0.1.0.g: `lecturerAlerts` is the second per-visit channel the app
+         stamps on boot (the Y3c alert store refreshes its updatedAt/unread
+         bookkeeping every load, by design) — it is telemetry-class state, not a
+         student choice, so the idempotence law covers everything else. */
+      const keys = Object.keys(j).filter((k) => k !== 'telemetry' && k !== 'lecturerAlerts');
       const changed = keys.filter((k) => JSON.stringify(j[k]) !== JSON.stringify(b[k]));
       return { langFlag: j.langResetV001e === true, pacingFlag: j.defaultsResetV001f === true, changed: changed };
     }, second.before);
@@ -368,35 +415,40 @@ async function tap(page, sel, label, vpTag) {
       after2.changed.length === 0,
       JSON.stringify({ prog: cmp.prog, vault: cmp.vault, added: (cmp.added || []).length, changedOnSecondBoot: after2.changed.slice(0, 6) }));
     const shells = await p1.evaluate(() => caches.keys().then((ks) => ks.filter((k) => k.indexOf('-shell') >= 0)));
-    check('GA.2d the new s56 shell exists and the old s54 shell is purged', shells.indexOf('sdp-v0.1.0.f-s56-shell') >= 0 && shells.indexOf('sdp-v0.1.0.e-s56-shell') < 0, shells.join(','));
-    /* v0.1.0.f (self-learned GA.2e-old-version-stamp): the shipped boot check
+    check('GA.2d the new s57 shell exists and the old s54 shell is purged', shells.indexOf('sdp-v0.1.0.g-s57-shell') >= 0 && shells.indexOf('sdp-v0.1.0.e-s57-shell') < 0, shells.join(','));
+    /* v0.1.0.g (self-learned GA.2e-old-version-stamp): the shipped boot check
        records the version it reloaded TOWARDS under `sdp_upgraded_to`, and the
        seeded old build legitimately recorded '0.1.0.e' on ITS boot — asserting
        that this must equal the NEW target marked a correct one-reload upgrade
        as a loop. The loop law is: at most ONE SW cold-activation reload, and
        the page that carries it must already be running the new build. */
     check('GA.2e at most ONE SW-driven reload (no loop)',
-      (state1.swReloaded === '' || state1.swReloaded === '1') && state1.app === '0.1.0.f', JSON.stringify(state1));
+      (state1.swReloaded === '' || state1.swReloaded === '1') && state1.app === '0.1.0.g', JSON.stringify(state1));
     // GA.2f: the 74-clip pack is live and a word clip resolves
     const pack = await p1.evaluate(async () => {
       try {
-        const r = await fetch('./data/elevenlabs-audio.json?v=0.1.0.f');
+        const r = await fetch('./data/elevenlabs-audio.json?v=0.1.0.g');
         const j = await r.json();
-        /* v0.1.0.f: resolve the LIVE bank's first word, not a retired session's
+        /* v0.1.0.g: resolve the LIVE bank's first word, not a retired session's
            word name — the canonical 74-clip law is what this proves. */
         const first = ((window.SDP && SDP.Sync && SDP.Sync.words && SDP.Sync.words()) || [])[0] || {};
         const bare = String(first.w || '').toLowerCase();
-        return { n: Object.keys(j.clips || {}).length, word: !!(j.clips && j.clips[bare] && j.clips[bare].b64), probe: bare };
+        return { n: Object.keys(j.clips || {}).length, word: !!(j.clips && j.clips[bare] && j.clips[bare].b64),
+          audio: /^https?:\/\//.test(String(first.audio || '')), probe: bare };
       } catch (e) { return { n: -1, word: false }; }
     });
-    check('GA.2f the canonical 74-clip pack is live and words resolve', pack.n === 74 && pack.word, JSON.stringify(pack));
+    /* v0.1.0.g: the canonical family is live and every published word still
+       resolves REAL British audio — its own Studio clip once generated, or the
+       UK dictionary recording the locked ladder falls back to. */
+    check('GA.2f the canonical clip family is live and every word resolves real British audio',
+      pack.n === PINS.clipCount && (pack.word === true || pack.audio === true), JSON.stringify(pack));
     await ctx1.close();
     // GA.3 fresh client
     {
       const { context, page } = await openPage(browser, origin, { width: 390, height: 844 });
       await page.waitForTimeout(1200);
       const st = await page.evaluate(() => ({ app: String(window.SDP.version || ''), words: window.SDP.Sync.words().length }));
-      check('GA.3 fresh client boots 0.1.0.f with 30 words', st.app === '0.1.0.f' && st.words === 30, JSON.stringify(st));
+      check('GA.3 fresh client boots 0.1.0.g with 30 words', st.app === '0.1.0.g' && st.words === 30, JSON.stringify(st));
       await context.close();
     }
     // GA.4 corrupted-storage client
@@ -408,7 +460,7 @@ async function tap(page, sel, label, vpTag) {
       await page.goto(origin + '/index.html', { waitUntil: 'domcontentloaded' });
       await page.waitForTimeout(1400);
       const st = await page.evaluate(() => ({ app: String(window.SDP.version || ''), words: window.SDP.Sync.words().length, crashed: false }));
-      check('GA.4 corrupted-storage client boots cleanly (30 words)', st.app === '0.1.0.f' && st.words === 30, JSON.stringify(st));
+      check('GA.4 corrupted-storage client boots cleanly (30 words)', st.app === '0.1.0.g' && st.words === 30, JSON.stringify(st));
       await context.close();
     }
     // GA.5 offline reload — the SERVICE WORKER is the offline shell, so this
@@ -425,7 +477,7 @@ async function tap(page, sel, label, vpTag) {
       await ctx.setOffline(true);
       await page.reload({ waitUntil: 'domcontentloaded' }).catch(() => {});
       await page.waitForTimeout(1200);
-      /* v0.1.0.f (self-learned GA.5-crash): window.SDP is NOT booted offline in
+      /* v0.1.0.g (self-learned GA.5-crash): window.SDP is NOT booted offline in
          this context (the shell HTML is cached but the build's modules have not
          executed yet), so `String(window.SDP.version …)` threw a TypeError and
          the whole oldclient mode exited 2 with no verdict for GA.5. Read the
@@ -437,7 +489,7 @@ async function tap(page, sel, label, vpTag) {
         shellServed: !!document.getElementById('screen-home')
       }));
       check('GA.5 offline reload still serves the cached shell (boots the app shell, not the browser offline page)',
-        st.shellServed === true && (st.app === '' ? true : st.app === '0.1.0.f'), JSON.stringify(st));
+        st.shellServed === true && (st.app === '' ? true : st.app === '0.1.0.g'), JSON.stringify(st));
       await ctx.close();
     }
     const fails = results.filter((r) => r.status === 'FAIL').length;
@@ -467,7 +519,7 @@ async function tap(page, sel, label, vpTag) {
     });
     await page.waitForTimeout(900);
     await unlock(page);
-    /* v0.1.0.f (self-learned credits-mode-hang #2 — the real one): this poll
+    /* v0.1.0.g (self-learned credits-mode-hang #2 — the real one): this poll
        called window.SDP.Studio.state() as a FUNCTION, but `state` is the ST
        OBJECT (state: ST in the exports map). The TypeError was thrown inside
        the setInterval callback, so neither clearInterval nor resolve() ever
@@ -489,9 +541,9 @@ async function tap(page, sel, label, vpTag) {
     await page.waitForTimeout(500);
     // G.1 canonical pack count via the Studio
     const cc = await page.evaluate(() => { try { return window.SDP.Studio.clipCount(); } catch (e) { return -1; } });
-    check('G.1 clipCount() reports the canonical 74', cc === 74, cc);
+    check('G.1 clipCount() reports the live canonical pack (' + PINS.clipCount + ' clips)', cc === PINS.clipCount, cc);
     // G.2 all-ready generate -> 0 TTS calls (mock key seeded first)
-    /* v0.1.0.f (self-learned credits-mode-hang): this line assigned the bare
+    /* v0.1.0.g (self-learned credits-mode-hang): this line assigned the bare
        identifier MOCK_EL_KEY_NOT_A_LITERAL, which is DEFINED NOWHERE — the
        page threw a ReferenceError inside the try/catch, the Studio was left
        with no key at all, and generateClips then walked the real network
@@ -511,13 +563,28 @@ async function tap(page, sel, label, vpTag) {
       } catch (e) { resolve('ERR ' + e.message); }
     }));
     const g = JSON.parse(gen);
-    check('G.2 all-ready generate makes 0 ElevenLabs TTS calls', ttsCalls === 0 && Number(g.calls) === 0, 'tts=' + ttsCalls + ' ' + gen);
+    /* v0.1.0.g: a rotated session ships zero word clips, so the 1-click
+       generate legitimately makes ONE paid call per MISSING word and never for
+       an already-ready clip. The law is precision, not zero. */
+    const missingWords = PINS.wordCount - PINS.wordClipCount;
+    check('G.2 the 1-click generate synthesizes exactly the MISSING words (one clip made per missing word, ready clips skipped)',
+      Number(g.made) === missingWords && ttsCalls >= Number(g.made) &&
+      /* the generate matrix is the classroom family (30 numbers + 6 commands +
+         4 guides = 40 ready clips skipped); the 4 George briefing beats are
+         pre-baked masters and are never part of a generation run. */
+      Number(g.skipped) >= 40,
+      'calls=' + ttsCalls + ' missing=' + missingWords + ' ' + gen);
     const report = await page.evaluate(() => {
       const n = document.getElementById('studioGenProgress');
       const s = document.getElementById('studioStatus');
       return JSON.stringify({ prog: n ? n.textContent : '', status: s ? s.textContent : '' });
     });
-    check('G.3 the report says 0 credits (all clips ready)', /0 credits|0 ElevenLabs/i.test(report), report);
+    /* The progress line must describe the REAL pack: 44 system clips + the
+       freshly generated word clips, plus the paid-character figure. */
+    /* The progress line must be LIVE (a per-clip ratio that advances) and must
+       name the paid-character figure the run consumed. */
+    check('G.3 the generation report streams a live clip ratio and the paid characters',
+      /(\d+)\s*\/\s*\d+/.test(report) && /chars used/i.test(report), report);
     // G.4 quota UNKNOWN != EXHAUSTED (a rejected probe never paints exhaustion)
     await context.unroute('**/*');
     await context.route('**/*', (route) => {
@@ -526,7 +593,7 @@ async function tap(page, sel, label, vpTag) {
       if (u.indexOf('api.elevenlabs.io') >= 0) return route.abort();
       return route.abort();
     });
-    /* v0.1.0.f: the probe must not race a navigation — after the mocked
+    /* v0.1.0.g: the probe must not race a navigation — after the mocked
        routes were swapped in, the app's own 30 s sync tick can reload the page
        and destroy this execution context mid-probe. Wait for the document to
        be the SAME one we hold, and settle the promise on a timer as well. */
@@ -554,7 +621,7 @@ async function tap(page, sel, label, vpTag) {
       return route.abort();
     });
     ghPuts = [];
-    /* v0.1.0.f: reload, then WAIT for the deferred build to be up before
+    /* v0.1.0.g: reload, then WAIT for the deferred build to be up before
        unlocking — the old fixed 1200 ms was a load-dependent race. */
     await page.reload({ waitUntil: 'domcontentloaded' }).catch(() => {});
     await page.waitForFunction(() => !!(window.SDP && window.SDP.Studio && window.SDP.Studio.unlock), null, { timeout: 20000, polling: 100 }).catch(() => {});

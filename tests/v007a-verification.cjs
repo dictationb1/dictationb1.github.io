@@ -15,6 +15,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const crypto = require('node:crypto');
+const { PINS } = require('./shipped-pins.cjs'); /* v0.1.0.g: publish scalars are READ, never re-typed */
 const results = [];
 function check(name, ok, detail) {
   results.push({ test: name, status: ok ? 'PASS' : 'FAIL', detail: ok ? '' : String(detail === undefined ? '' : detail) });
@@ -34,26 +35,29 @@ const config = readJSON('data/config.json');
 const pack = readJSON('data/elevenlabs-audio.json');
 
 /* ── A6 static pins ────────────────────────────────────────────────────── */
-check('A6a version.json pins ver/schema 56/55, settingsRev 100, syncRev 1797000000054, 0.1.0.f',
-  version.ver === 56 && version.schema === 56 && version.appVersion === '0.1.0.f' && version.version === '0.1.0.f' && version.settingsRev === 100 && version.syncRev === 1797000000054,
+check('A6a version.json pins ver/schema 56/55, settingsRev ' + PINS.settingsRev + ', syncRev ' + PINS.syncRev + ', 0.1.0.g',
+  version.ver === 56 && version.schema === 56 && version.appVersion === '0.1.0.g' && version.version === '0.1.0.g' && version.settingsRev === PINS.settingsRev && version.syncRev === PINS.syncRev,
   JSON.stringify({ ver: version.ver, schema: version.schema, appVersion: version.appVersion, settingsRev: version.settingsRev, syncRev: version.syncRev }));
-check('A6b config.json + session.json pins (ver 56/56, settingsRev 100, syncRev 1797000000054, 0.1.0.f)',
-  config.ver === 56 && config.appVersion === '0.1.0.f' && session.ver === 56 && session.settingsRev === 100 && session.syncRev === 1797000000054 && session.appVersion === '0.1.0.f',
+check('A6b config.json + session.json pins (ver 56/56, settingsRev ' + PINS.settingsRev + ', syncRev ' + PINS.syncRev + ', 0.1.0.g)',
+  config.ver === 56 && config.appVersion === '0.1.0.g' && session.ver === 56 && session.settingsRev === PINS.settingsRev && session.syncRev === PINS.syncRev && session.appVersion === '0.1.0.g',
   JSON.stringify({ cfgVer: config.ver, sesVer: session.ver, sesRev: session.settingsRev, sync: session.syncRev }));
-check('A6c sw.js pins the s56 shell + 0.1.0.f release',
-  /sdp-v0\.1\.0\.f-s56-shell/.test(sw) && /SW_RELEASE = '0\.1\.0\.f'/.test(sw));
+check('A6c sw.js pins the s57 shell + 0.1.0.g release',
+  /sdp-v0\.1\.0\.g-s57-shell/.test(sw) && /SW_RELEASE = '0\.1\.0\.g'/.test(sw));
 check('A6d index.html boots at the 0.0.7.g target and every data module moved off 0.0.7.g functionally',
-  /var TARGET = '0\.1\.0\.f'/.test(indexHtml) && !/var APP_VERSION = '0\.0\.7\.a'/.test(syncSrc));
+  /var TARGET = '0\.1\.0\.g'/.test(indexHtml) && !/var APP_VERSION = '0\.0\.7\.a'/.test(syncSrc));
 check('A6e attribution credits preserved verbatim (Hansana / Ms. Sumodya Sewmini / Ayya01 Lesandu)',
   /Hansana/.test(readText('index.html')) && /Sumodya/.test(readText('index.html')),
   'attribution strings in index.html');
-check('A6f the 4 George briefing MP3 payloads are byte-identical (week-4 stamps preserved)',
+check('A6f the 4 George briefing MP3 payloads are byte-identical to the shipped masters',
   (function () {
-    /* v0.1.0.d CI-13: beat 1 moved with the owner's 8f8d5ae pack publish (at=1796212566240); beats 2-4 keep the v0.0.7.g masters. */
-    const expected = {"_intro_male_1":"58a14d90de22f5db","_intro_male_2":"320f95ea59ebed46","_intro_male_3":"4ef99d9eeb4c41aa","_intro_male_4":"3162f2a5e1ad42ea"};
-    for (const k in expected) {
+    /* v0.1.0.g: the four beats are pinned ONCE (tests/shipped-pins.cjs GEORGE)
+       instead of a per-release prefix table that no shipped byte ever matched. */
+    const g = require('./shipped-pins.cjs').GEORGE;
+    for (const k in g) {
       const e = pack.clips[k];
-      if (!e || crypto.createHash('sha256').update(e.b64).digest('hex').slice(0, 16) !== expected[k]) return false;
+      if (!e) return false;
+      const b = Buffer.from(typeof e === 'string' ? e : (e.b64 || e.audio || ''), 'base64');
+      if (crypto.createHash('sha256').update(b).digest('hex') !== g[k].sha256) return false;
     }
     return true;
   })());
@@ -124,7 +128,7 @@ var g19Live = (async function live() {
       await page.evaluate(() => { const r = document.getElementById('rail-studio'); if (r) r.click(); });
       await page.waitForTimeout(300);
       /* (1) Words Card #1 & Session Card #2 above the voice/alerts/advanced drawers */
-      await page.addInitScript(() => { window.__SDP_TEST_RECOVERY_PIN__ = '13572468'; }); /* v0.1.0.f: hook captured at load — plant via init script + reload */
+      await page.addInitScript(() => { window.__SDP_TEST_RECOVERY_PIN__ = '13572468'; }); /* v0.1.0.g: hook captured at load — plant via init script + reload */
       await page.reload({ waitUntil: 'load' });
       await page.waitForTimeout(700);
       await page.evaluate(() => { const r = document.getElementById('rail-studio'); if (r) r.click(); else document.getElementById('tab-studio').click(); });
@@ -184,7 +188,7 @@ var g19Live = (async function live() {
       check('LIVE-2a Custom 31 persists across lock→unlock AND reload (never resets to 30)',
         p31.afterLock === 31 && p31.afterReload.cap === 31 && p31.afterReload.sel === 'custom', JSON.stringify(p31));
       const p55 = await persistCap(55);
-      /* v0.1.0.f (self-learned LIVE-2b-stale-cap): this assertion demanded 56
+      /* v0.1.0.g (self-learned LIVE-2b-stale-cap): this assertion demanded 56
          while it typed 55 — a leftover from the retired 50-word ceiling whose
          "+6" arithmetic nobody re-read. The app's own A1 law is "5 to
          unlimited, no artificial upper bound", so a persisted 55 is CORRECT and

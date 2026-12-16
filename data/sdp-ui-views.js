@@ -7,7 +7,7 @@
   var APP_VERSION = (function () {
     try { if (SDP && SDP.version) return String(SDP.version); } catch (e) {}
     try { if (global.__SDP_BOOT_VERSION__) return String(global.__SDP_BOOT_VERSION__); } catch (e) {}
-    return '0.1.0.f';
+    return '0.1.0.g';
   })();
   /* v0.0.6.m (P1/P3): the governed Beta channel stays URL-driven for the
      Project Briefing suite. The v0.0.6.m features are permanent on Main;
@@ -912,7 +912,7 @@
   }
   function paintWordCounts() {
     var n = liveTotal(), p = pad2(n), i;
-    /* v0.1.0.f FIX-D (the owner's "Home card said 0 words" symptom): while
+    /* v0.1.0.g FIX-D (the owner's "Home card said 0 words" symptom): while
        the boot is still settling, NO count string may paint a literal 0 —
        the class list is LOADING, not empty. paintWordCounts is a no-op
        until the boot attempt finishes (onDataReady sets the latch); the
@@ -938,7 +938,7 @@
     if (fa) setText(fa, fmtN(t('filterAll', 'All {N}'), n));
     setText(byId('pillsDrawerToggle'), fmtN(t('pillsDrawer', 'Jump to Word 1–{N} ▾'), n));
     setText(byId('boardJumperToggle'), fmtN(t('pillsDrawer', 'Jump to Word 1–{N} ▾'), n));
-    /* v0.1.0.f FIX-C/D: the static idle placeholder ("Paused at Word #1")
+    /* v0.1.0.g FIX-C/D: the static idle placeholder ("Paused at Word #1")
        may only paint while NO resume banner is visible — the live banner
        names the real position (see renderHome). */
     var resumeBannerVisible = false;
@@ -979,7 +979,7 @@
 
   /* ══ language / theme  ══ */
   function applyI18n() {
-    /* v0.1.0.f FIX-C: the four deck caption keys (capPlay/capPause/
+    /* v0.1.0.g FIX-C: the four deck caption keys (capPlay/capPause/
        capResume/capStart) are OWNED by Engine.paintDeckCap — they paint the
        live phase (Pause while playing, Resume while paused). The i18n sweep
        used to repaint the static index.html literal over the engine state,
@@ -1007,7 +1007,7 @@
       var pvalue = t(pkey);
       if (pvalue !== undefined) placeholders[j].placeholder = pvalue;
     }
-    /* v0.1.0.f FIX-C: repaint the engine-owned caption in the NEW language
+    /* v0.1.0.g FIX-C: repaint the engine-owned caption in the NEW language
        right after the sweep, so EN<->SI keeps both the language and the
        live phase (Resume/Pause/Start) correct. */
     try { if (SDP.Engine && SDP.Engine.repaintState) SDP.Engine.repaintState(); } catch (eCap) {}
@@ -1200,7 +1200,7 @@
     }
     /* v0.0.6.f (R5): the Lecturer tab can never open its PIN pad offline. */
     if (target === 'studio') { try { paintStudioOffline(isOfflineNow()); } catch (e) {} }
-    /* v0.1.0.f FIX-C: ONE coherent rule — dictation audio lives on the
+    /* v0.1.0.g FIX-C: ONE coherent rule — dictation audio lives on the
        Player, so leaving the Player for ANY other tab (including the
        Words/dict list) pauses the beat and stops speech. The old code
        exempted 'dict', so switching to Words left the engine running and
@@ -1353,7 +1353,7 @@
         banner.setAttribute('data-state', (enginePaused || draftPaused) ? 'paused' : 'draft');
         setText(byId('resumeText'), t('resumeMetaLine') + (draftIndex + 1) + fmtN(t('ofWord'), liveTotal()) +
           repeatsShown + ' of ' + repeatsTotal + ' · ' + secondsLeft + t('secondsLeft'));
-        /* v0.1.0.f FIX-C/D: ONE resume position on the whole card. The meta
+        /* v0.1.0.g FIX-C/D: ONE resume position on the whole card. The meta
            line used to paint the static resumeMetaIdle ("Paused at Word #1
            of 30") over the live first line whenever resumable was true —
            after a reload the card read "Paused at Word #2 …" on one line
@@ -2839,7 +2839,7 @@
   function showToast(text, ms) {
     var node = byId('sdpDataToast');
     if (!node) return;
-    /* v0.1.0.f FIX-H: the toast finally paints the text it is given. The
+    /* v0.1.0.g FIX-H: the toast finally paints the text it is given. The
        old signature took NO arguments and always repainted the data capsule
        ("Loaded · X KB"), so every Studio confirmation passed to it — the
        publish success line, the locked-outcome line — was silently
@@ -2850,7 +2850,7 @@
     node.hidden = false;
     if (node.classList) node.classList.remove('toast-hidden');
     if (toastTimer) global.clearTimeout(toastTimer);
-    /* v0.1.0.f FIX-H (G5.7e): the default hold stays 2400 ms so the pinned
+    /* v0.1.0.g FIX-H (G5.7e): the default hold stays 2400 ms so the pinned
        fade law keeps holding; a caller that needs a readable confirmation
        (the publish success line) passes its own hold explicitly. */
     var hold = Number(ms) || 2400;
@@ -3301,7 +3301,7 @@
     doc.addEventListener('sdp:teacher-updated', function (ev) {
       var rev = Number(ev && ev.detail && ev.detail.settingsRev) || 0;
       /* R1: the student is told exactly which revision arrived.
-         v0.1.0.f FIX-H: the FIRST-BOOT adoption (appliedSettingsRev 0 ->
+         v0.1.0.g FIX-H: the FIRST-BOOT adoption (appliedSettingsRev 0 ->
          the shipped class settings) is not user-facing news — it is the
          normal initial state, and announcing it overwrote the boot data
          capsule with its KB reading (the G5.7a law). A mid-session publish
@@ -3448,7 +3448,7 @@
    *     "Tap Anywhere to Start Voice Briefing" pill takes over and the
    *     narration WAITS for the first gesture — never silently skipping.
    * No age detail is ever shown or spoken. */
-  var BETA_SUBVERSION = '0.1.0.f.beta';
+  var BETA_SUBVERSION = '0.1.0.g.beta';
   var BRIEFING_GATE_MS = 10000;
   var PROJECT_START_ISO = '2026-10-22';
   function weeksSinceStart() {
@@ -3457,7 +3457,7 @@
     if (!(t0 > 0)) return 2;
     return Math.max(2, Math.floor((Date.now() - t0) / (7 * 86400000)));
   }
-  /* v0.1.0.f FIX-W1 — THE BRIEFING WEEK COMES FROM THE AUDIO ITSELF.
+  /* v0.1.0.g FIX-W1 — THE BRIEFING WEEK COMES FROM THE AUDIO ITSELF.
      Beat 1 is a PRE-BAKED recording: the week number is frozen inside the
      committed George clip's own caption text ("started on October 22
      (5 weeks ago)"), so a wall-clock week made the app REJECT the committed
@@ -5026,6 +5026,13 @@
     try { if (SDP.Engine && SDP.Engine.bind) SDP.Engine.bind(); } catch (e) {}
     setText(byId('sdpVerPill'), 'v' + APP_VERSION); /* v0.0.6.m: pill lives in the About card */
     setText(byId('aboutVersion'), APP_VERSION);
+    /* v0.1.0.g FIX-P6: About used to hard-code a Build date from an older
+       release, so the page claimed a build the payload did not have. The built
+       date now comes from the shipped data/version.json pointer. */
+    try {
+      var bv = SDP.Sync && SDP.Sync.state ? (SDP.Sync.state.version || {}) : {};
+      if (str(bv.buildDate)) setText(byId('aboutBuilt'), str(bv.buildDate));
+    } catch (eAB) {}
     setText(byId('brandName'), 'Smart Dictation');
     initBetaFromUrl();
     try {

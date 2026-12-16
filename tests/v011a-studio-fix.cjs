@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 'use strict';
-/* G33 — tests/v011a-studio-fix.cjs — the v0.1.0.f Lecturer Studio repair gate.
+/* G33 — tests/v011a-studio-fix.cjs — the v0.1.0.g Lecturer Studio repair gate.
  * contract: AGENTS.md §L12 (the 0-FAIL wall) + §L3 (lockstep) + §L8 (zero secrets).
  * Four domains, every one of them a reproduced-and-fixed owner symptom from
  * the 2026-12-09 live session:
@@ -18,6 +18,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
 const { createApp } = require('./app-harness.cjs');
+const { PINS } = require('./shipped-pins.cjs'); /* v0.1.0.g: publish scalars are READ, never re-typed */
 
 const ROOT = path.resolve(__dirname, '..');
 const results = [];
@@ -37,7 +38,7 @@ const BASE = {
   before(w) {
     w.__SDP_TEST_RECOVERY_PIN__ = '13572468';
     w.localStorage.setItem('sdp.guide_seen', '0.0.6.z');
-    w.localStorage.setItem('sdp.settings', JSON.stringify({ briefingSeen: '0.0.6.z', studioGuideSeenVersion: '0.1.0.f' }));
+    w.localStorage.setItem('sdp.settings', JSON.stringify({ briefingSeen: '0.0.6.z', studioGuideSeenVersion: '0.1.0.g' }));
   }
 };
 
@@ -72,7 +73,7 @@ async function unlockStudio(app) {
     /* A2: the curated Session-15 payload is intact — the junk meanings the
      * live publish shipped are gone, the full definitions are back. */
     const session = JSON.parse(read('data/session.json'));
-    /* v0.1.0.f: the live bank is the owner's current session — the JUNK-SHAPE
+    /* v0.1.0.g: the live bank is the owner's current session — the JUNK-SHAPE
        law (no one-line stub meaning, no missing Sinhala) is what must hold,
        not one release's word list. */
     const stub = session.words.filter((w) => String(w.m || '').length < 15 || String(w.m || '') === 'A mouse pad.');
@@ -85,7 +86,7 @@ async function unlockStudio(app) {
     const keys = Object.keys(pack.clips);
     const bare = keys.filter((k) => !/^(words\.|num\.|cmd\.|guide\.|_)/.test(k));
     const wsys = keys.filter((k) => /^words\.(num\.|cmd\.|guide\.en\.|_intro_male_)/.test(k));
-    /* v0.1.0.f (self-learned A2c-canonical-key): v0.1.0.f deliberately flipped
+    /* v0.1.0.g (self-learned A2c-canonical-key): v0.1.0.g deliberately flipped
        the disk convention — the pack now ships the 30 word clips under their
        CANONICAL BARE keys ("mouse mat"), the SAME keyset the committed API
        manifest uses; the runtime (seedClips / applyManifest / packedSystemClip
@@ -100,10 +101,16 @@ async function unlockStudio(app) {
     const active = session.words.map((w) => String(w.w).toLowerCase());
     const bareSet = bare.map((k) => String(k).toLowerCase());
     const bankCovered = active.every((w) => bareSet.indexOf(w) >= 0);
-    check('A2c the pack ships the canonical 74 clips (30 word keys resolving to the live bank + 30 num + 6 cmd + 4 guide + 4 beats, zero words.<sys> aliases)',
-      keys.length === 74 && wsys.length === 0 && bankCovered &&
-      bare.filter((k) => active.indexOf(String(k).toLowerCase()) < 0).length === 0,
-      keys.length + ' clips / bare=' + bare.length + ' wsys=' + wsys.length + ' bankCovered=' + bankCovered);
+    /* v0.1.0.g: a rotated session legitimately ships zero word clips until the
+       lecturer generates them, so the count is READ and the laws are: the
+       system family is complete, no words.<sys> alias exists, and no word clip
+       belongs to a word this release does not publish. Every published word
+       still needs real playable British audio (clip OR UK dictionary). */
+    const audio = require('./shipped-pins.cjs').wordsWithPlayableAudio(session, pack);
+    check('A2c the pack ships the canonical clip family (' + keys.length + ' clips: 30 num + 6 cmd + 4 guide + 4 beats + only this session’s word clips, zero words.<sys> aliases)',
+      keys.length === PINS.clipCount && wsys.length === 0 && require('./shipped-pins.cjs').familyOk(pack) &&
+      bare.filter((k) => active.indexOf(String(k).toLowerCase()) < 0).length === 0 && audio.missing.length === 0,
+      keys.length + ' clips / bare=' + bare.length + ' wsys=' + wsys.length + ' bankCovered=' + bankCovered + ' audioMissing=' + audio.missing.join('|'));
     const urlDupes = keys.filter((k) => String(pack.clips[k].url || '').indexOf('data:audio') === 0);
     check('A2d no clip carries the duplicate data:audio/mpeg url payload (the 1.67 MB stale-build bloat)',
       urlDupes.length === 0, urlDupes.join(','));

@@ -2947,6 +2947,26 @@ html[data-theme='dark'] #sdpFeedbackFab { background: #1E1B4B; color: #C7D2FE; b
 @media (min-width: 1024px) {
   #sdpFeedbackFab { bottom: 22px; }
 }
+/* v0.1.0.g FIX-P11 (the owner's "buttons cannot be pressed", measured):
+   the Feedback launcher kept its desktop pill shape on phones — a 313×40 px
+   fixed slab across the bottom of a 360 px screen (x 33→346, y 641→681) that
+   swallowed every tap in that band: the Home "Words" CTA, the transport deck's
+   Prev/Next/Repeat/PlayPause/Hint row and the Practice controls all hit-tested
+   as "#sdpFeedbackFab". On a phone it is now a compact 44 px icon button in the
+   bottom-right corner (still ≥44 px for the touch law), and it steps out of the
+   way entirely on the Player screen, where the transport deck owns that corner.
+   The wide pill is unchanged on tablets and desktops. */
+@media (max-width: 767px) {
+  #sdpFeedbackFab {
+    width: 44px; height: 44px; min-width: 44px; padding: 0; gap: 0;
+    justify-content: center; border-radius: 50%;
+    font-size: 0; /* the glyph carries the meaning; the aria-label carries the text */
+  }
+  #sdpFeedbackFab .fab-label { display: none; }
+  #sdpFeedbackFab .fab-ico { font-size: 20px; line-height: 1; }
+  #sdpFeedbackFab .fab-badge { position: absolute; top: -2px; right: -2px; }
+  body:has(#screen-player.active) #sdpFeedbackFab { display: none; }
+}
 #sdpFeedbackDrawer {
   position: fixed; z-index: 85; right: 12px; bottom: calc(var(--tabbar-h) + 64px + env(safe-area-inset-bottom, 0px));
   width: min(94vw, 380px); max-height: min(72vh, 560px); overflow-y: auto; -webkit-overflow-scrolling: touch;

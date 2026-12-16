@@ -42,7 +42,7 @@ a change needs a new file, it needs a new row in §H1 and a new budget in
 | `data/sdp-audio-speech.js` | ≤ 63,000 B | `SDP.Speech`: `say()` normaliser, 4-tier `playWord()`, shared `<audio>` |
 | `data/sdp-dictation-engine.js` | ≤ 78,000 B | `SDP.Engine`: beat machine, ring/bar timer, glyph transport deck + 30-pill `#sessionPills`, verbatim phase lines, Paper/Typing, hints, 30-row self-check |
 | `data/sdp-ui-views.js` | ≤ 226,000 B | `SDP.Views`: `STRINGS_EN`/`STRINGS_SI`, 6-tab router, Home, Guide 4.0 spotlight, Words (`#01..#30`), Practice, Settings, Studio mounts, cues, toast |
-| `data/studio.js` | ≤ 514,000 B | `SDP.Studio`: PIN vault (test-hook recovery + atomic re-seal), the unlocked studio (security bar, words card, session details, drawers A/B/C), the **74-clip** pack dashboard + one-click flow, `sha1Hex` clip hashes, key pool + rotation, delta retry, session editor, recorder, ElevenLabs, publish + the v0.1.0.f 30-second auto-lock law + draft-restore offer + one-tap publish repair |
+| `data/studio.js` | ≤ 514,000 B | `SDP.Studio`: PIN vault (test-hook recovery + atomic re-seal), the unlocked studio (security bar, words card, session details, drawers A/B/C), the **74-clip** pack dashboard + one-click flow, `sha1Hex` clip hashes, key pool + rotation, delta retry, session editor, recorder, ElevenLabs, publish + the v0.1.0.g 30-second auto-lock law + draft-restore offer + one-tap publish repair |
 | `data/data-meter.js` | ≤ 24,000 B | Preserved metering engine, `METER_VERSION = '0.0.1.a'`, `SCHEMA = 1` |
 | `data/session.json` | exactly 44885 B (SHA `b1d178d3…`, v0.0.6.a real British IPA) | **Preserved read-only**: 30 Session 8 words + 30 archived Session 7 words + plan |
 | `data/config.json` | ≤ 36,000 B | Preserved backend payload; only `ver/appVersion/version/schema/settingsRev` are ours |
@@ -675,7 +675,7 @@ same ceilings; a ceiling that exists in only one of them fails the release.
 ### §H6.3 What a release must never move
 
 `config.encVault` (`SDP_ENC_V2:…`, 487 chars) and `config.pinVerifier` (`VlIxxCOF1…`, for the retired bootstrap PIN —
-value scrubbed from docs in v0.1.0.f; owner rotates via Change PIN) are never rewritten; `data/session.json` (61,916 B), `data/gas-source.txt`
+value scrubbed from docs in v0.1.0.g; owner rotates via Change PIN) are never rewritten; `data/session.json` (61,916 B), `data/gas-source.txt`
 (66,710 B) and both Sinhala fonts stay byte-identical; the five localStorage keys stay five;
 strict ES5 with no build step; `/v1/text-to-speech` only from a human click inside
 `data/studio.js`; `version.json` commits last, off one monotonic `syncRev`.
@@ -811,11 +811,11 @@ Stations (all real browser APIs — zero mocks):
 6. **1-Click Full Diagnostic Run & Report Exporter** — all stations, a
    PASS/WARN/FAIL scorecard, and the ⬇ .json / .zip live lab report.
 
-## §R-GATE-WALL (v0.1.0.f)
+## §R-GATE-WALL (v0.1.0.g)
 
 The release wall is `tests/package.json` `gates` — 38 suite invocations, the
 same list `.github/workflows/checks.yml` runs step-for-step. Three of them are
-the v0.1.0.f Arena suites, kept permanent:
+the v0.1.0.g Arena suites, kept permanent:
 
 | Suite | Mode | What it proves |
 | --- | --- | --- |
@@ -824,7 +824,7 @@ the v0.1.0.f Arena suites, kept permanent:
 | `tests/v010f-verify.cjs` | `oldclient` | an OLD `sw.js` controls the page over an old shell + old data; ONE normal reload converges to the new build with student progress/vault intact and ≤ 1 SW reload |
 | `tests/defect-regression.cjs` | — | the owner's five live defects: the guide veil on every close path, pause/resume/replay audio law, single-truth counts, Auto-Fill never mutating STEP 1, honest publish feedback |
 
-## §R-BRIEFING-WEEK (v0.1.0.f)
+## §R-BRIEFING-WEEK (v0.1.0.g)
 
 Beat 1 is a pre-baked recording whose caption freezes the week it was spoken in
 ("started on October 22 (5 weeks ago)"). The rendered sentence therefore takes

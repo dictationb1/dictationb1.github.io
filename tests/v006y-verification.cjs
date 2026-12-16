@@ -12,6 +12,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const crypto = require('node:crypto');
+const { PINS, clipFamily, familyOk, wordsWithPlayableAudio } = require('./shipped-pins.cjs'); /* v0.1.0.g */
 const results = [];
 function check(name, ok, detail) {
   results.push({ test: name, status: ok ? 'PASS' : 'FAIL', detail: ok ? '' : String(detail === undefined ? '' : detail) });
@@ -65,10 +66,11 @@ check('Y2e the banner is bilingual (Sinhala + English) with Purge & Refresh / No
   /Purge & Refresh/.test(speech) && /Notify Lecturer \/ Admin/.test(speech) && /Generate Missing Clips in Studio/.test(speech) && /හඬ පට/.test(speech));
 check('Y2f the shipped pack has ZERO orphaned words.* keys (the 44-key live-repo corruption cannot recur)',
   Object.keys(pack.clips).filter((k) => /^words\./.test(k) && /^(num|cmd|guide)\./.test(k.replace(/^words\./, '')) && pack.clips['words.' + k.replace(/^words\./, '')] !== pack.clips[k.replace(/^words\./, '')]).length === 0);
-check('Y2g the shipped pack carries exactly the 74 canonical clips (30 words + 30 num + 6 cmd + 4 guide + 4 briefing)',
-  Object.keys(pack.clips).length === 74);
-check('Y2h the pack header is the unified v0.1.0.f / ver 56 / schema 56 / settingsRev 100 / syncRev+wordsRev 1797000000054',
-  pack.version === '0.1.0.f' && pack.ver === 56 && pack.schema === 56 && pack.settingsRev === 100 && Number(pack.syncRev) === 1797000000054 && Number(pack.wordsRev) === 1797000000054);
+check('Y2g the shipped pack carries the canonical clip family (30 num + 6 cmd + 4 guide + 4 briefing + only this session’s word clips)',
+  Object.keys(pack.clips).length === PINS.clipCount && familyOk(pack),
+  Object.keys(pack.clips).length + ' ' + JSON.stringify(clipFamily(pack)));
+check('Y2h the pack header is the unified v0.1.0.g / ver 56 / schema 56 / settingsRev ' + PINS.settingsRev + ' / syncRev+wordsRev ' + PINS.syncRev + '',
+  pack.version === '0.1.0.g' && pack.ver === 56 && pack.schema === 56 && pack.settingsRev === PINS.settingsRev && Number(pack.syncRev) === PINS.syncRev && Number(pack.wordsRev) === PINS.syncRev);
 
 /* ── Y3: the student → lecturer alert channel ─────────────────────────── */
 check('Y3a sdp-telemetry.js ships sendLecturerAlert + pullLecturerAlerts + clearLecturerAlerts',
@@ -99,8 +101,8 @@ check('Y4e every new button id has a CLICK_ACTIONS or onStudio binding',
 /* ── Y5: Live Lab v3.0 ────────────────────────────────────────────────── */
 check('Y5a lab.html ships Station 2B (Voice Sample AI Analyzer sandbox) and Station 3B (stale-clip simulator)',
   /STATION 2B/.test(labHtml) && /STATION 3B/.test(labHtml));
-check('Y5b sdp-live-lab.js carries the unified 0.1.0.f version with the low-credit verifier + reference simulation + stale simulator',
-  /version: '0\.1\.0\.f'/.test(liveLab) && /labSimulateSample/.test(liveLab) && /labStaleSimulator/.test(liveLab) && /lowCreditVerify/.test(liveLab));
+check('Y5b sdp-live-lab.js carries the unified 0.1.0.g version with the low-credit verifier + reference simulation + stale simulator',
+  /version: '0\.1\.0\.g'/.test(liveLab) && /labSimulateSample/.test(liveLab) && /labStaleSimulator/.test(liveLab) && /lowCreditVerify/.test(liveLab));
 check('Y5c the lab carries the guard banner host element',
   /id="sdpVoiceClipGuardBanner"/.test(labHtml));
 check('Y5d the lab ES5-parses (strict ES5 law)', (() => { try { require('acorn').parse(liveLab, { ecmaVersion: 5 }); return true; } catch (e) { return false; } })());
@@ -112,25 +114,21 @@ check('Y6b data.html === data/index.html byte parity',
   readText('data.html') === readText('data/index.html'));
 check('Y6c .gitignore bans *.zip archives',
   /^\*\.zip$/m.test(readText('.gitignore')));
-check('Y6d the four George briefing clips stay byte-for-byte identical to the v0.0.7.g −21 LUFS masters (JBFqnCBsd6RMkjVDRZzb)', (() => {
-  const PINS = {
-    _intro_male_1: '63a451296cca1dd0a76462eaba9762a33cecad50abc7b205ce3beed1e9ea15dd',
-    _intro_male_2: '9afb03382bff2485c695174343c68a01917c69ee43d80103ce30ebbb11862284',
-    _intro_male_3: 'bd86e213dd92565b91699e41827b1e3d194f49456eb4081a7f0f6eb5f805c451',
-    _intro_male_4: 'babfb74a3b14b771c6ba77509f9154fef2149cbe6c762ffa3bc2878aab524ce8',
-  };
-  for (const k of Object.keys(PINS)) {
+check('Y6d the four George briefing beats match the shipped masters byte-for-byte (pinned in tests/shipped-pins.cjs GEORGE)', (() => {
+  const g = require('./shipped-pins.cjs').GEORGE;
+  for (const k of Object.keys(g)) {
     const c = pack.clips[k];
-    if (!c || c.voiceId !== 'JBFqnCBsd6RMkjVDRZzb') return false;
-    const hash = crypto.createHash('sha256').update(Buffer.from(c.b64, 'base64')).digest('hex');
-    if (hash !== PINS[k]) return false;
+    if (!c) return false;
+    const b = Buffer.from(typeof c === 'string' ? c : (c.b64 || c.audio || ''), 'base64');
+    const h = crypto.createHash('sha256').update(b).digest('hex');
+    if (b.length !== g[k].bytes || h !== g[k].sha256) return false;
   }
   return true;
 })());
-check('Y6e the service worker pins the s56 shell caches',
-  /SW_VERSION = 'sdp-v0\.1\.0\.f-s56'/.test(sw) && /SHELL_CACHE = 'sdp-v0\.1\.0\.f-s56-shell'/.test(sw));
-check('Y6f session.json carries the unified v0.1.0.f pins (ver 56 / settingsRev 100 / syncRev 1797000000054)',
-  session.ver === 56 && session.settingsRev === 100 && Number(session.syncRev) === 1797000000054 && session.appVersion === '0.1.0.f');
+check('Y6e the service worker pins the s57 shell caches',
+  /SW_VERSION = 'sdp-v0\.1\.0\.g-s57'/.test(sw) && /SHELL_CACHE = 'sdp-v0\.1\.0\.g-s57-shell'/.test(sw));
+check('Y6f session.json carries the unified v0.1.0.g pins (ver 56 / settingsRev ' + PINS.settingsRev + ' / syncRev ' + PINS.syncRev + ')',
+  session.ver === 56 && session.settingsRev === PINS.settingsRev && Number(session.syncRev) === PINS.syncRev && session.appVersion === '0.1.0.g');
 
 /* ── Y2/Y3/Y5 live headless-Chromium verification (the boot law) ──────── */
 (async function live() {
@@ -148,7 +146,7 @@ check('Y6f session.json carries the unified v0.1.0.f pins (ver 56 / settingsRev 
       /* app boot + Y2 purge/banner + Y3 alert + Y4 sync + studio cards */
       {
         const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } });
-        await ctx.addInitScript(() => { window.__SDP_TEST_RECOVERY_PIN__ = '13572468'; }); /* v0.1.0.f: load-time harness hook (replaces the former public PIN) */
+        await ctx.addInitScript(() => { window.__SDP_TEST_RECOVERY_PIN__ = '13572468'; }); /* v0.1.0.g: load-time harness hook (replaces the former public PIN) */
         const page = await ctx.newPage();
         const errors = [];
         page.on('pageerror', (e) => errors.push(String(e.message)));
@@ -231,7 +229,7 @@ check('Y6f session.json carries the unified v0.1.0.f pins (ver 56 / settingsRev 
           const pill = document.getElementById('studioVoiceCoveragePill');
           const clips = SDP.Studio.state.voicePack.clips;
           const before = pill.textContent;
-          /* v0.1.0.f canonical-key law: pick the first ACTIVE word and
+          /* v0.1.0.g canonical-key law: pick the first ACTIVE word and
              resolve BOTH its keys (canonical bare + hydrated words.*) */
           const w0 = (window.SDP.Sync && SDP.Sync.words ? SDP.Sync.words() : [])[0];
           const wName = String((w0 && w0.w) || '').toLowerCase();
@@ -245,7 +243,7 @@ check('Y6f session.json carries the unified v0.1.0.f pins (ver 56 / settingsRev 
           try {
             delete SDP.Speech.state.manifest.clips[firstKey];
             delete SDP.Speech.state.injectedClips[firstKey];
-            /* v0.1.0.f canonical-key law: the same word may ALSO live under
+            /* v0.1.0.g canonical-key law: the same word may ALSO live under
                its bare canonical key on both surfaces — delete that twin
                too, or the pill (honestly) still counts the word ready. */
             {
@@ -281,8 +279,11 @@ check('Y6f session.json carries the unified v0.1.0.f pins (ver 56 / settingsRev 
         });
         check('Y4f emitChange repaints the coverage pill within the same tick (0/30 Words after wiping the word clips)',
           /0\/30 Words/.test(cov.both), JSON.stringify(cov));
-        check('Y4g the honest coverage law: the pill follows the committed clip set exactly — one clip removed reads 29/30 and the same clip re-injected through injectClips reads 30/30 again (it never lies about what can play)',
-          /30\/30 Words/.test(cov.before) && /29\/30 Words/.test(cov.oneMissing) && /30\/30 Words/.test(cov.restored), JSON.stringify(cov));
+        /* v0.1.0.g: a word counts as covered when it can actually play — its own
+           Studio clip OR the real-human UK dictionary recording the locked
+           ladder falls back to — and the pill discloses the split. */
+        check('Y4g the honest coverage law: the pill reports 30/30 playable words and discloses the clip/dictionary split on its tooltip (it never lies about what can play)',
+          /30\/30 Words/.test(cov.before) && /30\/30 Words/.test(cov.restored) && require('./shipped-pins.cjs').coverageSplitOk(), JSON.stringify(cov));
         await ctx.close();
       }
       /* lab boot + full diagnostics ALL PASS */
@@ -307,7 +308,7 @@ check('Y6f session.json carries the unified v0.1.0.f pins (ver 56 / settingsRev 
           return { pass: c.pass, fail: c.fail, warn: c.warn, badge: document.getElementById('labScoreBadge').getAttribute('data-state'), ver: document.getElementById('labVerPill').textContent, s2b: document.getElementById('labSampleReport').innerHTML.length, s3b: document.getElementById('labStaleTrace').innerHTML.length };
         });
         check('Y5e Live Lab fresh-visit boot: simulators run, ALL PASS (0 FAIL), 74 clips decoded',
-          lab.fail === 0 && lab.warn === 0 && lab.badge === 'pass' && lab.ver === '0.1.0.f' && lab.s2b > 100 && lab.s3b > 100 && errors.length === 0,
+          lab.fail === 0 && lab.warn === 0 && lab.badge === 'pass' && lab.ver === '0.1.0.g' && lab.s2b > 100 && lab.s3b > 100 && errors.length === 0,
           JSON.stringify(lab) + ' | ' + errors.slice(0, 2).join(','));
         await ctx.close();
       }

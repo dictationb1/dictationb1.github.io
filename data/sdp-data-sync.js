@@ -6,15 +6,15 @@
   'use strict';
 
   var SDP = global.SDP = global.SDP || {};
-  SDP.version = '0.1.0.f';
-  SDP.build = '2026-12-09';
-  SDP.ver = 56; /* v0.1.0.f */
+  SDP.version = '0.1.0.g';
+  SDP.build = '2026-12-16'; /* v0.1.0.g build stamp (lockstep with data/version.json buildDate) */
+  SDP.ver = 56; /* v0.1.0.g */
   global.SDPCore = SDP;
 
   var doc = global.document;
-  var APP_VERSION = '0.1.0.f'; /* v0.1.0.f lockstep */
-  var SCHEMA = 56; /* v0.1.0.f lockstep */
-  var SETTINGS_REV = 100; /* v0.1.0.f lockstep */
+  var APP_VERSION = '0.1.0.g'; /* v0.1.0.g lockstep */
+  var SCHEMA = 56; /* v0.1.0.g lockstep */
+  var SETTINGS_REV = 108; /* v0.1.0.g lockstep: matches the shipped data/version.json + data/config.json settingsRev (a words-only publish no longer walks it forward) */
   /* D1 guard: the in-session upgrade reload fires at most once per version. */
   var appVersionChanged = false;
   /* D5 guard: visibilitychange / focus are registered at most once per load. */
@@ -1242,6 +1242,20 @@
       return str(curList.updatedAt) === str(nextList.updatedAt);
     } catch (e) { return false; }
   }
+  /* v0.1.0.g: the session identity of a session.json payload (session.no is
+     authoritative; the legacy top-level no / lists[] are the fallbacks). */
+  function sessionPayloadNo(payload) {
+    if (!isObj(payload)) return '';
+    var se = isObj(payload.session) ? payload.session : {};
+    var no = str(se.no || payload.no || '');
+    if (no) return no;
+    var list = pickActiveList(payload, null, null);
+    if (list && str(list.session)) {
+      var m = /(\d+)/.exec(str(list.session));
+      if (m) return m[1];
+    }
+    return '';
+  }
   function verifyPayloadLeg(payload, kind, targetSyncRev, remoteVersion) {
     if (!isObj(payload)) return false;
     var target = Number(targetSyncRev) || 0;
@@ -2106,9 +2120,39 @@
         settled = true;
         applyPayloads(results.version, results.config, results.session);
         state.source = failed === 3 ? 'offline' : 'network';
-        /* v0.0.6.r: the voice pack re-pulls the moment the pointer advanced. */
-        try { maybeRevalidateVoicePack(); } catch (eRev) {}
-        finishBoot(state.ready ? null : new Error('no_words'), state);
+        /* ══ v0.1.0.g FIX-P7 — NO TRANSIENT OLD WORDS ON A RETURNING DEVICE ══
+           The tiny version.json pointer is fetched fresh; the 59 KB
+           session.json is served by the service worker's
+           stale-while-revalidate cache. After a publish those two disagree for
+           one paint: the pointer says Session 19 while the cached payload still
+           carries Session 18, so a returning phone showed the OLD words (and
+           the old meanings) until the 25 s watcher tick. The identity is now
+           verified BEFORE the first paint: a contradicting session payload is
+           re-pulled fresh (no-store) here and only the verified body is
+           applied. A failed re-pull leaves the boot on the last known payload
+           rather than fabricating words. */
+        var pointerSays = str((results.version || {}).session);
+        var payloadSays = sessionPayloadNo(results.session);
+        var revWant = Number((results.version || {}).syncRev) || 0;
+        var revHave = Number((results.session || {}).syncRev) || 0;
+        var contradict = !!(results.session && ((pointerSays && payloadSays && pointerSays !== payloadSays) ||
+          (revWant > 0 && revHave > 0 && revHave < revWant)));
+        if (!contradict) {
+          try { maybeRevalidateVoicePack(); } catch (eRev) {}
+          finishBoot(state.ready ? null : new Error('no_words'), state);
+          return;
+        }
+        var rePulled = 0;
+        function afterFresh(err, data) {
+          rePulled -= 1;
+          if (!err && isObj(data)) applyPayloads(results.version, results.config, data);
+          if (rePulled > 0) return;
+          try { maybeRevalidateVoicePack(); } catch (eRev2) {}
+          finishBoot(state.ready ? null : new Error('no_words'), state);
+        }
+        rePulled = 2;
+        fetchJSON('./data/session.json', afterFresh, { fresh: true });
+        fetchJSON('./data/config.json', afterFresh, { fresh: true });
       }
       /* v0.0.6.q PILLAR 1: only the 428-byte version.json pointer is fetched
          fresh (no-store + tick, 2500 ms) — the session/config legs are
@@ -3268,7 +3312,7 @@
         var host = str(loc.hostname);
         var secure = loc.protocol === 'https:' || host === 'localhost' || host === '127.0.0.1';
         if (!secure || !global.navigator || !global.navigator.serviceWorker) return false;
-        /* v0.1.0.f FIX-A (the old-device cure): the registration now DRIVES
+        /* v0.1.0.g FIX-A (the old-device cure): the registration now DRIVES
            the update handshake instead of waiting for the browser's own
            re-check (up to 24 h on a phone). updatefound -> the installing
            worker is asked to skipWaiting at once (sw.js already calls

@@ -29,9 +29,9 @@
  * masked by a stale cache. */
 'use strict';
 
-var SW_VERSION = 'sdp-v0.1.0.f-s56'; /* v0.1.0.f */
-var SHELL_CACHE = 'sdp-v0.1.0.f-s56-shell'; /* v0.1.0.f */
-var SW_RELEASE = '0.1.0.f';
+var SW_VERSION = 'sdp-v0.1.0.g-s57'; /* v0.1.0.g */
+var SHELL_CACHE = 'sdp-v0.1.0.g-s57-shell'; /* v0.1.0.g */
+var SW_RELEASE = '0.1.0.g';
 var PRESERVE_CACHES = ['sdp-audio-clips', 'sdp-youdao-v1'];
 var YOUDAO_CACHE = 'sdp-youdao-v1';
 var CLIP_CACHE = 'sdp-audio-clips';

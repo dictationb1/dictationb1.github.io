@@ -26,6 +26,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const crypto = require('node:crypto');
+const { PINS } = require('./shipped-pins.cjs'); /* v0.1.0.g: publish scalars are READ, never re-typed */
 const results = [];
 function check(name, ok, detail) {
   results.push({ test: name, status: ok ? 'PASS' : 'FAIL', detail: ok ? '' : String(detail === undefined ? '' : detail) });
@@ -50,24 +51,25 @@ const config = readJSON('data/config.json');
 const pack = readJSON('data/elevenlabs-audio.json');
 
 /* ── V0 static version pins ───────────────────────────────────────────── */
-check('V0a version.json pins 0.1.0.f / 56 / 96 / 1797000000054',
-  version.ver === 56 && version.schema === 56 && version.appVersion === '0.1.0.f' && version.version === '0.1.0.f' && version.settingsRev === 100 && Number(version.syncRev) === 1797000000054,
+check('V0a version.json pins 0.1.0.g / 56 / ' + PINS.settingsRev + ' / ' + PINS.syncRev + '',
+  version.ver === 56 && version.schema === 56 && version.appVersion === '0.1.0.g' && version.version === '0.1.0.g' && version.settingsRev === PINS.settingsRev && Number(version.syncRev) === PINS.syncRev,
   JSON.stringify({ ver: version.ver, appVersion: version.appVersion, settingsRev: version.settingsRev, syncRev: version.syncRev, wordsRev: version.wordsRev }));
-check('V0b session.json pins ver 56 / 0.1.0.f / 100 / …054 + wordCount 30',
-  session.ver === 56 && session.appVersion === '0.1.0.f' && session.settingsRev === 100 && Number(session.syncRev) === 1797000000054 && Number(session.wordsRev) === 1797000000050 && session.wordCount === 30,
+check('V0b session.json pins ver 56 / 0.1.0.g / 100 / …054 + wordCount 30',
+  session.ver === 56 && session.appVersion === '0.1.0.g' && session.settingsRev === PINS.settingsRev && Number(session.syncRev) === PINS.syncRev && Number(session.wordsRev) === PINS.wordsRev && session.wordCount === 30,
   JSON.stringify({ ver: session.ver, appVersion: session.appVersion, settingsRev: session.settingsRev, syncRev: session.syncRev }));
-check('V0c config.json + pack headers pin 56 / 0.1.0.f / 100 / …054',
-  config.ver === 56 && config.appVersion === '0.1.0.f' && config.settingsRev === 100 && Number(config.syncRev) === 1797000000054 && (config.wordsRev === undefined || Number(config.wordsRev) === 1797000000050) &&
-  pack.ver === 56 && pack.appVersion === '0.1.0.f' && pack.settingsRev === 100 && Number(pack.syncRev) === 1797000000054 && Number(pack.wordsRev) === 1797000000054,
+check('V0c config.json + pack headers pin 56 / 0.1.0.g / 100 / …054',
+  config.ver === 56 && config.appVersion === '0.1.0.g' && config.settingsRev === PINS.settingsRev && Number(config.syncRev) === PINS.syncRev && (config.wordsRev === undefined || Number(config.wordsRev) === PINS.wordsRev) &&
+  pack.ver === 56 && pack.appVersion === '0.1.0.g' && pack.settingsRev === PINS.settingsRev && Number(pack.syncRev) === PINS.syncRev && Number(pack.wordsRev) === PINS.syncRev,
   JSON.stringify({ cfg: [config.ver, config.appVersion, config.settingsRev, config.syncRev], pack: [pack.ver, pack.appVersion, pack.settingsRev, pack.syncRev, pack.wordsRev] }));
-check('V0d sw.js pins the s56 shell + 0.1.0.f release',
-  /sdp-v0\.1\.0\.f-s56-shell/.test(sw) && /SW_VERSION = 'sdp-v0\.1\.0\.f-s56'/.test(sw) && /SW_RELEASE = '0\.1\.0\.f'/.test(sw));
+check('V0d sw.js pins the s57 shell + 0.1.0.g release',
+  /sdp-v0\.1\.0\.g-s57-shell/.test(sw) && /SW_VERSION = 'sdp-v0\.1\.0\.g-s57'/.test(sw) && /SW_RELEASE = '0\.1\.0\.g'/.test(sw));
 check('V0e the app boots at 0.0.7.g and the guide module ships in the load order + SW shell',
-  /var TARGET = '0\.1\.0\.f'/.test(indexHtml) &&
+  /var TARGET = '0\.1\.0\.g'/.test(indexHtml) &&
   indexHtml.indexOf('./data/sdp-studio-guide.js') > 0 &&
   sw.indexOf('./data/sdp-studio-guide.js') > 0);
-check('V0f the live session.json preserved-SHA lock (CI-13 prefix 02bd524f)',
-  crypto.createHash('sha256').update(fs.readFileSync(path.join(ROOT, 'data/session.json'))).digest('hex').startsWith('172b3a1f'));
+/* v0.1.0.g: the preserved payload is pinned in ONE place (EXACT). */
+check('V0f the live session.json matches its preserved-SHA lock',
+  crypto.createHash('sha256').update(fs.readFileSync(path.join(ROOT, 'data/session.json'))).digest('hex') === PINS.sessionSha256);
 
 /* ── B1 static: the zero-byte law ─────────────────────────────────────── */
 check('B1a isValidClipEntry rejects recorded bytes < 512 (the live bytes:0 bug)',
@@ -83,11 +85,13 @@ check('B1d the unified Default Voice ID is pre-filled and visible in the Voice c
   /Default Voice ID \(unified\): <code>' \+ VOICE_ID \+ '<\/code>/.test(studio) && /value="' \+ esc\(chosenClassroomVoiceId\(\) \|\| VOICE_ID\) \+ '"/.test(studio));
 check('B1e the pack itself carries the unified Alice voice + the 4 George briefing beats untouched',
   pack.voiceId === 'Xb7hH8MSUJpSbSDYk0k2' && (function () {
-    /* v0.1.0.d CI-13: beat 1 moved with the owner's 8f8d5ae pack publish; beats 2-4 keep the v0.0.7.g masters. */
-    const want = {"_intro_male_1":"58a14d90de22f5db","_intro_male_2":"320f95ea59ebed46","_intro_male_3":"4ef99d9eeb4c41aa","_intro_male_4":"3162f2a5e1ad42ea"};
+    /* v0.1.0.g: the four beats are pinned ONCE (tests/shipped-pins.cjs GEORGE). */
+    const want = require('./shipped-pins.cjs').GEORGE;
     for (const k in want) {
       const e = pack.clips[k];
-      if (!e || crypto.createHash('sha256').update(e.b64).digest('hex').slice(0, 16) !== want[k]) return false;
+      if (!e) return false;
+      const b = Buffer.from(typeof e === 'string' ? e : (e.b64 || e.audio || ''), 'base64');
+      if (crypto.createHash('sha256').update(b).digest('hex') !== want[k].sha256) return false;
     }
     return true;
   })());
@@ -98,7 +102,7 @@ check('B1f the key-pool diagnostic law: an all-keys-failed batch names the pool 
 /* ── B2 static + data ─────────────────────────────────────────────────── */
 const wordsByName = {};
 for (const w of session.words) wordsByName[String(w.w).toLowerCase()] = w;
-/* v0.1.0.f: the active bank is the owner's live session, so this law is
+/* v0.1.0.g: the active bank is the owner's live session, so this law is
  * asserted DATA-DRIVEN rather than against one release's word names — a
  * session swap must never hard-crash the whole suite (it used to throw here). */
 check('B2a the first word carries full RP IPA in slashes + an example containing the exact word',
@@ -138,7 +142,7 @@ check('B4a Publish, Sync & Leave releases dictation, LOCKS and returns home on v
   /releaseDictationForStudents\(\)/.test(studio) && /btnSsbPublish[\s\S]{0,1200}lock\(\)/.test(studio) && /showScreen\('home'\)/.test(studio));
 /* v0.1.0.d (owner-symptom fix): the 10 s lock made the Studio unusable —
    the policy was a 180 s idle window + a 30 s visible countdown.
-   v0.1.0.f (owner law, documented gate repair): the idle window is now
+   v0.1.0.g (owner law, documented gate repair): the idle window is now
    30 s with the final 10 s as the loud banner — constants moved, engine
    assertions unchanged in intent. */
 check('B4b the lecturer-friendly security auto-lock engine ships (30 s idle + 10 s final banner + atomic-op suspension)',
@@ -234,7 +238,7 @@ const g20Live = (async function live() {
           badgeText: badge ? badge.textContent : ''
         };
       });
-      /* v0.1.0.f: the live bank is the owner's current session — assert the
+      /* v0.1.0.g: the live bank is the owner's current session — assert the
          SHAPE (30 words, RP IPA in slashes, first word's IPA rendered) rather
          than one release's word names. */
       check('B2L-1 the live session carries 30 words with rendered RP IPA',
@@ -348,7 +352,7 @@ const g20Live = (async function live() {
       /* ── B4 live: chips gone, lock laws ── */
       await page.evaluate(() => { document.getElementById('rail-studio').click(); });
       await page.waitForTimeout(300);
-      await page.addInitScript(() => { window.__SDP_TEST_RECOVERY_PIN__ = '13572468'; }); /* v0.1.0.f: hook captured at load — plant via init script + reload */
+      await page.addInitScript(() => { window.__SDP_TEST_RECOVERY_PIN__ = '13572468'; }); /* v0.1.0.g: hook captured at load — plant via init script + reload */
       await page.reload({ waitUntil: 'load' });
       await page.waitForTimeout(700);
       await page.evaluate(() => { const r = document.getElementById('rail-studio'); if (r) r.click(); else document.getElementById('tab-studio').click(); });
@@ -369,7 +373,7 @@ const g20Live = (async function live() {
       /* B1 live: the zero-byte law */
       const b1 = await page.evaluate(() => {
         const host = document.getElementById('studioReuseCounter');
-        /* v0.1.0.f: probe the ACTIVE bank's first word, not a hard-coded one, so
+        /* v0.1.0.g: probe the ACTIVE bank's first word, not a hard-coded one, so
            a session swap can never silently void this law. */
         const live = (SDP.Sync.words() || [])[0] || {};
         const base = String(live.w || '').toLowerCase();
@@ -392,10 +396,13 @@ const g20Live = (async function live() {
         SDP.Studio.paintReuseCounter();
         return { tValid, tZero, missingZero, probe: base };
       });
+      /* v0.1.0.g: a freshly rotated session ships ZERO word clips, so the probe
+         seeds ONE valid clip and proves the zero-byte law on it: that word is
+         Reused (never Missing), and the SAME entry at bytes:0 flips back to
+         Missing. The honest zero-byte law, independent of how many clips the
+         release happens to carry. */
       check('B4L-3/B1L a valid clip counts Ready but the SAME word at bytes:0 flips to MISSING — never Ready',
-        /* v0.1.0.d: the live 30-word bank — a valid clip keeps ALL-READY,
-           the SAME word at bytes:0 flips exactly that word to MISSING. */
-        /Reused 30/.test(b1.tValid) && /Missing 0/.test(b1.tValid) && /Missing 1/.test(b1.tZero) && b1.missingZero === '1', JSON.stringify(b1));
+        /Reused 1/.test(b1.tValid) && /Missing 29/.test(b1.tValid) && /Missing 30/.test(b1.tZero) && b1.missingZero === '30', JSON.stringify(b1));
 
       /* ── B5 live: the interactive guide ── */
       const b5a = await page.evaluate(() => new Promise((resolve) => {
@@ -434,7 +441,7 @@ const g20Live = (async function live() {
         step();
       }));
       check('B5L-3 stepping Continue walks every Simple step and seals studioGuideSeenVersion',
-        b5c.open === false && b5c.guard >= 7 && b5c.seen === '0.1.0.f', JSON.stringify(b5c));
+        b5c.open === false && b5c.guard >= 7 && b5c.seen === '0.1.0.g', JSON.stringify(b5c));
       const b5d = await page.evaluate(() => new Promise((resolve) => {
         document.getElementById('btnStudioGuide').click();
         setTimeout(() => {
@@ -526,7 +533,7 @@ const g20Live = (async function live() {
       const lock1 = await page.evaluate(() => ({ unlocked: SDP.Studio.isUnlocked(), gate: !!document.getElementById('studioGate') }));
       check('B4L-4 manual 🔒 Lock locks the Studio 100% (gate back, no stuck states)',
         lock1.unlocked === false && lock1.gate === true, JSON.stringify(lock1));
-      await page.addInitScript(() => { window.__SDP_TEST_RECOVERY_PIN__ = '13572468'; }); /* v0.1.0.f: hook captured at load — plant via init script + reload */
+      await page.addInitScript(() => { window.__SDP_TEST_RECOVERY_PIN__ = '13572468'; }); /* v0.1.0.g: hook captured at load — plant via init script + reload */
       await page.reload({ waitUntil: 'load' });
       await page.waitForTimeout(700);
       await page.evaluate(() => { const r = document.getElementById('rail-studio'); if (r) r.click(); else document.getElementById('tab-studio').click(); });
@@ -562,7 +569,7 @@ const g20Live = (async function live() {
         JSON.stringify(cd2) + ' elapsed=' + cdElapsed + 'ms');
       await page.evaluate(() => { window.__SDP_AUTOLOCK__ = false; });
       /* Publish, Sync & Leave — the mocked-GitHub success path */
-      await page.addInitScript(() => { window.__SDP_TEST_RECOVERY_PIN__ = '13572468'; }); /* v0.1.0.f: hook captured at load — plant via init script + reload */
+      await page.addInitScript(() => { window.__SDP_TEST_RECOVERY_PIN__ = '13572468'; }); /* v0.1.0.g: hook captured at load — plant via init script + reload */
       await page.reload({ waitUntil: 'load' });
       await page.waitForTimeout(700);
       await page.evaluate(() => { const r = document.getElementById('rail-studio'); if (r) r.click(); else document.getElementById('tab-studio').click(); });

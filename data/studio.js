@@ -419,7 +419,7 @@ var recoveryCredit = 0;
   var k = str(key);
   var entry = isObj(ST.voicePack.clips[k]) ? ST.voicePack.clips[k] : null;
   if (entry || k.indexOf('_guide_') !== 0) {
-   /* v0.1.0.f canonical-key law: a words.<w> probe falls back to the BARE
+   /* v0.1.0.g canonical-key law: a words.<w> probe falls back to the BARE
       canonical key the disk ships (and vice versa), so clipExists() and the
       generate queue are honest on both the canonical and hydrated maps. */
    if (!entry && /^words./.test(k) && isObj(ST.voicePack.clips[k.slice(6)])) return ST.voicePack.clips[k.slice(6)];
@@ -977,10 +977,29 @@ var recoveryCredit = 0;
   try { n = Number(global.SDP && global.SDP.ver); } catch (e) { n = 0; }
   return n > 0 ? n : 3;
  }
- /* D-S4: settingsRev only ever moves */
+ /* D-S4: settingsRev only ever moves — and v0.1.0.g FIX-P5: it only moves when
+    the CLASS SETTINGS actually changed. The old law returned current + 1 on
+    every single call, so a words-only publish walked the revision forward
+    (100 → 108 across unrelated publishes) until the shipped
+    version.json/config.json no longer matched SETTINGS_REV and every student
+    device was told the teacher had overridden its pacing on every publish. */
+ function classSettingsEqual(a, b) {
+  for (var i = 0; i < CLASS_SETTING_KEYS.length; i++) {
+   var k = CLASS_SETTING_KEYS[i];
+   var av = a && a[k] !== undefined && a[k] !== null ? String(a[k]) : '';
+   var bv = b && b[k] !== undefined && b[k] !== null ? String(b[k]) : '';
+   if (av !== bv) return false;
+  }
+  return true;
+ }
  function nextSettingsRev() {
   var current = 0;
   try { current = Number((sync() && sync().version() && sync().version().settingsRev) || 0); } catch (e) { current = 0; }
+  var published = null;
+  try { published = sync() && sync().config ? (sync().config() || {}).classSettings : null; } catch (e2) { published = null; }
+  if (isObj(published) && classSettingsEqual(published, classSettingsPayload())) {
+   return Math.max(schemaVer(), current);
+  }
   return Math.max(schemaVer(), current + 1);
  }
  /* D19/W8: ONE monotonic publish clock… */
@@ -989,6 +1008,11 @@ var recoveryCredit = 0;
   try { prev = Number((sync() && sync().version() && sync().version().syncRev) || 0); } catch (e) { prev = 0; }
   return Math.max(Date.now(), prev + 1);
  }
+ /* v0.1.0.g FIX-P4: one clock per publish, shared by all four payloads. */
+ var PUBLISH_CLOCK = { syncRev: 0, settingsRev: 0 };
+ function beginPublishClock() { PUBLISH_CLOCK.syncRev = 0; PUBLISH_CLOCK.settingsRev = 0; return true; }
+ function publishSyncRev() { if (!PUBLISH_CLOCK.syncRev) PUBLISH_CLOCK.syncRev = nextSyncRev(); return PUBLISH_CLOCK.syncRev; }
+ function publishSettingsRev() { if (!PUBLISH_CLOCK.settingsRev) PUBLISH_CLOCK.settingsRev = nextSettingsRev(); return PUBLISH_CLOCK.settingsRev; }
 
  var ST = {
   unlocked: false,
@@ -1243,18 +1267,38 @@ var recoveryCredit = 0;
    version: version,
    buildDate: nowIso.slice(0, 10),
    schema: schemaVer(),
-   settingsRev: nextSettingsRev(),
+   settingsRev: publishSettingsRev(),
    session: str(sessionNo || '8'),
    title: str(title || 'Session ' + str(sessionNo || '8')),
    updatedAt: nowIso,
-   syncRev: Number(syncRev) || nextSyncRev()
+   syncRev: Number(syncRev) || publishSyncRev()
   };
  }
+ function resolvedSessionMeta() {
+  var out = {}, k;
+  var saved = dataSettings().sessionMeta;
+  if (isObj(saved)) { for (k in saved) if (Object.prototype.hasOwnProperty.call(saved, k) && str(saved[k])) out[k] = str(saved[k]); }
+  if (isObj(ST.meta)) { for (k in ST.meta) if (Object.prototype.hasOwnProperty.call(ST.meta, k) && str(ST.meta[k])) out[k] = str(ST.meta[k]); }
+  /* The SESSION DETAILS card only FILLS GAPS: an applied+p persisted Session
+     Details always wins, and on a device that never applied one the card's
+     live payload values are used instead of dropping the date entirely. */
+  var live = { no: 'studioMetaNo', title: 'studioMetaTitle', date: 'studioMetaDate', day: 'studioMetaDay', branch: 'studioMetaBranch', classInfo: 'studioMetaClassInfo' };
+  for (k in live) {
+   if (!Object.prototype.hasOwnProperty.call(live, k)) continue;
+   if (str(out[k])) continue;
+   var v = str(fieldValue(live[k]));
+   if (v) out[k] = v;
+  }
+  if (str(out.no) || str(out.date) || str(out.branch)) {
+   out.display = 'SESSION ' + str(out.no || '') + ' · ' + displayDate(str(out.date || '')) + ' ● ' + str(out.branch || '').toUpperCase();
+  }
+  return out;
+ }
+
  function buildSessionPayload(words, opts) {
   opts = opts || {};
   var base = sync() && sync().session ? JSON.parse(JSON.stringify(sync().session() || {})) : { ok: true, lists: [] };
-  var listId = str(opts.listId || (sync() && sync().state ? sync().state.listId : '') || 'list_session_8_feelings');
-  var version = appVersion();
+  var listId = str(opts.listId || (sync() && sync().state ? sync().state.listId : '') || 'list_session_8_feelings');  var version = appVersion();
   var lists = Array.isArray(base.lists) ? base.lists : [];
   var list = null, i;
   for (i = 0; i < lists.length; i++) if (lists[i] && lists[i].id === listId) list = lists[i];
@@ -1282,7 +1326,13 @@ var recoveryCredit = 0;
   base.session.title = str(opts.title || base.session.title || 'Session ' + version);
   /* ══ v0.0.7.a PILLAR 5 (Z5) — the session meta + word count are stamped
      from the live editor state so every publish carries them. ══ */
-  var meta = isObj(ST.meta) ? ST.meta : {};
+  /* v0.1.0.g FIX-P3 (metadata/date reverted to the previous session): ST.meta
+     lives in memory only, so an auto-lock, a reload or a re-unlock dropped the
+     applied Session Details and the publish fell back to the OLD published
+     date/display. The resolved meta is now: the persisted apply → the live
+     in-memory apply → the SESSION DETAILS card's current field values, so what
+     the lecturer sees on screen is what every publish stamps. */
+  var meta = resolvedSessionMeta();
   base.session.date = str(meta.date || base.session.date || new Date().toISOString().slice(0, 10));
   base.session.day = str(meta.day || base.session.day || '');
   base.session.branch = str(meta.branch || base.session.branch || '');
@@ -1294,12 +1344,23 @@ var recoveryCredit = 0;
   base.wordCount = clean.length;
   base.appVersion = appVersion();
   base.version = appVersion();
+  base.ver = schemaVer();
+  base.schema = schemaVer();
+  /* v0.1.0.g FIX-P4 (the syncRev that never moved): session.json used to keep
+     whatever syncRev the previously adopted payload carried while version.json,
+     config.json and the voice pack moved to the new publish clock. A returning
+     device then compared a session payload that could not prove the pointer and
+     kept the OLD classroom words. One caller-supplied rev now stamps all four
+     payloads, so every leg proves the same publish. */
+  base.settingsRev = Number(opts.settingsRev) || publishSettingsRev();
+  base.syncRev = Number(opts.syncRev) || publishSyncRev();
+  base.wordsRev = Number(opts.syncRev) || base.syncRev;
   base.ok = true;
   base.updatedAt = new Date().toISOString();
   return base;
  }
  function voicePackPayload(syncRev) {
-  var base = { version: appVersion(), appVersion: appVersion(), ver: schemaVer(), schema: schemaVer(), settingsRev: nextSettingsRev() };
+  var base = { version: appVersion(), appVersion: appVersion(), ver: schemaVer(), schema: schemaVer(), settingsRev: publishSettingsRev() };
   var remote = null;
   try { remote = SDP.Speech && SDP.Speech.state ? SDP.Speech.state.manifest : null; } catch (e) { remote = null; }
   if (isObj(remote)) for (var k in remote) if (Object.prototype.hasOwnProperty.call(remote, k) && base[k] === undefined) base[k] = remote[k];
@@ -1314,7 +1375,7 @@ var recoveryCredit = 0;
   base.persona = VOICE_PERSONA;
   base.hashAlgo = HASH_ALGO;
   base.clips = purgeStaleWordsFromPack(packClipsForDisk(), currentWords());
-  /* v0.1.0.f FIX-G: LAST-LINE CANONICAL GUARD on every disk-write leg. The
+  /* v0.1.0.g FIX-G: LAST-LINE CANONICAL GUARD on every disk-write leg. The
      148-clip/16.16 MB shipped pack proved an alias map can reach disk when
      a hydrated runtime map slips past an upstream leg; the publish-time
      purge (purgeNonActiveWordClips) also runs here so the payload can only
@@ -1322,16 +1383,24 @@ var recoveryCredit = 0;
   try { purgeNonActiveWordClips(base); } catch (eCanon) {}
   base.updatedAt = new Date().toISOString();
   /* D19: same publish clock as */
-  base.syncRev = Number(syncRev) || nextSyncRev();
+  base.syncRev = Number(syncRev) || publishSyncRev();
   return base;
  }
  function buildPublishPayloads(words, opts) {
   opts = opts || {};
-  var session = buildSessionPayload(words, opts);
+  /* v0.1.0.g FIX-P4: every payload leg of ONE publish proves the SAME clock. */
+  if (!opts.syncRev) beginPublishClock();
+  var pubRev = Number(opts.syncRev) || publishSyncRev();
+  var pubSettingsRev = Number(opts.settingsRev) || publishSettingsRev();
   var version = buildVersionPayload(
-   opts.sessionNo || (session.session && session.session.no) || '8',
-   opts.title || (session.session && session.session.title) || '',
-   opts.syncRev || nextSyncRev());
+   opts.sessionNo || liveSessionNo() || '8',
+   opts.title || liveSessionTitle() || '',
+   pubRev);
+  version.settingsRev = pubSettingsRev;
+  var session = buildSessionPayload(words, {
+   listId: opts.listId, sessionNo: opts.sessionNo || str(version.session),
+   title: opts.title || str(version.title), syncRev: pubRev, settingsRev: pubSettingsRev
+  });
   var cfgBase = sync() && sync().config ? JSON.parse(JSON.stringify(sync().config() || {})) : {};
   /* D-S2: v0.0.1.b cloned config */
   var env = str(opts.envelope) || (isRealEnvelope(ST.envelope) ? ST.envelope : configEnvelope());
@@ -2127,7 +2196,17 @@ var recoveryCredit = 0;
  /* A replaced word must lose the OLD word's stale IPA/meaning so the fast */
  function clearStaleEnrichOnDeltas(deltas) {
   var i, k, changed = {};
-  for (i = 0; i < (deltas || []).length; i++) changed[str(deltas[i].w).toLowerCase()] = true;
+  /* v0.1.0.g FIX-P8 (the corrections that never reached the publish): a delta
+     used to mean both "this spelling replaced another one" (where the inherited
+     fields really are stale) AND "the lecturer corrected a field of the SAME
+     word" (where they are the lecturer's newest truth). Blanking every delta
+     wiped the correction, the publish gate then reported "missing Sinhala /
+     English meaning" and the one-tap repair refilled the OLD bank value — the
+     exact loop the owner hit. Only a genuinely REPLACED spelling is cleared. */
+  for (i = 0; i < (deltas || []).length; i++) {
+   if (!deltas[i] || !deltas[i].renamed) continue;
+   changed[str(deltas[i].w).toLowerCase()] = true;
+  }
   for (i = 0; i < (ST.words || []).length; i++) {
    var w = str(ST.words[i] && ST.words[i].w).toLowerCase();
    if (!changed[w]) continue;
@@ -2385,12 +2464,16 @@ var recoveryCredit = 0;
   var s = {};
   try { s = (sync() && sync().session ? (sync().session() || {}) : {}) || {}; } catch (eS) { s = {}; }
   var se = isObj(s.session) ? s.session : {};
-  var no = str(se.no || ST.sessionNo || liveSessionNo() || '14');
-  var title = str(se.title || ST.title || liveSessionTitle());
-  var date = str(se.date || new Date().toISOString().slice(0, 10));
-  var day = str(se.day || dayFromIsoDate(date));
-  var branch = str(se.branch || 'CCBE Galle Branch');
-  var classInfo = str(se.classInfo || '');
+  /* v0.1.0.g FIX-P3: an APPLIED (but not yet published) Session Details must
+     survive a re-lock / re-mount instead of snapping back to the previous
+     published date — that revert is what silently re-stamped the old session. */
+  var applied = resolvedSessionMeta();
+  var no = str(applied.no || se.no || ST.sessionNo || liveSessionNo() || '14');
+  var title = str(applied.title || se.title || ST.title || liveSessionTitle());
+  var date = str(applied.date || se.date || new Date().toISOString().slice(0, 10));
+  var day = str(applied.day || se.day || dayFromIsoDate(date));
+  var branch = str(applied.branch || se.branch || 'CCBE Galle Branch');
+  var classInfo = str(applied.classInfo || se.classInfo || '');
   return '<section id="studioSessionMetaCard" class="studio-card studio-card-session-meta">' +
    '<h4 class="studio-h4"><span class="studio-step-tag">SESSION DETAILS</span>Smart, effortless session controls — 1 click instead of typing</h4>' +
    /* Session No stepper: [-] [ 14 ] [+1 Next Session] */
@@ -3448,7 +3531,7 @@ var recoveryCredit = 0;
  }
 
  /* v0.0.6.v — publish-time purge law: only the ACTIVE words.* keys ship.
-    v0.1.0.f FIX-G (the alias-bloat root cause): this purge ALSO drops every
+    v0.1.0.g FIX-G (the alias-bloat root cause): this purge ALSO drops every
     in-memory playback alias that packClipsForDisk() might have let through
     on a future leg — bare word keys with a words.<k> twin and words.<system>
     aliases — so ONLY canonical keys can ever reach the disk payload of a
@@ -3732,7 +3815,7 @@ var recoveryCredit = 0;
  }
 
  function clipCount() {
-  /* v0.1.0.f FIX-G: CANONICAL KEYS ONLY. hydrateClips() adds in-memory
+  /* v0.1.0.g FIX-G: CANONICAL KEYS ONLY. hydrateClips() adds in-memory
      playback aliases (bare word keys + words.<system-key> twins), so the
      hydrated runtime map holds ~148 entries; counting it made every
      dashboard and publish log say "148 clips" against a canonical 74-clip
@@ -3762,7 +3845,7 @@ var recoveryCredit = 0;
  function paintPackDashboard() {
   var node = byId('studioPackDashboard');
   if (!node) return false;
-  /* v0.1.0.f FIX-D: honest loading state — the dashboard never paints a
+  /* v0.1.0.g FIX-D: honest loading state — the dashboard never paints a
      fake "0/74 clips" while the pack is still fetching. */
   if (!ST.voicePack.loaded) {
    node.textContent = t('studioPackLoading', 'Clips: loading the classroom pack…');
@@ -3836,7 +3919,7 @@ var recoveryCredit = 0;
      sub-512-byte entry is MISSING, never Ready, so the pill can never lie
      to the lecturer again while the player silently falls back. */
   var validAt = function (k) {
-   /* v0.1.0.f canonical-key law: the disk ships BARE word keys; the runtime
+   /* v0.1.0.g canonical-key law: the disk ships BARE word keys; the runtime
       hydration adds words.<w> aliases. A word is READY when EITHER surface
       resolves, so the pill counts 30/30 on both the canonical and the
       hydrated map. */
@@ -3857,9 +3940,27 @@ var recoveryCredit = 0;
   try { words = currentWords(); } catch (eW) {}
   var activeWords = {}, wi;
   for (wi = 0; wi < words.length; wi++) activeWords[str(words[wi] && words[wi].w).toLowerCase()] = 1;
-  var wordsReady = 0, wk;
+  /* v0.1.0.g FIX-P10 (the "clips 0/30" false alarm): a rotated session ships
+     zero Alice clips until the lecturer taps Generate, yet every word still
+     plays — the locked voice ladder now falls back to the real-human British
+     dictionary recording. Counting ONLY clips painted a red 0/30 over a
+     classroom that was fully audible. A word is READY when it has a clip OR a
+     dictionary recording; the pill then reports the split so the lecturer can
+     still see exactly how many words carry their own Studio clip. */
+  var wordsReady = 0, wordsClips = 0, wordsDict = 0, wk;
+  var dictAt = function (wk2) {
+   var wi2;
+   for (wi2 = 0; wi2 < words.length; wi2++) {
+    if (str(words[wi2] && words[wi2].w).toLowerCase() !== wk2) continue;
+    var au = str(words[wi2].audio);
+    return /^https?:\/\//i.test(au) ? au : '';
+   }
+   return '';
+  };
   for (wk in activeWords) {
-   if (Object.prototype.hasOwnProperty.call(activeWords, wk) && validAt('words.' + wk)) wordsReady += 1;
+   if (!Object.prototype.hasOwnProperty.call(activeWords, wk)) continue;
+   if (validAt('words.' + wk)) { wordsClips += 1; wordsReady += 1; }
+   else if (dictAt(wk)) { wordsDict += 1; wordsReady += 1; }
   }
   /* v0.0.7.c (BUG-05): the pill denominators follow the LIVE bank —
      words.length words and the real num.* population (31 for a 31-word
@@ -3869,7 +3970,7 @@ var recoveryCredit = 0;
   for (nk in manifestClips) if (Object.prototype.hasOwnProperty.call(manifestClips, nk) && /^num\./.test(nk) && !seenNum[nk]) seenNum[nk] = 1;
   numTotal = (function () { var t = 0, q; for (q in seenNum) t += 1; return t; })();
   return {
-   words: { ready: wordsReady, total: words.length },
+   words: { ready: wordsReady, total: words.length, clips: wordsClips, dictionary: wordsDict },
    numbers: { ready: count(function (k) { return /^num\./.test(k); }), total: numTotal || words.length },
    commands: { ready: count(function (k) { return /^cmd\./.test(k); }), total: 6 },
    guide: { ready: count(function (k) { return /^guide\./.test(k); }), total: 4 },
@@ -3879,7 +3980,7 @@ var recoveryCredit = 0;
  function paintVoiceCoveragePill() {
   var pill = byId('studioVoiceCoveragePill');
   if (!pill) return false;
-  /* v0.1.0.f FIX-D (the owner's "fresh-profile Studio showed coverage 0/30
+  /* v0.1.0.g FIX-D (the owner's "fresh-profile Studio showed coverage 0/30
      + manifest absent" symptom): while the pack has not finished loading the
      pill paints an explicit LOADING state — never a false 0/30 that reads as
      "everything missing". The honest counts paint once the pack lands. */
@@ -3899,6 +4000,15 @@ var recoveryCredit = 0;
   var full = c.words.ready >= c.words.total && c.numbers.ready >= 30 && c.commands.ready >= 6 && c.guide.ready >= 4 && c.briefing.ready >= 4;
   pill.setAttribute('data-state', full ? 'ok' : 'partial');
   pill.textContent = '🔊 Voice Coverage: ' + segs.join(' · ');
+  /* The clip/dictionary split is disclosed on the pill's tooltip + data
+     attributes instead of inline: a longer label wrapped the header bar to 133
+     px on a phone (measured by browser.cjs G5.12g) and pushed the cockpit down.
+     The visible count stays "30/30 Words"; the honesty lives in the title and
+     in data-clips / data-dictionary, which the Lab and the gates read. */
+  var splitTxt = c.words.clips + ' Studio clip' + (c.words.clips === 1 ? '' : 's') + ' · ' + c.words.dictionary + ' UK dictionary recording' + (c.words.dictionary === 1 ? '' : 's');
+  pill.setAttribute('data-clips', String(c.words.clips));
+  pill.setAttribute('data-dictionary', String(c.words.dictionary));
+  pill.title = 'Every published word can play: ' + splitTxt + '.';
   return true;
  }
  /* The Y4 reactive repaint: clip table + pack dashboard + coverage pill +
@@ -5114,7 +5224,7 @@ var recoveryCredit = 0;
      d();
      if (err) return; /* publishReason() already messaged the failure */
      try { releaseDictationForStudents(); } catch (eR) {}
-     /* v0.1.0.f FIX-H: the confirmation names the release and the exact
+     /* v0.1.0.g FIX-H: the confirmation names the release and the exact
         syncRev from the landed publish (ST.lastPublish), holds 6 s so it
         is readable, and paints through the now-argument-aware
         Views.showToast(). The Studio locks AFTER the toast is armed so
@@ -5868,7 +5978,7 @@ var recoveryCredit = 0;
   return out;
  }
 
- /* v0.1.0.f canonical-key law: a word clip may live under words.<w> (the
+ /* v0.1.0.g canonical-key law: a word clip may live under words.<w> (the
     hydrated alias) OR the bare <w> (the canonical disk key). This is the
     one lookup every words.-only reader must use. */
  function wordClipEntry(word) {
@@ -5882,7 +5992,7 @@ var recoveryCredit = 0;
  function paintReuseCounter() {
   var host = byId('studioReuseCounter');
   if (!host) return false;
-  /* v0.1.0.f FIX-D (the "Reused 21 / Missing 9 vs Coverage 30/30"
+  /* v0.1.0.g FIX-D (the "Reused 21 / Missing 9 vs Coverage 30/30"
      contradiction): while the pack is still fetching, the counter paints an
      explicit loading state — never a false "Missing 30" that contradicts the
      coverage pill. The real counts paint once the pack lands. */
@@ -6616,7 +6726,7 @@ function priorIPAFor(w) {
    for (j = 0; j < slots.length; j++) out.push(slots[j].record);
    ST.enriching = false;
    ST.enrichStatus = t('studioEnriched') + ' · ' + out.length + (offlineCount ? ' · ' + t('studioAiOffline') : '');
-   /* v0.1.0.f FIX-F: enrichment NEVER rewrites the word list. The finish
+   /* v0.1.0.g FIX-F: enrichment NEVER rewrites the word list. The finish
       line used setStudioWords(out) with the default source, which rewrote
       #studioBulkWords from the enriched records — the owner's live defect:
       manual Auto-Fill injected example sentences INTO the STEP 1 word list.
@@ -6754,7 +6864,8 @@ function priorIPAFor(w) {
   var live = sync() && sync().version ? (sync().version() || {}) : {};
   var sess = str(live.session || '8') || '8';
   /* D14/W8: ONE publish clock per call */
-  var rev = nextSyncRev();
+  beginPublishClock();
+  var rev = publishSyncRev();
   var versionBody = buildVersionPayload(sess, str(live.title || '') || ('Session ' + sess), rev);
   var settingsRev = Number(versionBody.settingsRev);
   versionBody.syncRev = Number(rev);
@@ -6794,13 +6905,14 @@ function priorIPAFor(w) {
   var token = str(ST.secrets.ghToken) || fieldValue('ghTokenInput');
   if (!token) { clearBusy(); msg(t('studioNoToken'), 'bad'); cb(new Error('no_token')); return { ok: false, reason: 'no_token' }; }
   if (!sync() || !sync().publishFilesSequential) { clearBusy(); cb(new Error('no_sync')); return { ok: false, reason: 'no_sync' }; }
-  var syncRev = nextSyncRev();
+  beginPublishClock();
+  var syncRev = publishSyncRev();
   var liveVersion = sync().version ? (sync().version() || {}) : {};
   var sessionNo = str(opts.sessionNo || ST.sessionNo || fieldValue('studioSessionNoInput') || liveVersion.session || (sync().sessionNo ? sync().sessionNo() : '8')) || '8';
   var title = str(opts.title || ST.title || fieldValue('studioSessionTitleInput') || liveVersion.title || '') || ('Session ' + sessionNo);
   var version = buildVersionPayload(sessionNo, title, syncRev);
   version.payloadFiles = ['data/session.json', 'data/config.json', 'data/elevenlabs-audio.json', 'data/version.json'];
-  var session = buildSessionPayload(words, { sessionNo: sessionNo, title: title });
+  var session = buildSessionPayload(words, { sessionNo: sessionNo, title: title, syncRev: syncRev, settingsRev: Number(version.settingsRev) });
   session.syncRev = syncRev;
   session.settingsRev = Number(version.settingsRev);
   var cfg = sync().config ? JSON.parse(JSON.stringify(sync().config() || {})) : {};
@@ -6857,6 +6969,10 @@ function priorIPAFor(w) {
    /* v0.1.0.e: the publish landed — the unsaved-draft stash is consumed so
       the next unlock never re-offers an already-published draft. */
    try { dataSaveSettings({ studioStashWords: '', studioStashAt: 0 }); } catch (eSt2) {}
+   /* v0.1.0.g FIX-P3: the applied Session Details are now INSIDE the landed
+      payload, so the device-local pending copy is consumed — a later publish
+      can never resurrect an old intent over the live session. */
+   try { dataSaveSettings({ sessionMeta: null }); } catch (eMeta2) {}
    /* v0.1.0.e: the published timestamp feeds the honest Last-synced stamp. */
    try { dataSaveSettings({ lastSyncAt: Date.now() }); } catch (eSy) {}
    /* v0.0.7.a Z4 — the instant post-publish audit banner with verified
@@ -7938,14 +8054,14 @@ function recoveryOpen(cb) {
    /* D4: quota/tier exhaustion is a WARNING */
    var warnLine = tierLimited ? tierWarning() : '';
    msg(t('studioGenerate') + ' ' + made.length + ' · ' + skipped + ' skipped' + (warnLine ? ' · ' + warnLine : ''), 'ok');
-   /* v0.1.0.f FIX-G: the honest zero-credit finish line. When every clip was
+   /* v0.1.0.g FIX-G: the honest zero-credit finish line. When every clip was
       already ready (made 0, calls 0) the report used to still name the
       character tail; it now says 0 ElevenLabs calls / 0 credits in plain
       words, so an all-ready generate/publish is unmistakably free. */
    if (!made.length && !calls) {
     testStatus(' 0 ElevenLabs calls · 0 credits (all clips ready)', 'ok');
     paintGenProgress(t('studioPackClips') + clipCount() + t('studioClipsUnit') + ' · 0 ElevenLabs calls · 0 credits (all clips ready)');
-    /* v0.1.0.f (self-learned D3-balance-refresh): the zero-credit finish used
+    /* v0.1.0.g (self-learned D3-balance-refresh): the zero-credit finish used
        to return BEFORE the balance refresh below, so an all-ready generate
        left the "chars left" header and the key-pool chip showing whatever
        they showed before the run. Refreshing costs 0 credits (GET
@@ -7999,7 +8115,7 @@ function recoveryOpen(cb) {
    var e = isObj(ST.voicePack.clips[item.key]) ? ST.voicePack.clips[item.key] : null;
    return !!(e && e.ttsVerified === true);
   }
-  /* v0.1.0.f FIX-G: the SPEAKABLE-CONTENT MATCH LAW. synthesizeItem() hashed
+  /* v0.1.0.g FIX-G: the SPEAKABLE-CONTENT MATCH LAW. synthesizeItem() hashed
      the text it WOULD send ("mouse mat.") while the Studio stamps clip
      hashes from the raw word ("mouse mat") in some legs — every all-ready
      publish saw 30 phantom "changed" words and re-billed them (the owner's
@@ -8025,7 +8141,7 @@ function recoveryOpen(cb) {
     if (isStaticClipKey(item.key) && !(regenKeys && regenKeys.indexOf(item.key) >= 0)) { skipped += 1; next(); return; }
     var storedHash = isObj(existing) ? str(existing.hash) : '';
     if (!storedHash || storedHash === itemHash) { skipped += 1; next(); return; }
-    /* v0.1.0.f FIX-G: same speakable text (e.g. "mouse mat" vs "mouse mat.")
+    /* v0.1.0.g FIX-G: same speakable text (e.g. "mouse mat" vs "mouse mat.")
        means the stored take IS the clip this run would synthesize — skip
        it at 0 credits instead of re-billing 30 phantom deltas. */
     if (clipContentMatches(existing, item.text, genVoiceId, genModel)) { skipped += 1; next(); return; }
@@ -8894,7 +9010,20 @@ function recoveryOpen(cb) {
  }
  
  function parseBulkWords(text) {
-  var parts = str(text).split(/[\n,;]+/);
+  /* v0.1.0.g FIX-P1 (the 30-words-become-60 corruption): a STRUCTURED row
+     ("word | /ipa/ | pos. | meaning | sinhala | example") carries commas and
+     semicolons inside its OWN columns, so splitting the whole blob on
+     /[\n,;]+/ cut every definition at its first comma and manufactured a second
+     bogus "word" out of the tail of the sentence (the owner's exact symptom —
+     Auto-Fill then enriched the fragments). Newlines are the only universal
+     separator; a comma/semicolon may separate PLAIN words on a line that has
+     no '|' column at all, which keeps the comma-separated paste convenience. */
+  var lines = str(text).split(/\r?\n/), parts = [], li, seg, segs;
+  for (li = 0; li < lines.length; li++) {
+   if (lines[li].indexOf('|') >= 0) { parts.push(lines[li]); continue; }
+   segs = lines[li].split(/[,;]+/);
+   for (seg = 0; seg < segs.length; seg++) parts.push(segs[seg]);
+  }
   var out = [], seen = {}, i;
   var committed = committedWords();
   for (i = 0; i < parts.length; i++) {
@@ -9048,11 +9177,51 @@ function chipMerge(idx) {
 }
 function copyParsed(src, w) { var o = {}; o.w = w; o.p = str(src.p); o.pos = str(src.pos); o.m = str(src.m); o.si = str(src.si); o.s = str(src.s); return o; }
 function setStudioWords(list, source) {
-  ST.words = (Array.isArray(list) ? list : []).slice(0, wordCap()); /* v0.0.7.a Z5 */
-  ST.rawParsedWords = Array.isArray(list) ? list.slice() : [];
+  /* v0.1.0.g FIX-P2 (manual corrections vanished before publish): the STEP 1
+     box carries SPELLINGS only, so the record fields (p/pos/m/si/s) can never
+     come from it. Any field the box cannot carry is now restored from the live
+     record list or the committed bank for the SAME spelling, instead of being
+     silently blanked — a lecturer's per-row correction survives every keystroke
+     in the bulk box, every Auto-Fill pass and every auto-lock. A genuinely
+     renamed spelling keeps no inherited fields (the D2 law) because the lookup
+     is keyed on the spelling itself. */
+  var incoming = Array.isArray(list) ? list : [];
+  if (source === 'bulk' || source === 'repair') {
+   var prior = {}, pi, pk;
+   /* LIVE edits outrank the committed bank: the lecturer's in-session
+      correction is the newest truth, the bank only backfills what the live
+      list cannot supply. */
+   var sources = [ST.words || [], committedWords()];
+   for (pi = 0; pi < sources.length; pi++) {
+    var srcList = sources[pi] || [];
+    for (pk = 0; pk < srcList.length; pk++) {
+     var srcRec = srcList[pk];
+     if (!isObj(srcRec)) continue;
+     var sk = str(srcRec.w).toLowerCase();
+     if (!sk) continue;
+     if (!prior[sk] || !hasFullRecord(prior[sk])) prior[sk] = srcRec;
+    }
+   }
+   var merged = [], mi;
+   for (mi = 0; mi < incoming.length; mi++) {
+    var rec = isObj(incoming[mi]) ? incoming[mi] : { w: str(incoming[mi]) };
+    var from = prior[str(rec.w).toLowerCase()];
+    if (isObj(from)) {
+     var fields = ['p', 'pos', 'm', 'si', 's'], fi;
+     for (fi = 0; fi < fields.length; fi++) {
+      if (!str(rec[fields[fi]]) && str(from[fields[fi]])) rec[fields[fi]] = str(from[fields[fi]]);
+     }
+     if (!str(rec.audio) && str(from.audio)) rec.audio = str(from.audio);
+    }
+    merged.push(rec);
+   }
+   incoming = merged;
+  }
+  ST.words = incoming.slice(0, wordCap()); /* v0.0.7.a Z5 */
+  ST.rawParsedWords = incoming.slice();
   var editor = byId('studioWords');
   if (editor) editor.value = wordsToText(ST.words);
-  /* v0.1.0.f FIX-F: source 'enrich' NEVER rewrites the bulk word list —
+  /* v0.1.0.g FIX-F: source 'enrich' NEVER rewrites the bulk word list —
      enrichment only fills word-RECORD fields (p/pos/m/si/s). The old default
      source repainted #studioBulkWords from the enriched records, so Auto-Fill
      injected example sentences INTO the STEP 1 word list (the owner's live
@@ -9827,6 +9996,9 @@ function setStudioWords(list, source) {
   persistEnvelope: persistEnvelope,
   parseWords: parseWords,
   wordsToText: wordsToText,
+  validateWordRecords: validateWordRecords,   /* v0.1.0.g: the publish gate, exposed to the release gates */
+  resolvedSessionMeta: resolvedSessionMeta,
+  publishClock: function () { return { syncRev: PUBLISH_CLOCK.syncRev, settingsRev: PUBLISH_CLOCK.settingsRev }; },
   buildVersionPayload: buildVersionPayload,
   buildSessionPayload: buildSessionPayload,
   buildPublishPayloads: buildPublishPayloads,
