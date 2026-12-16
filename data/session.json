@@ -6,7 +6,7 @@
     "day": "Thursday",
     "date": "2026-12-10",
     "display": "SESSION 19 · 10/12/2026 ● CCBE GALLE BRANCH",
-    "title": "Shopping: Clothes & Accessories",
+    "title": "Shopping; Clothes & Accessories",
     "listId": "list_session_8_feelings",
     "classInfo": "TUE/THU/IPET015/Ms.Sumodya",
     "branch": "CCBE Galle Branch",
@@ -879,7 +879,7 @@
   "announcement": null,
   "comments": [],
   "appVersion": "0.1.0.g",
-  "updatedAt": "2026-12-16T14:28:41.026Z",
+  "updatedAt": "2026-12-16T18:22:49.101Z",
   "version": "0.1.0.g",
   "buildDate": "2026-12-16",
   "settingsRev": 108,
@@ -1191,7 +1191,7 @@
   "modelId": "eleven_flash_v2_5",
   "repoOwner": "dictationb1",
   "repoName": "dictationb1.github.io",
-  "syncRev": 1797431321027,
+  "syncRev": 1797445369086,
   "words": [
     {
       "w": "bargain",
@@ -1465,7 +1465,7 @@
     }
   ],
   "versionFamily": "10.0.0",
-  "wordsRev": 1797431321027,
+  "wordsRev": 1797445369086,
   "wordCount": 30,
   "wordCountMode": "custom",
   "no": "19",
