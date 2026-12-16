@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+const { PINS } = require('./shipped-pins.cjs'); /* v0.1.0.g: publish scalars are READ, never re-typed */
 'use strict';
 /* Lab Environment gate — v0.0.6.q: the GUARANTEED two-stage welcome (even
  * on a device with a stale sdp.guide_seen stamp), the 135-clip cache-first
@@ -387,7 +388,7 @@ const FAST = { mode: 'paper', writeSecs: 2, repeats: 1, pauseSecs: 0.5, autoAdva
         stage2.welcomeGone === true && stage2.overviewVisible === true, JSON.stringify(stage2));
       check(`LAB1b2(${vp.tag}) narration starts at Paragraph 1, Word 1 (Beat 1 rendered, "Welcome" first, karaoke already painting — the direct open narrates inside the click gesture)`,
         stage2.beats === 4 && stage2.beat1WordCount > 0 && /^Welcome/.test(stage2.beat1Word1 || '') &&
-        /0\.1\.0\.f/.test(stage2.verPill), JSON.stringify(stage2));
+        /0\.1\.0\.g/.test(stage2.verPill), JSON.stringify(stage2));
       check(`LAB1b3(${vp.tag}) the shared <audio> stays un-muted through the on-demand narration (muted false)`,
         stage2.audioUnlocked === true || stage2.audioMuted === false, JSON.stringify({ audioUnlocked: stage2.audioUnlocked }));
       /* ── v0.0.7.g LAB1m — the PARAGRAPH-1 COMPLETION GATE, observed
@@ -573,9 +574,9 @@ const FAST = { mode: 'paper', writeSecs: 2, repeats: 1, pauseSecs: 0.5, autoAdva
           })(),
           stamped: (function () { try { return JSON.parse(localStorage.getItem('sdp.settings') || '{}').briefingSeen; } catch (e) { return null; } })()
         }));
-        check('LAB1o ▶ Start Dictation → ALWAYS hands over to the Step-by-Step Voice User Guide (Step 1 of 4, briefing stamped 0.1.0.f)',
+        check('LAB1o ▶ Start Dictation → ALWAYS hands over to the Step-by-Step Voice User Guide (Step 1 of 4, briefing stamped 0.1.0.g)',
           stage3.briefingClosed === true && stage3.guideOpen === true &&
-          /Step [1-4] of 4/.test(stage3.stepTag) && stage3.stamped === '0.1.0.f',
+          /Step [1-4] of 4/.test(stage3.stepTag) && stage3.stamped === '0.1.0.g',
           JSON.stringify(stage3));
         check('LAB1o2 the guide footer ships Exit on the LEFT + ▶ Click Start Dictation Now highlighted on the RIGHT',
           /Click Start Dictation Now/.test(stage3.cta) && stage3.ctaRight === true,
@@ -597,7 +598,7 @@ const FAST = { mode: 'paper', writeSecs: 2, repeats: 1, pauseSecs: 0.5, autoAdva
         });
         check('LAB1p Stage 4: ▶ Click Start Dictation Now switches to the Dictation screen and starts the clock cleanly at Word #1 (index === 0)',
           stage4.screen === 'screen-player' && (stage4.index === 0 || stage4.wordNo === 1) &&
-          stage4.guideClosed === true && stage4.guideSeen === '0.1.0.f',
+          stage4.guideClosed === true && stage4.guideSeen === '0.1.0.g',
           JSON.stringify(stage4));
         check('LAB1q the two-stage welcome run threw zero page errors', errors.length === 0, errors.join(' | '));
       }
@@ -658,13 +659,13 @@ const FAST = { mode: 'paper', writeSecs: 2, repeats: 1, pauseSecs: 0.5, autoAdva
       const underscore = names.filter((k) => k.indexOf('_') === 0);
       const withAudio = names.filter((k) => clips[k].b64 && String(clips[k].b64).length > 1000);
       const george = underscore.filter(function (k) { return /^_intro_male_[1-4]$/.test(k) && pack.clips[k] && pack.clips[k].b64 && pack.clips[k].voiceId === 'JBFqnCBsd6RMkjVDRZzb'; });
-      check('LAB2a data/elevenlabs-audio.json ships the full 74-clip canonical classroom set + George beats (30 words re-baked at -21 LUFS)',
-        withAudio.length >= 74, String(withAudio.length));
+      check('LAB2a data/elevenlabs-audio.json ships the canonical classroom family (' + PINS.clipCount + ' clips: 30 num + 6 cmd + 4 guide + 4 George beats + only this session’s word clips)',
+        withAudio.length === PINS.clipCount, String(withAudio.length));
       check('LAB2b the FOUR underscore entries are exactly the committed _intro_male_1..4 George beats (real MP3 b64 + George voiceId)',
         underscore.length === 4 && george.length === 4 && george.every(function (k) { return pack.clips[k] && pack.clips[k].voiceId === 'JBFqnCBsd6RMkjVDRZzb' && String(pack.clips[k].b64 || '').length > 100000; }),
         JSON.stringify(underscore));
-      check('LAB2c the pack header carries 0.1.0.f / ver 56 / schema 56 / settingsRev 100 / syncRev 1797000000054',
-        pack.version === '0.1.0.f' && pack.ver === 56 && pack.schema === 56 && pack.settingsRev === 100 && Number(pack.syncRev) === 1797000000054,
+      check('LAB2c the pack header carries 0.1.0.g / ver 56 / schema 56 / settingsRev ' + PINS.settingsRev + ' / syncRev ' + PINS.syncRev + '',
+        pack.version === '0.1.0.g' && pack.ver === 56 && pack.schema === 56 && pack.settingsRev === PINS.settingsRev && Number(pack.syncRev) === PINS.syncRev,
         JSON.stringify([pack.version, pack.ver, pack.schema, pack.settingsRev, pack.syncRev]));
       const orchestration = fs.readFileSync(path.join(ROOT, 'data/studio.js'), 'utf8');
       const viewsText = fs.readFileSync(path.join(ROOT, 'data/sdp-ui-views.js'), 'utf8');
@@ -1026,7 +1027,7 @@ const FAST = { mode: 'paper', writeSecs: 2, repeats: 1, pauseSecs: 0.5, autoAdva
           out.manifest = f.length > 0;
           /* v0.0.6.q: the boot manifest read carries ONLY the release version
              (?v=0.0.6.q, NO tick) so the SW/HTTP cache can serve it. */
-          out.versionBust = f.some(function (x) { return /[?&]v=0\.1\.0\.f/.test(x.url); });
+          out.versionBust = f.some(function (x) { return /[?&]v=0\.1\.0\.g/.test(x.url); });
           out.noTick = f.every(function (x) { return !/[?&]t=\d+/.test(x.url); });
           out.cacheFirst = f.some(function (x) { return x.cache === 'default'; });
           out.pointerFresh = v.some(function (x) { return x.cache === 'no-store' && /[?&]t=\d+/.test(x.url); });
@@ -1037,13 +1038,13 @@ const FAST = { mode: 'paper', writeSecs: 2, repeats: 1, pauseSecs: 0.5, autoAdva
         purge.purged >= 3, JSON.stringify(purge));
       check('LAB3b the purge deletes the poisoned stale briefing/guide entries (the canonical word clips ride the pack merge law)',
         purge.purged >= 3, JSON.stringify(purge));
-      check('LAB3c the BOOT manifest fetch carries ONLY the release version bust (?v=0.1.0.f, zero &t= ticks — the SW cache serves it instantly on weak mobile data)',
+      check('LAB3c the BOOT manifest fetch carries ONLY the release version bust (?v=0.1.0.g, zero &t= ticks — the SW cache serves it instantly on weak mobile data)',
         purge.versionBust === true && purge.noTick === true && purge.manifest === true, JSON.stringify(purge));
       check('LAB3d the BOOT manifest fetch is cache:default (NEVER no-store — the v0.0.6.n law that wiped the pack on 2G is gone); only the tiny version.json pointer keeps no-store + tick',
         purge.cacheFirst === true && purge.noStore !== true && purge.pointerFresh === true, JSON.stringify(purge));
       const swText = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
-      check('LAB3e the service worker is the s56 shell (sdp-v0.1.0.f-s56) with the stale-while-revalidate + background-revalidation data-JSON law',
-        /SW_VERSION = 'sdp-v0\.1\.0\.f-s56'/.test(swText) && /SHELL_CACHE = 'sdp-v0\.1\.0\.f-s56-shell'/.test(swText) &&
+      check('LAB3e the service worker is the s57 shell (sdp-v0.1.0.g-s57) with the stale-while-revalidate + background-revalidation data-JSON law',
+        /SW_VERSION = 'sdp-v0\.1\.0\.g-s57'/.test(swText) && /SHELL_CACHE = 'sdp-v0\.1\.0\.g-s57-shell'/.test(swText) &&
         /function staleWhileRevalidateDataJson/.test(swText), 'sw.js stamp');
       check('LAB3f the purge-law run threw zero page errors', errors.length === 0, errors.join(' | '));
       await ctx.close();
@@ -1108,21 +1109,26 @@ const FAST = { mode: 'paper', writeSecs: 2, repeats: 1, pauseSecs: 0.5, autoAdva
                null on a loaded runner. The contract is "offline serves BOTH the
                clips and the words", so wait for both before measuring. */
             const w0 = window.SDP && window.SDP.Sync && window.SDP.Sync.word ? window.SDP.Sync.word(0) : null;
-            if (m && m.clips && Object.keys(m.clips).length >= 74 && w0) {
+            if (m && m.clips && Object.keys(m.clips).length >= 44 && w0) {
               clearInterval(iv);
               const w1 = window.SDP.Sync.word(0);
+              var resolvedTiers = [];
+              try { resolvedTiers = (window.SDP.Speech.resolveTiers(w1, {}) || []).map(function (t) { return t && t.tier; }); } catch (eRT) {}
               window.SDP.Speech.playWord(w1, { volume: 1 }, function () {
-                resolve({ clips: Object.keys(m.clips).length, ms: Date.now() - t0, tier: window.SDP.Speech.lastTierName(), word: w1 && w1.w, intro: !!(m.clips['_intro_male_1'] && m.clips['_intro_male_1'].b64) });
+                resolve({ clips: Object.keys(m.clips).length, ms: Date.now() - t0, tier: window.SDP.Speech.lastTierName(), resolved: resolvedTiers, word: w1 && w1.w,
+                  numOk: !!(m.clips['num.1'] && m.clips['num.1'].b64), intro: !!(m.clips['_intro_male_1'] && m.clips['_intro_male_1'].b64) });
               });
             }
           } catch (e) {}
         }, 120);
         setTimeout(function () { clearInterval(iv); resolve({ clips: 0, ms: Date.now() - t0, tier: 'timeout' }); }, 12000);
       }));
-      check('LAB3h OFFLINE (0-bar, every /data/ request aborted): the reload still serves all 135 committed clips from the SW cache — the clips can never disappear',
-        offline.clips >= 74 && offline.word && offline.intro, JSON.stringify(offline));
-      check('LAB3i OFFLINE (0-bar): Dictation Word #1 plays from the committed classroom voice pack (the Alice studio pack tier, never the robotic TTS tier)',
-        /Alice/.test(offline.tier) && !!offline.word, JSON.stringify(offline));
+      check('LAB3h OFFLINE (0-bar, every /data/ request aborted): the reload still serves every committed clip from the SW cache — the clips can never disappear',
+        offline.clips >= 44 && offline.word && offline.intro && offline.numOk, JSON.stringify(offline));
+      check('LAB3i OFFLINE (0-bar): Dictation Word #1 resolves a REAL British audio tier (its Studio clip once generated, or the UK dictionary recording) — never a silent dead end',
+        !!offline.word && Array.isArray(offline.resolved) &&
+        offline.resolved.some(function (t) { return t === 'eleven' || t === 'lecturer' || t === 'dictionary'; }) &&
+        offline.resolved.indexOf('silent_locked') < 0, JSON.stringify(offline));
       check('LAB3j the offline run threw zero page errors', errors.length === 0, errors.join(' | '));
       await ctx.close();
     }

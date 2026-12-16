@@ -1079,7 +1079,7 @@
          tick + no-store bust so a proven publish can never be masked by a
          stale cache. */
       var fresh = force === true;
-      var url = './data/elevenlabs-audio.json?v=0.1.0.f' + (fresh ? '&t=' + nowMs() : '');
+      var url = './data/elevenlabs-audio.json?v=0.1.0.g' + (fresh ? '&t=' + nowMs() : '');
       global.fetch(url, { cache: fresh ? 'no-store' : 'default' })
         .then(function (res) { return res && res.ok ? res.json() : null; })
         .then(function (data) {
@@ -1272,8 +1272,24 @@
         if (isObj(vs)) sigLocked = sigLocked && vs.locked !== false;
       }
     } catch (eZ1) { /* Studio absent (student lab shell): keep the unified lock. */ }
+    /* v0.1.0.g FIX-P9 (the silent classroom): under the locked unified voice
+       the ladder could end EMPTY — no Alice clip for a brand-new word, the
+       dictionary tier excluded — and the word resolved to 'silent_locked',
+       i.e. a student tapped Play and heard nothing at all (the owner's
+       "clips 0/30" session). The real-human British dictionary recording is
+       exactly the clean British RP fallback the lock was documented to use, so
+       a locked ladder with NO playable audio falls back to it before it ever
+       goes silent. 'silent_locked' now means what it says: nothing playable
+       exists at all. */
+    var havePlayable = false;
+    for (var ti = 0; ti < tiers.length; ti++) if (str(tiers[ti] && tiers[ti].url)) havePlayable = true;
+    if (sigLocked && !havePlayable && dictionary) tiers.push({ tier: 'dictionary', url: dictionary });
     if (!sigLocked) tiers.push({ tier: 'tts', url: '' });
-    else if (!tiers.length) tiers.push({ tier: 'silent_locked', url: '' });
+    else {
+      havePlayable = false;
+      for (var tj = 0; tj < tiers.length; tj++) if (str(tiers[tj] && tiers[tj].url)) havePlayable = true;
+      if (!havePlayable) tiers.push({ tier: 'silent_locked', url: '' });
+    }
     return tiers;
   }
   /* E3 / D-C6 helper: speak one guide step in English with professor cadence.
@@ -1695,9 +1711,32 @@
         try {
           if (global.SDP && SDP.SelfHeal && SDP.SelfHeal.show) {
             var nextTier = (tiers[at] && tiers[at].tier) || 'end';
-            if (err && err.media && /MEDIA_ERR_(SRC_NOT_SUPPORTED|DECODE|NETWORK)/.test(String(err.media))) {
+            /* v0.1.0.g FIX-P12 (the modal that blocked the lesson): this
+               handler fires from BACKGROUND engine beats too, and its modal is
+               a full-screen dialog — a single unloadable audio file therefore
+               threw an "Using the backup voice" popup over the transport deck
+               in the middle of a dictation (measured: #sdpSelfHealModal hit-
+               tested on top of #btnNext at 360/390/412/768/1280 px). A lesson
+               interruption is never the right answer for a non-fatal audio
+               fallback: automatic beats log telemetry and let the existing
+               bilingual guard banner say its piece, and the modal is reserved
+               for a deliberate tap where NO real British tier existed at all
+               (a genuinely missing voice, not a slow network). */
+            var hadRealTier = false;
+            for (var hri = 0; hri < tiers.length; hri++) {
+              var ht = tiers[hri] || {};
+              if (/^(eleven|dictionary|lecturer)$/.test(str(ht.tier)) && str(ht.url)) hadRealTier = true;
+            }
+            var inBeat = !manual;
+            if (inBeat) {
+              try {
+                if (global.SDP && SDP.Diagnostics) {
+                  SDP.Diagnostics.log('audio_beat_media_error', { word: pw.slice(0, 40), tier: current.tier, media: err && err.media ? String(err.media) : '' });
+                }
+              } catch (eBE) {}
+            } else if (err && err.media && /MEDIA_ERR_(SRC_NOT_SUPPORTED|DECODE|NETWORK)/.test(String(err.media))) {
               SDP.SelfHeal.show('T2', { clipKey: pw.slice(0, 40), lastErr: String(err.media) });
-            } else if (nextTier === 'tts' || nextTier === 'end') {
+            } else if (!hadRealTier && (nextTier === 'tts' || nextTier === 'end')) {
               SDP.SelfHeal.show('T3', { clipKey: pw.slice(0, 40), from: current.tier });
             }
           }

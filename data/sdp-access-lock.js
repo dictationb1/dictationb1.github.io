@@ -554,7 +554,7 @@
 
   /* ── public API ──────────────────────────────────────────────────────── */
   SDP.AccessLock = {
-    version: '0.1.0.f',
+    version: '0.1.0.g',
     key: STORE_KEY,
     gate: gate,
     arm: arm,

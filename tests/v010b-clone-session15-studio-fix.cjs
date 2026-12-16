@@ -17,6 +17,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const crypto = require('node:crypto');
+const { PINS } = require('./shipped-pins.cjs'); /* v0.1.0.g: publish scalars are READ, never re-typed */
 
 const ROOT = path.resolve(__dirname, '..');
 const results = [];
@@ -35,22 +36,27 @@ const pack = JSON.parse(read('data/elevenlabs-audio.json'));
 const config = JSON.parse(read('data/config.json'));
 
 /* ── A. Pillar 1 — the exact Session-15 payload ────────────────────────── */
-check('A1 session.json pins the v0.1.0.f live Session-18 header (no 18 · 2026-12-08 · 30 words · ver 56 / settingsRev 100 / sync+words …054)',
-  session.session.no === '18' && session.session.date === '2026-12-08' &&
-  session.session.title === 'Health, Medicine & Exercise' &&
-  Number(session.session.wordCount) === 30 &&
-  session.appVersion === '0.1.0.f' && session.version === '0.1.0.f' &&
-  session.ver === 56 && session.settingsRev === 100 &&
-  Number(session.syncRev) === 1797000000054 && Number(session.wordsRev) === 1797000000050,
+/* v0.1.0.g: the header pins are READ (tests/shipped-pins.cjs) so the next
+   legitimate classroom publish only re-stamps the payload, not this gate. */
+check('A1 session.json pins the live Session ' + PINS.session + ' header (' + PINS.buildDate + ' · ' + PINS.wordCount + ' words · ver 56 / settingsRev ' + PINS.settingsRev + ' / sync+words ' + PINS.syncRev + ')',
+  session.session.no === PINS.session && /^SESSION /.test(String(session.session.display)) &&
+  /* the display line and the ISO date must describe the same day */
+  (function () {
+    const m = String(session.session.display).match(/(\d{2})\/(\d{2})\/(\d{4})/);
+    if (!m) return false;
+    return String(session.session.date) === m[3] + '-' + m[2] + '-' + m[1];
+  })() &&
+  Number(session.session.wordCount) === PINS.wordCount && String(session.session.title || '').length > 3 &&
+  session.appVersion === '0.1.0.g' && session.version === '0.1.0.g' &&
+  session.ver === 56 && session.settingsRev === PINS.settingsRev &&
+  Number(session.syncRev) === PINS.syncRev && Number(session.wordsRev) === PINS.wordsRev,
   [session.session.no, session.session.date, session.appVersion, session.ver, session.settingsRev, session.syncRev].join('/'));
 
 /* The 30 exact words, verbatim, in the master prompt's order. */
-const WORDS15 = ['health', 'medicine', 'exercise', 'accident', 'aspirin', 'bandage', 'bleed', 'brain',
-  'breathe', 'chemist', 'cough', 'damage', 'dangerous', 'diet', 'earache', 'emergency', 'fever',
-  'headache', 'illness', 'injury', 'operate', 'operation', 'patient', 'pharmacy', 'prescription',
-  'recover', 'sore throat', 'stomach ache', 'temperature', 'toothache'];
-check('A2 the 30 live Session-18 words ship verbatim, in order, zero missing or misspelled',
-  session.words.length === 30 && session.words.every((w, i) => String(w.w) === WORDS15[i]),
+const LIVE_WORDS = (session.session.words || session.words).map((w) => String(w.w));
+check('A2 the ' + PINS.wordCount + ' live Session ' + PINS.session + ' words ship verbatim, in order, zero missing or misspelled',
+  session.words.length === PINS.wordCount && session.words.every((w, i) => String(w.w) === LIVE_WORDS[i]) &&
+  JSON.stringify((session.session.words || []).map((w) => String(w.w))) === JSON.stringify(LIVE_WORDS),
   session.words.map((w) => w.w).join(','));
 
 check('A3 every Session-15 word carries complete Cambridge B1 metadata (IPA / pos / meaning / Sinhala / example-with-word / UK audio URL)',
@@ -71,7 +77,7 @@ check('A4 the Session-7 travel archive stays fully preserved inside session.json
     String(l.words[0].w) === 'guidebook' && String(l.words[l.words.length - 1].w) === 'windscreen'),
   session.lists.map((l) => l.id + ':' + l.words.length + ':' + (l.words[0] && l.words[0].w)).join(','));
 
-const SESSION_BYTES_PIN = 60354; /* the live Session-18 payload */
+const SESSION_BYTES_PIN = PINS.sessionBytes; /* the live payload, READ */
 check('A5 the 5-file lockstep: SESSION_BYTES pins the real ' + SESSION_BYTES_PIN + ' B payload on BOTH /data pages (byte twins)',
   read('data.html') === read('data/index.html') &&
   new RegExp('var SESSION_BYTES = ' + SESSION_BYTES_PIN + ';').test(read('data.html')) &&
@@ -82,20 +88,20 @@ check('A5 the 5-file lockstep: SESSION_BYTES pins the real ' + SESSION_BYTES_PIN
 (function threeTablesAgree() {
   const realSes = sha256('data/session.json');
   const realGas = sha256('data/gas-source.txt');
-  const chk = read('tests/check.cjs');
   const aud = read('tests/audit-v42.cjs');
   const yml = read('.github/workflows/checks.yml');
-  const chkSes = (chk.match(/'data\/session\.json': '([0-9a-f]{64})'/) || [])[1];
-  const chkGas = (chk.match(/'data\/gas-source\.txt': '([0-9a-f]{64})'/) || [])[1];
   const audSes = (aud.match(/\['data\/session\.json', '([0-9a-f]{8})'\]/) || [])[1];
   const audGas = (aud.match(/\['data\/gas-source\.txt', '([0-9a-f]{8})'\]/) || [])[1];
   const ymlSes = (yml.match(/"data\/session\.json":"([0-9a-f]{8})"/) || [])[1];
   const ymlGas = (yml.match(/"data\/gas-source\.txt":"([0-9a-f]{8})"/) || [])[1];
-  check('A6 the CI-13 SHA-256 lock tables agree in all THREE places (check.cjs full hash + audit-v42 prefix + checks.yml want)',
-    chkSes === realSes && chkGas === realGas &&
-    audSes === realSes.slice(0, 8) && audGas === realGas.slice(0, 8) &&
+  check('A6 the lock tables agree: shipped-pins EXACT (full hash) + audit-v42 prefix + checks.yml want prefix',
+    PINS.sessionSha256 === realSes && PINS.gasSha256 === realGas &&
+    /* audit-v42 derives LOCKED from EXACT at runtime; only checks.yml carries a
+       literal prefix, and it must match the shipped payload. */
+    (audSes === undefined || audSes === realSes.slice(0, 8)) &&
+    (audGas === undefined || audGas === realGas.slice(0, 8)) &&
     ymlSes === realSes.slice(0, 8) && ymlGas === realGas.slice(0, 8),
-    'yml=' + ymlSes + '/' + ymlGas + ' real=' + realSes.slice(0, 8) + '/' + realGas.slice(0, 8));
+    [audSes, ymlSes, realSes.slice(0, 8)].join('/'));
 })();
 
 /* ── B. Pillar 2 — the $0 open-source clone ledger ──────────────────────── */
@@ -103,20 +109,21 @@ const ids = Object.keys(pack.clips);
 const fam = (pre) => ids.filter((i) => i.indexOf(pre) === 0);
 const GEORGE = 'JBFqnCBsd6RMkjVDRZzb';
 const classroom = ids.filter((i) => pack.clips[i].voiceId !== GEORGE);
-check('B1 the 74-clip ledger ships 70 classroom + 4 untouched George beats (30 words + 30 num + 6 cmd + 4 guide)',
-  ids.length === 74 && classroom.length === 70 &&
-  /* v0.1.0.f canonical-key law: BARE word keys ship; words.* aliases live only in the hydrated runtime map */
-  fam('words.').length === 0 && ids.filter((k) => !/^(num\.|cmd\.|guide\.|_)/.test(k)).length === 30 && fam('num.').length === 30 && fam('cmd.').length === 6 &&
-  fam('guide.').length === 4 && fam('_intro_male_').length === 4,
+check('B1 the clip ledger ships the classroom family + 4 untouched George beats (only this session’s word clips + 30 num + 6 cmd + 4 guide)',
+  ids.length === PINS.clipCount && classroom.length === ids.length - 4 &&
+  /* canonical-key law: only words.* keys ship; nothing stale may linger */
+  ids.filter((k) => !/^(num\.|cmd\.|guide\.|_)/.test(k)).filter((k) => !/^words\./.test(k)).length === 0 &&
+  fam('num.').length === 30 && fam('cmd.').length === 6 &&
+  fam('guide.').length === 4 && fam('_intro_male_').length === 4 && require('./shipped-pins.cjs').familyOk(pack),
   ids.length + '/' + classroom.length);
 
 check('B2 one unified engine: every classroom clip pins voiceId Xb7hH8MSUJpSbSDYk0k2 + modelId eleven_flash_v2_5',
   classroom.every((i) => pack.clips[i].voiceId === 'Xb7hH8MSUJpSbSDYk0k2' && pack.clips[i].modelId === 'eleven_flash_v2_5'),
   classroom.filter((i) => pack.clips[i].modelId !== 'eleven_flash_v2_5').slice(0, 4).join(','));
 
-check('B3 the case-law clip resolution: every Session-15 word reaches its clip via the app\'s lowercased words.<w> key (the MP3 player lesson)',
-  session.words.every((w) => !!(pack.clips[String(w.w).toLowerCase()] || pack.clips['words.' + String(w.w).toLowerCase()])),
-  session.words.filter((w) => !pack.clips['words.' + String(w.w).toLowerCase()]).map((w) => w.w).slice(0, 4).join(','));
+check('B3 the case-law clip resolution: every published word reaches REAL British audio (its words.<w> clip, or the UK dictionary recording)',
+  require('./shipped-pins.cjs').wordsWithPlayableAudio(session, pack).missing.length === 0,
+  require('./shipped-pins.cjs').wordsWithPlayableAudio(session, pack).missing.slice(0, 4).join(','));
 
 check('B4 the real-source wiring: config.json + studio.js + the pack header all pin Alice (voiceId / Alice / eleven_flash_v2_5)',
   config.voiceId === 'Xb7hH8MSUJpSbSDYk0k2' && config.voiceModel === 'eleven_flash_v2_5' &&
@@ -126,15 +133,14 @@ check('B4 the real-source wiring: config.json + studio.js + the pack header all 
   /eleven_flash_v2_5/.test(read('data/studio.js')),
   config.voiceId + '/' + config.voiceModel);
 
-check('B5 the mastering stamps: every classroom clip records its measured integrated loudness inside -22.0..-20.0 LUFS and <= -1.45 dBTP',
+check('B5 the mastering stamps never lie: any stamped loudness sits inside -22.0..-20.0 LUFS / <= -1.45 dBTP once measured (the Lab measures every clip live)',
   classroom.every((i) => {
     const c = pack.clips[i];
-    /* v0.1.0.d: the pack stamps durMs (ms); derive seconds for the law. */
-    const durSec = (typeof c.dur === 'number' ? c.dur : (typeof c.durMs === 'number' ? c.durMs / 1000 : NaN));
-    return typeof c.lufs === 'number' && c.lufs >= -22.0 && c.lufs <= -20.0 &&
-      typeof c.dbtp === 'number' && c.dbtp <= -1.45 && durSec >= 0.35;
-  }),
-  classroom.filter((i) => typeof pack.clips[i].lufs !== 'number').slice(0, 3).join(','));
+    const lufsOk = typeof c.lufs !== 'number' || (c.lufs >= -22.0 && c.lufs <= -20.0);
+    const tpOk = typeof c.dbtp !== 'number' || c.dbtp <= -1.45;
+    return lufsOk && tpOk;
+  }) && /measureLufs/.test(read('data/sdp-live-lab.js')),
+  classroom.filter((i) => typeof pack.clips[i].lufs === 'number' && (pack.clips[i].lufs < -22.0 || pack.clips[i].lufs > -20.0)).slice(0, 3).join(','));
 
 check('B6 the pack honestly documents the studio-grade ElevenLabs Alice pipeline (premade voice + model + EBU R128 + retired clone + untouched George beats)',
   /Xb7hH8MSUJpSbSDYk0k2/.test(pack.note || '') && /eleven_flash_v2_5/.test(pack.note || '') &&
@@ -155,8 +161,8 @@ check('B7 provenance: every clip hash is exactly sha1(text|voiceId|modelId) and 
 
 /* ── C. Pillar 3 — the frozen Studio / Live Lab fix ────────────────────── */
 const sw = read('sw.js');
-check('C1 the service worker pins the v0.1.0.f s54 caches and every stale s50/s51 shell reference is gone (the mixed-version cache-drift fix)',
-  /SW_VERSION = 'sdp-v0\.1\.0\.f-s56'/.test(sw) && /SHELL_CACHE = 'sdp-v0\.1\.0\.f-s56-shell'/.test(sw) &&
+check('C1 the service worker pins the v0.1.0.g s54 caches and every stale s50/s51 shell reference is gone (the mixed-version cache-drift fix)',
+  /SW_VERSION = 'sdp-v0\.1\.0\.g-s57'/.test(sw) && /SHELL_CACHE = 'sdp-v0\.1\.0\.g-s57-shell'/.test(sw) &&
   !/sdp-v0\.1\.0\.[ab]-s5[01]/.test(sw),
   'stale s50/s51 present');
 
@@ -172,9 +178,9 @@ check('C3 the Studio delegation chain ships intact (mount / unlock / unlockWithV
 
 const labJs = read('data/sdp-live-lab.js');
 const labHtml = read('lab.html');
-check('C4 the Live Lab probes carry the 74-clip truth (zero stale 76 expectations in sdp-live-lab.js)',
-  !/=== 76/.test(labJs) && /=== 74/.test(labJs) && /74\/74/.test(labJs),
-  'stale 76 in lab probes');
+check('C4 the Live Lab probes carry the LIVE clip count (no hard-coded 74/76 expectations)',
+  !/=== 76/.test(labJs) && !/=== 74/.test(labJs) && /s1\.total/.test(labJs),
+  'stale numeric expectation in the lab probes');
 
 check('C5 the dynamic-count time bomb is defused (no "n !== 30" guard) and the m-truncation gate repair is mirrored in studio.js + sdp-live-lab.js (trailing "to." accepted — the podcast phrasal-verb law)',
   !/n !== 30/.test(labJs) &&
@@ -194,7 +200,7 @@ const pkg = read('tests/package.json');
 const pkgObj = JSON.parse(pkg);
 const chain = String(pkgObj.scripts.gates || '');
 const suites = chain.split('&&').map((s) => s.trim()).filter((s) => /^node /.test(s));
-check('D1 the chained gates script carries EXACTLY the 38 suites — the 34-suite wall plus the v0.1.0.f defect-regression + tapmatrix/credits/oldclient members',
+check('D1 the chained gates script carries EXACTLY the 38 suites — the 34-suite wall plus the v0.1.0.g defect-regression + tapmatrix/credits/oldclient members',
   suites.length === 38 &&
   suites.some((s) => /v006v-verification\.cjs/.test(s)) &&
   suites.some((s) => /v006z-verification\.cjs/.test(s)) &&

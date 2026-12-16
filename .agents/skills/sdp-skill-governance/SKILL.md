@@ -1,7 +1,7 @@
 ---
 name: sdp-skill-governance
 description: Strict Skill Discipline and Controlled Self-Evolution law for Smart Dictation Player — how Z.ai and Arena.ai may safely edit a skill ONLY when a verified production bug or gate failure reveals a missing rule, under the hard guardrails (no invariant deletion, no external scripts, no secrets, G31 validation before commit).
-sdp-release: 0.1.0.f
+sdp-release: 0.1.0.g
 ---
 
 # sdp-skill-governance — Strict Skill Discipline & Controlled Self-Evolution

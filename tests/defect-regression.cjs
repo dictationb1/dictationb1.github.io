@@ -1,12 +1,12 @@
 #!/usr/bin/env node
 'use strict';
-/* v0.1.0.f — REAL-CHROMIUM DEFECT REGRESSION SUITE (G34, permanent).
- * Proves the five owner defects STAY FIXED after the v0.1.0.f repair:
+/* v0.1.0.g — REAL-CHROMIUM DEFECT REGRESSION SUITE (G34, permanent).
+ * Proves the five owner defects STAY FIXED after the v0.1.0.g repair:
  *   B  the guide veil (Maybe later / Escape / Exit Tour / finish / lock)
  *   C2 pause freezes countdown + audio; caption/state agree; ONE resume
  *      position after reload; leaving Player->Words stops background audio
  *   D  no transient 0-words on boot; coverage/reused never a false 0
- *   F  Auto-Fill never rewrites the STEP 1 word list (exact Session 15)
+ *   F  Auto-Fill never rewrites the STEP 1 word list (the exact published session)
  *   H  showToast paints its text (publish confirmation visible)
  * Exits non-zero on any FAIL. Node 22, playwright-core + @sparticuz/chromium. */
 const path = require('node:path');
@@ -23,7 +23,12 @@ function check(name, ok, detail) {
   console.log((ok ? 'PASS  ' : 'FAIL  ') + name + (ok ? '' : '  [' + String(detail || '').slice(0, 150) + ']'));
   return ok;
 }
-const SESSION15 = 'mouse mat|mp3 player|online|operator|parcel|password|photograph|photography|podcast|postcard|printer|programme|reply|ring up|robot|screen|server|sign up|smartphone|social media|software|switch off|telephone|text message|upload|video clip|volume|webcam|web page|website';
+/* v0.1.0.g: the live classroom list is READ from the shipped payload — the
+   Session-15 literal went stale the moment the class rotated. */
+const { PINS } = require('./shipped-pins.cjs');
+const SHIPPED_SESSION = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/session.json'), 'utf8'));
+const LIVE_WORDS = ((SHIPPED_SESSION.session && SHIPPED_SESSION.session.words) || SHIPPED_SESSION.words || []).map((w) => String(w.w).toLowerCase());
+const LIVE_LIST = LIVE_WORDS.join('|');
 
 async function launch() {
   const executablePath = process.env.SDP_BROWSER_BIN || await serverChromium.executablePath();
@@ -38,7 +43,7 @@ async function openPage(browser, origin, viewport, opts) {
     window.__SDP_TEST_RECOVERY_PIN__ = '13572468';
     try {
       localStorage.setItem('sdp.guide_seen', '0.0.6.z');
-      localStorage.setItem('sdp.settings', JSON.stringify({ appliedSettingsRev: 101, langResetV001e: true, defaultsResetV001f: true, guideAutoPlay: false, briefingSeen: '0.0.6.z' }));
+      localStorage.setItem('sdp.settings', JSON.stringify({ appliedSettingsRev: Number(PINS.settingsRev) + 5, langResetV001e: true, defaultsResetV001f: true, guideAutoPlay: false, briefingSeen: '0.0.6.z' }));
     } catch (e) {}
   });
   const page = await context.newPage();
@@ -53,7 +58,7 @@ async function openPage(browser, origin, viewport, opts) {
   return { context, page, errors };
 }
 async function unlock(page) {
-  /* v0.1.0.f (self-learned F1-markup-race): a single 700 ms sleep assumed the
+  /* v0.1.0.g (self-learned F1-markup-race): a single 700 ms sleep assumed the
      unlock handshake always finishes that fast; on a loaded runner it did not,
      so the very next probe ran against a locked Studio and the LAW under test
      was never reached. Poll for the real state instead of guessing a delay. */
@@ -142,7 +147,7 @@ function noneIn(dom) { return !dom.shade && !dom.spot && !dom.tip && !dom.welcom
       const locked = await page.evaluate(() => !window.SDP.Studio.isUnlocked());
       check('B8 auto-lock during the guide removes ALL guide DOM', locked && noneIn(await guideDom(page)), 'locked=' + locked + ' ' + JSON.stringify(await guideDom(page)));
 
-      /* ── B9 (v0.1.0.f, self-learned guide-reopen race) ──────────────────
+      /* ── B9 (v0.1.0.g, self-learned guide-reopen race) ──────────────────
          The auto-prompt fires 600 ms after boot; a lecturer who answers the
          card faster than that used to get the chooser (and its shade) mounted
          straight back over a clean Studio — indistinguishable from "the veil
@@ -217,6 +222,24 @@ function noneIn(dom) { return !dom.shade && !dom.spot && !dom.tip && !dom.welcom
       const s2 = await page.$('#btnStart');
       if (s2) await s2.click(); else await page.evaluate(() => window.SDP.Engine.start({}));
       await page.waitForTimeout(1500);
+      /* v0.1.0.g: the replay LAW must not depend on an external dictionary host
+         (this suite aborts every non-origin request). A 1-frame local clip is
+         injected for the current word so playWord() has a real tier to play. */
+      await page.evaluate(() => {
+        /* a real SAME-ORIGIN clip (tests/fixtures/silent.wav) — the replay law
+           must never depend on an external host or an inline data: URL. */
+        const SILENT = '/tests/fixtures/silent.wav';
+        try {
+          const list = (window.SDP.Sync && window.SDP.Sync.words) ? window.SDP.Sync.words() : [];
+          const w = list[window.SDP.Engine.config().index] || {};
+          const key = String((w && w.w) || '').toLowerCase();
+          if (key && window.SDP.Speech && window.SDP.Speech.injectClips) {
+            const patch = {}; patch[key] = SILENT; patch['words.' + key] = SILENT;
+            window.SDP.Speech.injectClips(patch);
+          }
+          window.__c6key = key;
+        } catch (e) { window.__c6key = 'ERR ' + e.message; }
+      });
       const idxBefore = await page.evaluate(() => window.SDP.Engine.config().index);
       const playsBefore = await page.evaluate(() => window.__plays.length);
       const rp = await page.$('#btnRepeat');
@@ -243,10 +266,10 @@ function noneIn(dom) { return !dom.shade && !dom.spot && !dom.tip && !dom.welcom
       const zeroFlash = seen.some((s) => /\b0 words\b|0-Word/i.test(s) && !/Loading/.test(s));
       check('D1 no transient 0-words flash on a fresh boot', !zeroFlash, seen.slice(0, 3).join(' | '));
       const settled = await page.evaluate(() => (document.getElementById('homeReadyBadge') || {}).textContent);
-      check('D2 home settles on Session 15 · 30 words', /30 words/.test(settled), settled);
+      check('D2 home settles on Session ' + PINS.session + ' · ' + PINS.wordCount + ' words', new RegExp('Session ' + PINS.session).test(String(settled)) && new RegExp(PINS.wordCount + ' words').test(String(settled)), settled);
       await unlock(page); await page.waitForTimeout(600);
       const c = await page.evaluate(() => { try { return window.SDP.Studio.clipCount(); } catch (e) { return -1; } });
-      check('D3 clipCount() reports the canonical 74 (aliases never counted)', c === 74, c);
+      check('D3 clipCount() reports the canonical family (aliases never counted)', c === PINS.clipCount, c + ' vs ' + PINS.clipCount);
       await context.close();
     }
 
@@ -254,7 +277,7 @@ function noneIn(dom) { return !dom.shade && !dom.spot && !dom.tip && !dom.welcom
     {
       const { context, page } = await openPage(browser, server.origin, { width: 390, height: 844 });
       await unlock(page);
-      /* v0.1.0.f (self-learned F1-markup-race): the Studio repaints its cards
+      /* v0.1.0.g (self-learned F1-markup-race): the Studio repaints its cards
          asynchronously after unlock, so a bare timeout left this probe running
          against a DOM that did not yet carry #studioBulkWords — the gate then
          reported 'no-bulk' (a harness race) instead of measuring the law. Wait
@@ -271,13 +294,13 @@ function noneIn(dom) { return !dom.shade && !dom.spot && !dom.tip && !dom.welcom
           cardWords: !!document.getElementById('studioCardWords'),
           ids: Array.prototype.slice.call(document.querySelectorAll('[id^=studio]')).slice(0, 12).map((n) => n.id)
         }));
-        check('F1 forced Auto-Fill keeps the STEP 1 list byte-identical (30 Session-15 words)', false, 'no-bulk ' + JSON.stringify(diag));
+        check('F1 forced Auto-Fill keeps the STEP 1 list byte-identical', false, 'no-bulk ' + JSON.stringify(diag));
         await context.close();
         return;
       }
-      const guard = await page.evaluate(() => {
+      const guard = await page.evaluate((list) => {
         try {
-          const words15 = 'mouse mat\nmp3 player\nonline\noperator\nparcel\npassword\nphotograph\nphotography\npodcast\npostcard\nprinter\nprogramme\nreply\nring up\nrobot\nscreen\nserver\nsign up\nsmartphone\nsocial media\nsoftware\nswitch off\ntelephone\ntext message\nupload\nvideo clip\nvolume\nwebcam\nweb page\nwebsite';
+          const words15 = String(list).split('|').join('\n'); /* v0.1.0.g: the shipped list */
           const bulk = document.getElementById('studioBulkWords');
           if (!bulk) return 'no-bulk';
           bulk.value = words15;
@@ -287,14 +310,14 @@ function noneIn(dom) { return !dom.shade && !dom.spot && !dom.tip && !dom.welcom
           window.SDP.Studio.enrichWords(words15, { force: true }, function () {});
           return JSON.stringify({ before: before, after: bulk.value });
         } catch (e) { return 'ERR ' + e.message; }
-      });
+      }, LIVE_LIST);
       let ok = false, detail = guard;
       try {
         const g = JSON.parse(guard);
-        ok = g.before === g.after && g.after.split('\n').length === 30 && g.after.split('\n').join('|') === SESSION15;
-        detail = '30 words byte-identical after forced enrich';
+        ok = g.before === g.after && g.after.split('\n').length === LIVE_WORDS.length && g.after.split('\n').map(function (x) { return String(x).toLowerCase().replace(/\s+/g, ' ').trim(); }).join('|') === LIVE_LIST;
+        detail = 'list byte-identical after forced enrich';
       } catch (e) { /* ERR string */ }
-      check('F1 forced Auto-Fill keeps the STEP 1 list byte-identical (30 Session-15 words)', ok, detail);
+      check('F1 forced Auto-Fill keeps the STEP 1 list byte-identical', ok, detail);
       await context.close();
     }
 

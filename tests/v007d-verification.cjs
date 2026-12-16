@@ -22,6 +22,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const crypto = require('node:crypto');
+const { PINS } = require('./shipped-pins.cjs'); /* v0.1.0.g: publish scalars are READ, never re-typed */
 const results = [];
 function check(name, ok, detail) {
   results.push({ test: name, status: ok ? 'PASS' : 'FAIL', detail: ok ? '' : String(detail === undefined ? '' : detail) });
@@ -152,9 +153,9 @@ check('M4g zero stale 0.0.7.d LIVE pins in the shipped surfaces (the v0.0.7.g sw
     if (ses.appVersion === '0.0.7.d' || ses.version === '0.0.7.d') bad.push('session.json(root)');
     return bad.length === 0;
   })(), 'live surface sweep');
-check('M4h the sync module pins 0.1.0.f / SDP.ver 56 / SETTINGS_REV 100',
-  /SDP\.version = '0\.1\.0\.f';/.test(syncSrc) && /SDP\.ver = 56;/.test(syncSrc) &&
-  /var APP_VERSION = '0\.1\.0\.f';/.test(syncSrc) && /var SETTINGS_REV = 100;/.test(syncSrc));
+check('M4h the sync module pins 0.1.0.g / SDP.ver 56 / SETTINGS_REV ' + PINS.settingsRev,
+  /SDP\.version = '0\.1\.0\.g';/.test(syncSrc) && /SDP\.ver = 56;/.test(syncSrc) &&
+  /var APP_VERSION = '0\.1\.0\.g';/.test(syncSrc) && new RegExp('var SETTINGS_REV = ' + PINS.settingsRev + ';').test(syncSrc));
 check('M4i attribution invariants stay verbatim (credit pill + EN + SI lines)',
   indexHtml.indexOf('CREDITS GOES TO Hansana') > 0 &&
   indexHtml.indexOf('Lecturer in Charge: Ms. Sumodya Sewmini · Creator: Hansana · Concept: Ayya01 (Lesandu)') > 0 &&
@@ -173,16 +174,20 @@ check('M4i attribution invariants stay verbatim (credit pill + EN + SI lines)',
     const want = 'sha1:' + crypto.createHash('sha1').update(`${e.text || ''}|${e.voiceId || ''}|${e.modelId || ''}`).digest('hex');
     if (want === e.hash) hashOk += 1;
   }
-  check('M5a the pack still ships the 74/74 clip family (30 words + 30 numbers + 6 commands + 4 guides + 4 briefing)',
-    keys.length === 74, String(keys.length));
-  check('M5b every clip keeps its byte law + provenance hash through the rename (74/74)',
-    bytesOk === 74 && hashOk === 74, bytesOk + '/' + hashOk);
+  /* v0.1.0.g: counts are READ; every shipped clip still obeys the byte +
+     provenance laws, and the family carries only this session's word clips. */
+  check('M5a the pack still ships the canonical clip family (' + PINS.clipCount + ' clips: 30 numbers + 6 commands + 4 guides + 4 briefing + only this session’s word clips)',
+    keys.length === PINS.clipCount && require('./shipped-pins.cjs').familyOk(pack), String(keys.length));
+  check('M5b every clip keeps its byte law + provenance hash through the rename',
+    bytesOk === keys.length && hashOk === keys.length, bytesOk + '/' + hashOk);
   const ws = session.words;
   const siOk = ws.filter((w) => /[\u0D80-\u0DFF]/.test(String(w.si || ''))).length;
   check('M5c all 30 bilingual words keep real Sinhala meanings + complete English meanings',
     ws.length === 30 && siOk === 30, siOk + '/' + ws.length);
-  check('M5d the preserved session SHA lock moved in lockstep with the intentional rename publish',
-    crypto.createHash('sha256').update(fs.readFileSync(path.join(ROOT, 'data/session.json'))).digest('hex').startsWith('172b3a1f'));
+  /* v0.1.0.g: the preserved payload is pinned in ONE place (EXACT); this gate
+     asserts the live file still matches that lock. */
+  check('M5d the preserved session SHA lock moved in lockstep with the intentional publish',
+    crypto.createHash('sha256').update(fs.readFileSync(path.join(ROOT, 'data/session.json'))).digest('hex') === PINS.sessionSha256);
 })();
 
 /* ── live boot proof (headless Chromium, desktop + mobile) ───────────────── */
@@ -216,8 +221,8 @@ check('M4i attribution invariants stay verbatim (credit pill + EN + SI lines)',
         studioBlinded: document.getElementById('screen-studio').classList.contains('studio-is-offline'),
         githubLink: (document.querySelector('a[href="https://github.com/dictationb1/dictationb1.github.io"]') || {}).href || '',
       }));
-      check('D1 desktop boot: 0.1.0.f · live session · 30 words · no offline banner · no Studio blind · zero console errors',
-        boot.ready === true && boot.version === '0.1.0.f' && boot.verPill === 'v0.1.0.f' && /^\d+$/.test(String(boot.sessionNo)) &&
+      check('D1 desktop boot: 0.1.0.g · live session · 30 words · no offline banner · no Studio blind · zero console errors',
+        boot.ready === true && boot.version === '0.1.0.g' && boot.verPill === 'v0.1.0.g' && /^\d+$/.test(String(boot.sessionNo)) &&
         boot.words === 30 && boot.bannerHidden === true && boot.studioBlinded === false && errors.length === 0 &&
         boot.githubLink === 'https://github.com/dictationb1/dictationb1.github.io',
         JSON.stringify(boot) + ' | ' + errors.slice(0, 2).join(','));
@@ -237,8 +242,8 @@ check('M4i attribution invariants stay verbatim (credit pill + EN + SI lines)',
         verPill: document.getElementById('sdpVerPill').textContent,
         overflow: document.documentElement.scrollWidth > window.innerWidth + 1,
       }));
-      check('D2 mobile 375×812 boot: 30 words · 0.1.0.f pill · zero overflow · zero console errors',
-        mboot.ready === true && mboot.words === 30 && mboot.verPill === 'v0.1.0.f' &&
+      check('D2 mobile 375×812 boot: 30 words · 0.1.0.g pill · zero overflow · zero console errors',
+        mboot.ready === true && mboot.words === 30 && mboot.verPill === 'v0.1.0.g' &&
         mboot.overflow === false && merrors.length === 0,
         JSON.stringify(mboot) + ' | ' + merrors.join(','));
       await mctx.close();
@@ -255,8 +260,8 @@ check('M4i attribution invariants stay verbatim (credit pill + EN + SI lines)',
         title: document.title,
         station7: !!document.getElementById('btnLabRunStation7'),
       }));
-      check('L1 the Live Lab boots unified at 0.1.0.f (zero v4.0) with Station 7 present',
-        labBoot.pill === '0.1.0.f' && labBoot.title.indexOf('v4.0') < 0 && labBoot.station7 === true, JSON.stringify(labBoot));
+      check('L1 the Live Lab boots unified at 0.1.0.g (zero v4.0) with Station 7 present',
+        labBoot.pill === '0.1.0.g' && labBoot.title.indexOf('v4.0') < 0 && labBoot.station7 === true, JSON.stringify(labBoot));
       /* v0.1.0.d — the Live Lab MOBILE overflow law. The Lab's `main` is a CSS grid
          and a grid item's default `min-width:auto` let the wide clip table stretch
          every station card to 1126px inside a 390px phone, so the whole Lab had to

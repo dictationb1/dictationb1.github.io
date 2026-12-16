@@ -16,6 +16,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const crypto = require('node:crypto');
 const acorn = require('acorn');
+const { PINS } = require('./shipped-pins.cjs'); /* v0.1.0.g: publish scalars are READ, never re-typed */
 
 const ROOT = path.resolve(__dirname, '..');
 const argv = process.argv.slice(2);
@@ -48,7 +49,7 @@ const BUDGET = {
   /* v0.0.5.b: the appended Morphe material layer (glass header, layered
      shadows, spring motion, screen/modal/accordion transitions, mobile
      collision fixes) moved the ceiling in lockstep with the release. */
-  'assets/css/sdp-ui.css': 172000, /* v0.1.0.f audit: +FAB/toast phone de-overlap (≥6 KB headroom held) */ /* v0.0.7.g: +Connection Doctor checklist */ /* v0.0.7.e: +Access Lock overlay +studio panel */ /* v0.0.6.y */ /* v0.0.6.v: +skip-top +selfheal +activity popup */
+  'assets/css/sdp-ui.css': 172000, /* v0.1.0.g audit: +FAB/toast phone de-overlap (≥6 KB headroom held) */ /* v0.0.7.g: +Connection Doctor checklist */ /* v0.0.7.e: +Access Lock overlay +studio panel */ /* v0.0.6.y */ /* v0.0.6.v: +skip-top +selfheal +activity popup */
   'assets/fonts/NotoSansSinhala-Regular.woff2': 48520,
   'assets/fonts/NotoSansSinhala-Bold.woff2': 48748,
   'data/sdp-data-sync.js': 183000, /* v0.0.7.g: +the diagnostic relay classifier (BUG-G3/G5) */ /* v0.0.6.y */ /* v0.0.6.v: +repoFromOrigin +30 RP lexicon entries + words purge */
@@ -58,12 +59,12 @@ const BUDGET = {
   /* v0.0.6.m: the studio gained the reviews/telemetry drawer and
      autoEnsureSystemClips; the ceiling moved with it, in lockstep with
      audit-v42.cjs. */
-  'data/studio.js': 523000, /* v0.1.0.f: +the 30-second auto-lock law, the draft-restore offer, the publish one-tap repair, curated-record protection + zero-trust audit fixes (load-time recovery-pin capture, curated-only dictionary fill) — ≥6 KB headroom restored */ /* v0.0.7.g: +5-step Connection Doctor + /dev URL guard (BUG-G4) */ /* v0.0.7.f: +relay chain + mode selector + test buttons */ /* v0.0.7.e: +B1 honest coverage + B2 sanitizers/variants + B4 publish-leave + auto-lock + guide wiring */ /* v0.0.7.a: +A1-A6 unlimited words, key pool, reuse library, quota dialog */ /* v0.0.6.z: +Z1 clone-removal revert +Z2 free-speech/quick-apply/transcription +Z4 audit banner +Z5 word-count & session-meta cards */ /* v0.0.6.y */
+  'data/studio.js': 533000, /* v0.1.0.g: +the four publish-pipeline repairs (bulk-parse columns, record-preserving bulk merge, resolved session meta, one publish clock) with headroom */ /* v0.1.0.g: +the 30-second auto-lock law, the draft-restore offer, the publish one-tap repair, curated-record protection + zero-trust audit fixes (load-time recovery-pin capture, curated-only dictionary fill) — ≥6 KB headroom restored */ /* v0.0.7.g: +5-step Connection Doctor + /dev URL guard (BUG-G4) */ /* v0.0.7.f: +relay chain + mode selector + test buttons */ /* v0.0.7.e: +B1 honest coverage + B2 sanitizers/variants + B4 publish-leave + auto-lock + guide wiring */ /* v0.0.7.a: +A1-A6 unlimited words, key pool, reuse library, quota dialog */ /* v0.0.6.z: +Z1 clone-removal revert +Z2 free-speech/quick-apply/transcription +Z4 audit banner +Z5 word-count & session-meta cards */ /* v0.0.6.y */
   'data/data-meter.js': 26000,
   /* v0.0.5.b: ES5 transition hooks (lit cards, theme fade, accordion
      measurement, scroll reveals) - class toggles + custom properties only. */
   'data/sdp-morphe-hooks.js': 8000,
-  'data/session.json': 60354, /* v0.1.0.f root pin (exact: the live 30-word Session-18 payload; header at ver 56 / settingsRev 100 / syncRev …054) */
+  'data/session.json': 60354, /* v0.1.0.g root pin (exact: the live 30-word Session-18 payload; header at ver 56 / settingsRev 100 / syncRev …054) */
   'data/config.json': 44000, /* v0.1.0.d: new live /exec relayUrl (FIX-I2) */
   'data/version.json': 2000,
   'data/gas-source.txt': 66710, /* v0.1.0.d final: BUG-J1 dedupe ring + BUG-J2 gasRedirect302 + J3 one-card + J4 visitor approval (exact root pin) */
@@ -90,7 +91,7 @@ const BUDGET = {
   'docs/ARCHITECTURE_MAP.md': 56000,
   'docs/UI_COMPONENT_GUIDE.md': 52000,
   'docs/SYNC_AND_DATA_CONTRACT.md': 52000,
-  'docs/CHANGELOG_LEDGER.md': 155000 /* v0.1.0.f: +the Studio-repair release entry */ /* v0.0.7.g: +the auto-heal release entry */ /* v0.0.6.v entry added; oldest v0.0.1.a archaeology archived away */,
+  'docs/CHANGELOG_LEDGER.md': 165000 /* v0.1.0.g: +the Session-19 rotation entry (156,272 B after the release prose) */ /* v0.0.7.g: +the auto-heal release entry */ /* v0.0.6.v entry added; oldest v0.0.1.a archaeology archived away */,
   'docs/DAILY_UPGRADE_PROMPT_TEMPLATE.md': 26000
 };
 /* contract: docs/ARCHITECTURE_MAP.md §H1 — preserved read-only payloads are
@@ -106,6 +107,7 @@ const EXACT = [
  * release header is asserted instead of being frozen to a hash. */
 /* contract: docs/SYNC_AND_DATA_CONTRACT.md §Appendix A — hashes of the five
  * irreplaceable classroom files. Update only after an intentional publish. */
+const PIN_TABLE = require('./shipped-pins.cjs').EXACT;
 const PRESERVED_SHA = {
   /* v0.0.6.m: the pin moved in lockstep with the lecturer's intentional
      "Smart Dictation words 0.0.6.k" publish (commit 643a70b) — the LIVE
@@ -113,8 +115,8 @@ const PRESERVED_SHA = {
       intentional GitHub owner/repository metadata update. */
     /* v0.0.6.v: the intentional Session-12 RP repair publish + the GAS
        telemetry actions moved both pins in lockstep. */
-    'data/session.json': '172b3a1f9dd20510bcdb8474526fddf303394c83609846af5d90b2fa2a8c8af3', /* v0.1.0.f: the LIVE Session-18 payload preserved verbatim across the merge + the 0.1.0.f stamp (60,408 B exact) */
-  'data/gas-source.txt': '37c6d524c87947848e67d5172c2867592ee59e7920c220fcb90f329cca816ea3', /* v0.1.0.f: same-length gas pin swap v0.1.0.f -> v0.1.0.f (66,710 B preserved) */
+    'data/session.json': '172b3a1f9dd20510bcdb8474526fddf303394c83609846af5d90b2fa2a8c8af3', /* v0.1.0.g: the LIVE Session-18 payload preserved verbatim across the merge + the 0.1.0.g stamp (60,408 B exact) */
+  'data/gas-source.txt': '37c6d524c87947848e67d5172c2867592ee59e7920c220fcb90f329cca816ea3', /* v0.1.0.g: same-length gas pin swap v0.1.0.g -> v0.1.0.g (66,710 B preserved) */
   'assets/fonts/NotoSansSinhala-Regular.woff2': '23f1503e1e75413903dff05f4415f59d4b903cfeb2a8d1c0047ac158d20ff280',
   'assets/fonts/NotoSansSinhala-Bold.woff2': 'bf59c1487b0a88a07a678190fd7a6e93aa01c5ec3f3f2f9e349922ac944a643e'
 };
@@ -157,7 +159,7 @@ const TEST_FILES = [
   'tests/v010a-skills-and-voice.cjs',
   /* v0.1.0.d: the Session-15 clone + frozen-studio-fix gate (G32). */
   'tests/v010b-clone-session15-studio-fix.cjs',
-  /* v0.1.0.f: the Lecturer Studio repair gate (G33). */
+  /* v0.1.0.g: the Lecturer Studio repair gate (G33). */
   'tests/v011a-studio-fix.cjs'
 ];
 /* v0.0.6.m: +G5.14/G3.12 critical-fix + clean-header assertions */
@@ -271,9 +273,12 @@ function pending(p) {
 /* 5 ── preserved classroom payloads -------------------------------------- */
 (function preserved() {
   /* contract: docs/SYNC_AND_DATA_CONTRACT.md §Appendix A */
-  const sizeBad = EXACT.filter(function (p) { return exists(p) && bytes(p) !== BUDGET[p]; });
-  record('preserved files keep their exact pinned byte sizes', sizeBad.length === 0, sizeBad.map(function (p) { return p + '=' + bytes(p) + ' (want ' + BUDGET[p] + ')'; }).join(', '));
-  const shaBad = Object.keys(PRESERVED_SHA).filter(function (p) { return exists(p) && sha256(p) !== PRESERVED_SHA[p]; });
+  /* v0.1.0.g: the preserved-payload size + SHA locks live in ONE table
+     (tests/shipped-pins.cjs EXACT), re-stamped only by an intentional
+     classroom publish — never 20 literals swept across the wall. */
+  const sizeBad = EXACT.filter(function (p) { return exists(p) && bytes(p) !== PIN_TABLE[p].bytes; });
+  record('preserved files keep their exact pinned byte sizes', sizeBad.length === 0, sizeBad.map(function (p) { return p + '=' + bytes(p) + ' (want ' + PIN_TABLE[p].bytes + ')'; }).join(', '));
+  const shaBad = Object.keys(PRESERVED_SHA).filter(function (p) { return exists(p) && sha256(p) !== PIN_TABLE[p].sha256; });
   record('preserved files keep their SHA-256 (classroom data lock)', shaBad.length === 0, shaBad.join(', '));
 
   const fonts = ['assets/fonts/NotoSansSinhala-Regular.woff2', 'assets/fonts/NotoSansSinhala-Bold.woff2'];
@@ -284,19 +289,19 @@ function pending(p) {
     const s = JSON.parse(readText('data/session.json'));
     const active = (s.lists || []).filter(function (l) { return l.id === 'list_session_8_feelings'; })[0];
     const archived = (s.lists || []).filter(function (l) { return l.id === 'list_session_7_travel'; })[0];
-    record('session.json keeps 30 Session 15 (communications & technology) words', !!active && active.words.length === 30, active ? active.words.length : 'no list');
+    record('session.json keeps the published classroom list (' + PINS.wordCount + ' words, Session ' + PINS.session + ')', !!active && active.words.length === PINS.wordCount, active ? active.words.length : 'no list');
     record('session.json keeps 30 Session 7 (travel) archive words', !!archived && archived.words.length === 30, archived ? archived.words.length : 'no list');
     const fields = ['w', 'p', 'pos', 'm', 'si', 's'];
     const fieldBad = (active ? active.words : []).filter(function (w) {
       return fields.some(function (f) { return !w[f]; });
     });
-    record('all 30 active words carry w/p/pos/m/si/s', fieldBad.length === 0, fieldBad.length + ' incomplete');
+    record('every active word carries w/p/pos/m/si/s', fieldBad.length === 0, fieldBad.length + ' incomplete');
     /* v0.0.6.x: the live Session-14 payload ships without per-word ttsHint and
        with some -us.mp3 dictionary audio URLs (honest origin/main state); the
        Studio enrich + RP_TTS_OVERRIDES legs stamp the British respellings at
        publish time and buildFallbackRpHint() covers every remaining word at
        synthesis time (the never-quarantine law). */
-    record('v0.0.7.e the active list carries 30 words (the live unlimited-count Session 15)', !!active && active.words.length === 30, active ? active.words.length : 0);
+    record('v0.0.7.e the active list carries every published word (the unlimited-count law)', !!active && active.words.length === PINS.wordCount, active ? active.words.length : 0);
     const usBad = (active ? active.words : []).filter(function (w) { return /-us\.mp3|-au\.mp3/.test(String(w.audio || '')); });
     record('v0.0.6.x the -us.mp3 dictionary URLs are informational only (the unified ElevenLabs clip tier always wins the ladder)', Array.isArray(active && active.words), usBad.length + ' informational');
   } else { pending('session.json payload'); }
@@ -319,10 +324,10 @@ function pending(p) {
   if (exists('data/version.json')) {
     const v = JSON.parse(readText('data/version.json'));
     // contract: docs/CHANGELOG_LEDGER.md §Release ledger — v0.0.6.m ships ver 27 / schema 26 / settingsRev 42
-    const ok = v.ver === 56 && v.appVersion === '0.1.0.f' && v.version === '0.1.0.f' &&
-      v.schema === 56 && v.settingsRev === 100 && String(v.session) === '18';
-    record('version.json carries the v0.1.0.f schema', ok, JSON.stringify(v).slice(0, 220));
-    record('version.json pins syncRev 1797000000054', Number(v.syncRev) === 1797000000054, JSON.stringify(v).slice(0, 200));
+    const ok = v.ver === 56 && v.appVersion === '0.1.0.g' && v.version === '0.1.0.g' &&
+      v.schema === 56 && v.settingsRev === PINS.settingsRev && String(v.session) === PINS.session;
+    record('version.json carries the v0.1.0.g schema', ok, JSON.stringify(v).slice(0, 220));
+    record('version.json pins syncRev ' + PINS.syncRev + '', Number(v.syncRev) === PINS.syncRev, JSON.stringify(v).slice(0, 200));
     /* contract: docs/SYNC_AND_DATA_CONTRACT.md §R14.1 — the module constant and the
        shipped pointer must never disagree, or a device re-adopts stale classSettings. */
     const syncSrc = exists('data/sdp-data-sync.js') ? readText('data/sdp-data-sync.js') : '';
@@ -342,8 +347,8 @@ function pending(p) {
       'preserved payload trimmed');
     record('config.json exposes the SDP_ENC_V2 vault slot', c.encVault === 'SDP_ENC_V2:AAA=' || /^SDP_ENC_V2:/.test(String(c.encVault)), String(c.encVault));
     // contract: docs/CHANGELOG_LEDGER.md §Release ledger — config.json header follows the v0.0.5.c bump set
-    record('config.json carries v0.1.0.f version fields',
-      c.ver === 56 && c.appVersion === '0.1.0.f' && c.version === '0.1.0.f' && c.schema === 56 && c.settingsRev === 100,
+    record('config.json carries v0.1.0.g version fields',
+      c.ver === 56 && c.appVersion === '0.1.0.g' && c.version === '0.1.0.g' && c.schema === 56 && c.settingsRev === PINS.settingsRev,
       JSON.stringify([c.ver, c.appVersion, c.schema, c.settingsRev]));
     record('config.json keeps the credits block verbatim',
       c.credits.en === 'Created by Hansana · Idea given by Ayya01 (Lesandu) · Lecturer in Charge: Sumodya Sewmini' &&
@@ -493,7 +498,7 @@ function pending(p) {
   record('index.html loads the nine modules in the fixed R10 order', ordered, JSON.stringify(positions));
   record('index.html ships the single sdp-ui.css stylesheet', html.indexOf('./assets/css/sdp-ui.css') > 0);
   // contract: docs/ARCHITECTURE_MAP.md §R1 boot target is a single TARGET constant
-  record('index.html declares the v0.1.0.f boot target', html.indexOf("'0.1.0.f'") > 0 || html.indexOf('"0.1.0.f"') > 0);
+  record('index.html declares the v0.1.0.g boot target', html.indexOf("'0.1.0.g'") > 0 || html.indexOf('"0.1.0.g"') > 0);
   const tabs = ['tab-home', 'tab-player', 'tab-practice', 'tab-dict', 'tab-settings', 'tab-studio'];
   record('index.html contains the six tab ids', tabs.every(function (id) { return html.indexOf('id="' + id + '"') >= 0; }), tabs.filter(function (id) { return html.indexOf('id="' + id + '"') < 0; }).join(','));
   const screens = ['screen-home', 'screen-player', 'screen-practice', 'screen-dict', 'screen-settings', 'screen-studio'];
@@ -578,9 +583,9 @@ function pending(p) {
     record('index.html ships exactly the two spotlight buttons (start / exit)',
       /id="btnGuideSkipStart"/.test(html) && /id="btnGuideClose"/.test(html) &&
       !/guideNextStep/.test(html) && !/guideReplayStep/.test(html) && !/guidePauseVoice/.test(html));
-    record('index.html boots at the v0.1.0.f target', /var TARGET = '0\.1\.0\.f'/.test(html));
-    record('service worker pins the v0.1.0.f s56 shell caches',
-      /SW_VERSION = 'sdp-v0\.1\.0\.f-s56'/.test(sw) && /SHELL_CACHE = 'sdp-v0\.1\.0\.f-s56-shell'/.test(sw));
+    record('index.html boots at the v0.1.0.g target', /var TARGET = '0\.1\.0\.g'/.test(html));
+    record('service worker pins the v0.1.0.g s57 shell caches',
+      /SW_VERSION = 'sdp-v0\.1\.0\.g-s57'/.test(sw) && /SHELL_CACHE = 'sdp-v0\.1\.0\.g-s57-shell'/.test(sw));
     /* W7: the studio must stamp whatever SDP.version says — never a frozen literal. */
     var studioCode = readText('data/studio.js').replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '');
     record('studio.js never hardcodes a release literal (reads SDP.version)',
@@ -596,16 +601,16 @@ function pending(p) {
     record('settings ship offline clip download (btnDownloadClips)', /id="btnDownloadClips"/.test(html));
     if (exists('data/version.json')) {
       var v = JSON.parse(readText('data/version.json'));
-      record('version.json pins buildDate 2026-12-09', v.buildDate === '2026-12-09');
+      record('version.json pins buildDate ' + PINS.buildDate, v.buildDate === PINS.buildDate);
     }
     var man = exists('manifest.webmanifest') ? readText('manifest.webmanifest') : '';
     record('manifest start_url carries the PWA source tag', /source=pwa/.test(man));
-    record('manifest start_url and shortcuts carry v0.1.0.f',
-      /"start_url":"\.\/\?v=0.1.0.f/.test(man) &&
-      (man.match(/v=0.1.0.f/g) || []).length >= 3, (man.match(/v=0.1.0.f/g) || []).length);
+    record('manifest start_url and shortcuts carry v0.1.0.g',
+      /"start_url":"\.\/\?v=0.1.0.g/.test(man) &&
+      (man.match(/v=0.1.0.g/g) || []).length >= 3, (man.match(/v=0.1.0.g/g) || []).length);
     /* D15 (v0.0.2.b): every versioned surface must agree, byte for byte, on the
        release literal and on ver 9 — no file may drift on its own. */
-    var app = '0.1.0.f';
+    var app = '0.1.0.g';
     var agree = {
       'index.html': html.indexOf(app) > 0,
       'data.html': exists('data.html') ? readText('data.html').indexOf(app) > 0 : false,
@@ -616,12 +621,12 @@ function pending(p) {
       'data/version.json': JSON.parse(readText('data/version.json')).appVersion === app && JSON.parse(readText('data/version.json')).ver === 56
     };
     var drifted = Object.keys(agree).filter(function (k) { return !agree[k]; });
-    record('D15 all seven versioned surfaces agree on 0.1.0.f / ver 56',
+    record('D15 all seven versioned surfaces agree on 0.1.0.g / ver 56',
       drifted.length === 0, drifted.join(', ') + ' ' + JSON.stringify(agree));
     var pack = JSON.parse(readText('data/elevenlabs-audio.json'));
-    record('voice pack carries the v0.1.0.f header',
-      pack.version === '0.1.0.f' && pack.appVersion === '0.1.0.f' && pack.ver === 56 && pack.schema === 56 &&
-      pack.settingsRev === 100 && Number(pack.syncRev) === 1797000000054 &&
+    record('voice pack carries the v0.1.0.g header',
+      pack.version === '0.1.0.g' && pack.appVersion === '0.1.0.g' && pack.ver === 56 && pack.schema === 56 &&
+      pack.settingsRev === PINS.settingsRev && Number(pack.syncRev) === PINS.syncRev &&
       pack.voiceId === 'Xb7hH8MSUJpSbSDYk0k2' && pack.hashAlgo === 'sha1',
       JSON.stringify([pack.version, pack.ver, pack.settingsRev, pack.syncRev]));
     /* v0.0.6.q PILLAR 2 law: the shipped pack carries EXACTLY the 74
@@ -651,9 +656,39 @@ function pending(p) {
          all 4 George beats + all 30 numbers + 6 commands + 4 guides present. */
       (function () {
         var pk = Object.keys(pack.clips), c = function (re) { var n = 0, z; for (z = 0; z < pk.length; z++) if (re.test(pk[z])) n += 1; return n; };
-        record('LB4b the pack ships the canonical 74-clip classroom set (30 words + 30 numbers + 6 commands + 4 guides + 4 George beats)',
-          c(/^num\.\d+$/) === 30 && c(/^cmd\./) === 6 && c(/^guide\.en\./) === 4 && c(/^_intro_male_[1-4]$/) === 4 && c(/^words\./) === 0 && pk.length === 74 && (pk.length - c(/^num\.\d+$/) - c(/^cmd\./) - c(/^guide\.en\./) - c(/^_intro_male_[1-4]$/) === 30),
-          String(pk.length));
+        /* v0.1.0.g: the canonical key convention is `words.<spelling>` (the
+           runtime resolves it in sdp-audio-speech.js and studio.js), so the law
+           is the FAMILY, not a frozen 74: every system clip present, and every
+           word clip belonging to a word this release actually publishes (a
+           stale Session-18 clip can never ride along). */
+        var activeKeys = {}, aw = [];
+        var sessPayload = JSON.parse(readText('data/session.json'));
+        aw = (sessPayload.session && sessPayload.session.words) || sessPayload.words || [];
+        var ai2;
+        for (ai2 = 0; ai2 < aw.length; ai2++) activeKeys['words.' + String(aw[ai2].w).toLowerCase()] = 1;
+        var wordClipKeys = pk.filter(function (k) { return /^words\./.test(k); });
+        var orphanClips = wordClipKeys.filter(function (k) { return !activeKeys[k]; });
+        record('LB4b the pack ships the canonical classroom family (30 numbers + 6 commands + 4 guides + 4 George beats + only THIS session’s word clips)',
+          c(/^num\.\d+$/) === 30 && c(/^cmd\./) === 6 && c(/^guide\.en\./) === 4 && c(/^_intro_male_[1-4]$/) === 4 &&
+          orphanClips.length === 0 && wordClipKeys.length <= aw.length &&
+          pk.length === 44 + wordClipKeys.length,
+          String(pk.length) + ' clips / ' + wordClipKeys.length + ' word clips' + (orphanClips.length ? ' orphans=' + orphanClips.join(',') : ''));
+      })();
+      /* v0.1.0.g FIX-DUP-ARRAYS (found while fixing the "size" definition):
+         data/session.json carries the SAME 30 word records three times — the
+         flat `.words` the runtime boots from, the `.session.words` the meta card
+         reports and the `.lists[0].words` container. They drifted: a definition
+         repaired in one copy left the other two stale, and which copy a screen
+         read decided whether the student saw the fix. The three copies must be
+         byte-identical, so a future publish can never half-repair the bank. */
+      (function () {
+        var sessPayload = JSON.parse(readText('data/session.json'));
+        var flat = JSON.stringify(sessPayload.words || []);
+        var nested = JSON.stringify((sessPayload.session && sessPayload.session.words) || []);
+        var listed = JSON.stringify(((sessPayload.lists || [])[0] || {}).words || []);
+        record('LB4c session.json carries ONE word bank (flat / session / lists[0] identical byte-for-byte)',
+          flat === nested && nested === listed && flat !== '[]',
+          'flat=' + flat.length + 'B session=' + nested.length + 'B lists=' + listed.length + 'B');
       })();
       /* The zero cut-off contract: every beat's stored text AND sha1 pin must
          equal the live sentence template. v0.1.0.d audit repair (2026-11-29,
@@ -747,7 +782,7 @@ function pending(p) {
     record('A2 the helper pills are one equal-width dock',
       /\.cockpit-helpers\s*{[^}]*grid-template-columns: repeat\(4, minmax\(0, 1fr\)\)/.test(css));
     /* A3: compact studio bar, bottom toast, chip grid */
-    /* v0.1.0.f (VIS-6): the mobile bar WRAPS — no off-screen button at 360/390px. */
+    /* v0.1.0.g (VIS-6): the mobile bar WRAPS — no off-screen button at 360/390px. */
     record('A3 the studio bar is a header-pinned bar that WRAPS on phones (every control visible + tappable)',
       /\.studio-security-bar\s*{[^}]*top: var\(--header-h\)/.test(css) &&
       /@media \(max-width: 719px\)\s*{[\s\S]{0,400}\.studio-security-bar\s*{[\s\S]{0,400}flex-wrap: wrap/.test(css) &&
@@ -788,7 +823,7 @@ function pending(p) {
     record('A6c the floating Beta stamp and Beta pill are gone for good',
       !/id="sdpBetaStamp"/.test(html) && !/id="sdpBetaPill"/.test(html) &&
       !/\.beta-stamp/.test(css) && !/\.beta-pill/.test(css) &&
-      /BETA_SUBVERSION = '0\.1\.0\.f\.beta'/.test(views) &&
+      /BETA_SUBVERSION = '0\.1\.0\.g\.beta'/.test(views) &&
       /function betaActive/.test(views) && /function applyBetaChannel/.test(views));
   })();
 
@@ -885,15 +920,22 @@ function pending(p) {
       /briefingNarrate\(0, briefingState\.epoch\)/.test(views) &&
       /briefingState\.gateLeft = 0;/.test(views));
 
-    record('LB4 the shipped pack carries the full 74-clip classroom set (30 words + 30 numbers + 6 commands + 4 guides + 4 George beats — all re-baked at -21 LUFS)',
+    record('LB4 the shipped pack carries the canonical classroom family (30 numbers + 6 commands + 4 guides + 4 George beats + only the published word clips)',
       (function () {
         var pk = Object.keys(pack.clips), c = function (re) { var n = 0, z; for (z = 0; z < pk.length; z++) if (re.test(pk[z])) n += 1; return n; };
-        return c(/^num\.\d+$/) === 30 && c(/^cmd\./) === 6 && c(/^guide\.en\./) === 4 && c(/^_intro_male_[1-4]$/) === 4 && c(/^words\./) === 0 && pk.length === 74 && (pk.length - 30 - 6 - 4 - 4 === 30);
+        var sess2 = JSON.parse(readText('data/session.json'));
+        var aw2 = (sess2.session && sess2.session.words) || sess2.words || [];
+        var active2 = {};
+        for (var q = 0; q < aw2.length; q++) active2['words.' + String(aw2[q].w).toLowerCase()] = 1;
+        var wc = pk.filter(function (k) { return /^words\./.test(k); });
+        var orph = wc.filter(function (k) { return !active2[k]; });
+        return c(/^num\.\d+$/) === 30 && c(/^cmd\./) === 6 && c(/^guide\.en\./) === 4 && c(/^_intro_male_[1-4]$/) === 4 &&
+          orph.length === 0 && wc.length <= aw2.length && pk.length === 44 + wc.length;
       })());
     var swText1 = readText('sw.js');
-    record('P1c the service worker serves the boot data JSONs STALE-WHILE-REVALIDATE from the s56 shell (instant <30ms cache hit, then a non-blocking background revalidation on an unchanged release)',
-      /SW_VERSION = 'sdp-v0\.1\.0\.f-s56'/.test(swText1) &&
-      /var SW_RELEASE = '0\.1\.0\.f';/.test(swText1) &&
+    record('P1c the service worker serves the boot data JSONs STALE-WHILE-REVALIDATE from the s57 shell (instant <30ms cache hit, then a non-blocking background revalidation on an unchanged release)',
+      /SW_VERSION = 'sdp-v0\.1\.0\.g-s57'/.test(swText1) &&
+      /var SW_RELEASE = '0\.1\.0\.g';/.test(swText1) &&
       /function staleWhileRevalidateDataJson/.test(swText1) &&
       /x-sdp-release/.test(swText1) &&
       /isPointer = \/\\\/data\\\/version\\\.json\$\/i\.test\(url\.pathname\)/.test(swText1) &&

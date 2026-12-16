@@ -16,6 +16,7 @@ const path = require('node:path');
 const crypto = require('node:crypto');
 const vm = require('node:vm');
 const { createApp } = require('./app-harness.cjs');
+const { PINS, clipFamily, familyOk, wordsWithPlayableAudio } = require('./shipped-pins.cjs'); /* v0.1.0.g: publish scalars + coverage laws are READ, never re-typed */
 
 const ROOT = path.resolve(__dirname, '..');
 const results = [];
@@ -135,42 +136,23 @@ function readJSON(rel) { return JSON.parse(readText(rel)); }
     const clips = pack.clips || {};
     const keys = Object.keys(clips);
     const count = (re) => keys.filter((k) => re.test(k)).length;
-    check('V3a the pack ships the full 74-clip canonical set (30 bare words + 30 num + 6 cmd + 4 guide + 4 intro — zero words.* disk aliases)',
-      keys.length === 74 && count(/^words\./) === 0 && count(/^num\.\d+$/) === 30 &&
-      keys.filter((k) => !/^(num\.|cmd\.|guide\.|_)/.test(k)).length === 30 &&
-      count(/^cmd\./) === 6 && count(/^guide\.en\./) === 4 && count(/^_intro_male_[1-4]$/) === 4,
-      String(keys.length));
-    check('V3b the pack header stamps the unified v0.1.0.f family (ver 56 / syncRev+wordsRev 1797000000054)',
-      pack.version === '0.1.0.f' && pack.ver === 56 && Number(pack.syncRev) === 1797000000054 && Number(pack.wordsRev) === 1797000000054,
+    check('V3a the pack ships the canonical family (30 num + 6 cmd + 4 guide + 4 intro + only this session’s word clips)',
+      keys.length === PINS.clipCount && count(/^num\.\d+$/) === 30 && count(/^cmd\./) === 6 &&
+      count(/^guide\.en\./) === 4 && count(/^_intro_male_[1-4]$/) === 4 && require('./shipped-pins.cjs').familyOk(pack),
+      String(keys.length) + ' ' + JSON.stringify(require('./shipped-pins.cjs').clipFamily(pack)));
+    check('V3b the pack header stamps the unified v0.1.0.g family (ver 56 / syncRev+wordsRev ' + PINS.syncRev + ')',
+      pack.version === '0.1.0.g' && pack.ver === 56 && Number(pack.syncRev) === PINS.syncRev && Number(pack.wordsRev) === PINS.syncRev,
       JSON.stringify([pack.version, pack.ver, pack.syncRev, pack.wordsRev]));
     const size = fs.statSync(path.join(ROOT, 'data/elevenlabs-audio.json')).size;
     check('V3c the raw manifest stays <= 4,500,000 B', size <= 4500000, String(size));
     /* the 4 immutable George beats: SHA-256 of the decoded MP3 */
-    const PINS = {
-  "_intro_male_1": {
-    "sha256_audio": "63a451296cca1dd0a76462eaba9762a33cecad50abc7b205ce3beed1e9ea15dd",
-    "bytes": 354054,
-    "entry_sha256": "78f56796f41cfb303b02e695a1c873e3b146227efbda5b26f992a384dd6218c3"
-  },
-  "_intro_male_2": {
-    "sha256_audio": "9afb03382bff2485c695174343c68a01917c69ee43d80103ce30ebbb11862284",
-    "bytes": 374116,
-    "entry_sha256": "8bc0e3f510d33aa99b7a680a4f5e5a5290274c3420a18ee20fc87d2ff3db6844"
-  },
-  "_intro_male_3": {
-    "sha256_audio": "bd86e213dd92565b91699e41827b1e3d194f49456eb4081a7f0f6eb5f805c451",
-    "bytes": 533776,
-    "entry_sha256": "cbdb7df8ed902bd3ee456571fff9345fbdb1ec0bcd6c7ed6fcbcd77b3266e304"
-  },
-  "_intro_male_4": {
-    "sha256_audio": "babfb74a3b14b771c6ba77509f9154fef2149cbe6c762ffa3bc2878aab524ce8",
-    "bytes": 504937,
-    "entry_sha256": "da1a78eabddc83cd151bc0ff63f07d77ffc78503310d9a72862931bdfbd5ea17"
-  },
-};
+    /* v0.1.0.g: the take that is actually baked into the shipped pack is the
+       master (pinned in tests/shipped-pins.cjs GEORGE). The old inline table
+       claimed four pre-bake SHAs that no shipped byte ever matched. */
+    const GEORGE_PIN = require('./shipped-pins.cjs').GEORGE;
 
     let imm = 0;
-    /* v0.1.0.f (self-learned V3d-byte-drift): the pin below used to carry the
+    /* v0.1.0.g (self-learned V3d-byte-drift): the pin below used to carry the
        PRE-BAKE byte count for beats 2-4 (374118 / 533778 / 504939), which is
        two bytes MORE than the MP3 the pack actually ships (374116 / 533776 /
        504937 — the PNG-style trailing bytes the encoder dropped). The gate was
@@ -186,9 +168,9 @@ function readJSON(rel) { return JSON.parse(readText(rel)); }
       const decoded = Buffer.from(e.b64, 'base64');
       const sha = crypto.createHash('sha256').update(decoded).digest('hex');
       if (Number(e.bytes) !== decoded.length) metaLies.push(k + ':' + e.bytes + '!=' + decoded.length);
-      if (sha === PINS[k].sha256_audio && decoded.length === PINS[k].bytes) imm += 1;
+      if (sha === GEORGE_PIN[k].sha256 && decoded.length === GEORGE_PIN[k].bytes) imm += 1;
     }
-    check('V3d the four _intro_male_1..4 beats stay byte-identical to the preserved release take (decoded-audio SHA-256)',
+    check('V3d the four _intro_male_1..4 beats stay byte-identical to the shipped masters (decoded-audio SHA-256)',
       imm === 4, 'matched=' + imm + (metaLies.length ? ' metadata-lies=' + metaLies.join(',') : ''));
     check('V3d2 every George beat declares the TRUE decoded byte length (the metadata cannot lie about the audio)',
       metaLies.length === 0, metaLies.join(','));

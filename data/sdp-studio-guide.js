@@ -158,7 +158,7 @@
       if (k === 'escape') {
         if (G.open) { close(true); return; }
         var w = byId('sdpGuideWelcome');
-        /* v0.1.0.f FIX-B: Escape tears down the ENTIRE guide DOM, not just
+        /* v0.1.0.g FIX-B: Escape tears down the ENTIRE guide DOM, not just
            the welcome card (the same black-veil law as "Maybe later"). */
         if (w) { try { w.parentNode.removeChild(w); } catch (e) {} G.welcome = null; G.decided = true; saveSeen(); removeDom(); }
         return;
@@ -205,7 +205,7 @@
   }
   function openChooser() {
     close(true);
-    /* v0.1.0.f FIX-B2: a deferred auto-prompt that fires after the lecturer
+    /* v0.1.0.g FIX-B2: a deferred auto-prompt that fires after the lecturer
        already answered the card re-mounts the shade over a clean Studio (the
        "veil came back" symptom) — drop it once a choice was made. */
     if (G.deferredAuto && G.decided) return false;
@@ -232,7 +232,7 @@
       try { w.parentNode.removeChild(w); } catch (e) {}
       G.decided = true;
       saveSeen();
-      /* v0.1.0.f FIX-B (black-veil symptom): every chooser answer ends with a
+      /* v0.1.0.g FIX-B (black-veil symptom): every chooser answer ends with a
          FULL teardown — "Maybe later" once removed only the welcome card and
          left the spot's 9999px shadow darkening the Studio. Simple/Advanced
          still run open(m), which re-creates the trio. */

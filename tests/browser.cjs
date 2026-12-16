@@ -513,8 +513,23 @@ async function bootSettings(page, settings) {
       await page.waitForTimeout(800);
       /* scroll the studio so the sticky bar is pinned, then measure both the
          bar (gap must be 0px) and the fixed toast (visual bottom edge) */
-      const studio = await page.evaluate(() => {
-        window.scrollTo(0, 320);
+      /* v0.1.0.g: the sticky pin is applied by the same tick that mounts the
+         unlocked bar, so a single measure could land on the in-flow rect
+         (measured once: h 133 / gap 241 on a loaded runner, while the identical
+         state measured gap 0 before and after). Scroll + measure until the
+         sticky bar is actually pinned (bounded 2 s), then assert the LAW. */
+      let studio = null;
+      for (let settle = 0; settle < 8; settle += 1) {
+        studio = await page.evaluate(() => {
+        /* v0.1.0.g: a fixed 320 px scroll only proves the pin when the bar's own
+           flow position is already above the fold. Scroll PAST the bar (its
+           offsetTop + 120) so the assertion always exercises "sticky pins under
+           the header once the page has scrolled beyond it" — measured: with the
+           first-run guide card above the bar the natural top is ~276 px, so a
+           320 px scroll left it unpinned and reported a false 241 px gap. */
+        var __bar = document.getElementById('studioSecurityBar');
+        var __target = Math.max(320, (__bar ? __bar.getBoundingClientRect().top + window.scrollY : 320) + 120);
+        window.scrollTo(0, __target);
         /* Gate determinism: the boot data capsule auto-hides on a 2.4 s + 0.42 s
            timer, so on a loaded runner the measurement can land just AFTER that
            deadline and read an empty rect (0px) even though the CSS is correct.
@@ -534,12 +549,19 @@ async function bootSettings(page, settings) {
           toastBottomCss: toast ? getComputedStyle(toast).bottom : '',
           toastBottomPx: tr ? Math.round(tr.bottom) : -1,
           viewportH: window.innerHeight,
+          scrollY: window.scrollY, scrollH: document.scrollingElement.scrollHeight,
+          screen: (document.querySelector('.screen.active') || {}).id,
+          barPos: bar ? getComputedStyle(bar).position : '',
+          guideOpen: (function () { const g = document.getElementById('sdpGuideWelcome'); if (!g) return false; const cs = getComputedStyle(g); return !(g.hidden || cs.display === 'none' || cs.visibility === 'hidden'); })(),
           chipsNode: !!document.getElementById('studioLiveChips'),
           chipCols: (function (n) { return n ? getComputedStyle(n).gridTemplateColumns : ''; })(document.getElementById('studioLiveChips'))
         };
-      });
+        });
+        if (studio.bar && Math.abs(studio.gap) <= 1) break;
+        await page.waitForTimeout(250);
+      }
       check('G5.12g the studio bar stays a compact header-pinned wrapping bar under the header',
-        /* v0.1.0.f (VIS-6): the mobile bar WRAPS (badge row + button rows) so no control is clipped. */
+        /* v0.1.0.g (VIS-6): the mobile bar WRAPS (badge row + button rows) so no control is clipped. */
       studio.bar && studio.h <= 170 && Math.abs(studio.gap) <= 1, JSON.stringify(studio));
       check('G5.12h the data toast whispers from the bottom edge on phones',
         parseInt(studio.toastBottomCss, 10) > 0 && studio.toastBottomPx > studio.viewportH - 120, JSON.stringify(studio));
@@ -590,7 +612,7 @@ async function bootSettings(page, settings) {
       const tag = flag || '(clean url)';
       const wantsBeta = flag === '?beta' || flag === '#beta';
       check('G5.13a ' + tag + ' the governed Beta channel state matches the URL',
-        main.betaActive === wantsBeta && main.betaSub === '0.1.0.f.beta',
+        main.betaActive === wantsBeta && main.betaSub === '0.1.0.g.beta',
         JSON.stringify(main));
       check('G5.13a2 ' + tag + ' the Beta channel replays the Project Briefing',
         main.briefingOpen === wantsBeta, JSON.stringify(main));
@@ -602,7 +624,7 @@ async function bootSettings(page, settings) {
         !/Beta|Creator Note|Guide|Synced|Lecturer Admin|v0\.0\.6/.test(main.headerText),
         JSON.stringify(main));
       check('G5.13c ' + tag + ' the relocated triggers live inside the About card',
-        main.aboutTools && main.aboutRelocated && main.verPill === 'v0.1.0.f', JSON.stringify(main));
+        main.aboutTools && main.aboutRelocated && main.verPill === 'v0.1.0.g', JSON.stringify(main));
       check('G5.13d ' + tag + ' the release fixes are live on the main UI', main.fixLive, JSON.stringify(main));
       await context.close();
     }

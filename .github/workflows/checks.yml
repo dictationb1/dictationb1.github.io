@@ -92,7 +92,8 @@ jobs:
       - name: G25 · Lecturer Studio Access Lock control panel (Advanced Settings only)
         run: node tests/v007e-studio-lock.cjs
 
-      # Pins mirror PRESERVED_SHA in tests/check.cjs (the single source of truth).
+      # Pins mirror the EXACT table in tests/shipped-pins.cjs (the single source
+      # of truth since v0.1.0.g; check.cjs PRESERVED_SHA now derives from it).
       - name: Lab Environment - spacious overview, Studio-Briefing bridge, cache purge, karaoke, mic-release, feedback (Step 13b)
         run: node tests/briefing-feedback-lab.cjs
 
@@ -189,7 +190,7 @@ jobs:
           node -e '
             const fs=require("fs"),c=require("crypto");
             const want={
-              "data/session.json":"172b3a1f","data/gas-source.txt":"37c6d524",
+              "data/session.json":"648386c4","data/gas-source.txt":"e1a413c2",
               "assets/fonts/NotoSansSinhala-Regular.woff2":"23f1503e",
               "assets/fonts/NotoSansSinhala-Bold.woff2":"bf59c148"};
             let bad=0;
