@@ -7,9 +7,11 @@
   "settingsRev": 108,
   "session": "19",
   "title": "Shopping; Clothes & Accessories",
-  "updatedAt": "2026-12-16T18:31:48.688Z",
-  "syncRev": 1797445908569,
+  "updatedAt": "2026-12-16T18:32:29.487Z",
+  "syncRev": 1797445949487,
   "payloadFiles": [
+    "data/session.json",
+    "data/config.json",
     "data/elevenlabs-audio.json",
     "data/version.json"
   ]
