@@ -236,6 +236,57 @@ async function unlockStudio(app) {
     app.close();
   }
 
+  /* ══ D — secrets hygiene: the PIN never ships ═══════════════════════════ */
+  {
+    /* The shipped bytes: everything a student's browser downloads. */
+    const shipped = ['index.html', 'data.html', 'data/index.html', 'lab.html', 'sw.js',
+      'manifest.webmanifest', 'data/config.json', 'data/version.json', 'data/session.json',
+      'data/elevenlabs-audio.json', 'data/gas-source.txt', 'data/studio.js', 'data/sdp-access-lock.js',
+      'data/sdp-audio-speech.js', 'data/sdp-data-sync.js', 'data/sdp-live-lab.js',
+      'data/sdp-ui-views.js', 'data/sdp-studio-guide.js', 'data/data-meter.js'];
+    const blob = shipped.map(read).join('\n');
+    check('D1 no PIN placeholder ships — the literal PASTE_LECTURER_PIN_HERE exists in NO shipped byte',
+      !/PASTE_LECTURER_PIN_HERE/.test(blob), 'placeholder found in shipped bytes');
+    check('D2 no PIN literal ships — neither the dev gate PIN nor this suite’s runtime PIN appears in any shipped file',
+      !/246813|13572468/.test(blob), 'PIN-shaped literal in shipped bytes');
+    /* The shipped design is zero-backend: the lecturer's PIN itself never
+       ships, but data/config.json publishes a salted PBKDF2 verifier so any
+       device can check a typed PIN. That verifier is the owner's real lock, so
+       the honest laws are: it must be well-formed and expensive, and it must
+       NOT be a verifier for any PIN this repository publishes (the gate PINs). */
+    const cfg = readJSON('data/config.json');
+    const v = cfg.pinVerifier;
+    check('D3 the shipped PIN verifier is well-formed and expensive (PBKDF2-SHA256, >=250k rounds, salted)',
+      !!v && v.algo === 'PBKDF2-SHA256' && Number(v.iterations) >= 250000 &&
+      /^[A-Za-z0-9+/=]{16,}$/.test(String(v.salt)) && /^[A-Za-z0-9+/=]{40,}$/.test(String(v.hash)),
+      JSON.stringify(v && { algo: v.algo, iterations: v.iterations }));
+    const cryptoMod = require('node:crypto');
+    const derive = (pin) => cryptoMod.pbkdf2Sync(String(pin), Buffer.from(String(v.salt), 'base64'),
+      Number(v.iterations), 32, 'sha256').toString('base64');
+    check('D4 the shipped verifier is NOT a verifier for any published test PIN (246813 / 13572468)',
+      derive('246813') !== v.hash && derive('13572468') !== v.hash, 'published test PIN opens the real vault');
+    check('D5 the PIN is minted on the owner’s device at vault-seal time (computePinVerifier + verifyPinVerifier ship)',
+      /computePinVerifier/.test(read('data/sdp-data-sync.js')) &&
+      /verifyPinVerifier/.test(read('data/sdp-data-sync.js')) &&
+      /deriveVerifierHash/.test(read('data/sdp-data-sync.js')));
+  }
+
+  /* ══ E — CI parity: the workflow must schedule the whole chain ═══════════ */
+  {
+    const chain = JSON.parse(read('tests/package.json')).scripts.gates.split('&&')
+      .map((c) => c.trim().replace(/^node /, '').replace(/^--test /, '')).filter(Boolean);
+    const yml = read('.github/workflows/checks.yml');
+    const scheduled = chain.filter((c) => {
+      const file = c.split(' ')[0];
+      const mode = c.split(' ')[1] || '';
+      return new RegExp('run: node (--test )?tests/' + file.replace(/[.]/g, '\\.') +
+        (mode ? '\\s+' + mode : '')).test(yml);
+    });
+    const missing = chain.filter((c) => !scheduled.includes(c));
+    check('E1 every chained suite is scheduled in .github/workflows/checks.yml (a green branch may never claim a gate CI does not run)',
+      chain.length === 39 && missing.length === 0, chain.length + ' chained, missing: ' + missing.join(', '));
+  }
+
   const fails = results.filter((r) => r.status === 'FAIL');
   console.log('\nG36 v011b-session19-publish — ' + (results.length - fails.length) + ' PASS / ' + fails.length + ' FAIL');
   process.exit(fails.length ? 1 : 0);

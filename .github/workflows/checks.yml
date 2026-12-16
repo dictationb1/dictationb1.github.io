@@ -92,6 +92,25 @@ jobs:
       - name: G25 · Lecturer Studio Access Lock control panel (Advanced Settings only)
         run: node tests/v007e-studio-lock.cjs
 
+      # v0.1.0.g: the four Arena-era suites the chained `npm run gates` script
+      # has run since v0.1.0.f but CI never scheduled — a green branch could
+      # therefore claim "39/39" while CI inspected 34 of them. CI is now the
+      # full chain.
+      - name: G34 · defect-regression (v0.1.0.f Arena defects C1-C7)
+        run: node tests/defect-regression.cjs
+
+      - name: G35 · tap matrix (phone reachability on every screen, 190 laws)
+        run: node tests/v010f-verify.cjs tapmatrix
+
+      - name: G35b · credit meter (no double-charge, honest balance)
+        run: node tests/v010f-verify.cjs credits
+
+      - name: G35c · old-client upgrade (a v0.1.0.d cache must converge)
+        run: node tests/v010f-verify.cjs oldclient
+
+      - name: G36 · Session-19 publish gate (rotation, coverage, silent-classroom fallback)
+        run: node tests/v011b-session19-publish.cjs
+
       # Pins mirror the EXACT table in tests/shipped-pins.cjs (the single source
       # of truth since v0.1.0.g; check.cjs PRESERVED_SHA now derives from it).
       - name: Lab Environment - spacious overview, Studio-Briefing bridge, cache purge, karaoke, mic-release, feedback (Step 13b)

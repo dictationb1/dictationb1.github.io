@@ -200,8 +200,9 @@ const pkg = read('tests/package.json');
 const pkgObj = JSON.parse(pkg);
 const chain = String(pkgObj.scripts.gates || '');
 const suites = chain.split('&&').map((s) => s.trim()).filter((s) => /^node /.test(s));
-check('D1 the chained gates script carries EXACTLY the 38 suites — the 34-suite wall plus the v0.1.0.g defect-regression + tapmatrix/credits/oldclient members',
-  suites.length === 38 &&
+check('D1 the chained gates script carries EXACTLY the 39 suites — the wall plus the v0.1.0.g defect-regression + tapmatrix/credits/oldclient members + the Session-19 publish gate (v011b was authored but never chained: CI ran 38 while this repo claimed 39)',
+  suites.length === 39 &&
+  suites.some((s) => /v011b-session19-publish\.cjs/.test(s)) &&
   suites.some((s) => /v006v-verification\.cjs/.test(s)) &&
   suites.some((s) => /v006z-verification\.cjs/.test(s)) &&
   suites.some((s) => /v010b-clone-session15-studio-fix\.cjs/.test(s)) &&

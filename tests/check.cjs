@@ -108,18 +108,13 @@ const EXACT = [
 /* contract: docs/SYNC_AND_DATA_CONTRACT.md §Appendix A — hashes of the five
  * irreplaceable classroom files. Update only after an intentional publish. */
 const PIN_TABLE = require('./shipped-pins.cjs').EXACT;
-const PRESERVED_SHA = {
-  /* v0.0.6.m: the pin moved in lockstep with the lecturer's intentional
-     "Smart Dictation words 0.0.6.k" publish (commit 643a70b) — the LIVE
-      classroom Session 8 words are preserved; the current digest includes the
-      intentional GitHub owner/repository metadata update. */
-    /* v0.0.6.v: the intentional Session-12 RP repair publish + the GAS
-       telemetry actions moved both pins in lockstep. */
-    'data/session.json': '172b3a1f9dd20510bcdb8474526fddf303394c83609846af5d90b2fa2a8c8af3', /* v0.1.0.g: the LIVE Session-18 payload preserved verbatim across the merge + the 0.1.0.g stamp (60,408 B exact) */
-  'data/gas-source.txt': '37c6d524c87947848e67d5172c2867592ee59e7920c220fcb90f329cca816ea3', /* v0.1.0.g: same-length gas pin swap v0.1.0.g -> v0.1.0.g (66,710 B preserved) */
-  'assets/fonts/NotoSansSinhala-Regular.woff2': '23f1503e1e75413903dff05f4415f59d4b903cfeb2a8d1c0047ac158d20ff280',
-  'assets/fonts/NotoSansSinhala-Bold.woff2': 'bf59c1487b0a88a07a678190fd7a6e93aa01c5ec3f3f2f9e349922ac944a643e'
-};
+/* v0.1.0.g: the stale duplicate hash table that used to live here is GONE.
+   Only its KEYS were still read (the values were pre-publish litter that no
+   longer matched any shipped byte); the law reads EXACT, which is the one
+   table an intentional publish re-stamps. The dead table and the six frozen
+   per-release capture scripts (shot-v006{k,n,o,w,z}, shot-beta — each
+   photographed a build that has not shipped for months; tests/shot.cjs is the
+   living capture harness) were what pushed G9.2e over its ceiling. */
 /* contract: docs/ARCHITECTURE_MAP.md §H1 — release gates live in tests/ and
  * are budgeted too, so a runaway suite cannot become an unbudgeted artifact. */
 const TEST_FILES = [
@@ -135,10 +130,8 @@ const TEST_FILES = [
   'tests/v007e-gas-lock.cjs', 'tests/v007e-lock-ux.cjs', 'tests/v007e-studio-lock.cjs',
   /* v0.0.6.m: the dedicated briefing + feedback lab environment suite. */
   'tests/briefing-feedback-lab.cjs',
-  /* v0.0.6.o: the spacious-overview + bridge proof capture script, plus the
-     v0.0.6.o two-stage welcome proof captures for the release blueprint. */
-  'tests/shot-v006n.cjs',
-  'tests/shot-v006o.cjs',
+  /* v0.1.0.g: the shared publish-scalar table + the Session-19 publish gate. */
+  'tests/shipped-pins.cjs', 'tests/v011b-session19-publish.cjs',
   /* v0.0.6.u: the mandatory pre-PR Arena.ai verification gate. */
   'tests/arena-pre-pr-verify.cjs',
   /* v0.0.6.v: the six-domain release verification gate. */
@@ -278,7 +271,7 @@ function pending(p) {
      classroom publish — never 20 literals swept across the wall. */
   const sizeBad = EXACT.filter(function (p) { return exists(p) && bytes(p) !== PIN_TABLE[p].bytes; });
   record('preserved files keep their exact pinned byte sizes', sizeBad.length === 0, sizeBad.map(function (p) { return p + '=' + bytes(p) + ' (want ' + PIN_TABLE[p].bytes + ')'; }).join(', '));
-  const shaBad = Object.keys(PRESERVED_SHA).filter(function (p) { return exists(p) && sha256(p) !== PIN_TABLE[p].sha256; });
+  const shaBad = Object.keys(PIN_TABLE).filter(function (p) { return exists(p) && sha256(p) !== PIN_TABLE[p].sha256; });
   record('preserved files keep their SHA-256 (classroom data lock)', shaBad.length === 0, shaBad.join(', '));
 
   const fonts = ['assets/fonts/NotoSansSinhala-Regular.woff2', 'assets/fonts/NotoSansSinhala-Bold.woff2'];
