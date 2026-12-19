@@ -7,9 +7,11 @@
   "settingsRev": 108,
   "session": "20",
   "title": "Food & Drink",
-  "updatedAt": "2026-12-19T11:51:46.813Z",
-  "syncRev": 1797681106649,
+  "updatedAt": "2026-12-19T11:52:40.283Z",
+  "syncRev": 1797681160283,
   "payloadFiles": [
+    "data/session.json",
+    "data/config.json",
     "data/elevenlabs-audio.json",
     "data/version.json"
   ]
