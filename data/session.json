@@ -879,7 +879,7 @@
   "announcement": null,
   "comments": [],
   "appVersion": "0.1.0.g",
-  "updatedAt": "2026-12-19T11:38:24.427Z",
+  "updatedAt": "2026-12-19T11:41:27.078Z",
   "version": "0.1.0.g",
   "buildDate": "2026-12-16",
   "settingsRev": 108,
@@ -1191,7 +1191,7 @@
   "modelId": "eleven_flash_v2_5",
   "repoOwner": "dictationb1",
   "repoName": "dictationb1.github.io",
-  "syncRev": 1797680304411,
+  "syncRev": 1797680487065,
   "words": [
     {
       "w": "barbecue",
@@ -1465,7 +1465,7 @@
     }
   ],
   "versionFamily": "10.0.0",
-  "wordsRev": 1797680304411,
+  "wordsRev": 1797680487065,
   "wordCount": 30,
   "wordCountMode": "custom",
   "no": "20",
