@@ -184,56 +184,56 @@
       },
       {
         "w": "sandwich",
-        "p": "/ˈsændwɪtʃ/",
+        "p": "/ˈsænwɪdʒ/",
         "pos": "n.",
-        "m": "A person, place or thing known as \"sandwich\".",
+        "m": "Bread with a filling.",
         "si": "සැන්ඩ්විච්",
-        "s": "We saw a sandwich near the station.",
-        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=sandwich"
+        "s": "I had a cheese sandwich.",
+        "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/sandwich-us.mp3"
       },
       {
         "w": "saucepan",
-        "p": "/ˈsɔːkepæn/",
+        "p": "/ˈsɔːspæn/",
         "pos": "n.",
-        "m": "A person, place or thing known as \"saucepan\".",
+        "m": "A deep pan for cooking.",
         "si": "සාස්පාන්",
-        "s": "We saw a saucepan near the station.",
+        "s": "Boil water in a saucepan.",
         "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/saucepan-uk.mp3"
       },
       {
         "w": "sausage",
-        "p": "/ˈsɔːsæɡ/",
+        "p": "/ˈsɒsɪdʒ/",
         "pos": "n.",
-        "m": "A person, place or thing known as \"sausage\".",
+        "m": "Meat in a long tube.",
         "si": "සොසේජ්",
-        "s": "We saw a sausage near the station.",
-        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=sausage"
+        "s": "He fried a sausage.",
+        "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/sausage-us.mp3"
       },
       {
         "w": "spicy",
-        "p": "/ˈspɪkɪ/",
+        "p": "/ˈspaɪsi/",
         "pos": "adj.",
-        "m": "Having the quality of being spicy.",
-        "si": "කුළුබඩු සහිත",
-        "s": "The story was very spicy to read.",
+        "m": "Having a hot taste.",
+        "si": "සැර",
+        "s": "This curry is spicy.",
         "audio": "https://dict.youdao.com/dictvoice?type=1&audio=spicy"
       },
       {
         "w": "spinach",
-        "p": "/ˈspɪnætʃ/",
+        "p": "/ˈspɪnɪtʃ/",
         "pos": "n.",
-        "m": "A person, place or thing known as \"spinach\".",
+        "m": "Green leaves eaten as a vegetable.",
         "si": "නිවිති",
-        "s": "We saw a spinach near the station.",
+        "s": "Spinach is good for you.",
         "audio": "https://dict.youdao.com/dictvoice?type=1&audio=spinach"
       },
       {
         "w": "steak",
-        "p": "/ˈstiːk/",
+        "p": "/steɪk/",
         "pos": "n.",
-        "m": "A person, place or thing known as \"steak\".",
-        "si": "ස්ටීක්",
-        "s": "We saw a steak near the station.",
+        "m": "A thick slice of beef.",
+        "si": "ස්ටේක්",
+        "s": "He ordered a steak.",
         "audio": "https://dict.youdao.com/dictvoice?type=1&audio=steak"
       },
       {
@@ -468,56 +468,56 @@
         },
         {
           "w": "sandwich",
-          "p": "/ˈsændwɪtʃ/",
+          "p": "/ˈsænwɪdʒ/",
           "pos": "n.",
-          "m": "A person, place or thing known as \"sandwich\".",
+          "m": "Bread with a filling.",
           "si": "සැන්ඩ්විච්",
-          "s": "We saw a sandwich near the station.",
-          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=sandwich"
+          "s": "I had a cheese sandwich.",
+          "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/sandwich-us.mp3"
         },
         {
           "w": "saucepan",
-          "p": "/ˈsɔːkepæn/",
+          "p": "/ˈsɔːspæn/",
           "pos": "n.",
-          "m": "A person, place or thing known as \"saucepan\".",
+          "m": "A deep pan for cooking.",
           "si": "සාස්පාන්",
-          "s": "We saw a saucepan near the station.",
+          "s": "Boil water in a saucepan.",
           "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/saucepan-uk.mp3"
         },
         {
           "w": "sausage",
-          "p": "/ˈsɔːsæɡ/",
+          "p": "/ˈsɒsɪdʒ/",
           "pos": "n.",
-          "m": "A person, place or thing known as \"sausage\".",
+          "m": "Meat in a long tube.",
           "si": "සොසේජ්",
-          "s": "We saw a sausage near the station.",
-          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=sausage"
+          "s": "He fried a sausage.",
+          "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/sausage-us.mp3"
         },
         {
           "w": "spicy",
-          "p": "/ˈspɪkɪ/",
+          "p": "/ˈspaɪsi/",
           "pos": "adj.",
-          "m": "Having the quality of being spicy.",
-          "si": "කුළුබඩු සහිත",
-          "s": "The story was very spicy to read.",
+          "m": "Having a hot taste.",
+          "si": "සැර",
+          "s": "This curry is spicy.",
           "audio": "https://dict.youdao.com/dictvoice?type=1&audio=spicy"
         },
         {
           "w": "spinach",
-          "p": "/ˈspɪnætʃ/",
+          "p": "/ˈspɪnɪtʃ/",
           "pos": "n.",
-          "m": "A person, place or thing known as \"spinach\".",
+          "m": "Green leaves eaten as a vegetable.",
           "si": "නිවිති",
-          "s": "We saw a spinach near the station.",
+          "s": "Spinach is good for you.",
           "audio": "https://dict.youdao.com/dictvoice?type=1&audio=spinach"
         },
         {
           "w": "steak",
-          "p": "/ˈstiːk/",
+          "p": "/steɪk/",
           "pos": "n.",
-          "m": "A person, place or thing known as \"steak\".",
-          "si": "ස්ටීක්",
-          "s": "We saw a steak near the station.",
+          "m": "A thick slice of beef.",
+          "si": "ස්ටේක්",
+          "s": "He ordered a steak.",
           "audio": "https://dict.youdao.com/dictvoice?type=1&audio=steak"
         },
         {
@@ -879,7 +879,7 @@
   "announcement": null,
   "comments": [],
   "appVersion": "0.1.0.g",
-  "updatedAt": "2026-12-23T03:46:30.287Z",
+  "updatedAt": "2026-12-23T03:50:11.280Z",
   "version": "0.1.0.g",
   "buildDate": "2026-12-16",
   "settingsRev": 108,
@@ -1191,7 +1191,7 @@
   "modelId": "eleven_flash_v2_5",
   "repoOwner": "dictationb1",
   "repoName": "dictationb1.github.io",
-  "syncRev": 1797997590279,
+  "syncRev": 1797997811272,
   "words": [
     {
       "w": "ingredients",
@@ -1357,56 +1357,56 @@
     },
     {
       "w": "sandwich",
-      "p": "/ˈsændwɪtʃ/",
+      "p": "/ˈsænwɪdʒ/",
       "pos": "n.",
-      "m": "A person, place or thing known as \"sandwich\".",
+      "m": "Bread with a filling.",
       "si": "සැන්ඩ්විච්",
-      "s": "We saw a sandwich near the station.",
-      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=sandwich"
+      "s": "I had a cheese sandwich.",
+      "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/sandwich-us.mp3"
     },
     {
       "w": "saucepan",
-      "p": "/ˈsɔːkepæn/",
+      "p": "/ˈsɔːspæn/",
       "pos": "n.",
-      "m": "A person, place or thing known as \"saucepan\".",
+      "m": "A deep pan for cooking.",
       "si": "සාස්පාන්",
-      "s": "We saw a saucepan near the station.",
+      "s": "Boil water in a saucepan.",
       "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/saucepan-uk.mp3"
     },
     {
       "w": "sausage",
-      "p": "/ˈsɔːsæɡ/",
+      "p": "/ˈsɒsɪdʒ/",
       "pos": "n.",
-      "m": "A person, place or thing known as \"sausage\".",
+      "m": "Meat in a long tube.",
       "si": "සොසේජ්",
-      "s": "We saw a sausage near the station.",
-      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=sausage"
+      "s": "He fried a sausage.",
+      "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/sausage-us.mp3"
     },
     {
       "w": "spicy",
-      "p": "/ˈspɪkɪ/",
+      "p": "/ˈspaɪsi/",
       "pos": "adj.",
-      "m": "Having the quality of being spicy.",
-      "si": "කුළුබඩු සහිත",
-      "s": "The story was very spicy to read.",
+      "m": "Having a hot taste.",
+      "si": "සැර",
+      "s": "This curry is spicy.",
       "audio": "https://dict.youdao.com/dictvoice?type=1&audio=spicy"
     },
     {
       "w": "spinach",
-      "p": "/ˈspɪnætʃ/",
+      "p": "/ˈspɪnɪtʃ/",
       "pos": "n.",
-      "m": "A person, place or thing known as \"spinach\".",
+      "m": "Green leaves eaten as a vegetable.",
       "si": "නිවිති",
-      "s": "We saw a spinach near the station.",
+      "s": "Spinach is good for you.",
       "audio": "https://dict.youdao.com/dictvoice?type=1&audio=spinach"
     },
     {
       "w": "steak",
-      "p": "/ˈstiːk/",
+      "p": "/steɪk/",
       "pos": "n.",
-      "m": "A person, place or thing known as \"steak\".",
-      "si": "ස්ටීක්",
-      "s": "We saw a steak near the station.",
+      "m": "A thick slice of beef.",
+      "si": "ස්ටේක්",
+      "s": "He ordered a steak.",
       "audio": "https://dict.youdao.com/dictvoice?type=1&audio=steak"
     },
     {
@@ -1465,7 +1465,7 @@
     }
   ],
   "versionFamily": "10.0.0",
-  "wordsRev": 1797997590279,
+  "wordsRev": 1797997811272,
   "wordCount": 30,
   "wordCountMode": "custom",
   "no": "22",
