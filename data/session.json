@@ -2,10 +2,10 @@
   "ok": true,
   "ver": 56,
   "session": {
-    "no": "20",
-    "day": "Thursday",
-    "date": "2026-12-17",
-    "display": "SESSION 20 · 17/12/2026 ● CCBE GALLE BRANCH",
+    "no": "22",
+    "day": "Tuesday",
+    "date": "2026-12-22",
+    "display": "SESSION 22 · 22/12/2026 ● CCBE GALLE BRANCH",
     "title": "Food & Drink",
     "listId": "list_session_8_feelings",
     "classInfo": "TUE/THU/IPET015/Ms.Sumodya",
@@ -21,274 +21,274 @@
     "wallpaperVideo": false,
     "words": [
       {
-        "w": "barbecue",
-        "p": "/ˈbɑːbɪkjuː/",
+        "w": "ingredients",
+        "p": "/ˈɪŋredaɪnts/",
         "pos": "n.",
-        "m": "A meal cooked outdoors over a fire or grill, or the equipment used for cooking it.",
-        "si": "බාබික්යූ",
-        "s": "We cooked chicken on the barbecue.",
-        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=barbecue"
+        "m": "A person, place or thing known as \"ingredients\".",
+        "si": "අමුද්රව්ය",
+        "s": "We saw a ingredients near the station.",
+        "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/ingredients-us.mp3"
       },
       {
-        "w": "biscuit",
-        "p": "/ˈbɪskɪt/",
-        "pos": "n.",
-        "m": "A small, flat, baked cake that is crisp.",
-        "si": "බිස්කට්",
-        "s": "She ate a biscuit with her tea.",
-        "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/biscuit-uk.mp3"
+        "w": "kitchen",
+        "p": "/ˈkɪttʃen/",
+        "pos": "v.",
+        "m": "To kitchen (to do or perform this action).",
+        "si": "කුස්සිය",
+        "s": "They kitchen together every weekend.",
+        "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/kitchen-uk.mp3"
       },
       {
-        "w": "boiled",
-        "p": "/bɔɪld/",
+        "w": "knife",
+        "p": "/ˈknɪf/",
+        "pos": "n.",
+        "m": "A person, place or thing known as \"knife\".",
+        "si": "පිහිය",
+        "s": "We saw a knife near the station.",
+        "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/knife-uk.mp3"
+      },
+      {
+        "w": "lamb",
+        "p": "/ˈlæmb/",
+        "pos": "n.",
+        "m": "A person, place or thing known as \"lamb\".",
+        "si": "බැටළු පැටවා",
+        "s": "We saw a lamb near the station.",
+        "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/lamb-us.mp3"
+      },
+      {
+        "w": "lettuce",
+        "p": "/ˈletʌk/",
+        "pos": "n.",
+        "m": "A person, place or thing known as \"lettuce\".",
+        "si": "ලෙටිස්",
+        "s": "We saw a lettuce near the station.",
+        "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/lettuce-us.mp3"
+      },
+      {
+        "w": "main course",
+        "p": "/ˈmeɪn ˈkaʊrs/",
+        "pos": "n.",
+        "m": "A person, place or thing known as \"main course\".",
+        "si": "ප්රධාන පාඨමාලාව",
+        "s": "We saw a main course near the station.",
+        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=main%20course"
+      },
+      {
+        "w": "meal",
+        "p": "/ˈmiːl/",
         "pos": "adj.",
-        "m": "Cooked in boiling water.",
-        "si": "තම්බා",
-        "s": "Boiled eggs are good for breakfast.",
-        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=boiled"
+        "m": "Having the quality of being meal.",
+        "si": "ආහාර වේලක්",
+        "s": "The story was very meal to read.",
+        "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/meal-uk.mp3"
       },
       {
-        "w": "breakfast",
-        "p": "/ˈbrekfəst/",
+        "w": "menu",
+        "p": "/ˈmenʌ/",
         "pos": "n.",
-        "m": "The first meal of the day, eaten in the morning.",
-        "si": "උදෑසන ආහාරය",
-        "s": "I have breakfast at seven o'clock.",
-        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=breakfast"
+        "m": "A person, place or thing known as \"menu\".",
+        "si": "මෙනුව",
+        "s": "We saw a menu near the station.",
+        "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/menu-us.mp3"
       },
       {
-        "w": "broccoli",
-        "p": "/ˈbrɒkəli/",
+        "w": "microwave",
+        "p": "/ˈmɪkrɒwæv/",
         "pos": "n.",
-        "m": "A green vegetable with thick stems and many small flower heads.",
-        "si": "බ්‍රොකොලි",
-        "s": "Broccoli is a healthy green vegetable.",
-        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=broccoli"
+        "m": "A person, place or thing known as \"microwave\".",
+        "si": "මයික්රෝවේව්",
+        "s": "We saw a microwave near the station.",
+        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=microwave"
       },
       {
-        "w": "butter",
-        "p": "/ˈbʌtə/",
+        "w": "mineral water",
+        "p": "/ˈmɪnəæl ˈwætə/",
         "pos": "n.",
-        "m": "A soft yellow food made from cream, spread on bread or used in cooking.",
-        "si": "බටර්",
-        "s": "Spread some butter on the toast.",
-        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=butter"
+        "m": "A person, place or thing known as \"mineral water\".",
+        "si": "ඛනිජ ජලය",
+        "s": "We saw a mineral water near the station.",
+        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=mineral%20water"
       },
       {
-        "w": "cereal",
-        "p": "/ˈsɪəriəl/",
+        "w": "omelette",
+        "p": "/ˈɒmelet/",
         "pos": "n.",
-        "m": "Food made from grains, often eaten with milk for breakfast.",
-        "si": "ධාන්‍ය ආහාරය",
-        "s": "He eats cereal with milk every morning.",
-        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=cereal"
+        "m": "A person, place or thing known as \"omelette\".",
+        "si": "ඔම්ලට්",
+        "s": "We saw a omelette near the station.",
+        "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/omelette-uk.mp3"
       },
       {
-        "w": "chef",
-        "p": "/ʃef/",
+        "w": "pasta",
+        "p": "/ˈpæstæ/",
         "pos": "n.",
-        "m": "A professional cook, especially the main cook in a restaurant.",
-        "si": "ප්‍රධාන සූපවේදියා",
-        "s": "The chef prepared a delicious curry.",
-        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=chef"
+        "m": "A person, place or thing known as \"pasta\".",
+        "si": "පැස්ටා",
+        "s": "We saw a pasta near the station.",
+        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=pasta"
       },
       {
-        "w": "chicken",
-        "p": "/ˈtʃɪkɪn/",
+        "w": "peanut",
+        "p": "/ˈpiːnʌt/",
         "pos": "n.",
-        "m": "The meat of a chicken used as food.",
-        "si": "කුකුල් මස්",
-        "s": "We had grilled chicken for dinner.",
-        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=chicken"
+        "m": "A person, place or thing known as \"peanut\".",
+        "si": "රටකජු",
+        "s": "We saw a peanut near the station.",
+        "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/peanut-us.mp3"
       },
       {
-        "w": "chilli",
-        "p": "/ˈtʃɪli/",
+        "w": "pepper",
+        "p": "/ˈpepə/",
         "pos": "n.",
-        "m": "A small hot pepper used to make food spicy.",
-        "si": "මිරිස්",
-        "s": "This curry has too much chilli in it.",
-        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=chilli"
+        "m": "A person, place or thing known as \"pepper\".",
+        "si": "ගම්මිරිස්",
+        "s": "We saw a pepper near the station.",
+        "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/pepper-uk.mp3"
       },
       {
-        "w": "chocolate",
-        "p": "/ˈtʃɒklət/",
-        "pos": "n.",
-        "m": "A sweet food made from cocoa beans.",
-        "si": "චොකලට්",
-        "s": "She bought a bar of chocolate.",
-        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=chocolate"
-      },
-      {
-        "w": "coconut",
-        "p": "/ˈkəʊkənʌt/",
-        "pos": "n.",
-        "m": "The large hard fruit of a tropical palm tree, with white flesh and liquid inside.",
-        "si": "පොල්",
-        "s": "We use coconut in many Sri Lankan curries.",
-        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=coconut"
-      },
-      {
-        "w": "cookie",
-        "p": "/ˈkʊki/",
-        "pos": "n.",
-        "m": "A small, flat, sweet baked cake.",
-        "si": "කුකී",
-        "s": "He ate a chocolate cookie.",
-        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=cookie"
-      },
-      {
-        "w": "cream",
-        "p": "/kriːm/",
-        "pos": "n.",
-        "m": "The thick, fatty part of milk that rises to the top.",
-        "si": "ක්‍රීම්",
-        "s": "Put some cream on the strawberries.",
-        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=cream"
-      },
-      {
-        "w": "cucumber",
-        "p": "/ˈkjuːkʌmbə/",
-        "pos": "n.",
-        "m": "A long green vegetable with watery flesh, often eaten in salads.",
-        "si": "පිපිඤ්ඤා",
-        "s": "Add sliced cucumber to the salad.",
-        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=cucumber"
-      },
-      {
-        "w": "curry",
-        "p": "/ˈkʌri/",
-        "pos": "n.",
-        "m": "A spicy dish of meat, fish or vegetables cooked in a sauce.",
-        "si": "ව්‍යංජනය",
-        "s": "My mother makes a tasty chicken curry.",
-        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=curry"
-      },
-      {
-        "w": "delicious",
-        "p": "/dɪˈlɪʃəs/",
+        "w": "picnic",
+        "p": "/ˈpɪknɪk/",
         "pos": "adj.",
-        "m": "Tasting or smelling very good.",
+        "m": "Having the quality of being picnic.",
+        "si": "විනෝද චාරිකාව",
+        "s": "The story was very picnic to read.",
+        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=picnic"
+      },
+      {
+        "w": "recipe",
+        "p": "/ˈrekɪp/",
+        "pos": "n.",
+        "m": "A person, place or thing known as \"recipe\".",
+        "si": "වට්ටෝරුව",
+        "s": "We saw a recipe near the station.",
+        "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/recipe-us.mp3"
+      },
+      {
+        "w": "refreshments",
+        "p": "/ˈrefreʃments/",
+        "pos": "n.",
+        "m": "A person, place or thing known as \"refreshments\".",
+        "si": "ප්රබෝධමත්",
+        "s": "We saw a refreshments near the station.",
+        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=refreshments"
+      },
+      {
+        "w": "roast",
+        "p": "/ˈrəʊst/",
+        "pos": "n.",
+        "m": "A person, place or thing known as \"roast\".",
+        "si": "පිළිස්සීම",
+        "s": "We saw a roast near the station.",
+        "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/roast-us.mp3"
+      },
+      {
+        "w": "sandwich",
+        "p": "/ˈsændwɪtʃ/",
+        "pos": "n.",
+        "m": "A person, place or thing known as \"sandwich\".",
+        "si": "සැන්ඩ්විච්",
+        "s": "We saw a sandwich near the station.",
+        "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/sandwich-us.mp3"
+      },
+      {
+        "w": "saucepan",
+        "p": "/ˈsɔːkepæn/",
+        "pos": "n.",
+        "m": "A person, place or thing known as \"saucepan\".",
+        "si": "සාස්පාන්",
+        "s": "We saw a saucepan near the station.",
+        "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/saucepan-uk.mp3"
+      },
+      {
+        "w": "sausage",
+        "p": "/ˈsɔːsæɡ/",
+        "pos": "n.",
+        "m": "A person, place or thing known as \"sausage\".",
+        "si": "සොසේජ්",
+        "s": "We saw a sausage near the station.",
+        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=sausage"
+      },
+      {
+        "w": "spicy",
+        "p": "/ˈspɪkɪ/",
+        "pos": "adj.",
+        "m": "Having the quality of being spicy.",
+        "si": "කුළුබඩු සහිත",
+        "s": "The story was very spicy to read.",
+        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=spicy"
+      },
+      {
+        "w": "spinach",
+        "p": "/ˈspɪnætʃ/",
+        "pos": "n.",
+        "m": "A person, place or thing known as \"spinach\".",
+        "si": "නිවිති",
+        "s": "We saw a spinach near the station.",
+        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=spinach"
+      },
+      {
+        "w": "steak",
+        "p": "/ˈstiːk/",
+        "pos": "n.",
+        "m": "A person, place or thing known as \"steak\".",
+        "si": "ස්ටීක්",
+        "s": "We saw a steak near the station.",
+        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=steak"
+      },
+      {
+        "w": "takeaway",
+        "p": "/ˈtækiːweɪ/",
+        "pos": "adj.",
+        "m": "Having the quality of being takeaway.",
+        "si": "අඩු කරන්න",
+        "s": "The story was very takeaway to read.",
+        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=takeaway"
+      },
+      {
+        "w": "tasty",
+        "p": "/ˈtæstɪ/",
+        "pos": "adj.",
+        "m": "Having the quality of being tasty.",
         "si": "රසවත්",
-        "s": "This soup is delicious.",
-        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=delicious"
+        "s": "The story was very tasty to read.",
+        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=tasty"
       },
       {
-        "w": "dessert",
-        "p": "/dɪˈzɜːt/",
-        "pos": "n.",
-        "m": "Sweet food eaten at the end of a meal.",
-        "si": "අතුරුපස",
-        "s": "Ice cream is my favourite dessert.",
-        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=dessert"
-      },
-      {
-        "w": "diet",
-        "p": "/ˈdaɪət/",
-        "pos": "n.",
-        "m": "The food and drink that a person usually eats, or a special plan of eating.",
-        "si": "ආහාර රටාව",
-        "s": "A balanced diet keeps you healthy.",
-        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=diet"
-      },
-      {
-        "w": "flavour",
-        "p": "/ˈfleɪvə/",
-        "pos": "n.",
-        "m": "The taste of a food or drink.",
-        "si": "රසය",
-        "s": "I love the flavour of fresh garlic.",
-        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=flavour"
-      },
-      {
-        "w": "fork",
-        "p": "/fɔːk/",
-        "pos": "n.",
-        "m": "A tool with points that you use for picking up and eating food.",
-        "si": "ගෑරුප්පුව",
-        "s": "Use a fork to eat the salad.",
-        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=fork"
-      },
-      {
-        "w": "French fries",
-        "p": "/ˌfrentʃ ˈfraɪz/",
-        "pos": "n.",
-        "m": "Long thin pieces of potato fried in oil.",
-        "si": "බැදපු අල කූරු",
-        "s": "The children ordered French fries with their burgers.",
-        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=French%20fries"
-      },
-      {
-        "w": "fresh",
-        "p": "/freʃ/",
+        "w": "thirsty",
+        "p": "/ˈθɜːstɪ/",
         "pos": "adj.",
-        "m": "Recently made, picked or caught, and not old or preserved.",
-        "si": "නැවුම්",
-        "s": "We bought fresh vegetables at the market.",
-        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=fresh"
+        "m": "Having the quality of being thirsty.",
+        "si": "පිපාසයෙන්",
+        "s": "The story was very thirsty to read.",
+        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=thirsty"
       },
       {
-        "w": "fried",
-        "p": "/fraɪd/",
+        "w": "tuna",
+        "p": "/ˈtʌnæ/",
+        "pos": "n.",
+        "m": "A person, place or thing known as \"tuna\".",
+        "si": "ටූනා",
+        "s": "We saw a tuna near the station.",
+        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=tuna"
+      },
+      {
+        "w": "turkey",
+        "p": "/ˈtɜːkeɪ/",
         "pos": "adj.",
-        "m": "Cooked in hot oil or fat.",
-        "si": "බැදපු",
-        "s": "Fried rice is a popular dish.",
-        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=fried"
+        "m": "Having the quality of being turkey.",
+        "si": "කළුකුමා",
+        "s": "The story was very turkey to read.",
+        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=turkey"
       },
       {
-        "w": "fruit juice",
-        "p": "/ˈfruːt dʒuːs/",
+        "w": "vegetarian",
+        "p": "/ˈveɡetɑːɪæn/",
         "pos": "n.",
-        "m": "The liquid from fruit, used as a drink.",
-        "si": "පළතුරු යුෂ",
-        "s": "She drank a glass of fruit juice.",
-        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=fruit%20juice"
-      },
-      {
-        "w": "frying pan",
-        "p": "/ˈfraɪɪŋ pæn/",
-        "pos": "n.",
-        "m": "A flat pan with a long handle, used for frying food.",
-        "si": "බැදීමට ගන්නා තාච්චිය",
-        "s": "Heat some oil in the frying pan.",
-        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=frying%20pan"
-      },
-      {
-        "w": "garlic",
-        "p": "/ˈɡɑːlɪk/",
-        "pos": "n.",
-        "m": "A plant with a strong taste and smell, used in cooking.",
-        "si": "සුදු ලූනු",
-        "s": "Add some garlic to the curry.",
-        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=garlic"
-      },
-      {
-        "w": "grilled",
-        "p": "/ɡrɪld/",
-        "pos": "adj.",
-        "m": "Cooked over or under strong heat, often on a grill.",
-        "si": "ග්‍රිල් කළ",
-        "s": "Grilled fish is healthy and tasty.",
-        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=grilled"
-      },
-      {
-        "w": "herbs",
-        "p": "/hɜːbz/",
-        "pos": "n.",
-        "m": "Plants whose leaves are used in cooking to add flavour.",
-        "si": "ඖෂධ පැළෑටි",
-        "s": "Fresh herbs make the soup taste better.",
-        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=herbs"
-      },
-      {
-        "w": "ice cream",
-        "p": "/ˌaɪs ˈkriːm/",
-        "pos": "n.",
-        "m": "A sweet frozen food made from cream and sugar.",
-        "si": "අයිස් ක්‍රීම්",
-        "s": "The children love chocolate ice cream.",
-        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=ice%20cream"
+        "m": "A person, place or thing known as \"vegetarian\".",
+        "si": "නිර්මාංශ",
+        "s": "We saw a vegetarian near the station.",
+        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=vegetarian"
       }
     ],
     "wordCount": 30,
@@ -305,274 +305,274 @@
       "active": true,
       "words": [
         {
-          "w": "barbecue",
-          "p": "/ˈbɑːbɪkjuː/",
+          "w": "ingredients",
+          "p": "/ˈɪŋredaɪnts/",
           "pos": "n.",
-          "m": "A meal cooked outdoors over a fire or grill, or the equipment used for cooking it.",
-          "si": "බාබික්යූ",
-          "s": "We cooked chicken on the barbecue.",
-          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=barbecue"
+          "m": "A person, place or thing known as \"ingredients\".",
+          "si": "අමුද්රව්ය",
+          "s": "We saw a ingredients near the station.",
+          "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/ingredients-us.mp3"
         },
         {
-          "w": "biscuit",
-          "p": "/ˈbɪskɪt/",
-          "pos": "n.",
-          "m": "A small, flat, baked cake that is crisp.",
-          "si": "බිස්කට්",
-          "s": "She ate a biscuit with her tea.",
-          "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/biscuit-uk.mp3"
+          "w": "kitchen",
+          "p": "/ˈkɪttʃen/",
+          "pos": "v.",
+          "m": "To kitchen (to do or perform this action).",
+          "si": "කුස්සිය",
+          "s": "They kitchen together every weekend.",
+          "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/kitchen-uk.mp3"
         },
         {
-          "w": "boiled",
-          "p": "/bɔɪld/",
+          "w": "knife",
+          "p": "/ˈknɪf/",
+          "pos": "n.",
+          "m": "A person, place or thing known as \"knife\".",
+          "si": "පිහිය",
+          "s": "We saw a knife near the station.",
+          "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/knife-uk.mp3"
+        },
+        {
+          "w": "lamb",
+          "p": "/ˈlæmb/",
+          "pos": "n.",
+          "m": "A person, place or thing known as \"lamb\".",
+          "si": "බැටළු පැටවා",
+          "s": "We saw a lamb near the station.",
+          "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/lamb-us.mp3"
+        },
+        {
+          "w": "lettuce",
+          "p": "/ˈletʌk/",
+          "pos": "n.",
+          "m": "A person, place or thing known as \"lettuce\".",
+          "si": "ලෙටිස්",
+          "s": "We saw a lettuce near the station.",
+          "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/lettuce-us.mp3"
+        },
+        {
+          "w": "main course",
+          "p": "/ˈmeɪn ˈkaʊrs/",
+          "pos": "n.",
+          "m": "A person, place or thing known as \"main course\".",
+          "si": "ප්රධාන පාඨමාලාව",
+          "s": "We saw a main course near the station.",
+          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=main%20course"
+        },
+        {
+          "w": "meal",
+          "p": "/ˈmiːl/",
           "pos": "adj.",
-          "m": "Cooked in boiling water.",
-          "si": "තම්බා",
-          "s": "Boiled eggs are good for breakfast.",
-          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=boiled"
+          "m": "Having the quality of being meal.",
+          "si": "ආහාර වේලක්",
+          "s": "The story was very meal to read.",
+          "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/meal-uk.mp3"
         },
         {
-          "w": "breakfast",
-          "p": "/ˈbrekfəst/",
+          "w": "menu",
+          "p": "/ˈmenʌ/",
           "pos": "n.",
-          "m": "The first meal of the day, eaten in the morning.",
-          "si": "උදෑසන ආහාරය",
-          "s": "I have breakfast at seven o'clock.",
-          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=breakfast"
+          "m": "A person, place or thing known as \"menu\".",
+          "si": "මෙනුව",
+          "s": "We saw a menu near the station.",
+          "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/menu-us.mp3"
         },
         {
-          "w": "broccoli",
-          "p": "/ˈbrɒkəli/",
+          "w": "microwave",
+          "p": "/ˈmɪkrɒwæv/",
           "pos": "n.",
-          "m": "A green vegetable with thick stems and many small flower heads.",
-          "si": "බ්‍රොකොලි",
-          "s": "Broccoli is a healthy green vegetable.",
-          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=broccoli"
+          "m": "A person, place or thing known as \"microwave\".",
+          "si": "මයික්රෝවේව්",
+          "s": "We saw a microwave near the station.",
+          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=microwave"
         },
         {
-          "w": "butter",
-          "p": "/ˈbʌtə/",
+          "w": "mineral water",
+          "p": "/ˈmɪnəæl ˈwætə/",
           "pos": "n.",
-          "m": "A soft yellow food made from cream, spread on bread or used in cooking.",
-          "si": "බටර්",
-          "s": "Spread some butter on the toast.",
-          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=butter"
+          "m": "A person, place or thing known as \"mineral water\".",
+          "si": "ඛනිජ ජලය",
+          "s": "We saw a mineral water near the station.",
+          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=mineral%20water"
         },
         {
-          "w": "cereal",
-          "p": "/ˈsɪəriəl/",
+          "w": "omelette",
+          "p": "/ˈɒmelet/",
           "pos": "n.",
-          "m": "Food made from grains, often eaten with milk for breakfast.",
-          "si": "ධාන්‍ය ආහාරය",
-          "s": "He eats cereal with milk every morning.",
-          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=cereal"
+          "m": "A person, place or thing known as \"omelette\".",
+          "si": "ඔම්ලට්",
+          "s": "We saw a omelette near the station.",
+          "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/omelette-uk.mp3"
         },
         {
-          "w": "chef",
-          "p": "/ʃef/",
+          "w": "pasta",
+          "p": "/ˈpæstæ/",
           "pos": "n.",
-          "m": "A professional cook, especially the main cook in a restaurant.",
-          "si": "ප්‍රධාන සූපවේදියා",
-          "s": "The chef prepared a delicious curry.",
-          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=chef"
+          "m": "A person, place or thing known as \"pasta\".",
+          "si": "පැස්ටා",
+          "s": "We saw a pasta near the station.",
+          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=pasta"
         },
         {
-          "w": "chicken",
-          "p": "/ˈtʃɪkɪn/",
+          "w": "peanut",
+          "p": "/ˈpiːnʌt/",
           "pos": "n.",
-          "m": "The meat of a chicken used as food.",
-          "si": "කුකුල් මස්",
-          "s": "We had grilled chicken for dinner.",
-          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=chicken"
+          "m": "A person, place or thing known as \"peanut\".",
+          "si": "රටකජු",
+          "s": "We saw a peanut near the station.",
+          "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/peanut-us.mp3"
         },
         {
-          "w": "chilli",
-          "p": "/ˈtʃɪli/",
+          "w": "pepper",
+          "p": "/ˈpepə/",
           "pos": "n.",
-          "m": "A small hot pepper used to make food spicy.",
-          "si": "මිරිස්",
-          "s": "This curry has too much chilli in it.",
-          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=chilli"
+          "m": "A person, place or thing known as \"pepper\".",
+          "si": "ගම්මිරිස්",
+          "s": "We saw a pepper near the station.",
+          "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/pepper-uk.mp3"
         },
         {
-          "w": "chocolate",
-          "p": "/ˈtʃɒklət/",
-          "pos": "n.",
-          "m": "A sweet food made from cocoa beans.",
-          "si": "චොකලට්",
-          "s": "She bought a bar of chocolate.",
-          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=chocolate"
-        },
-        {
-          "w": "coconut",
-          "p": "/ˈkəʊkənʌt/",
-          "pos": "n.",
-          "m": "The large hard fruit of a tropical palm tree, with white flesh and liquid inside.",
-          "si": "පොල්",
-          "s": "We use coconut in many Sri Lankan curries.",
-          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=coconut"
-        },
-        {
-          "w": "cookie",
-          "p": "/ˈkʊki/",
-          "pos": "n.",
-          "m": "A small, flat, sweet baked cake.",
-          "si": "කුකී",
-          "s": "He ate a chocolate cookie.",
-          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=cookie"
-        },
-        {
-          "w": "cream",
-          "p": "/kriːm/",
-          "pos": "n.",
-          "m": "The thick, fatty part of milk that rises to the top.",
-          "si": "ක්‍රීම්",
-          "s": "Put some cream on the strawberries.",
-          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=cream"
-        },
-        {
-          "w": "cucumber",
-          "p": "/ˈkjuːkʌmbə/",
-          "pos": "n.",
-          "m": "A long green vegetable with watery flesh, often eaten in salads.",
-          "si": "පිපිඤ්ඤා",
-          "s": "Add sliced cucumber to the salad.",
-          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=cucumber"
-        },
-        {
-          "w": "curry",
-          "p": "/ˈkʌri/",
-          "pos": "n.",
-          "m": "A spicy dish of meat, fish or vegetables cooked in a sauce.",
-          "si": "ව්‍යංජනය",
-          "s": "My mother makes a tasty chicken curry.",
-          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=curry"
-        },
-        {
-          "w": "delicious",
-          "p": "/dɪˈlɪʃəs/",
+          "w": "picnic",
+          "p": "/ˈpɪknɪk/",
           "pos": "adj.",
-          "m": "Tasting or smelling very good.",
+          "m": "Having the quality of being picnic.",
+          "si": "විනෝද චාරිකාව",
+          "s": "The story was very picnic to read.",
+          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=picnic"
+        },
+        {
+          "w": "recipe",
+          "p": "/ˈrekɪp/",
+          "pos": "n.",
+          "m": "A person, place or thing known as \"recipe\".",
+          "si": "වට්ටෝරුව",
+          "s": "We saw a recipe near the station.",
+          "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/recipe-us.mp3"
+        },
+        {
+          "w": "refreshments",
+          "p": "/ˈrefreʃments/",
+          "pos": "n.",
+          "m": "A person, place or thing known as \"refreshments\".",
+          "si": "ප්රබෝධමත්",
+          "s": "We saw a refreshments near the station.",
+          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=refreshments"
+        },
+        {
+          "w": "roast",
+          "p": "/ˈrəʊst/",
+          "pos": "n.",
+          "m": "A person, place or thing known as \"roast\".",
+          "si": "පිළිස්සීම",
+          "s": "We saw a roast near the station.",
+          "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/roast-us.mp3"
+        },
+        {
+          "w": "sandwich",
+          "p": "/ˈsændwɪtʃ/",
+          "pos": "n.",
+          "m": "A person, place or thing known as \"sandwich\".",
+          "si": "සැන්ඩ්විච්",
+          "s": "We saw a sandwich near the station.",
+          "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/sandwich-us.mp3"
+        },
+        {
+          "w": "saucepan",
+          "p": "/ˈsɔːkepæn/",
+          "pos": "n.",
+          "m": "A person, place or thing known as \"saucepan\".",
+          "si": "සාස්පාන්",
+          "s": "We saw a saucepan near the station.",
+          "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/saucepan-uk.mp3"
+        },
+        {
+          "w": "sausage",
+          "p": "/ˈsɔːsæɡ/",
+          "pos": "n.",
+          "m": "A person, place or thing known as \"sausage\".",
+          "si": "සොසේජ්",
+          "s": "We saw a sausage near the station.",
+          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=sausage"
+        },
+        {
+          "w": "spicy",
+          "p": "/ˈspɪkɪ/",
+          "pos": "adj.",
+          "m": "Having the quality of being spicy.",
+          "si": "කුළුබඩු සහිත",
+          "s": "The story was very spicy to read.",
+          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=spicy"
+        },
+        {
+          "w": "spinach",
+          "p": "/ˈspɪnætʃ/",
+          "pos": "n.",
+          "m": "A person, place or thing known as \"spinach\".",
+          "si": "නිවිති",
+          "s": "We saw a spinach near the station.",
+          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=spinach"
+        },
+        {
+          "w": "steak",
+          "p": "/ˈstiːk/",
+          "pos": "n.",
+          "m": "A person, place or thing known as \"steak\".",
+          "si": "ස්ටීක්",
+          "s": "We saw a steak near the station.",
+          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=steak"
+        },
+        {
+          "w": "takeaway",
+          "p": "/ˈtækiːweɪ/",
+          "pos": "adj.",
+          "m": "Having the quality of being takeaway.",
+          "si": "අඩු කරන්න",
+          "s": "The story was very takeaway to read.",
+          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=takeaway"
+        },
+        {
+          "w": "tasty",
+          "p": "/ˈtæstɪ/",
+          "pos": "adj.",
+          "m": "Having the quality of being tasty.",
           "si": "රසවත්",
-          "s": "This soup is delicious.",
-          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=delicious"
+          "s": "The story was very tasty to read.",
+          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=tasty"
         },
         {
-          "w": "dessert",
-          "p": "/dɪˈzɜːt/",
-          "pos": "n.",
-          "m": "Sweet food eaten at the end of a meal.",
-          "si": "අතුරුපස",
-          "s": "Ice cream is my favourite dessert.",
-          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=dessert"
-        },
-        {
-          "w": "diet",
-          "p": "/ˈdaɪət/",
-          "pos": "n.",
-          "m": "The food and drink that a person usually eats, or a special plan of eating.",
-          "si": "ආහාර රටාව",
-          "s": "A balanced diet keeps you healthy.",
-          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=diet"
-        },
-        {
-          "w": "flavour",
-          "p": "/ˈfleɪvə/",
-          "pos": "n.",
-          "m": "The taste of a food or drink.",
-          "si": "රසය",
-          "s": "I love the flavour of fresh garlic.",
-          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=flavour"
-        },
-        {
-          "w": "fork",
-          "p": "/fɔːk/",
-          "pos": "n.",
-          "m": "A tool with points that you use for picking up and eating food.",
-          "si": "ගෑරුප්පුව",
-          "s": "Use a fork to eat the salad.",
-          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=fork"
-        },
-        {
-          "w": "French fries",
-          "p": "/ˌfrentʃ ˈfraɪz/",
-          "pos": "n.",
-          "m": "Long thin pieces of potato fried in oil.",
-          "si": "බැදපු අල කූරු",
-          "s": "The children ordered French fries with their burgers.",
-          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=French%20fries"
-        },
-        {
-          "w": "fresh",
-          "p": "/freʃ/",
+          "w": "thirsty",
+          "p": "/ˈθɜːstɪ/",
           "pos": "adj.",
-          "m": "Recently made, picked or caught, and not old or preserved.",
-          "si": "නැවුම්",
-          "s": "We bought fresh vegetables at the market.",
-          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=fresh"
+          "m": "Having the quality of being thirsty.",
+          "si": "පිපාසයෙන්",
+          "s": "The story was very thirsty to read.",
+          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=thirsty"
         },
         {
-          "w": "fried",
-          "p": "/fraɪd/",
+          "w": "tuna",
+          "p": "/ˈtʌnæ/",
+          "pos": "n.",
+          "m": "A person, place or thing known as \"tuna\".",
+          "si": "ටූනා",
+          "s": "We saw a tuna near the station.",
+          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=tuna"
+        },
+        {
+          "w": "turkey",
+          "p": "/ˈtɜːkeɪ/",
           "pos": "adj.",
-          "m": "Cooked in hot oil or fat.",
-          "si": "බැදපු",
-          "s": "Fried rice is a popular dish.",
-          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=fried"
+          "m": "Having the quality of being turkey.",
+          "si": "කළුකුමා",
+          "s": "The story was very turkey to read.",
+          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=turkey"
         },
         {
-          "w": "fruit juice",
-          "p": "/ˈfruːt dʒuːs/",
+          "w": "vegetarian",
+          "p": "/ˈveɡetɑːɪæn/",
           "pos": "n.",
-          "m": "The liquid from fruit, used as a drink.",
-          "si": "පළතුරු යුෂ",
-          "s": "She drank a glass of fruit juice.",
-          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=fruit%20juice"
-        },
-        {
-          "w": "frying pan",
-          "p": "/ˈfraɪɪŋ pæn/",
-          "pos": "n.",
-          "m": "A flat pan with a long handle, used for frying food.",
-          "si": "බැදීමට ගන්නා තාච්චිය",
-          "s": "Heat some oil in the frying pan.",
-          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=frying%20pan"
-        },
-        {
-          "w": "garlic",
-          "p": "/ˈɡɑːlɪk/",
-          "pos": "n.",
-          "m": "A plant with a strong taste and smell, used in cooking.",
-          "si": "සුදු ලූනු",
-          "s": "Add some garlic to the curry.",
-          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=garlic"
-        },
-        {
-          "w": "grilled",
-          "p": "/ɡrɪld/",
-          "pos": "adj.",
-          "m": "Cooked over or under strong heat, often on a grill.",
-          "si": "ග්‍රිල් කළ",
-          "s": "Grilled fish is healthy and tasty.",
-          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=grilled"
-        },
-        {
-          "w": "herbs",
-          "p": "/hɜːbz/",
-          "pos": "n.",
-          "m": "Plants whose leaves are used in cooking to add flavour.",
-          "si": "ඖෂධ පැළෑටි",
-          "s": "Fresh herbs make the soup taste better.",
-          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=herbs"
-        },
-        {
-          "w": "ice cream",
-          "p": "/ˌaɪs ˈkriːm/",
-          "pos": "n.",
-          "m": "A sweet frozen food made from cream and sugar.",
-          "si": "අයිස් ක්‍රීම්",
-          "s": "The children love chocolate ice cream.",
-          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=ice%20cream"
+          "m": "A person, place or thing known as \"vegetarian\".",
+          "si": "නිර්මාංශ",
+          "s": "We saw a vegetarian near the station.",
+          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=vegetarian"
         }
       ]
     },
@@ -879,7 +879,7 @@
   "announcement": null,
   "comments": [],
   "appVersion": "0.1.0.g",
-  "updatedAt": "2026-12-19T11:52:40.296Z",
+  "updatedAt": "2026-12-23T02:33:48.355Z",
   "version": "0.1.0.g",
   "buildDate": "2026-12-16",
   "settingsRev": 108,
@@ -1191,288 +1191,288 @@
   "modelId": "eleven_flash_v2_5",
   "repoOwner": "dictationb1",
   "repoName": "dictationb1.github.io",
-  "syncRev": 1797681160283,
+  "syncRev": 1797993228351,
   "words": [
     {
-      "w": "barbecue",
-      "p": "/ˈbɑːbɪkjuː/",
+      "w": "ingredients",
+      "p": "/ˈɪŋredaɪnts/",
       "pos": "n.",
-      "m": "A meal cooked outdoors over a fire or grill, or the equipment used for cooking it.",
-      "si": "බාබික්යූ",
-      "s": "We cooked chicken on the barbecue.",
-      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=barbecue"
+      "m": "A person, place or thing known as \"ingredients\".",
+      "si": "අමුද්රව්ය",
+      "s": "We saw a ingredients near the station.",
+      "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/ingredients-us.mp3"
     },
     {
-      "w": "biscuit",
-      "p": "/ˈbɪskɪt/",
-      "pos": "n.",
-      "m": "A small, flat, baked cake that is crisp.",
-      "si": "බිස්කට්",
-      "s": "She ate a biscuit with her tea.",
-      "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/biscuit-uk.mp3"
+      "w": "kitchen",
+      "p": "/ˈkɪttʃen/",
+      "pos": "v.",
+      "m": "To kitchen (to do or perform this action).",
+      "si": "කුස්සිය",
+      "s": "They kitchen together every weekend.",
+      "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/kitchen-uk.mp3"
     },
     {
-      "w": "boiled",
-      "p": "/bɔɪld/",
+      "w": "knife",
+      "p": "/ˈknɪf/",
+      "pos": "n.",
+      "m": "A person, place or thing known as \"knife\".",
+      "si": "පිහිය",
+      "s": "We saw a knife near the station.",
+      "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/knife-uk.mp3"
+    },
+    {
+      "w": "lamb",
+      "p": "/ˈlæmb/",
+      "pos": "n.",
+      "m": "A person, place or thing known as \"lamb\".",
+      "si": "බැටළු පැටවා",
+      "s": "We saw a lamb near the station.",
+      "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/lamb-us.mp3"
+    },
+    {
+      "w": "lettuce",
+      "p": "/ˈletʌk/",
+      "pos": "n.",
+      "m": "A person, place or thing known as \"lettuce\".",
+      "si": "ලෙටිස්",
+      "s": "We saw a lettuce near the station.",
+      "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/lettuce-us.mp3"
+    },
+    {
+      "w": "main course",
+      "p": "/ˈmeɪn ˈkaʊrs/",
+      "pos": "n.",
+      "m": "A person, place or thing known as \"main course\".",
+      "si": "ප්රධාන පාඨමාලාව",
+      "s": "We saw a main course near the station.",
+      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=main%20course"
+    },
+    {
+      "w": "meal",
+      "p": "/ˈmiːl/",
       "pos": "adj.",
-      "m": "Cooked in boiling water.",
-      "si": "තම්බා",
-      "s": "Boiled eggs are good for breakfast.",
-      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=boiled"
+      "m": "Having the quality of being meal.",
+      "si": "ආහාර වේලක්",
+      "s": "The story was very meal to read.",
+      "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/meal-uk.mp3"
     },
     {
-      "w": "breakfast",
-      "p": "/ˈbrekfəst/",
+      "w": "menu",
+      "p": "/ˈmenʌ/",
       "pos": "n.",
-      "m": "The first meal of the day, eaten in the morning.",
-      "si": "උදෑසන ආහාරය",
-      "s": "I have breakfast at seven o'clock.",
-      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=breakfast"
+      "m": "A person, place or thing known as \"menu\".",
+      "si": "මෙනුව",
+      "s": "We saw a menu near the station.",
+      "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/menu-us.mp3"
     },
     {
-      "w": "broccoli",
-      "p": "/ˈbrɒkəli/",
+      "w": "microwave",
+      "p": "/ˈmɪkrɒwæv/",
       "pos": "n.",
-      "m": "A green vegetable with thick stems and many small flower heads.",
-      "si": "බ්‍රොකොලි",
-      "s": "Broccoli is a healthy green vegetable.",
-      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=broccoli"
+      "m": "A person, place or thing known as \"microwave\".",
+      "si": "මයික්රෝවේව්",
+      "s": "We saw a microwave near the station.",
+      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=microwave"
     },
     {
-      "w": "butter",
-      "p": "/ˈbʌtə/",
+      "w": "mineral water",
+      "p": "/ˈmɪnəæl ˈwætə/",
       "pos": "n.",
-      "m": "A soft yellow food made from cream, spread on bread or used in cooking.",
-      "si": "බටර්",
-      "s": "Spread some butter on the toast.",
-      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=butter"
+      "m": "A person, place or thing known as \"mineral water\".",
+      "si": "ඛනිජ ජලය",
+      "s": "We saw a mineral water near the station.",
+      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=mineral%20water"
     },
     {
-      "w": "cereal",
-      "p": "/ˈsɪəriəl/",
+      "w": "omelette",
+      "p": "/ˈɒmelet/",
       "pos": "n.",
-      "m": "Food made from grains, often eaten with milk for breakfast.",
-      "si": "ධාන්‍ය ආහාරය",
-      "s": "He eats cereal with milk every morning.",
-      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=cereal"
+      "m": "A person, place or thing known as \"omelette\".",
+      "si": "ඔම්ලට්",
+      "s": "We saw a omelette near the station.",
+      "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/omelette-uk.mp3"
     },
     {
-      "w": "chef",
-      "p": "/ʃef/",
+      "w": "pasta",
+      "p": "/ˈpæstæ/",
       "pos": "n.",
-      "m": "A professional cook, especially the main cook in a restaurant.",
-      "si": "ප්‍රධාන සූපවේදියා",
-      "s": "The chef prepared a delicious curry.",
-      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=chef"
+      "m": "A person, place or thing known as \"pasta\".",
+      "si": "පැස්ටා",
+      "s": "We saw a pasta near the station.",
+      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=pasta"
     },
     {
-      "w": "chicken",
-      "p": "/ˈtʃɪkɪn/",
+      "w": "peanut",
+      "p": "/ˈpiːnʌt/",
       "pos": "n.",
-      "m": "The meat of a chicken used as food.",
-      "si": "කුකුල් මස්",
-      "s": "We had grilled chicken for dinner.",
-      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=chicken"
+      "m": "A person, place or thing known as \"peanut\".",
+      "si": "රටකජු",
+      "s": "We saw a peanut near the station.",
+      "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/peanut-us.mp3"
     },
     {
-      "w": "chilli",
-      "p": "/ˈtʃɪli/",
+      "w": "pepper",
+      "p": "/ˈpepə/",
       "pos": "n.",
-      "m": "A small hot pepper used to make food spicy.",
-      "si": "මිරිස්",
-      "s": "This curry has too much chilli in it.",
-      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=chilli"
+      "m": "A person, place or thing known as \"pepper\".",
+      "si": "ගම්මිරිස්",
+      "s": "We saw a pepper near the station.",
+      "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/pepper-uk.mp3"
     },
     {
-      "w": "chocolate",
-      "p": "/ˈtʃɒklət/",
-      "pos": "n.",
-      "m": "A sweet food made from cocoa beans.",
-      "si": "චොකලට්",
-      "s": "She bought a bar of chocolate.",
-      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=chocolate"
-    },
-    {
-      "w": "coconut",
-      "p": "/ˈkəʊkənʌt/",
-      "pos": "n.",
-      "m": "The large hard fruit of a tropical palm tree, with white flesh and liquid inside.",
-      "si": "පොල්",
-      "s": "We use coconut in many Sri Lankan curries.",
-      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=coconut"
-    },
-    {
-      "w": "cookie",
-      "p": "/ˈkʊki/",
-      "pos": "n.",
-      "m": "A small, flat, sweet baked cake.",
-      "si": "කුකී",
-      "s": "He ate a chocolate cookie.",
-      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=cookie"
-    },
-    {
-      "w": "cream",
-      "p": "/kriːm/",
-      "pos": "n.",
-      "m": "The thick, fatty part of milk that rises to the top.",
-      "si": "ක්‍රීම්",
-      "s": "Put some cream on the strawberries.",
-      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=cream"
-    },
-    {
-      "w": "cucumber",
-      "p": "/ˈkjuːkʌmbə/",
-      "pos": "n.",
-      "m": "A long green vegetable with watery flesh, often eaten in salads.",
-      "si": "පිපිඤ්ඤා",
-      "s": "Add sliced cucumber to the salad.",
-      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=cucumber"
-    },
-    {
-      "w": "curry",
-      "p": "/ˈkʌri/",
-      "pos": "n.",
-      "m": "A spicy dish of meat, fish or vegetables cooked in a sauce.",
-      "si": "ව්‍යංජනය",
-      "s": "My mother makes a tasty chicken curry.",
-      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=curry"
-    },
-    {
-      "w": "delicious",
-      "p": "/dɪˈlɪʃəs/",
+      "w": "picnic",
+      "p": "/ˈpɪknɪk/",
       "pos": "adj.",
-      "m": "Tasting or smelling very good.",
+      "m": "Having the quality of being picnic.",
+      "si": "විනෝද චාරිකාව",
+      "s": "The story was very picnic to read.",
+      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=picnic"
+    },
+    {
+      "w": "recipe",
+      "p": "/ˈrekɪp/",
+      "pos": "n.",
+      "m": "A person, place or thing known as \"recipe\".",
+      "si": "වට්ටෝරුව",
+      "s": "We saw a recipe near the station.",
+      "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/recipe-us.mp3"
+    },
+    {
+      "w": "refreshments",
+      "p": "/ˈrefreʃments/",
+      "pos": "n.",
+      "m": "A person, place or thing known as \"refreshments\".",
+      "si": "ප්රබෝධමත්",
+      "s": "We saw a refreshments near the station.",
+      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=refreshments"
+    },
+    {
+      "w": "roast",
+      "p": "/ˈrəʊst/",
+      "pos": "n.",
+      "m": "A person, place or thing known as \"roast\".",
+      "si": "පිළිස්සීම",
+      "s": "We saw a roast near the station.",
+      "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/roast-us.mp3"
+    },
+    {
+      "w": "sandwich",
+      "p": "/ˈsændwɪtʃ/",
+      "pos": "n.",
+      "m": "A person, place or thing known as \"sandwich\".",
+      "si": "සැන්ඩ්විච්",
+      "s": "We saw a sandwich near the station.",
+      "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/sandwich-us.mp3"
+    },
+    {
+      "w": "saucepan",
+      "p": "/ˈsɔːkepæn/",
+      "pos": "n.",
+      "m": "A person, place or thing known as \"saucepan\".",
+      "si": "සාස්පාන්",
+      "s": "We saw a saucepan near the station.",
+      "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/saucepan-uk.mp3"
+    },
+    {
+      "w": "sausage",
+      "p": "/ˈsɔːsæɡ/",
+      "pos": "n.",
+      "m": "A person, place or thing known as \"sausage\".",
+      "si": "සොසේජ්",
+      "s": "We saw a sausage near the station.",
+      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=sausage"
+    },
+    {
+      "w": "spicy",
+      "p": "/ˈspɪkɪ/",
+      "pos": "adj.",
+      "m": "Having the quality of being spicy.",
+      "si": "කුළුබඩු සහිත",
+      "s": "The story was very spicy to read.",
+      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=spicy"
+    },
+    {
+      "w": "spinach",
+      "p": "/ˈspɪnætʃ/",
+      "pos": "n.",
+      "m": "A person, place or thing known as \"spinach\".",
+      "si": "නිවිති",
+      "s": "We saw a spinach near the station.",
+      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=spinach"
+    },
+    {
+      "w": "steak",
+      "p": "/ˈstiːk/",
+      "pos": "n.",
+      "m": "A person, place or thing known as \"steak\".",
+      "si": "ස්ටීක්",
+      "s": "We saw a steak near the station.",
+      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=steak"
+    },
+    {
+      "w": "takeaway",
+      "p": "/ˈtækiːweɪ/",
+      "pos": "adj.",
+      "m": "Having the quality of being takeaway.",
+      "si": "අඩු කරන්න",
+      "s": "The story was very takeaway to read.",
+      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=takeaway"
+    },
+    {
+      "w": "tasty",
+      "p": "/ˈtæstɪ/",
+      "pos": "adj.",
+      "m": "Having the quality of being tasty.",
       "si": "රසවත්",
-      "s": "This soup is delicious.",
-      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=delicious"
+      "s": "The story was very tasty to read.",
+      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=tasty"
     },
     {
-      "w": "dessert",
-      "p": "/dɪˈzɜːt/",
-      "pos": "n.",
-      "m": "Sweet food eaten at the end of a meal.",
-      "si": "අතුරුපස",
-      "s": "Ice cream is my favourite dessert.",
-      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=dessert"
-    },
-    {
-      "w": "diet",
-      "p": "/ˈdaɪət/",
-      "pos": "n.",
-      "m": "The food and drink that a person usually eats, or a special plan of eating.",
-      "si": "ආහාර රටාව",
-      "s": "A balanced diet keeps you healthy.",
-      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=diet"
-    },
-    {
-      "w": "flavour",
-      "p": "/ˈfleɪvə/",
-      "pos": "n.",
-      "m": "The taste of a food or drink.",
-      "si": "රසය",
-      "s": "I love the flavour of fresh garlic.",
-      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=flavour"
-    },
-    {
-      "w": "fork",
-      "p": "/fɔːk/",
-      "pos": "n.",
-      "m": "A tool with points that you use for picking up and eating food.",
-      "si": "ගෑරුප්පුව",
-      "s": "Use a fork to eat the salad.",
-      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=fork"
-    },
-    {
-      "w": "French fries",
-      "p": "/ˌfrentʃ ˈfraɪz/",
-      "pos": "n.",
-      "m": "Long thin pieces of potato fried in oil.",
-      "si": "බැදපු අල කූරු",
-      "s": "The children ordered French fries with their burgers.",
-      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=French%20fries"
-    },
-    {
-      "w": "fresh",
-      "p": "/freʃ/",
+      "w": "thirsty",
+      "p": "/ˈθɜːstɪ/",
       "pos": "adj.",
-      "m": "Recently made, picked or caught, and not old or preserved.",
-      "si": "නැවුම්",
-      "s": "We bought fresh vegetables at the market.",
-      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=fresh"
+      "m": "Having the quality of being thirsty.",
+      "si": "පිපාසයෙන්",
+      "s": "The story was very thirsty to read.",
+      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=thirsty"
     },
     {
-      "w": "fried",
-      "p": "/fraɪd/",
+      "w": "tuna",
+      "p": "/ˈtʌnæ/",
+      "pos": "n.",
+      "m": "A person, place or thing known as \"tuna\".",
+      "si": "ටූනා",
+      "s": "We saw a tuna near the station.",
+      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=tuna"
+    },
+    {
+      "w": "turkey",
+      "p": "/ˈtɜːkeɪ/",
       "pos": "adj.",
-      "m": "Cooked in hot oil or fat.",
-      "si": "බැදපු",
-      "s": "Fried rice is a popular dish.",
-      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=fried"
+      "m": "Having the quality of being turkey.",
+      "si": "කළුකුමා",
+      "s": "The story was very turkey to read.",
+      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=turkey"
     },
     {
-      "w": "fruit juice",
-      "p": "/ˈfruːt dʒuːs/",
+      "w": "vegetarian",
+      "p": "/ˈveɡetɑːɪæn/",
       "pos": "n.",
-      "m": "The liquid from fruit, used as a drink.",
-      "si": "පළතුරු යුෂ",
-      "s": "She drank a glass of fruit juice.",
-      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=fruit%20juice"
-    },
-    {
-      "w": "frying pan",
-      "p": "/ˈfraɪɪŋ pæn/",
-      "pos": "n.",
-      "m": "A flat pan with a long handle, used for frying food.",
-      "si": "බැදීමට ගන්නා තාච්චිය",
-      "s": "Heat some oil in the frying pan.",
-      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=frying%20pan"
-    },
-    {
-      "w": "garlic",
-      "p": "/ˈɡɑːlɪk/",
-      "pos": "n.",
-      "m": "A plant with a strong taste and smell, used in cooking.",
-      "si": "සුදු ලූනු",
-      "s": "Add some garlic to the curry.",
-      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=garlic"
-    },
-    {
-      "w": "grilled",
-      "p": "/ɡrɪld/",
-      "pos": "adj.",
-      "m": "Cooked over or under strong heat, often on a grill.",
-      "si": "ග්‍රිල් කළ",
-      "s": "Grilled fish is healthy and tasty.",
-      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=grilled"
-    },
-    {
-      "w": "herbs",
-      "p": "/hɜːbz/",
-      "pos": "n.",
-      "m": "Plants whose leaves are used in cooking to add flavour.",
-      "si": "ඖෂධ පැළෑටි",
-      "s": "Fresh herbs make the soup taste better.",
-      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=herbs"
-    },
-    {
-      "w": "ice cream",
-      "p": "/ˌaɪs ˈkriːm/",
-      "pos": "n.",
-      "m": "A sweet frozen food made from cream and sugar.",
-      "si": "අයිස් ක්‍රීම්",
-      "s": "The children love chocolate ice cream.",
-      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=ice%20cream"
+      "m": "A person, place or thing known as \"vegetarian\".",
+      "si": "නිර්මාංශ",
+      "s": "We saw a vegetarian near the station.",
+      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=vegetarian"
     }
   ],
   "versionFamily": "10.0.0",
-  "wordsRev": 1797681160283,
+  "wordsRev": 1797993228351,
   "wordCount": 30,
   "wordCountMode": "custom",
-  "no": "20",
+  "no": "22",
   "title": "Food & Drink",
-  "date": "2026-12-17",
-  "day": "Thursday",
+  "date": "2026-12-22",
+  "day": "Tuesday",
   "branch": "CCBE Galle Branch",
   "classInfo": "TUE/THU/IPET015/Ms.Sumodya",
-  "display": "SESSION 20 · 17/12/2026 ● CCBE GALLE BRANCH"
+  "display": "SESSION 22 · 22/12/2026 ● CCBE GALLE BRANCH"
 }
