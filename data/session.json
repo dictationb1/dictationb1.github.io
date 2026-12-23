@@ -879,7 +879,7 @@
   "announcement": null,
   "comments": [],
   "appVersion": "0.1.0.g",
-  "updatedAt": "2026-12-23T04:06:26.536Z",
+  "updatedAt": "2026-12-23T04:11:22.629Z",
   "version": "0.1.0.g",
   "buildDate": "2026-12-16",
   "settingsRev": 108,
@@ -1191,7 +1191,7 @@
   "modelId": "eleven_flash_v2_5",
   "repoOwner": "dictationb1",
   "repoName": "dictationb1.github.io",
-  "syncRev": 1797998786527,
+  "syncRev": 1797999082621,
   "words": [
     {
       "w": "ingredients",
@@ -1465,7 +1465,7 @@
     }
   ],
   "versionFamily": "10.0.0",
-  "wordsRev": 1797998786527,
+  "wordsRev": 1797999082621,
   "wordCount": 30,
   "wordCountMode": "custom",
   "no": "22",
