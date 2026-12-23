@@ -22,56 +22,56 @@
     "words": [
       {
         "w": "ingredients",
-        "p": "/ˈɪŋredaɪnts/",
+        "p": "/ˈɪŋɡriːdiənts/",
         "pos": "n.",
-        "m": "A person, place or thing known as \"ingredients\".",
+        "m": "Foods used to make a dish.",
         "si": "අමුද්රව්ය",
-        "s": "We saw a ingredients near the station.",
-        "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/ingredients-us.mp3"
+        "s": "Check the ingredients first.",
+        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=ingredients"
       },
       {
         "w": "kitchen",
-        "p": "/ˈkɪttʃen/",
-        "pos": "v.",
-        "m": "To kitchen (to do or perform this action).",
+        "p": "/ˈkɪtʃɪn/",
+        "pos": "n.",
+        "m": "A room where food is cooked.",
         "si": "කුස්සිය",
-        "s": "They kitchen together every weekend.",
+        "s": "We cook in the kitchen.",
         "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/kitchen-uk.mp3"
       },
       {
         "w": "knife",
-        "p": "/ˈknɪf/",
+        "p": "/naɪf/",
         "pos": "n.",
-        "m": "A person, place or thing known as \"knife\".",
+        "m": "A tool with a sharp blade.",
         "si": "පිහිය",
-        "s": "We saw a knife near the station.",
+        "s": "Use a knife to cut bread.",
         "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/knife-uk.mp3"
       },
       {
         "w": "lamb",
-        "p": "/ˈlæmb/",
+        "p": "/læm/",
         "pos": "n.",
-        "m": "A person, place or thing known as \"lamb\".",
-        "si": "බැටළු පැටවා",
-        "s": "We saw a lamb near the station.",
-        "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/lamb-us.mp3"
+        "m": "Meat from a young sheep.",
+        "si": "බැටළු මස්",
+        "s": "We had roast lamb.",
+        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=lamb"
       },
       {
         "w": "lettuce",
-        "p": "/ˈletʌk/",
+        "p": "/ˈletɪs/",
         "pos": "n.",
-        "m": "A person, place or thing known as \"lettuce\".",
-        "si": "ලෙටිස්",
-        "s": "We saw a lettuce near the station.",
-        "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/lettuce-us.mp3"
+        "m": "Green leaves eaten in salads.",
+        "si": "සලාද කොළ",
+        "s": "Put lettuce in the salad.",
+        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=lettuce"
       },
       {
         "w": "main course",
-        "p": "/ˈmeɪn ˈkaʊrs/",
+        "p": "/ˌmeɪn ˈkɔːs/",
         "pos": "n.",
-        "m": "A person, place or thing known as \"main course\".",
-        "si": "ප්රධාන පාඨමාලාව",
-        "s": "We saw a main course near the station.",
+        "m": "The largest part of a meal.",
+        "si": "ප්රධාන ආහාරය",
+        "s": "Chicken is the main course.",
         "audio": "https://dict.youdao.com/dictvoice?type=1&audio=main%20course"
       },
       {
@@ -90,7 +90,7 @@
         "m": "A person, place or thing known as \"menu\".",
         "si": "මෙනුව",
         "s": "We saw a menu near the station.",
-        "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/menu-us.mp3"
+        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=menu"
       },
       {
         "w": "microwave",
@@ -135,7 +135,7 @@
         "m": "A person, place or thing known as \"peanut\".",
         "si": "රටකජු",
         "s": "We saw a peanut near the station.",
-        "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/peanut-us.mp3"
+        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=peanut"
       },
       {
         "w": "pepper",
@@ -162,7 +162,7 @@
         "m": "A person, place or thing known as \"recipe\".",
         "si": "වට්ටෝරුව",
         "s": "We saw a recipe near the station.",
-        "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/recipe-us.mp3"
+        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=recipe"
       },
       {
         "w": "refreshments",
@@ -180,7 +180,7 @@
         "m": "A person, place or thing known as \"roast\".",
         "si": "පිළිස්සීම",
         "s": "We saw a roast near the station.",
-        "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/roast-us.mp3"
+        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=roast"
       },
       {
         "w": "sandwich",
@@ -189,7 +189,7 @@
         "m": "A person, place or thing known as \"sandwich\".",
         "si": "සැන්ඩ්විච්",
         "s": "We saw a sandwich near the station.",
-        "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/sandwich-us.mp3"
+        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=sandwich"
       },
       {
         "w": "saucepan",
@@ -306,56 +306,56 @@
       "words": [
         {
           "w": "ingredients",
-          "p": "/ˈɪŋredaɪnts/",
+          "p": "/ˈɪŋɡriːdiənts/",
           "pos": "n.",
-          "m": "A person, place or thing known as \"ingredients\".",
+          "m": "Foods used to make a dish.",
           "si": "අමුද්රව්ය",
-          "s": "We saw a ingredients near the station.",
-          "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/ingredients-us.mp3"
+          "s": "Check the ingredients first.",
+          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=ingredients"
         },
         {
           "w": "kitchen",
-          "p": "/ˈkɪttʃen/",
-          "pos": "v.",
-          "m": "To kitchen (to do or perform this action).",
+          "p": "/ˈkɪtʃɪn/",
+          "pos": "n.",
+          "m": "A room where food is cooked.",
           "si": "කුස්සිය",
-          "s": "They kitchen together every weekend.",
+          "s": "We cook in the kitchen.",
           "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/kitchen-uk.mp3"
         },
         {
           "w": "knife",
-          "p": "/ˈknɪf/",
+          "p": "/naɪf/",
           "pos": "n.",
-          "m": "A person, place or thing known as \"knife\".",
+          "m": "A tool with a sharp blade.",
           "si": "පිහිය",
-          "s": "We saw a knife near the station.",
+          "s": "Use a knife to cut bread.",
           "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/knife-uk.mp3"
         },
         {
           "w": "lamb",
-          "p": "/ˈlæmb/",
+          "p": "/læm/",
           "pos": "n.",
-          "m": "A person, place or thing known as \"lamb\".",
-          "si": "බැටළු පැටවා",
-          "s": "We saw a lamb near the station.",
-          "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/lamb-us.mp3"
+          "m": "Meat from a young sheep.",
+          "si": "බැටළු මස්",
+          "s": "We had roast lamb.",
+          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=lamb"
         },
         {
           "w": "lettuce",
-          "p": "/ˈletʌk/",
+          "p": "/ˈletɪs/",
           "pos": "n.",
-          "m": "A person, place or thing known as \"lettuce\".",
-          "si": "ලෙටිස්",
-          "s": "We saw a lettuce near the station.",
-          "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/lettuce-us.mp3"
+          "m": "Green leaves eaten in salads.",
+          "si": "සලාද කොළ",
+          "s": "Put lettuce in the salad.",
+          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=lettuce"
         },
         {
           "w": "main course",
-          "p": "/ˈmeɪn ˈkaʊrs/",
+          "p": "/ˌmeɪn ˈkɔːs/",
           "pos": "n.",
-          "m": "A person, place or thing known as \"main course\".",
-          "si": "ප්රධාන පාඨමාලාව",
-          "s": "We saw a main course near the station.",
+          "m": "The largest part of a meal.",
+          "si": "ප්රධාන ආහාරය",
+          "s": "Chicken is the main course.",
           "audio": "https://dict.youdao.com/dictvoice?type=1&audio=main%20course"
         },
         {
@@ -374,7 +374,7 @@
           "m": "A person, place or thing known as \"menu\".",
           "si": "මෙනුව",
           "s": "We saw a menu near the station.",
-          "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/menu-us.mp3"
+          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=menu"
         },
         {
           "w": "microwave",
@@ -419,7 +419,7 @@
           "m": "A person, place or thing known as \"peanut\".",
           "si": "රටකජු",
           "s": "We saw a peanut near the station.",
-          "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/peanut-us.mp3"
+          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=peanut"
         },
         {
           "w": "pepper",
@@ -446,7 +446,7 @@
           "m": "A person, place or thing known as \"recipe\".",
           "si": "වට්ටෝරුව",
           "s": "We saw a recipe near the station.",
-          "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/recipe-us.mp3"
+          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=recipe"
         },
         {
           "w": "refreshments",
@@ -464,7 +464,7 @@
           "m": "A person, place or thing known as \"roast\".",
           "si": "පිළිස්සීම",
           "s": "We saw a roast near the station.",
-          "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/roast-us.mp3"
+          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=roast"
         },
         {
           "w": "sandwich",
@@ -473,7 +473,7 @@
           "m": "A person, place or thing known as \"sandwich\".",
           "si": "සැන්ඩ්විච්",
           "s": "We saw a sandwich near the station.",
-          "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/sandwich-us.mp3"
+          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=sandwich"
         },
         {
           "w": "saucepan",
@@ -879,7 +879,7 @@
   "announcement": null,
   "comments": [],
   "appVersion": "0.1.0.g",
-  "updatedAt": "2026-12-23T02:33:48.355Z",
+  "updatedAt": "2026-12-23T03:38:32.033Z",
   "version": "0.1.0.g",
   "buildDate": "2026-12-16",
   "settingsRev": 108,
@@ -1191,60 +1191,60 @@
   "modelId": "eleven_flash_v2_5",
   "repoOwner": "dictationb1",
   "repoName": "dictationb1.github.io",
-  "syncRev": 1797993228351,
+  "syncRev": 1797997112025,
   "words": [
     {
       "w": "ingredients",
-      "p": "/ˈɪŋredaɪnts/",
+      "p": "/ˈɪŋɡriːdiənts/",
       "pos": "n.",
-      "m": "A person, place or thing known as \"ingredients\".",
+      "m": "Foods used to make a dish.",
       "si": "අමුද්රව්ය",
-      "s": "We saw a ingredients near the station.",
-      "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/ingredients-us.mp3"
+      "s": "Check the ingredients first.",
+      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=ingredients"
     },
     {
       "w": "kitchen",
-      "p": "/ˈkɪttʃen/",
-      "pos": "v.",
-      "m": "To kitchen (to do or perform this action).",
+      "p": "/ˈkɪtʃɪn/",
+      "pos": "n.",
+      "m": "A room where food is cooked.",
       "si": "කුස්සිය",
-      "s": "They kitchen together every weekend.",
+      "s": "We cook in the kitchen.",
       "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/kitchen-uk.mp3"
     },
     {
       "w": "knife",
-      "p": "/ˈknɪf/",
+      "p": "/naɪf/",
       "pos": "n.",
-      "m": "A person, place or thing known as \"knife\".",
+      "m": "A tool with a sharp blade.",
       "si": "පිහිය",
-      "s": "We saw a knife near the station.",
+      "s": "Use a knife to cut bread.",
       "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/knife-uk.mp3"
     },
     {
       "w": "lamb",
-      "p": "/ˈlæmb/",
+      "p": "/læm/",
       "pos": "n.",
-      "m": "A person, place or thing known as \"lamb\".",
-      "si": "බැටළු පැටවා",
-      "s": "We saw a lamb near the station.",
-      "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/lamb-us.mp3"
+      "m": "Meat from a young sheep.",
+      "si": "බැටළු මස්",
+      "s": "We had roast lamb.",
+      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=lamb"
     },
     {
       "w": "lettuce",
-      "p": "/ˈletʌk/",
+      "p": "/ˈletɪs/",
       "pos": "n.",
-      "m": "A person, place or thing known as \"lettuce\".",
-      "si": "ලෙටිස්",
-      "s": "We saw a lettuce near the station.",
-      "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/lettuce-us.mp3"
+      "m": "Green leaves eaten in salads.",
+      "si": "සලාද කොළ",
+      "s": "Put lettuce in the salad.",
+      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=lettuce"
     },
     {
       "w": "main course",
-      "p": "/ˈmeɪn ˈkaʊrs/",
+      "p": "/ˌmeɪn ˈkɔːs/",
       "pos": "n.",
-      "m": "A person, place or thing known as \"main course\".",
-      "si": "ප්රධාන පාඨමාලාව",
-      "s": "We saw a main course near the station.",
+      "m": "The largest part of a meal.",
+      "si": "ප්රධාන ආහාරය",
+      "s": "Chicken is the main course.",
       "audio": "https://dict.youdao.com/dictvoice?type=1&audio=main%20course"
     },
     {
@@ -1263,7 +1263,7 @@
       "m": "A person, place or thing known as \"menu\".",
       "si": "මෙනුව",
       "s": "We saw a menu near the station.",
-      "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/menu-us.mp3"
+      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=menu"
     },
     {
       "w": "microwave",
@@ -1308,7 +1308,7 @@
       "m": "A person, place or thing known as \"peanut\".",
       "si": "රටකජු",
       "s": "We saw a peanut near the station.",
-      "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/peanut-us.mp3"
+      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=peanut"
     },
     {
       "w": "pepper",
@@ -1335,7 +1335,7 @@
       "m": "A person, place or thing known as \"recipe\".",
       "si": "වට්ටෝරුව",
       "s": "We saw a recipe near the station.",
-      "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/recipe-us.mp3"
+      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=recipe"
     },
     {
       "w": "refreshments",
@@ -1353,7 +1353,7 @@
       "m": "A person, place or thing known as \"roast\".",
       "si": "පිළිස්සීම",
       "s": "We saw a roast near the station.",
-      "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/roast-us.mp3"
+      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=roast"
     },
     {
       "w": "sandwich",
@@ -1362,7 +1362,7 @@
       "m": "A person, place or thing known as \"sandwich\".",
       "si": "සැන්ඩ්විච්",
       "s": "We saw a sandwich near the station.",
-      "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/sandwich-us.mp3"
+      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=sandwich"
     },
     {
       "w": "saucepan",
@@ -1465,7 +1465,7 @@
     }
   ],
   "versionFamily": "10.0.0",
-  "wordsRev": 1797993228351,
+  "wordsRev": 1797997112025,
   "wordCount": 30,
   "wordCountMode": "custom",
   "no": "22",
