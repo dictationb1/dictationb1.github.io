@@ -76,56 +76,56 @@
       },
       {
         "w": "meal",
-        "p": "/ˈmiːl/",
-        "pos": "adj.",
-        "m": "Having the quality of being meal.",
+        "p": "/miːl/",
+        "pos": "n.",
+        "m": "Food eaten at one time.",
         "si": "ආහාර වේලක්",
-        "s": "The story was very meal to read.",
+        "s": "Breakfast is a meal.",
         "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/meal-uk.mp3"
       },
       {
         "w": "menu",
-        "p": "/ˈmenʌ/",
+        "p": "/ˈmenjuː/",
         "pos": "n.",
-        "m": "A person, place or thing known as \"menu\".",
+        "m": "A list of food in a restaurant.",
         "si": "මෙනුව",
-        "s": "We saw a menu near the station.",
-        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=menu"
+        "s": "Read the menu first.",
+        "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/menu-us.mp3"
       },
       {
         "w": "microwave",
-        "p": "/ˈmɪkrɒwæv/",
+        "p": "/ˈmaɪkrəweɪv/",
         "pos": "n.",
-        "m": "A person, place or thing known as \"microwave\".",
+        "m": "An oven that heats food quickly.",
         "si": "මයික්රෝවේව්",
-        "s": "We saw a microwave near the station.",
+        "s": "Heat soup in the microwave.",
         "audio": "https://dict.youdao.com/dictvoice?type=1&audio=microwave"
       },
       {
         "w": "mineral water",
-        "p": "/ˈmɪnəæl ˈwætə/",
+        "p": "/ˈmɪnərəl ˈwɔːtə/",
         "pos": "n.",
-        "m": "A person, place or thing known as \"mineral water\".",
+        "m": "Bottled water with minerals.",
         "si": "ඛනිජ ජලය",
-        "s": "We saw a mineral water near the station.",
+        "s": "She drinks mineral water.",
         "audio": "https://dict.youdao.com/dictvoice?type=1&audio=mineral%20water"
       },
       {
         "w": "omelette",
-        "p": "/ˈɒmelet/",
+        "p": "/ˈɒmlət/",
         "pos": "n.",
-        "m": "A person, place or thing known as \"omelette\".",
+        "m": "Beaten eggs cooked in a pan.",
         "si": "ඔම්ලට්",
-        "s": "We saw a omelette near the station.",
+        "s": "He made a cheese omelette.",
         "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/omelette-uk.mp3"
       },
       {
         "w": "pasta",
-        "p": "/ˈpæstæ/",
+        "p": "/ˈpæstə/",
         "pos": "n.",
-        "m": "A person, place or thing known as \"pasta\".",
+        "m": "Italian food made from flour.",
         "si": "පැස්ටා",
-        "s": "We saw a pasta near the station.",
+        "s": "We ate pasta today.",
         "audio": "https://dict.youdao.com/dictvoice?type=1&audio=pasta"
       },
       {
@@ -360,56 +360,56 @@
         },
         {
           "w": "meal",
-          "p": "/ˈmiːl/",
-          "pos": "adj.",
-          "m": "Having the quality of being meal.",
+          "p": "/miːl/",
+          "pos": "n.",
+          "m": "Food eaten at one time.",
           "si": "ආහාර වේලක්",
-          "s": "The story was very meal to read.",
+          "s": "Breakfast is a meal.",
           "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/meal-uk.mp3"
         },
         {
           "w": "menu",
-          "p": "/ˈmenʌ/",
+          "p": "/ˈmenjuː/",
           "pos": "n.",
-          "m": "A person, place or thing known as \"menu\".",
+          "m": "A list of food in a restaurant.",
           "si": "මෙනුව",
-          "s": "We saw a menu near the station.",
-          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=menu"
+          "s": "Read the menu first.",
+          "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/menu-us.mp3"
         },
         {
           "w": "microwave",
-          "p": "/ˈmɪkrɒwæv/",
+          "p": "/ˈmaɪkrəweɪv/",
           "pos": "n.",
-          "m": "A person, place or thing known as \"microwave\".",
+          "m": "An oven that heats food quickly.",
           "si": "මයික්රෝවේව්",
-          "s": "We saw a microwave near the station.",
+          "s": "Heat soup in the microwave.",
           "audio": "https://dict.youdao.com/dictvoice?type=1&audio=microwave"
         },
         {
           "w": "mineral water",
-          "p": "/ˈmɪnəæl ˈwætə/",
+          "p": "/ˈmɪnərəl ˈwɔːtə/",
           "pos": "n.",
-          "m": "A person, place or thing known as \"mineral water\".",
+          "m": "Bottled water with minerals.",
           "si": "ඛනිජ ජලය",
-          "s": "We saw a mineral water near the station.",
+          "s": "She drinks mineral water.",
           "audio": "https://dict.youdao.com/dictvoice?type=1&audio=mineral%20water"
         },
         {
           "w": "omelette",
-          "p": "/ˈɒmelet/",
+          "p": "/ˈɒmlət/",
           "pos": "n.",
-          "m": "A person, place or thing known as \"omelette\".",
+          "m": "Beaten eggs cooked in a pan.",
           "si": "ඔම්ලට්",
-          "s": "We saw a omelette near the station.",
+          "s": "He made a cheese omelette.",
           "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/omelette-uk.mp3"
         },
         {
           "w": "pasta",
-          "p": "/ˈpæstæ/",
+          "p": "/ˈpæstə/",
           "pos": "n.",
-          "m": "A person, place or thing known as \"pasta\".",
+          "m": "Italian food made from flour.",
           "si": "පැස්ටා",
-          "s": "We saw a pasta near the station.",
+          "s": "We ate pasta today.",
           "audio": "https://dict.youdao.com/dictvoice?type=1&audio=pasta"
         },
         {
@@ -879,7 +879,7 @@
   "announcement": null,
   "comments": [],
   "appVersion": "0.1.0.g",
-  "updatedAt": "2026-12-23T03:38:32.033Z",
+  "updatedAt": "2026-12-23T03:42:38.378Z",
   "version": "0.1.0.g",
   "buildDate": "2026-12-16",
   "settingsRev": 108,
@@ -1191,7 +1191,7 @@
   "modelId": "eleven_flash_v2_5",
   "repoOwner": "dictationb1",
   "repoName": "dictationb1.github.io",
-  "syncRev": 1797997112025,
+  "syncRev": 1797997358371,
   "words": [
     {
       "w": "ingredients",
@@ -1249,56 +1249,56 @@
     },
     {
       "w": "meal",
-      "p": "/ˈmiːl/",
-      "pos": "adj.",
-      "m": "Having the quality of being meal.",
+      "p": "/miːl/",
+      "pos": "n.",
+      "m": "Food eaten at one time.",
       "si": "ආහාර වේලක්",
-      "s": "The story was very meal to read.",
+      "s": "Breakfast is a meal.",
       "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/meal-uk.mp3"
     },
     {
       "w": "menu",
-      "p": "/ˈmenʌ/",
+      "p": "/ˈmenjuː/",
       "pos": "n.",
-      "m": "A person, place or thing known as \"menu\".",
+      "m": "A list of food in a restaurant.",
       "si": "මෙනුව",
-      "s": "We saw a menu near the station.",
-      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=menu"
+      "s": "Read the menu first.",
+      "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/menu-us.mp3"
     },
     {
       "w": "microwave",
-      "p": "/ˈmɪkrɒwæv/",
+      "p": "/ˈmaɪkrəweɪv/",
       "pos": "n.",
-      "m": "A person, place or thing known as \"microwave\".",
+      "m": "An oven that heats food quickly.",
       "si": "මයික්රෝවේව්",
-      "s": "We saw a microwave near the station.",
+      "s": "Heat soup in the microwave.",
       "audio": "https://dict.youdao.com/dictvoice?type=1&audio=microwave"
     },
     {
       "w": "mineral water",
-      "p": "/ˈmɪnəæl ˈwætə/",
+      "p": "/ˈmɪnərəl ˈwɔːtə/",
       "pos": "n.",
-      "m": "A person, place or thing known as \"mineral water\".",
+      "m": "Bottled water with minerals.",
       "si": "ඛනිජ ජලය",
-      "s": "We saw a mineral water near the station.",
+      "s": "She drinks mineral water.",
       "audio": "https://dict.youdao.com/dictvoice?type=1&audio=mineral%20water"
     },
     {
       "w": "omelette",
-      "p": "/ˈɒmelet/",
+      "p": "/ˈɒmlət/",
       "pos": "n.",
-      "m": "A person, place or thing known as \"omelette\".",
+      "m": "Beaten eggs cooked in a pan.",
       "si": "ඔම්ලට්",
-      "s": "We saw a omelette near the station.",
+      "s": "He made a cheese omelette.",
       "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/omelette-uk.mp3"
     },
     {
       "w": "pasta",
-      "p": "/ˈpæstæ/",
+      "p": "/ˈpæstə/",
       "pos": "n.",
-      "m": "A person, place or thing known as \"pasta\".",
+      "m": "Italian food made from flour.",
       "si": "පැස්ටා",
-      "s": "We saw a pasta near the station.",
+      "s": "We ate pasta today.",
       "audio": "https://dict.youdao.com/dictvoice?type=1&audio=pasta"
     },
     {
@@ -1465,7 +1465,7 @@
     }
   ],
   "versionFamily": "10.0.0",
-  "wordsRev": 1797997112025,
+  "wordsRev": 1797997358371,
   "wordCount": 30,
   "wordCountMode": "custom",
   "no": "22",
