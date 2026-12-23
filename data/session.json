@@ -90,7 +90,7 @@
         "m": "A list of food in a restaurant.",
         "si": "මෙනුව",
         "s": "Read the menu first.",
-        "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/menu-us.mp3"
+        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=menu"
       },
       {
         "w": "microwave",
@@ -135,7 +135,7 @@
         "m": "A small nut that grows underground.",
         "si": "රටකජු",
         "s": "She ate a peanut.",
-        "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/peanut-us.mp3"
+        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=peanut"
       },
       {
         "w": "pepper",
@@ -189,7 +189,7 @@
         "m": "Bread with a filling.",
         "si": "සැන්ඩ්විච්",
         "s": "I had a cheese sandwich.",
-        "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/sandwich-us.mp3"
+        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=sandwich"
       },
       {
         "w": "saucepan",
@@ -207,7 +207,7 @@
         "m": "Meat in a long tube.",
         "si": "සොසේජ්",
         "s": "He fried a sausage.",
-        "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/sausage-us.mp3"
+        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=sausage"
       },
       {
         "w": "spicy",
@@ -243,7 +243,7 @@
         "m": "Food bought to eat elsewhere.",
         "si": "අඩු කරන්න",
         "s": "We ordered a takeaway.",
-        "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/takeaway-au.mp3"
+        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=takeaway"
       },
       {
         "w": "tasty",
@@ -252,7 +252,7 @@
         "m": "Having a good flavour.",
         "si": "රසවත්",
         "s": "This soup is very tasty.",
-        "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/tasty-us.mp3"
+        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=tasty"
       },
       {
         "w": "thirsty",
@@ -261,7 +261,7 @@
         "m": "Wanting to drink.",
         "si": "පිපාසයෙන්",
         "s": "I am thirsty now.",
-        "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/thirsty-us.mp3"
+        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=thirsty"
       },
       {
         "w": "tuna",
@@ -270,7 +270,7 @@
         "m": "A large sea fish.",
         "si": "ටූනා මාළු",
         "s": "I had a tuna sandwich.",
-        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=tuna"
+        "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/tuna-us.mp3"
       },
       {
         "w": "turkey",
@@ -374,7 +374,7 @@
           "m": "A list of food in a restaurant.",
           "si": "මෙනුව",
           "s": "Read the menu first.",
-          "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/menu-us.mp3"
+          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=menu"
         },
         {
           "w": "microwave",
@@ -419,7 +419,7 @@
           "m": "A small nut that grows underground.",
           "si": "රටකජු",
           "s": "She ate a peanut.",
-          "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/peanut-us.mp3"
+          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=peanut"
         },
         {
           "w": "pepper",
@@ -473,7 +473,7 @@
           "m": "Bread with a filling.",
           "si": "සැන්ඩ්විච්",
           "s": "I had a cheese sandwich.",
-          "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/sandwich-us.mp3"
+          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=sandwich"
         },
         {
           "w": "saucepan",
@@ -491,7 +491,7 @@
           "m": "Meat in a long tube.",
           "si": "සොසේජ්",
           "s": "He fried a sausage.",
-          "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/sausage-us.mp3"
+          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=sausage"
         },
         {
           "w": "spicy",
@@ -527,7 +527,7 @@
           "m": "Food bought to eat elsewhere.",
           "si": "අඩු කරන්න",
           "s": "We ordered a takeaway.",
-          "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/takeaway-au.mp3"
+          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=takeaway"
         },
         {
           "w": "tasty",
@@ -536,7 +536,7 @@
           "m": "Having a good flavour.",
           "si": "රසවත්",
           "s": "This soup is very tasty.",
-          "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/tasty-us.mp3"
+          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=tasty"
         },
         {
           "w": "thirsty",
@@ -545,7 +545,7 @@
           "m": "Wanting to drink.",
           "si": "පිපාසයෙන්",
           "s": "I am thirsty now.",
-          "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/thirsty-us.mp3"
+          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=thirsty"
         },
         {
           "w": "tuna",
@@ -554,7 +554,7 @@
           "m": "A large sea fish.",
           "si": "ටූනා මාළු",
           "s": "I had a tuna sandwich.",
-          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=tuna"
+          "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/tuna-us.mp3"
         },
         {
           "w": "turkey",
@@ -879,7 +879,7 @@
   "announcement": null,
   "comments": [],
   "appVersion": "0.1.0.g",
-  "updatedAt": "2026-12-23T03:55:01.408Z",
+  "updatedAt": "2026-12-23T03:59:16.391Z",
   "version": "0.1.0.g",
   "buildDate": "2026-12-16",
   "settingsRev": 108,
@@ -1191,7 +1191,7 @@
   "modelId": "eleven_flash_v2_5",
   "repoOwner": "dictationb1",
   "repoName": "dictationb1.github.io",
-  "syncRev": 1797998101400,
+  "syncRev": 1797998356384,
   "words": [
     {
       "w": "ingredients",
@@ -1263,7 +1263,7 @@
       "m": "A list of food in a restaurant.",
       "si": "මෙනුව",
       "s": "Read the menu first.",
-      "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/menu-us.mp3"
+      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=menu"
     },
     {
       "w": "microwave",
@@ -1308,7 +1308,7 @@
       "m": "A small nut that grows underground.",
       "si": "රටකජු",
       "s": "She ate a peanut.",
-      "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/peanut-us.mp3"
+      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=peanut"
     },
     {
       "w": "pepper",
@@ -1362,7 +1362,7 @@
       "m": "Bread with a filling.",
       "si": "සැන්ඩ්විච්",
       "s": "I had a cheese sandwich.",
-      "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/sandwich-us.mp3"
+      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=sandwich"
     },
     {
       "w": "saucepan",
@@ -1380,7 +1380,7 @@
       "m": "Meat in a long tube.",
       "si": "සොසේජ්",
       "s": "He fried a sausage.",
-      "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/sausage-us.mp3"
+      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=sausage"
     },
     {
       "w": "spicy",
@@ -1416,7 +1416,7 @@
       "m": "Food bought to eat elsewhere.",
       "si": "අඩු කරන්න",
       "s": "We ordered a takeaway.",
-      "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/takeaway-au.mp3"
+      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=takeaway"
     },
     {
       "w": "tasty",
@@ -1425,7 +1425,7 @@
       "m": "Having a good flavour.",
       "si": "රසවත්",
       "s": "This soup is very tasty.",
-      "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/tasty-us.mp3"
+      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=tasty"
     },
     {
       "w": "thirsty",
@@ -1434,7 +1434,7 @@
       "m": "Wanting to drink.",
       "si": "පිපාසයෙන්",
       "s": "I am thirsty now.",
-      "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/thirsty-us.mp3"
+      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=thirsty"
     },
     {
       "w": "tuna",
@@ -1443,7 +1443,7 @@
       "m": "A large sea fish.",
       "si": "ටූනා මාළු",
       "s": "I had a tuna sandwich.",
-      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=tuna"
+      "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/tuna-us.mp3"
     },
     {
       "w": "turkey",
@@ -1465,7 +1465,7 @@
     }
   ],
   "versionFamily": "10.0.0",
-  "wordsRev": 1797998101400,
+  "wordsRev": 1797998356384,
   "wordCount": 30,
   "wordCountMode": "custom",
   "no": "22",
