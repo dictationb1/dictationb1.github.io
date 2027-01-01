@@ -46,6 +46,8 @@
  /* ── tiny helpers ─────────────────────────────────────────────────────── */
  function byId(id) { return doc.getElementById(id); }
  function str(v) { return v === null || v === undefined ? '' : String(v); }
+/* Drop Unicode tag characters (U+E0000..U+E007F) some gateways append to model text; they are invisible and can hide instructions. */
+ function stripInvis(v) { return str(v).replace(/[\uDB40][\uDC00-\uDF7F]/g, ''); }
  function nowIso() { return new Date().toISOString(); }
  function storeGet(k, fb) {
   try { var raw = global.localStorage.getItem(k); return raw ? JSON.parse(raw) : fb; } catch (e) { return fb; }
@@ -391,7 +393,7 @@ var CSS = [
    try {
     var obj = JSON.parse(payload);
     var ch = obj && obj.choices && obj.choices[0];
-    var d = ch && ((ch.delta && ch.delta.content) || (ch.message && ch.message.content) || ch.text || '');
+    var d = stripInvis(ch && ((ch.delta && ch.delta.content) || (ch.message && ch.message.content) || ch.text || ''));
     if (typeof d === 'string' && d) { full += d; if (onDelta) onDelta(d, full); }
    } catch (e) {}
   }
@@ -406,7 +408,7 @@ var CSS = [
     try {
      var obj = JSON.parse(t);
      var ch = obj && obj.choices && obj.choices[0];
-     full = str(ch && ((ch.message && ch.message.content) || ch.text || (ch.delta && ch.delta.content)));
+     full = stripInvis(ch && ((ch.message && ch.message.content) || ch.text || (ch.delta && ch.delta.content)));
      if (!full && typeof obj === 'string') full = obj;
     } catch (e) { full = t; }
     if (onDelta && full) onDelta(full, full);
@@ -1274,7 +1276,10 @@ var CSS = [
     if (!trim(w.si)) noSi += 1;
     if (!trim(w.s)) noEx += 1;
    }
-   out.push(miss ? hCheck('metadata', 'Metadata', 'bad', miss + ' word(s) missing IPA, part of speech, meaning, Sinhala or example.', 'repair_word_metadata') : hCheck('metadata', 'Metadata', ws.length ? 'ok' : 'idle', ws.length ? 'All ' + ws.length + ' words have IPA, part of speech, meaning, Sinhala and an example.' : 'No words to check yet.'));
+   if (miss && ses) out.push(hCheck('metadata', 'Metadata', 'bad', miss + ' word(s) missing IPA, part of speech, meaning, Sinhala or example.', 'repair_word_metadata'));
+   else if (!ws.length) out.push(hCheck('metadata', 'Metadata', 'idle', 'No words to check yet.'));
+   else if (!ses) out.push(hCheck('metadata', 'Metadata', 'idle', 'The session payload is not loaded yet; metadata will be checked once it is.'));
+   else out.push(hCheck('metadata', 'Metadata', 'ok', 'All ' + ws.length + ' words have IPA, part of speech, meaning, Sinhala and an example.'));
    out.push(badIpa ? hCheck('ipa', 'British IPA', 'warn', badIpa + ' word(s) have IPA that is not in /slashes/.', 'repair_word_metadata') : hCheck('ipa', 'British IPA', ws.length ? 'ok' : 'idle', ws.length ? 'UK IPA present in /…/ for every word.' : 'No words to check yet.'));
    out.push(noSi ? hCheck('sinhala', 'Sinhala meaning', 'warn', noSi + ' word(s) have no Sinhala meaning yet.', 'repair_word_metadata') : hCheck('sinhala', 'Sinhala meaning', ws.length ? 'ok' : 'idle', ws.length ? 'Sinhala meanings present for every word.' : 'No words to check yet.'));
    if (noEx) out.push(hCheck('example', 'Example sentence', 'warn', noEx + ' word(s) have no example sentence.', 'repair_word_metadata'));
@@ -1372,11 +1377,12 @@ var CSS = [
     });
    });
   }
-  if ((byIdH.metadata && byIdH.metadata.status !== 'ok') || (byIdH.ipa && byIdH.ipa.status !== 'ok')) {
+  var hasPayload = false; try { hasPayload = !!(SDP.Sync && SDP.Sync.session && SDP.Sync.session()); } catch (eS) {}
+  if (hasPayload && ((byIdH.metadata && byIdH.metadata.status === 'bad') || (byIdH.ipa && byIdH.ipa.status === 'bad'))) {
    p = p.then(function () {
     return toolRepairMetadata().then(function (out) {
      var s = str(out && out.summary);
-     if (s.indexOf('already clean') < 0 && s.indexOf('failed') < 0 && s.indexOf('could not') < 0) acts.push('Normalised word metadata: ' + s.replace(/\s+/g, ' ').slice(0, 140));
+     if (!/already clean|nothing|no session payload|failed|could not/i.test(s)) acts.push('Normalised word metadata: ' + s.replace(/\s+/g, ' ').slice(0, 140));
     }, function () {});
    });
   }
@@ -1449,7 +1455,8 @@ var CSS = [
   return healthCollect().then(function (list) {
    var bad = 0;
    for (var i = 0; i < list.length; i++) if (list[i].status === 'bad') bad += 1;
-   if (opts.heal !== false && bad) {
+   var readyNow = true; try { readyNow = !(SDP.Sync && SDP.Sync.isReady) || SDP.Sync.isReady(); } catch (eR) {}
+   if (opts.heal !== false && bad && readyNow) {
     return healthHeal(list).then(function (acts) {
      if (acts.length) {
       state.lastHeal = { at: Date.now(), actions: acts };
@@ -1628,7 +1635,7 @@ var CSS = [
  function toolRepairMetadata() {
   try {
    var ses = SDP.Sync.session();
-   if (!ses) return global.Promise.resolve({ summary: 'There is no session payload to repair.', data: {} });
+   if (!ses) return global.Promise.resolve({ summary: 'Word metadata already clean — there is no session payload to repair.', data: {} });
    var clone;
    try { clone = JSON.parse(JSON.stringify(ses)); } catch (e) { return global.Promise.resolve({ summary: 'The session payload could not be copied, so nothing was changed.', data: {} }); }
    var lists = [];
