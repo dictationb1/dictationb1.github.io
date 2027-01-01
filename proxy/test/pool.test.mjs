@@ -142,3 +142,39 @@ test('TTS body guard and action-block parser enforce the allowlist', () => {
   assert.equal(parseActionBlock('```sdp-action\n{"tool":"run_shell"}\n```').tool, 'rejected');
   assert.equal(parseActionBlock('no block'), null);
 });
+
+test('max parallel: at most maxParallel providers are in flight at once', async () => {
+  let inFlight = 0;
+  let peak = 0;
+  const fetchImpl = async (url) => {
+    inFlight += 1;
+    if (inFlight > peak) peak = inFlight;
+    await delay(40);
+    inFlight -= 1;
+    return okChat();
+  };
+  const pool = new Pool({ providers, routes, keys, fetchImpl, timeouts: { hedgeDelayMs: 99999, totalMs: 5000, maxParallel: 2 } });
+  const r = await pool.chat(body(), {});
+  assert.equal(r.providerId, 'p1');
+  assert.equal(peak, 2, 'never more than 2 concurrent attempts (peak was ' + peak + ')');
+  assert.equal(r.attempts.length, 1, 'the first success ends the request immediately');
+});
+
+test('model fallback: a 404 on one model retires only that model and the next model on the same provider is tried', async () => {
+  const calls = [];
+  const fetchImpl = async (url, init) => {
+    calls.push(JSON.parse(init.body).model);
+    if (JSON.parse(init.body).model === 'm1') return new Response('no model', { status: 404 });
+    return okChat();
+  };
+  const multi = [
+    { id: 'pm', label: 'PM', baseUrl: 'https://pm.test/v1', auth: 'bearer', capabilities: ['chat'], models: ['m1', 'm2'] }
+  ];
+  const pool = new Pool({ providers: multi, routes: { chat: ['pm'] }, keys: { pm: [{ fp: 'fppm', value: 'kpm' }] }, fetchImpl, timeouts: { hedgeDelayMs: 99999, totalMs: 5000, maxParallel: 1 } });
+  const r = await pool.chat(body(), {});
+  assert.equal(r.providerId, 'pm');
+  assert.equal(r.model, 'm2', 'fell back to the second model on the same provider');
+  assert.deepEqual(calls, ['m1', 'm2']);
+  assert.ok(pool.state.deadModels['pm|m1'] > Date.now(), 'only m1 is retired');
+  assert.equal(pool.state.deadModels['pm|m2'], undefined, 'm2 stays usable');
+});
