@@ -27,7 +27,7 @@
         "m": "Foods used to make a dish.",
         "si": "අමුද්රව්ය",
         "s": "Check the ingredients first.",
-        "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/ingredients-us.mp3"
+        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=ingredients"
       },
       {
         "w": "kitchen",
@@ -54,7 +54,7 @@
         "m": "Meat from a young sheep.",
         "si": "බැටළු මස්",
         "s": "We had roast lamb.",
-        "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/lamb-us.mp3"
+        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=lamb"
       },
       {
         "w": "lettuce",
@@ -311,7 +311,7 @@
           "m": "Foods used to make a dish.",
           "si": "අමුද්රව්ය",
           "s": "Check the ingredients first.",
-          "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/ingredients-us.mp3"
+          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=ingredients"
         },
         {
           "w": "kitchen",
@@ -338,7 +338,7 @@
           "m": "Meat from a young sheep.",
           "si": "බැටළු මස්",
           "s": "We had roast lamb.",
-          "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/lamb-us.mp3"
+          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=lamb"
         },
         {
           "w": "lettuce",
@@ -879,7 +879,7 @@
   "announcement": null,
   "comments": [],
   "appVersion": "0.1.0.g",
-  "updatedAt": "2027-01-01T08:44:56.319Z",
+  "updatedAt": "2027-01-01T10:43:15.049Z",
   "version": "0.1.0.g",
   "buildDate": "2026-12-16",
   "settingsRev": 108,
@@ -1191,7 +1191,7 @@
   "modelId": "eleven_flash_v2_5",
   "repoOwner": "dictationb1",
   "repoName": "dictationb1.github.io",
-  "syncRev": 1798793096312,
+  "syncRev": 1798800195046,
   "words": [
     {
       "w": "ingredients",
@@ -1200,7 +1200,7 @@
       "m": "Foods used to make a dish.",
       "si": "අමුද්රව්ය",
       "s": "Check the ingredients first.",
-      "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/ingredients-us.mp3"
+      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=ingredients"
     },
     {
       "w": "kitchen",
@@ -1227,7 +1227,7 @@
       "m": "Meat from a young sheep.",
       "si": "බැටළු මස්",
       "s": "We had roast lamb.",
-      "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/lamb-us.mp3"
+      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=lamb"
     },
     {
       "w": "lettuce",
@@ -1465,7 +1465,7 @@
     }
   ],
   "versionFamily": "10.0.0",
-  "wordsRev": 1798793096312,
+  "wordsRev": 1798800195046,
   "wordCount": 30,
   "wordCountMode": "custom",
   "no": "22",
