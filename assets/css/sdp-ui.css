@@ -3479,3 +3479,8 @@ html[data-theme='dark'] .sdp-skel::after { background: linear-gradient(90deg, tr
 }
 @keyframes sdpScreenIn { from { opacity: .55; } to { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .screen.active { animation: none; } }
+
+/* v3 touch-target polish: the stepped range display gets a 44px hit box and the About data link meets the 44px law */
+.field-slider .stepper input[type='range'], .field input[type='range'] { height: 44px; }
+#aboutDataLink { display: inline-flex; align-items: center; min-height: 44px; }
+.ai-hchip { min-height: 44px; }
