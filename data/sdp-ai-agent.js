@@ -441,7 +441,11 @@ var CSS = [
  function runEngine(name, onDelta) {
   if (name === 'device') return runDeviceVault(onDelta);
   var signal = state.abort ? state.abort.signal : undefined;
-  var payload, url, headers = { 'content-type': 'application/json', 'x-sdp-device': deviceId() };
+  /* x-sdp-device is for our proxy only: third-party keyless APIs reject it in
+     CORS preflight (apillmfree answered "Request header field x-sdp-device is
+     not allowed"), which made the first keyless engine fail every time. */
+  var payload, url, headers = { 'content-type': 'application/json' };
+  if (name === 'proxy') headers['x-sdp-device'] = deviceId();
   if (name === 'proxy') {
    url = proxyBase() + '/api/chat';
    payload = { messages: historyForApi(), level: state.settings.level, topic: state.settings.topic, stream: true, context: sessionContext() };
@@ -2159,7 +2163,7 @@ var CSS = [
    var msgs = [{ role: 'system', content: CLIENT_SYSTEM + '\n' + sessionContext() }].concat(historyForApi());
    return global.fetch(prov.base + '/chat/completions', {
     method: 'POST', signal: signal,
-    headers: { 'content-type': 'application/json', 'authorization': 'Bearer ' + key, 'x-sdp-device': deviceId() },
+    headers: { 'content-type': 'application/json', 'authorization': 'Bearer ' + key },
     body: JSON.stringify({ model: prov.model, messages: msgs, stream: true, max_tokens: 700, temperature: 0.4 })
    });
   }).then(function (res) {
