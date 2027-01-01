@@ -12,11 +12,41 @@
  * API and stored encrypted in the server-side vault (Cloudflare KV).
  */
 
-export const CATALOGUE_VERSION = '2.0.0';
+export const CATALOGUE_VERSION = '3.0.0';
+
+/* Verified live on 2027-01-01 (evidence: evidence2/research/PROVIDER_RESEARCH.md):
+ *   WORKS   glm-5.3-flash (fast), gpt-6-luna (fast), deepseek-v4.1-flash (slow, ~30 s)
+ *   BROKEN  deepseek-v4.1-flash-1214 (402), gpt-6.1-sol (503), gpt-6.3-astra (404),
+ *           nemochonk-nano (404), sensenova-6.9-flash (timeout), subq-savant-1.5 (403 guard)
+ *   UNSAFE  auto + model-nakal (abusive guard banner + hidden prompt injection),
+ *           deepseek-v4-1-flash-uncensored (injected admin announcement)
+ * The unsafe/broken models are deliberately NOT in the catalogue. Bariska replies
+ * are sanitised (invisible watermark chars stripped) and guard banners are treated
+ * as failures — see src/sanitise.mjs. Bariska is paced (1 concurrent, 5 s spacing,
+ * no hedging) because rapid parallel probing trips its per-IP guard. */
 
 export const PROVIDERS = [
   {
+    id: 'bariska',
+    label: 'Bariska (default)',
+    baseUrl: 'https://api.bariska.cloud/v1',
+    auth: 'bearer',
+    capabilities: ['chat'],
+    models: ['glm-5.3-flash', 'gpt-6-luna', 'deepseek-v4.1-flash'],
+    taskModels: { chat: 'glm-5.3-flash', words: 'glm-5.3-flash', practice: 'glm-5.3-flash', troubleshoot: 'gpt-6-luna', reasoning: 'deepseek-v4.1-flash' },
+    envKey: 'BARISKA_API_KEY',
+    sanitise: true,
+    bufferStream: true,
+    maxRpm: 8,
+    minIntervalMs: 5000,
+    maxConcurrent: 1,
+    hedge: false,
+    timeoutMs: 45000,
+    priority: 0
+  },
+  {
     id: 'inferway',
+    envKey: 'INFERWAY_API_KEY',
     label: 'Inferway',
     baseUrl: 'https://api.inferway.ai/v1',
     auth: 'bearer',
@@ -28,6 +58,7 @@ export const PROVIDERS = [
   },
   {
     id: 'kitani',
+    envKey: 'KITANI_API_KEY',
     label: 'Kitani',
     baseUrl: 'https://api.kitani.ai/v1',
     auth: 'bearer',
@@ -39,6 +70,7 @@ export const PROVIDERS = [
   },
   {
     id: 'groq',
+    envKey: 'GROQ_API_KEY',
     label: 'Groq',
     baseUrl: 'https://api.groq.com/openai/v1',
     auth: 'bearer',
@@ -51,6 +83,7 @@ export const PROVIDERS = [
   },
   {
     id: 'cerebras',
+    envKey: 'CEREBRAS_API_KEY',
     label: 'Cerebras',
     baseUrl: 'https://api.cerebras.ai/v1',
     auth: 'bearer',
@@ -62,6 +95,7 @@ export const PROVIDERS = [
   },
   {
     id: 'openrouter',
+    envKey: 'OPENROUTER_API_KEY',
     label: 'OpenRouter',
     baseUrl: 'https://openrouter.ai/api/v1',
     auth: 'bearer',
@@ -73,6 +107,7 @@ export const PROVIDERS = [
   },
   {
     id: 'google_gemini',
+    envKey: 'GEMINI_API_KEY',
     label: 'Google Gemini',
     baseUrl: 'https://generativelanguage.googleapis.com/v1beta/openai',
     auth: 'bearer',
@@ -84,6 +119,7 @@ export const PROVIDERS = [
   },
   {
     id: 'openai',
+    envKey: 'OPENAI_API_KEY',
     label: 'OpenAI',
     baseUrl: 'https://api.openai.com/v1',
     auth: 'bearer',
@@ -96,6 +132,7 @@ export const PROVIDERS = [
   },
   {
     id: 'elevenlabs',
+    envKey: 'ELEVENLABS_API_KEY',
     label: 'ElevenLabs',
     baseUrl: 'https://api.elevenlabs.io/v1',
     auth: 'xi-api-key',
@@ -139,8 +176,8 @@ export const PROVIDERS = [
 ];
 
 export const ROUTES = {
-  chat: ['inferway', 'kitani', 'groq', 'cerebras', 'openrouter', 'google_gemini', 'openai', 'apillmfree', 'pollinations'],
-  fast: ['groq', 'cerebras', 'kitani', 'inferway', 'apillmfree', 'pollinations'],
+  chat: ['bariska', 'inferway', 'kitani', 'groq', 'cerebras', 'openrouter', 'google_gemini', 'openai', 'apillmfree', 'pollinations'],
+  fast: ['bariska', 'groq', 'cerebras', 'kitani', 'inferway', 'apillmfree', 'pollinations'],
   tts: ['elevenlabs', 'openai', 'groq'],
   stt: ['groq', 'openai']
 };
@@ -149,8 +186,8 @@ export const DEFAULT_TIMEOUTS = {
   connectMs: 1500,
   hedgeDelayMs: 600,
   maxParallel: 3,
-  firstByteMs: 6000,
-  totalMs: 30000,
+  firstByteMs: 8000,
+  totalMs: 45000,
   ttsTotalMs: 60000
 };
 
@@ -171,3 +208,17 @@ export function providerById(id) {
   for (const p of PROVIDERS) if (p.id === id) return p;
   return null;
 }
+
+/* Environment-secret keys (BARISKA_API_KEY, ELEVENLABS_API_KEY, …) are read only
+ * from the Worker secret store / local .dev.vars. They are never sent to a client. */
+export function envKeys(providers, env) {
+  const out = {};
+  for (const p of providers) {
+    if (!p.envKey) continue;
+    const v = env && env[p.envKey];
+    if (typeof v === 'string' && v.trim().length >= 8) out[p.id] = [v.trim()];
+  }
+  return out;
+}
+
+export const TASKS = ['chat', 'words', 'practice', 'troubleshoot', 'reasoning'];

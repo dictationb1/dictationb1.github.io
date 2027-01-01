@@ -17,5 +17,13 @@ RATE_TTS_RPM = "6"
 RATE_TTS_DAY = "60"
 
 # Secrets are NOT written here. Set them once with:
-#   npx wrangler secret put ADMIN_TOKEN
-#   npx wrangler secret put SESSION_ENC_KEY
+#   npx wrangler secret put ADMIN_TOKEN          # owner admin token (Studio → AI Providers)
+#   npx wrangler secret put SESSION_ENC_KEY      # AES-GCM vault passphrase (any long random string)
+#   npx wrangler secret put BARISKA_API_KEY      # default/testing provider key (server-side only)
+# Optional provider keys (enter only your own; never commit them):
+#   npx wrangler secret put INFERWAY_API_KEY
+#   npx wrangler secret put KITANI_API_KEY
+#   npx wrangler secret put ELEVENLABS_API_KEY
+#   npx wrangler secret put GROQ_API_KEY / OPENAI_API_KEY / CEREBRAS_API_KEY / OPENROUTER_API_KEY / GEMINI_API_KEY
+# Then: npx wrangler deploy
+# Local testing: copy the four names above into proxy/.dev.vars (git-ignored).

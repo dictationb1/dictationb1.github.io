@@ -11,3 +11,8 @@ core.*
 # zip silently freezes the live app (the Root Cause 1 incident).
 *.zip
 *.tar.gz
+
+# Local proxy dev secrets and KV file — never commit
+.dev.vars
+proxy/.dev.vars
+proxy/.data/

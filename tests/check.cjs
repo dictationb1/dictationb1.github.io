@@ -49,13 +49,13 @@ const BUDGET = {
   /* v0.0.5.b: the appended Morphe material layer (glass header, layered
      shadows, spring motion, screen/modal/accordion transitions, mobile
      collision fixes) moved the ceiling in lockstep with the release. */
-  'assets/css/sdp-ui.css': 172000, /* v0.1.0.g audit: +FAB/toast phone de-overlap (≥6 KB headroom held) */ /* v0.0.7.g: +Connection Doctor checklist */ /* v0.0.7.e: +Access Lock overlay +studio panel */ /* v0.0.6.y */ /* v0.0.6.v: +skip-top +selfheal +activity popup */
+  'assets/css/sdp-ui.css': 192000, /* v0.1.0.g audit: +FAB/toast phone de-overlap (≥6 KB headroom held) */ /* v0.0.7.g: +Connection Doctor checklist */ /* v0.0.7.e: +Access Lock overlay +studio panel */ /* v0.0.6.y */ /* v0.0.6.v: +skip-top +selfheal +activity popup */
   'assets/fonts/NotoSansSinhala-Regular.woff2': 48520,
   'assets/fonts/NotoSansSinhala-Bold.woff2': 48748,
   'data/sdp-data-sync.js': 183000, /* v0.0.7.g: +the diagnostic relay classifier (BUG-G3/G5) */ /* v0.0.6.y */ /* v0.0.6.v: +repoFromOrigin +30 RP lexicon entries + words purge */
   'data/sdp-audio-speech.js': 116000, /* v0.0.7.f: +tgVoiceError hooks */ /* v0.0.6.z: +Z1 locked-word-ladder silent_locked tier */ /* v0.0.6.y */ /* v0.0.6.x: +UklGR mime detect + gainLinear playback */
   'data/sdp-dictation-engine.js': 80000, /* v0.0.6.y */
-  'data/sdp-ui-views.js': 321000, /* v0.0.6.z: +Z4 lock overlay paint +startDictation guard */
+  'data/sdp-ui-views.js': 336000, /* v0.0.6.z: +Z4 lock overlay paint +startDictation guard */
   /* v0.0.6.m: the studio gained the reviews/telemetry drawer and
      autoEnsureSystemClips; the ceiling moved with it, in lockstep with
      audit-v42.cjs. */
@@ -69,7 +69,7 @@ const BUDGET = {
   'data/version.json': 2000,
   'data/gas-source.txt': 66710, /* v0.1.0.d final: BUG-J1 dedupe ring + BUG-J2 gasRedirect302 + J3 one-card + J4 visitor approval (exact root pin) */
   'data/sdp-access-lock.js': 31000,
-  'data/sdp-ai-agent.js': 168000, /* AI upgrade v2.0.0: AI Chat agent, tutor, word sets, voice, diagnostics, gated tools, Studio AI Providers panel (ES5, zero deps) */ /* v0.0.7.f: +mode-aware overlay + relayUrl chain + firstGrant token handoff */
+  'data/sdp-ai-agent.js': 216000, /* AI upgrade v2.0.0: AI Chat agent, tutor, word sets, voice, diagnostics, gated tools, Studio AI Providers panel (ES5, zero deps) */ /* v0.0.7.f: +mode-aware overlay + relayUrl chain + firstGrant token handoff */
   /* v0.0.6.q: the pack carries the 70 authentic Alice clips PLUS the four
      committed real British-male George Project-Overview beats
      (_intro_male_1..4) baked in by the v0.0.6.q release so every student

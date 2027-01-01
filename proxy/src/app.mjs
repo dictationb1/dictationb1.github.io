@@ -15,12 +15,12 @@
  *   GET  /api/admin/audit
  */
 
-import { PROVIDERS, ROUTES, CATALOGUE_VERSION, providerById } from './providers.mjs';
+import { PROVIDERS, ROUTES, CATALOGUE_VERSION, providerById, envKeys } from './providers.mjs';
 import { Pool, PoolError } from './pool.mjs';
 import { sanitiseChatBody, sanitiseTtsBody, LIMITS } from './guard.mjs';
 import { encryptJson, decryptJson, sha256hex, timingSafeEqual, maskKey } from './crypto.mjs';
 
-const SERVICE_VERSION = '2.0.0';
+const SERVICE_VERSION = '3.0.0';
 const DEFAULT_ORIGINS = ['https://dictationb1.github.io', 'https://dictationb1.web.app', 'https://dictationb1.firebaseapp.com'];
 
 export function memoryKV() {
@@ -112,9 +112,12 @@ export function createApp(opts = {}) {
 
   async function makePool() {
     const vault = await loadVaultKeys();
+    const fromEnv = envKeys(catalogue, env);
     const keys = {};
-    for (const pid of Object.keys(vault)) {
-      const list = Array.isArray(vault[pid]) ? vault[pid] : [];
+    const ids = Object.keys(vault).concat(Object.keys(fromEnv)).filter((v, i, a) => a.indexOf(v) === i);
+    for (const pid of ids) {
+      const list = (Array.isArray(vault[pid]) ? vault[pid] : []).slice();
+      for (const ek of (fromEnv[pid] || [])) if (list.indexOf(ek) < 0) list.push(ek);
       keys[pid] = [];
       for (const k of list) keys[pid].push({ fp: (await sha256hex(k)).slice(0, 24), value: k });
     }
@@ -203,12 +206,13 @@ export function createApp(opts = {}) {
     let pool;
     try { pool = await makePool(); } catch (e) { return json({ error: 'vault_unconfigured', message: 'The proxy vault secret is not set.' }, 503, baseHeaders); }
     try {
-      const result = await pool.chat(clean.body, { route: clean.route });
+      const result = await pool.chat(clean.body, { route: clean.route, task: clean.task });
       await saveState(pool.exportState());
       const headers = Object.assign({
         'x-pool-provider': result.providerId,
         'x-pool-model': result.model,
         'x-pool-streamed': result.streamed ? '1' : '0',
+        'x-pool-task': clean.task || 'chat',
         'cache-control': 'no-store'
       }, baseHeaders);
       if (result.streamed) {
@@ -264,13 +268,18 @@ export function createApp(opts = {}) {
       const vault = await loadVaultKeys().catch(() => ({}));
       const status = pool.status();
       const masked = {};
+      const keySources = {};
+      const fromEnv = envKeys(catalogue, env);
       for (const p of status.providers) {
-        masked[p.id] = (vault[p.id] || []).map(k => maskKey(k));
+        const vk = (vault[p.id] || []).map(k => maskKey(k));
+        const ek = (fromEnv[p.id] || []).map(k => maskKey(k));
+        masked[p.id] = vk.concat(ek);
+        keySources[p.id] = { vault: vk.length, env: ek.length, masked: masked[p.id].map(m => (m && m.mask ? m.mask : m)) };
       }
       const auditRaw = await store.get('audit');
       let auditList = [];
       try { auditList = auditRaw ? JSON.parse(auditRaw) : []; } catch (e) {}
-      return json({ ok: true, version: SERVICE_VERSION, catalogue: CATALOGUE_VERSION, providers: status.providers, masked, routes: status.routes, overrides: await loadOverrides(), audit: auditList, vaultConfigured: !!vaultSecret() }, 200, baseHeaders);
+      return json({ ok: true, version: SERVICE_VERSION, catalogue: CATALOGUE_VERSION, defaultProvider: (routes.chat || [])[0] || '', providers: status.providers, masked, keySources, routes: status.routes, overrides: await loadOverrides(), audit: auditList, vaultConfigured: !!vaultSecret(), envKeyProviders: Object.keys(envKeys(catalogue, env)) }, 200, baseHeaders);
     }
 
     if (method === 'GET' && path === '/audit') {
@@ -378,15 +387,17 @@ export function createApp(opts = {}) {
     if (method === 'GET' && url.pathname === '/health') {
       let providerStatus = [];
       let poolConfigured = true;
+      let pool = null;
       try {
-        const pool = await makePool();
+        pool = await makePool();
         providerStatus = pool.status().providers.map(p => ({
           id: p.id, label: p.label, enabled: p.enabled, hasKey: p.hasKey, usable: p.usable,
-          circuitOpen: p.circuitOpen, keysCooling: p.keysCooling, lastStatus: p.lastStatus, lastOkAt: p.lastOkAt
+          circuitOpen: p.circuitOpen, keysCooling: p.keysCooling, lastStatus: p.lastStatus, lastOkAt: p.lastOkAt, noHedge: p.noHedge
         }));
       } catch (e) { poolConfigured = !!vaultSecret(); }
       return json({
         ok: true, service: 'sdp-ai-proxy', version: SERVICE_VERSION, catalogue: CATALOGUE_VERSION,
+        defaultProvider: (pool && pool.status().routes ? (pool.status().routes.chat || [])[0] : '') || (routes.chat || [])[0] || '',
         vaultConfigured: !!vaultSecret(), adminConfigured: !!adminToken(), poolConfigured,
         providers: providerStatus, at: new Date(now()).toISOString()
       }, 200, baseHeaders);
@@ -397,9 +408,9 @@ export function createApp(opts = {}) {
       for (const p of catalogue) {
         let live = null;
         try { const raw = await store.get('models:' + p.id); if (raw) live = JSON.parse(raw); } catch (e) {}
-        out[p.id] = { label: p.label, capabilities: p.capabilities, models: p.models, liveModels: live || undefined, auth: p.auth };
+        out[p.id] = { label: p.label, capabilities: p.capabilities, models: p.models, taskModels: p.taskModels || null, pacing: { minIntervalMs: p.minIntervalMs || 0, hedge: p.hedge !== false }, liveModels: live || undefined, auth: p.auth, envKey: !!p.envKey };
       }
-      return json({ ok: true, catalogue: CATALOGUE_VERSION, providers: out, routes }, 200, baseHeaders);
+      return json({ ok: true, catalogue: CATALOGUE_VERSION, defaultProvider: (routes.chat || [])[0] || '', providers: out, routes }, 200, baseHeaders);
     }
 
     if (method === 'POST' && url.pathname === '/api/chat') return handleChat(request, baseHeaders);
