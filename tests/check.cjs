@@ -68,7 +68,8 @@ const BUDGET = {
   'data/config.json': 44000, /* v0.1.0.d: new live /exec relayUrl (FIX-I2) */
   'data/version.json': 2000,
   'data/gas-source.txt': 66710, /* v0.1.0.d final: BUG-J1 dedupe ring + BUG-J2 gasRedirect302 + J3 one-card + J4 visitor approval (exact root pin) */
-  'data/sdp-access-lock.js': 31000, /* v0.0.7.f: +mode-aware overlay + relayUrl chain + firstGrant token handoff */
+  'data/sdp-access-lock.js': 31000,
+  'data/sdp-ai-agent.js': 168000, /* AI upgrade v2.0.0: AI Chat agent, tutor, word sets, voice, diagnostics, gated tools, Studio AI Providers panel (ES5, zero deps) */ /* v0.0.7.f: +mode-aware overlay + relayUrl chain + firstGrant token handoff */
   /* v0.0.6.q: the pack carries the 70 authentic Alice clips PLUS the four
      committed real British-male George Project-Overview beats
      (_intro_male_1..4) baked in by the v0.0.6.q release so every student

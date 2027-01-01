@@ -1,0 +1,21 @@
+name = "sdp-ai-proxy"
+main = "src/index.mjs"
+compatibility_date = "2026-12-01"
+
+# The vault, pool state, model cache, rate counters and audit log live in KV.
+# Create it once:  npx wrangler kv namespace create AI_VAULT
+# then paste the returned id below.
+[[kv_namespaces]]
+binding = "AI_VAULT"
+id = "REPLACE_WITH_KV_NAMESPACE_ID"
+
+[vars]
+ALLOWED_ORIGINS = "https://dictationb1.github.io,https://dictationb1.web.app,https://dictationb1.firebaseapp.com"
+RATE_CHAT_RPM = "12"
+RATE_CHAT_DAY = "240"
+RATE_TTS_RPM = "6"
+RATE_TTS_DAY = "60"
+
+# Secrets are NOT written here. Set them once with:
+#   npx wrangler secret put ADMIN_TOKEN
+#   npx wrangler secret put SESSION_ENC_KEY

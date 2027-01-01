@@ -62,7 +62,8 @@ var SHELL = [
   './data/sdp-telemetry.js',
   './data/sdp-selfheal.js',
   './data/sdp-live-lab.js',
-  './data/sdp-access-lock.js'
+  './data/sdp-access-lock.js',
+  './data/sdp-ai-agent.js'
 ];
 
 /* D2: the only external host this worker may touch is the dictionary audio

@@ -96,7 +96,8 @@ const BUDGETS = {
   'data/version.json': 2000,
   'data/session.json': 72000, /* v0.0.6.x: repaired Session-14 payload */
   'data/gas-source.txt': 66710, /* v0.1.0.d: BUG-J1 dedupe + BUG-J2 302 + J3 one-card + J4 visitor approval */
-  'data/sdp-access-lock.js': 31000, /* v0.0.7.f: +mode overlay + relayUrl chain + firstGrant */
+  'data/sdp-access-lock.js': 31000,
+  'data/sdp-ai-agent.js': 168000, /* AI upgrade v2.0.0: AI Chat agent, tutor, word sets, voice, diagnostics, gated tools, Studio AI Providers panel (ES5, zero deps) */ /* v0.0.7.f: +mode overlay + relayUrl chain + firstGrant */
   'data/elevenlabs-audio.json': 4500000, /* v0.0.6.v: the 74-clip canonical pack */
   'assets/fonts/NotoSansSinhala-Regular.woff2': 48520,
   'assets/fonts/NotoSansSinhala-Bold.woff2': 48748,
@@ -311,9 +312,9 @@ check('G9.7i the /data cache manager names the live shell cache (no stale -s54)'
   swShell + ' :: ' + dataPair.map((s) => (s.match(/sdp-v[0-9.a-z]+-s\d+(?=-shell)/) || ['none'])[0]).join(','));
 
 /* v0.0.5.b: sdp-morphe-hooks.js loads last so it decorates the finished DOM. */
-const order = ['data-meter.js', 'sdp-data-sync.js', 'sdp-audio-normalize.js', 'sdp-telemetry.js', 'sdp-audio-speech.js', 'sdp-dictation-engine.js', 'sdp-ui-views.js', 'studio.js', 'sdp-studio-guide.js', 'sdp-selfheal.js', 'sdp-morphe-hooks.js', 'sdp-access-lock.js']; /* v0.0.7.e: the Access Lock gate loads last so it arms after the app paints */
+const order = ['data-meter.js', 'sdp-data-sync.js', 'sdp-audio-normalize.js', 'sdp-telemetry.js', 'sdp-audio-speech.js', 'sdp-dictation-engine.js', 'sdp-ui-views.js', 'studio.js', 'sdp-studio-guide.js', 'sdp-selfheal.js', 'sdp-morphe-hooks.js', 'sdp-access-lock.js', 'sdp-ai-agent.js']; /* v0.0.7.e: the Access Lock gate loads last so it arms after the app paints; AI upgrade v2.0.0: the AI Chat agent loads after it and decorates the Practice/Studio screens */
 const scriptTags = Array.from(indexHtml.matchAll(/<script[^>]*src="([^"]+)"[^>]*>/g)).map((x) => x[1]);
-check('G9.7f index.html loads exactly twelve external scripts', scriptTags.length === 12, scriptTags.join(','));
+check('G9.7f index.html loads exactly thirteen external scripts', scriptTags.length === 13, scriptTags.join(','));
 check('G9.7g the R10 load order is respected', scriptTags.map((s) => s.replace('./data/', '')).join(',') === order.join(','), scriptTags.join(','));
 check('G9.7h every script is deferred', Array.from(indexHtml.matchAll(/<script[^>]*src="[^"]+"[^>]*>/g)).every((x) => /\bdefer\b/.test(x[0])));
 

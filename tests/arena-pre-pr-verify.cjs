@@ -137,16 +137,18 @@ async function coldBriefingRun(browser, origin, sampleMs) {
       classroom.filter((k) => k.indexOf('guide.en.') === 0).length === 4 &&
       george.every((k) => clips[k]),
       classroom.length + ' classroom / ' + Object.keys(clips).length + ' total');
-    /* v0.1.0.g: the canonical-key law ships BARE word keys — the words.*
-       playback aliases live ONLY in the hydrated runtime map (G1 LB4b), so
-       the split counts canonical bare words and asserts ZERO disk aliases. */
-    const bareWords = classroom.filter((k) => !/^(num|cmd|guide)\./.test(k));
-    check('T3c the category split holds (' + PINS.wordClipCount + ' canonical bare word clips + 30 num.* + 6 cmd.* + 4 guide.en.* — zero words.* disk aliases)',
-      bareWords.length === PINS.wordClipCount && classroom.filter((k) => k.indexOf('words.') === 0).length === 0 &&
+    /* v0.1.0.g: the disk pack keys word clips as words.<word> (one per active
+       word; tests/shipped-pins.cjs wordClipCount counts /^words\./ and
+       tests/check.cjs asserts the same). The split counts those canonical
+       words.* keys and asserts ZERO bare duplicates on disk. */
+    const wordKeys = classroom.filter((k) => k.indexOf('words.') === 0);
+    const bareDuplicates = classroom.filter((k) => !/^(num|cmd|guide|words)\./.test(k));
+    check('T3c the category split holds (' + PINS.wordClipCount + ' canonical words.* word clips + 30 num.* + 6 cmd.* + 4 guide.en.* — zero bare disk aliases)',
+      wordKeys.length === PINS.wordClipCount && bareDuplicates.length === 0 &&
       classroom.filter((k) => k.indexOf('num.') === 0).length === 30 &&
       classroom.filter((k) => k.indexOf('cmd.') === 0).length === 6 &&
       classroom.filter((k) => k.indexOf('guide.en.') === 0).length === 4,
-      bareWords.length + '/' +
+      wordKeys.length + '/' +
       classroom.filter((k) => k.indexOf('num.') === 0).length + '/' +
       classroom.filter((k) => k.indexOf('cmd.') === 0).length + '/' +
       classroom.filter((k) => k.indexOf('guide.en.') === 0).length + ' split');
