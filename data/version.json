@@ -2,16 +2,14 @@
   "ver": 56,
   "appVersion": "0.1.0.g",
   "version": "0.1.0.g",
-  "buildDate": "2026-12-23",
+  "buildDate": "2027-01-01",
   "schema": 56,
   "settingsRev": 108,
   "session": "22",
   "title": "Food & Drink",
-  "updatedAt": "2026-12-23T04:11:22.621Z",
-  "syncRev": 1797999082621,
+  "updatedAt": "2027-01-01T08:36:51.900Z",
+  "syncRev": 1798792611721,
   "payloadFiles": [
-    "data/session.json",
-    "data/config.json",
     "data/elevenlabs-audio.json",
     "data/version.json"
   ]
