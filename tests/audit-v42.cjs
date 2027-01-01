@@ -157,7 +157,7 @@ const testBytes = tracked.filter((f) => f.startsWith('tests/') && /\.(cjs|js)$/.
 /* v0.1.0.g: the pin de-literalisation moved ~20 suites onto the shared
    tests/shipped-pins.cjs laws (each assertion now carries its provenance note),
    which legitimately added ~3 KB — the ceiling moves in lockstep, per L2. */
-check('G9.2e the whole test suite stays inside 1,180,000 bytes (' + testBytes + ')', testBytes <= 1180000, testBytes);
+check('G9.2e the whole test suite stays inside 1,240,000 bytes (' + testBytes + ')', testBytes <= 1240000, testBytes);
 
 /* ── 3. no build step, no bundler, no monolith ─────────────────────────── */
 // contract: docs/ARCHITECTURE_MAP.md §R3 ES5 modules

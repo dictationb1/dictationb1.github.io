@@ -40,6 +40,8 @@ This release is the owner-requested v3 upgrade on top of the addendum above. `da
 
 **Budgets updated in lockstep** (`tests/check.cjs` + `tests/audit-v42.cjs`): `assets/css/sdp-ui.css` 192,000 B, `data/sdp-ui-views.js` 336,000 B, `data/sdp-ai-agent.js` 216,000 B — each keeps ≥ 6 KB headroom. The four hash-locked payloads (`data/session.json`, `data/version.json`, `data/config.json`, `data/gas-source.txt`) and fonts are untouched.
 
+**New gate G37 (`tests/v3-ai-chat.cjs`, 27 laws)** is wired into `tests/package.json` `gates` and `.github/workflows/checks.yml`. In real Chromium it proves: AI Chat mounts in `#screen-practice` with the composer clearing the tab bar, a streamed mock reply renders user + tutor bubbles with Listen/Copy/Regenerate, Stop cancels an in-flight reply, Clear asks for confirmation then Undo restores the chat, the health bar lists ≥10 named checks and opens the details panel, the locked Studio shows the PIN gate before `#aiStudioPanel`, and no viewport (360/390/768/1024/1440) has horizontal overflow on Home, AI Chat, Words, Settings or Studio.
+
 
 ## Release 9.0.0.3 — v60
 

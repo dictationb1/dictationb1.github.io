@@ -736,3 +736,4 @@ re-buys nothing; `#studioForceRegen` is the only way to force a regeneration.
 - Icons: `SDP.Icons.icon(name, size)` renders `<svg class="sdp-icon"><path class="ic-fill"/><path class="ic-stroke"/></svg>`; `.sdp-emj` spans are transparent-fill line icons; `#aiChatApp .ai-iconbtn .ic-fill` etc. are transparent. Focus rings come from the v3 CSS block (`:focus-visible { box-shadow: var(--v3-ring) }`).
 - Copy rules: update instructions are executed via tools and reported as verified before → after diffs; privileged actions re-ask for the Lecturer PIN; destructive actions always confirm first.
 
+**Gate coverage.** `tests/v3-ai-chat.cjs` (G37) locks the v3 chat layout laws (composer clearing the tab bar, ≥ 40 px send control, bubble actions, health bar/panel, Studio gate ordering) and the no-overflow sweep at 360, 390, 768, 1024 and 1440 px.
