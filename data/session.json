@@ -22,16 +22,16 @@
     "words": [
       {
         "w": "ingredients",
-        "p": "/ˈɪŋɡriːdiənts/",
+        "p": "/ɪnˈɡriː.di.ənts/",
         "pos": "n.",
         "m": "Foods used to make a dish.",
         "si": "අමුද්රව්ය",
         "s": "Check the ingredients first.",
-        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=ingredients"
+        "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/ingredients-us.mp3"
       },
       {
         "w": "kitchen",
-        "p": "/ˈkɪtʃɪn/",
+        "p": "/ˈkɪtʃ.ən/",
         "pos": "n.",
         "m": "A room where food is cooked.",
         "si": "කුස්සිය",
@@ -45,7 +45,7 @@
         "m": "A tool with a sharp blade.",
         "si": "පිහිය",
         "s": "Use a knife to cut bread.",
-        "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/knife-uk.mp3"
+        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=knife"
       },
       {
         "w": "lamb",
@@ -54,14 +54,14 @@
         "m": "Meat from a young sheep.",
         "si": "බැටළු මස්",
         "s": "We had roast lamb.",
-        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=lamb"
+        "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/lamb-us.mp3"
       },
       {
         "w": "lettuce",
-        "p": "/ˈletɪs/",
+        "p": "/ˈlet.ɪs/",
         "pos": "n.",
         "m": "Green leaves eaten in salads.",
-        "si": "සලාද කොළ",
+        "si": "සලාද ගස",
         "s": "Put lettuce in the salad.",
         "audio": "https://dict.youdao.com/dictvoice?type=1&audio=lettuce"
       },
@@ -70,40 +70,40 @@
         "p": "/ˌmeɪn ˈkɔːs/",
         "pos": "n.",
         "m": "The largest part of a meal.",
-        "si": "ප්රධාන ආහාරය",
+        "si": "ප්‍රධාන ආහාරය",
         "s": "Chicken is the main course.",
         "audio": "https://dict.youdao.com/dictvoice?type=1&audio=main%20course"
       },
       {
         "w": "meal",
-        "p": "/miːl/",
+        "p": "/mɪəl/",
         "pos": "n.",
         "m": "Food eaten at one time.",
-        "si": "ආහාර වේලක්",
+        "si": "කෑම වේල",
         "s": "Breakfast is a meal.",
-        "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/meal-uk.mp3"
+        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=meal"
       },
       {
         "w": "menu",
-        "p": "/ˈmenjuː/",
+        "p": "/ˈmen.juː/",
         "pos": "n.",
         "m": "A list of food in a restaurant.",
-        "si": "මෙනුව",
+        "si": "ආහාර ලේඛනය",
         "s": "Read the menu first.",
         "audio": "https://dict.youdao.com/dictvoice?type=1&audio=menu"
       },
       {
         "w": "microwave",
-        "p": "/ˈmaɪkrəweɪv/",
+        "p": "/ˈmaɪ.krə.weɪv/",
         "pos": "n.",
         "m": "An oven that heats food quickly.",
-        "si": "මයික්රෝවේව්",
+        "si": "මයික්‍රෝවේව් උදුන",
         "s": "Heat soup in the microwave.",
         "audio": "https://dict.youdao.com/dictvoice?type=1&audio=microwave"
       },
       {
         "w": "mineral water",
-        "p": "/ˈmɪnərəl ˈwɔːtə/",
+        "p": "/ˈmɪn.ər.əl ˌwɔː.tər/",
         "pos": "n.",
         "m": "Bottled water with minerals.",
         "si": "ඛනිජ ජලය",
@@ -112,16 +112,16 @@
       },
       {
         "w": "omelette",
-        "p": "/ˈɒmlət/",
+        "p": "/ˈɒm.lət/",
         "pos": "n.",
         "m": "Beaten eggs cooked in a pan.",
-        "si": "ඔම්ලට්",
+        "si": "ඔම්ලට් නම් කෑමක්",
         "s": "He made a cheese omelette.",
-        "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/omelette-uk.mp3"
+        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=omelette"
       },
       {
         "w": "pasta",
-        "p": "/ˈpæstə/",
+        "p": "/ˈpæs.tə/",
         "pos": "n.",
         "m": "Italian food made from flour.",
         "si": "පැස්ටා",
@@ -130,7 +130,7 @@
       },
       {
         "w": "peanut",
-        "p": "/ˈpiːnʌt/",
+        "p": "/ˈpiː.nʌt/",
         "pos": "n.",
         "m": "A small nut that grows underground.",
         "si": "රටකජු",
@@ -139,25 +139,25 @@
       },
       {
         "w": "pepper",
-        "p": "/ˈpepə/",
+        "p": "/ˈpep.ər/",
         "pos": "n.",
         "m": "A hot spice used in cooking.",
         "si": "ගම්මිරිස්",
         "s": "Add pepper to soup.",
-        "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/pepper-uk.mp3"
+        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=pepper"
       },
       {
         "w": "picnic",
-        "p": "/ˈpɪknɪk/",
+        "p": "/ˈpɪk.nɪk/",
         "pos": "n.",
         "m": "A meal eaten outdoors.",
-        "si": "විනෝද චාරිකාව",
+        "si": "එළිමහනේ කෑම වේල",
         "s": "We had a picnic.",
         "audio": "https://dict.youdao.com/dictvoice?type=1&audio=picnic"
       },
       {
         "w": "recipe",
-        "p": "/ˈresɪpi/",
+        "p": "/ˈres.ɪ.pi/",
         "pos": "n.",
         "m": "Instructions for cooking.",
         "si": "වට්ටෝරුව",
@@ -166,10 +166,10 @@
       },
       {
         "w": "refreshments",
-        "p": "/rɪˈfreʃmənts/",
+        "p": "/rɪˈfreʃ.mənts/",
         "pos": "n.",
         "m": "Food and drink served.",
-        "si": "සංග්රහය",
+        "si": "කෑමබීම",
         "s": "Refreshments are ready.",
         "audio": "https://dict.youdao.com/dictvoice?type=1&audio=refreshments"
       },
@@ -178,13 +178,13 @@
         "p": "/rəʊst/",
         "pos": "adj.",
         "m": "Cooked in an oven.",
-        "si": "උදුනේ බැදපු",
+        "si": "බදින ලද",
         "s": "We had roast chicken.",
         "audio": "https://dict.youdao.com/dictvoice?type=1&audio=roast"
       },
       {
         "w": "sandwich",
-        "p": "/ˈsænwɪdʒ/",
+        "p": "/ˈsæn.wɪdʒ/",
         "pos": "n.",
         "m": "Bread with a filling.",
         "si": "සැන්ඩ්විච්",
@@ -193,34 +193,34 @@
       },
       {
         "w": "saucepan",
-        "p": "/ˈsɔːspæn/",
+        "p": "/ˈsɔː.spən/",
         "pos": "n.",
         "m": "A deep pan for cooking.",
-        "si": "සාස්පාන්",
+        "si": "සාස්පාන",
         "s": "Boil water in a saucepan.",
-        "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/saucepan-uk.mp3"
+        "audio": "https://dict.youdao.com/dictvoice?type=1&audio=saucepan"
       },
       {
         "w": "sausage",
-        "p": "/ˈsɒsɪdʒ/",
+        "p": "/ˈsɒs.ɪdʒ/",
         "pos": "n.",
         "m": "Meat in a long tube.",
-        "si": "සොසේජ්",
+        "si": "ලිංගුස්",
         "s": "He fried a sausage.",
         "audio": "https://dict.youdao.com/dictvoice?type=1&audio=sausage"
       },
       {
         "w": "spicy",
-        "p": "/ˈspaɪsi/",
+        "p": "/ˈspaɪ.si/",
         "pos": "adj.",
         "m": "Having a hot taste.",
-        "si": "සැර",
+        "si": "කටුක",
         "s": "This curry is spicy.",
         "audio": "https://dict.youdao.com/dictvoice?type=1&audio=spicy"
       },
       {
         "w": "spinach",
-        "p": "/ˈspɪnɪtʃ/",
+        "p": "/ˈspɪn.ɪtʃ/",
         "pos": "n.",
         "m": "Green leaves eaten as a vegetable.",
         "si": "නිවිති",
@@ -238,7 +238,7 @@
       },
       {
         "w": "takeaway",
-        "p": "/ˈteɪkəweɪ/",
+        "p": "/ˈteɪk.ə.weɪ/",
         "pos": "n.",
         "m": "Food bought to eat elsewhere.",
         "si": "පිටතට ගෙන යන ආහාරය",
@@ -247,7 +247,7 @@
       },
       {
         "w": "tasty",
-        "p": "/ˈteɪsti/",
+        "p": "/ˈteɪ.sti/",
         "pos": "adj.",
         "m": "Having a good flavour.",
         "si": "රසවත්",
@@ -256,25 +256,25 @@
       },
       {
         "w": "thirsty",
-        "p": "/ˈθɜːsti/",
+        "p": "/ˈθɜː.sti/",
         "pos": "adj.",
         "m": "Wanting to drink.",
-        "si": "පිපාසිත",
+        "si": "පිපාසා ඇති",
         "s": "I am thirsty now.",
         "audio": "https://dict.youdao.com/dictvoice?type=1&audio=thirsty"
       },
       {
         "w": "tuna",
-        "p": "/ˈtjuːnə/",
+        "p": "/ˈtjuː.nə/",
         "pos": "n.",
         "m": "A large sea fish.",
-        "si": "ටූනා මාළු",
+        "si": "බලමාලු",
         "s": "I had a tuna sandwich.",
         "audio": "https://dict.youdao.com/dictvoice?type=1&audio=tuna"
       },
       {
         "w": "turkey",
-        "p": "/ˈtɜːki/",
+        "p": "/ˈtɜː.ki/",
         "pos": "n.",
         "m": "A large bird eaten as meat.",
         "si": "කළුකුමා",
@@ -283,10 +283,10 @@
       },
       {
         "w": "vegetarian",
-        "p": "/ˌvedʒɪˈteəriən/",
+        "p": "/ˌvedʒ.ɪˈteə.ri.ən/",
         "pos": "n.",
         "m": "A person who eats no meat.",
-        "si": "නිර්මාංශිකයා",
+        "si": "ශාකභක්ෂකයා",
         "s": "She is a vegetarian.",
         "audio": "https://dict.youdao.com/dictvoice?type=1&audio=vegetarian"
       }
@@ -306,16 +306,16 @@
       "words": [
         {
           "w": "ingredients",
-          "p": "/ˈɪŋɡriːdiənts/",
+          "p": "/ɪnˈɡriː.di.ənts/",
           "pos": "n.",
           "m": "Foods used to make a dish.",
           "si": "අමුද්රව්ය",
           "s": "Check the ingredients first.",
-          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=ingredients"
+          "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/ingredients-us.mp3"
         },
         {
           "w": "kitchen",
-          "p": "/ˈkɪtʃɪn/",
+          "p": "/ˈkɪtʃ.ən/",
           "pos": "n.",
           "m": "A room where food is cooked.",
           "si": "කුස්සිය",
@@ -329,7 +329,7 @@
           "m": "A tool with a sharp blade.",
           "si": "පිහිය",
           "s": "Use a knife to cut bread.",
-          "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/knife-uk.mp3"
+          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=knife"
         },
         {
           "w": "lamb",
@@ -338,14 +338,14 @@
           "m": "Meat from a young sheep.",
           "si": "බැටළු මස්",
           "s": "We had roast lamb.",
-          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=lamb"
+          "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/lamb-us.mp3"
         },
         {
           "w": "lettuce",
-          "p": "/ˈletɪs/",
+          "p": "/ˈlet.ɪs/",
           "pos": "n.",
           "m": "Green leaves eaten in salads.",
-          "si": "සලාද කොළ",
+          "si": "සලාද ගස",
           "s": "Put lettuce in the salad.",
           "audio": "https://dict.youdao.com/dictvoice?type=1&audio=lettuce"
         },
@@ -354,40 +354,40 @@
           "p": "/ˌmeɪn ˈkɔːs/",
           "pos": "n.",
           "m": "The largest part of a meal.",
-          "si": "ප්රධාන ආහාරය",
+          "si": "ප්‍රධාන ආහාරය",
           "s": "Chicken is the main course.",
           "audio": "https://dict.youdao.com/dictvoice?type=1&audio=main%20course"
         },
         {
           "w": "meal",
-          "p": "/miːl/",
+          "p": "/mɪəl/",
           "pos": "n.",
           "m": "Food eaten at one time.",
-          "si": "ආහාර වේලක්",
+          "si": "කෑම වේල",
           "s": "Breakfast is a meal.",
-          "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/meal-uk.mp3"
+          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=meal"
         },
         {
           "w": "menu",
-          "p": "/ˈmenjuː/",
+          "p": "/ˈmen.juː/",
           "pos": "n.",
           "m": "A list of food in a restaurant.",
-          "si": "මෙනුව",
+          "si": "ආහාර ලේඛනය",
           "s": "Read the menu first.",
           "audio": "https://dict.youdao.com/dictvoice?type=1&audio=menu"
         },
         {
           "w": "microwave",
-          "p": "/ˈmaɪkrəweɪv/",
+          "p": "/ˈmaɪ.krə.weɪv/",
           "pos": "n.",
           "m": "An oven that heats food quickly.",
-          "si": "මයික්රෝවේව්",
+          "si": "මයික්‍රෝවේව් උදුන",
           "s": "Heat soup in the microwave.",
           "audio": "https://dict.youdao.com/dictvoice?type=1&audio=microwave"
         },
         {
           "w": "mineral water",
-          "p": "/ˈmɪnərəl ˈwɔːtə/",
+          "p": "/ˈmɪn.ər.əl ˌwɔː.tər/",
           "pos": "n.",
           "m": "Bottled water with minerals.",
           "si": "ඛනිජ ජලය",
@@ -396,16 +396,16 @@
         },
         {
           "w": "omelette",
-          "p": "/ˈɒmlət/",
+          "p": "/ˈɒm.lət/",
           "pos": "n.",
           "m": "Beaten eggs cooked in a pan.",
-          "si": "ඔම්ලට්",
+          "si": "ඔම්ලට් නම් කෑමක්",
           "s": "He made a cheese omelette.",
-          "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/omelette-uk.mp3"
+          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=omelette"
         },
         {
           "w": "pasta",
-          "p": "/ˈpæstə/",
+          "p": "/ˈpæs.tə/",
           "pos": "n.",
           "m": "Italian food made from flour.",
           "si": "පැස්ටා",
@@ -414,7 +414,7 @@
         },
         {
           "w": "peanut",
-          "p": "/ˈpiːnʌt/",
+          "p": "/ˈpiː.nʌt/",
           "pos": "n.",
           "m": "A small nut that grows underground.",
           "si": "රටකජු",
@@ -423,25 +423,25 @@
         },
         {
           "w": "pepper",
-          "p": "/ˈpepə/",
+          "p": "/ˈpep.ər/",
           "pos": "n.",
           "m": "A hot spice used in cooking.",
           "si": "ගම්මිරිස්",
           "s": "Add pepper to soup.",
-          "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/pepper-uk.mp3"
+          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=pepper"
         },
         {
           "w": "picnic",
-          "p": "/ˈpɪknɪk/",
+          "p": "/ˈpɪk.nɪk/",
           "pos": "n.",
           "m": "A meal eaten outdoors.",
-          "si": "විනෝද චාරිකාව",
+          "si": "එළිමහනේ කෑම වේල",
           "s": "We had a picnic.",
           "audio": "https://dict.youdao.com/dictvoice?type=1&audio=picnic"
         },
         {
           "w": "recipe",
-          "p": "/ˈresɪpi/",
+          "p": "/ˈres.ɪ.pi/",
           "pos": "n.",
           "m": "Instructions for cooking.",
           "si": "වට්ටෝරුව",
@@ -450,10 +450,10 @@
         },
         {
           "w": "refreshments",
-          "p": "/rɪˈfreʃmənts/",
+          "p": "/rɪˈfreʃ.mənts/",
           "pos": "n.",
           "m": "Food and drink served.",
-          "si": "සංග්රහය",
+          "si": "කෑමබීම",
           "s": "Refreshments are ready.",
           "audio": "https://dict.youdao.com/dictvoice?type=1&audio=refreshments"
         },
@@ -462,13 +462,13 @@
           "p": "/rəʊst/",
           "pos": "adj.",
           "m": "Cooked in an oven.",
-          "si": "උදුනේ බැදපු",
+          "si": "බදින ලද",
           "s": "We had roast chicken.",
           "audio": "https://dict.youdao.com/dictvoice?type=1&audio=roast"
         },
         {
           "w": "sandwich",
-          "p": "/ˈsænwɪdʒ/",
+          "p": "/ˈsæn.wɪdʒ/",
           "pos": "n.",
           "m": "Bread with a filling.",
           "si": "සැන්ඩ්විච්",
@@ -477,34 +477,34 @@
         },
         {
           "w": "saucepan",
-          "p": "/ˈsɔːspæn/",
+          "p": "/ˈsɔː.spən/",
           "pos": "n.",
           "m": "A deep pan for cooking.",
-          "si": "සාස්පාන්",
+          "si": "සාස්පාන",
           "s": "Boil water in a saucepan.",
-          "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/saucepan-uk.mp3"
+          "audio": "https://dict.youdao.com/dictvoice?type=1&audio=saucepan"
         },
         {
           "w": "sausage",
-          "p": "/ˈsɒsɪdʒ/",
+          "p": "/ˈsɒs.ɪdʒ/",
           "pos": "n.",
           "m": "Meat in a long tube.",
-          "si": "සොසේජ්",
+          "si": "ලිංගුස්",
           "s": "He fried a sausage.",
           "audio": "https://dict.youdao.com/dictvoice?type=1&audio=sausage"
         },
         {
           "w": "spicy",
-          "p": "/ˈspaɪsi/",
+          "p": "/ˈspaɪ.si/",
           "pos": "adj.",
           "m": "Having a hot taste.",
-          "si": "සැර",
+          "si": "කටුක",
           "s": "This curry is spicy.",
           "audio": "https://dict.youdao.com/dictvoice?type=1&audio=spicy"
         },
         {
           "w": "spinach",
-          "p": "/ˈspɪnɪtʃ/",
+          "p": "/ˈspɪn.ɪtʃ/",
           "pos": "n.",
           "m": "Green leaves eaten as a vegetable.",
           "si": "නිවිති",
@@ -522,7 +522,7 @@
         },
         {
           "w": "takeaway",
-          "p": "/ˈteɪkəweɪ/",
+          "p": "/ˈteɪk.ə.weɪ/",
           "pos": "n.",
           "m": "Food bought to eat elsewhere.",
           "si": "පිටතට ගෙන යන ආහාරය",
@@ -531,7 +531,7 @@
         },
         {
           "w": "tasty",
-          "p": "/ˈteɪsti/",
+          "p": "/ˈteɪ.sti/",
           "pos": "adj.",
           "m": "Having a good flavour.",
           "si": "රසවත්",
@@ -540,25 +540,25 @@
         },
         {
           "w": "thirsty",
-          "p": "/ˈθɜːsti/",
+          "p": "/ˈθɜː.sti/",
           "pos": "adj.",
           "m": "Wanting to drink.",
-          "si": "පිපාසිත",
+          "si": "පිපාසා ඇති",
           "s": "I am thirsty now.",
           "audio": "https://dict.youdao.com/dictvoice?type=1&audio=thirsty"
         },
         {
           "w": "tuna",
-          "p": "/ˈtjuːnə/",
+          "p": "/ˈtjuː.nə/",
           "pos": "n.",
           "m": "A large sea fish.",
-          "si": "ටූනා මාළු",
+          "si": "බලමාලු",
           "s": "I had a tuna sandwich.",
           "audio": "https://dict.youdao.com/dictvoice?type=1&audio=tuna"
         },
         {
           "w": "turkey",
-          "p": "/ˈtɜːki/",
+          "p": "/ˈtɜː.ki/",
           "pos": "n.",
           "m": "A large bird eaten as meat.",
           "si": "කළුකුමා",
@@ -567,10 +567,10 @@
         },
         {
           "w": "vegetarian",
-          "p": "/ˌvedʒɪˈteəriən/",
+          "p": "/ˌvedʒ.ɪˈteə.ri.ən/",
           "pos": "n.",
           "m": "A person who eats no meat.",
-          "si": "නිර්මාංශිකයා",
+          "si": "ශාකභක්ෂකයා",
           "s": "She is a vegetarian.",
           "audio": "https://dict.youdao.com/dictvoice?type=1&audio=vegetarian"
         }
@@ -879,7 +879,7 @@
   "announcement": null,
   "comments": [],
   "appVersion": "0.1.0.g",
-  "updatedAt": "2026-12-23T04:11:22.629Z",
+  "updatedAt": "2027-01-01T08:38:26.804Z",
   "version": "0.1.0.g",
   "buildDate": "2026-12-16",
   "settingsRev": 108,
@@ -1191,20 +1191,20 @@
   "modelId": "eleven_flash_v2_5",
   "repoOwner": "dictationb1",
   "repoName": "dictationb1.github.io",
-  "syncRev": 1797999082621,
+  "syncRev": 1798792706789,
   "words": [
     {
       "w": "ingredients",
-      "p": "/ˈɪŋɡriːdiənts/",
+      "p": "/ɪnˈɡriː.di.ənts/",
       "pos": "n.",
       "m": "Foods used to make a dish.",
       "si": "අමුද්රව්ය",
       "s": "Check the ingredients first.",
-      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=ingredients"
+      "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/ingredients-us.mp3"
     },
     {
       "w": "kitchen",
-      "p": "/ˈkɪtʃɪn/",
+      "p": "/ˈkɪtʃ.ən/",
       "pos": "n.",
       "m": "A room where food is cooked.",
       "si": "කුස්සිය",
@@ -1218,7 +1218,7 @@
       "m": "A tool with a sharp blade.",
       "si": "පිහිය",
       "s": "Use a knife to cut bread.",
-      "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/knife-uk.mp3"
+      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=knife"
     },
     {
       "w": "lamb",
@@ -1227,14 +1227,14 @@
       "m": "Meat from a young sheep.",
       "si": "බැටළු මස්",
       "s": "We had roast lamb.",
-      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=lamb"
+      "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/lamb-us.mp3"
     },
     {
       "w": "lettuce",
-      "p": "/ˈletɪs/",
+      "p": "/ˈlet.ɪs/",
       "pos": "n.",
       "m": "Green leaves eaten in salads.",
-      "si": "සලාද කොළ",
+      "si": "සලාද ගස",
       "s": "Put lettuce in the salad.",
       "audio": "https://dict.youdao.com/dictvoice?type=1&audio=lettuce"
     },
@@ -1243,40 +1243,40 @@
       "p": "/ˌmeɪn ˈkɔːs/",
       "pos": "n.",
       "m": "The largest part of a meal.",
-      "si": "ප්රධාන ආහාරය",
+      "si": "ප්‍රධාන ආහාරය",
       "s": "Chicken is the main course.",
       "audio": "https://dict.youdao.com/dictvoice?type=1&audio=main%20course"
     },
     {
       "w": "meal",
-      "p": "/miːl/",
+      "p": "/mɪəl/",
       "pos": "n.",
       "m": "Food eaten at one time.",
-      "si": "ආහාර වේලක්",
+      "si": "කෑම වේල",
       "s": "Breakfast is a meal.",
-      "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/meal-uk.mp3"
+      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=meal"
     },
     {
       "w": "menu",
-      "p": "/ˈmenjuː/",
+      "p": "/ˈmen.juː/",
       "pos": "n.",
       "m": "A list of food in a restaurant.",
-      "si": "මෙනුව",
+      "si": "ආහාර ලේඛනය",
       "s": "Read the menu first.",
       "audio": "https://dict.youdao.com/dictvoice?type=1&audio=menu"
     },
     {
       "w": "microwave",
-      "p": "/ˈmaɪkrəweɪv/",
+      "p": "/ˈmaɪ.krə.weɪv/",
       "pos": "n.",
       "m": "An oven that heats food quickly.",
-      "si": "මයික්රෝවේව්",
+      "si": "මයික්‍රෝවේව් උදුන",
       "s": "Heat soup in the microwave.",
       "audio": "https://dict.youdao.com/dictvoice?type=1&audio=microwave"
     },
     {
       "w": "mineral water",
-      "p": "/ˈmɪnərəl ˈwɔːtə/",
+      "p": "/ˈmɪn.ər.əl ˌwɔː.tər/",
       "pos": "n.",
       "m": "Bottled water with minerals.",
       "si": "ඛනිජ ජලය",
@@ -1285,16 +1285,16 @@
     },
     {
       "w": "omelette",
-      "p": "/ˈɒmlət/",
+      "p": "/ˈɒm.lət/",
       "pos": "n.",
       "m": "Beaten eggs cooked in a pan.",
-      "si": "ඔම්ලට්",
+      "si": "ඔම්ලට් නම් කෑමක්",
       "s": "He made a cheese omelette.",
-      "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/omelette-uk.mp3"
+      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=omelette"
     },
     {
       "w": "pasta",
-      "p": "/ˈpæstə/",
+      "p": "/ˈpæs.tə/",
       "pos": "n.",
       "m": "Italian food made from flour.",
       "si": "පැස්ටා",
@@ -1303,7 +1303,7 @@
     },
     {
       "w": "peanut",
-      "p": "/ˈpiːnʌt/",
+      "p": "/ˈpiː.nʌt/",
       "pos": "n.",
       "m": "A small nut that grows underground.",
       "si": "රටකජු",
@@ -1312,25 +1312,25 @@
     },
     {
       "w": "pepper",
-      "p": "/ˈpepə/",
+      "p": "/ˈpep.ər/",
       "pos": "n.",
       "m": "A hot spice used in cooking.",
       "si": "ගම්මිරිස්",
       "s": "Add pepper to soup.",
-      "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/pepper-uk.mp3"
+      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=pepper"
     },
     {
       "w": "picnic",
-      "p": "/ˈpɪknɪk/",
+      "p": "/ˈpɪk.nɪk/",
       "pos": "n.",
       "m": "A meal eaten outdoors.",
-      "si": "විනෝද චාරිකාව",
+      "si": "එළිමහනේ කෑම වේල",
       "s": "We had a picnic.",
       "audio": "https://dict.youdao.com/dictvoice?type=1&audio=picnic"
     },
     {
       "w": "recipe",
-      "p": "/ˈresɪpi/",
+      "p": "/ˈres.ɪ.pi/",
       "pos": "n.",
       "m": "Instructions for cooking.",
       "si": "වට්ටෝරුව",
@@ -1339,10 +1339,10 @@
     },
     {
       "w": "refreshments",
-      "p": "/rɪˈfreʃmənts/",
+      "p": "/rɪˈfreʃ.mənts/",
       "pos": "n.",
       "m": "Food and drink served.",
-      "si": "සංග්රහය",
+      "si": "කෑමබීම",
       "s": "Refreshments are ready.",
       "audio": "https://dict.youdao.com/dictvoice?type=1&audio=refreshments"
     },
@@ -1351,13 +1351,13 @@
       "p": "/rəʊst/",
       "pos": "adj.",
       "m": "Cooked in an oven.",
-      "si": "උදුනේ බැදපු",
+      "si": "බදින ලද",
       "s": "We had roast chicken.",
       "audio": "https://dict.youdao.com/dictvoice?type=1&audio=roast"
     },
     {
       "w": "sandwich",
-      "p": "/ˈsænwɪdʒ/",
+      "p": "/ˈsæn.wɪdʒ/",
       "pos": "n.",
       "m": "Bread with a filling.",
       "si": "සැන්ඩ්විච්",
@@ -1366,34 +1366,34 @@
     },
     {
       "w": "saucepan",
-      "p": "/ˈsɔːspæn/",
+      "p": "/ˈsɔː.spən/",
       "pos": "n.",
       "m": "A deep pan for cooking.",
-      "si": "සාස්පාන්",
+      "si": "සාස්පාන",
       "s": "Boil water in a saucepan.",
-      "audio": "https://api.dictionaryapi.dev/media/pronunciations/en/saucepan-uk.mp3"
+      "audio": "https://dict.youdao.com/dictvoice?type=1&audio=saucepan"
     },
     {
       "w": "sausage",
-      "p": "/ˈsɒsɪdʒ/",
+      "p": "/ˈsɒs.ɪdʒ/",
       "pos": "n.",
       "m": "Meat in a long tube.",
-      "si": "සොසේජ්",
+      "si": "ලිංගුස්",
       "s": "He fried a sausage.",
       "audio": "https://dict.youdao.com/dictvoice?type=1&audio=sausage"
     },
     {
       "w": "spicy",
-      "p": "/ˈspaɪsi/",
+      "p": "/ˈspaɪ.si/",
       "pos": "adj.",
       "m": "Having a hot taste.",
-      "si": "සැර",
+      "si": "කටුක",
       "s": "This curry is spicy.",
       "audio": "https://dict.youdao.com/dictvoice?type=1&audio=spicy"
     },
     {
       "w": "spinach",
-      "p": "/ˈspɪnɪtʃ/",
+      "p": "/ˈspɪn.ɪtʃ/",
       "pos": "n.",
       "m": "Green leaves eaten as a vegetable.",
       "si": "නිවිති",
@@ -1411,7 +1411,7 @@
     },
     {
       "w": "takeaway",
-      "p": "/ˈteɪkəweɪ/",
+      "p": "/ˈteɪk.ə.weɪ/",
       "pos": "n.",
       "m": "Food bought to eat elsewhere.",
       "si": "පිටතට ගෙන යන ආහාරය",
@@ -1420,7 +1420,7 @@
     },
     {
       "w": "tasty",
-      "p": "/ˈteɪsti/",
+      "p": "/ˈteɪ.sti/",
       "pos": "adj.",
       "m": "Having a good flavour.",
       "si": "රසවත්",
@@ -1429,25 +1429,25 @@
     },
     {
       "w": "thirsty",
-      "p": "/ˈθɜːsti/",
+      "p": "/ˈθɜː.sti/",
       "pos": "adj.",
       "m": "Wanting to drink.",
-      "si": "පිපාසිත",
+      "si": "පිපාසා ඇති",
       "s": "I am thirsty now.",
       "audio": "https://dict.youdao.com/dictvoice?type=1&audio=thirsty"
     },
     {
       "w": "tuna",
-      "p": "/ˈtjuːnə/",
+      "p": "/ˈtjuː.nə/",
       "pos": "n.",
       "m": "A large sea fish.",
-      "si": "ටූනා මාළු",
+      "si": "බලමාලු",
       "s": "I had a tuna sandwich.",
       "audio": "https://dict.youdao.com/dictvoice?type=1&audio=tuna"
     },
     {
       "w": "turkey",
-      "p": "/ˈtɜːki/",
+      "p": "/ˈtɜː.ki/",
       "pos": "n.",
       "m": "A large bird eaten as meat.",
       "si": "කළුකුමා",
@@ -1456,16 +1456,16 @@
     },
     {
       "w": "vegetarian",
-      "p": "/ˌvedʒɪˈteəriən/",
+      "p": "/ˌvedʒ.ɪˈteə.ri.ən/",
       "pos": "n.",
       "m": "A person who eats no meat.",
-      "si": "නිර්මාංශිකයා",
+      "si": "ශාකභක්ෂකයා",
       "s": "She is a vegetarian.",
       "audio": "https://dict.youdao.com/dictvoice?type=1&audio=vegetarian"
     }
   ],
   "versionFamily": "10.0.0",
-  "wordsRev": 1797999082621,
+  "wordsRev": 1798792706789,
   "wordCount": 30,
   "wordCountMode": "custom",
   "no": "22",
