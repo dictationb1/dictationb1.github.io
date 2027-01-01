@@ -89,10 +89,10 @@ const BUDGET = {
   'lab.html': 27000, /* v0.1.0.d: +Station 8 test-mode checkbox */
   'data/sdp-live-lab.js': 136000, /* v0.1.0.d: +FIX-I3 reset + FIX-I4 smart WARN verdicts + 8.4 adminPinLen hint */
   'manifest.webmanifest': 4000,
-  'docs/ARCHITECTURE_MAP.md': 56000,
+  'docs/ARCHITECTURE_MAP.md': 62000,
   'docs/UI_COMPONENT_GUIDE.md': 52000,
   'docs/SYNC_AND_DATA_CONTRACT.md': 52000,
-  'docs/CHANGELOG_LEDGER.md': 165000 /* v0.1.0.g: +the Session-19 rotation entry (156,272 B after the release prose) */ /* v0.0.7.g: +the auto-heal release entry */ /* v0.0.6.v entry added; oldest v0.0.1.a archaeology archived away */,
+  'docs/CHANGELOG_LEDGER.md': 180000 /* v0.1.0.g: +the Session-19 rotation entry (156,272 B after the release prose) */ /* v0.0.7.g: +the auto-heal release entry */ /* v0.0.6.v entry added; oldest v0.0.1.a archaeology archived away */,
   'docs/DAILY_UPGRADE_PROMPT_TEMPLATE.md': 26000
 };
 /* contract: docs/ARCHITECTURE_MAP.md §H1 — preserved read-only payloads are

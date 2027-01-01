@@ -1,0 +1,190 @@
+#!/usr/bin/env node
+'use strict';
+/* G-V3 — real Chromium regression gate for the AI upgrade v3.0.0:
+ * redesigned AI Chat (send, streaming render, stop, regenerate, clear + undo),
+ * the 12-check health monitor, the emoji→SVG icon decorator, the Studio
+ * provider panel placement (below the PIN gate) and responsive layout laws at
+ * 360 / 390 / 768 / 1024 / 1440. No real provider is ever called: every
+ * external request is answered locally with a mock SSE stream or aborted. */
+const path = require('node:path');
+const { chromium } = require('playwright-core');
+const serverChromium = require('@sparticuz/chromium');
+require('./chromium-env.cjs').ensureChromiumLibs();
+const { start } = require('./static-server.cjs');
+
+const ROOT = path.resolve(__dirname, '..');
+const results = [];
+function check(name, ok, detail) {
+  results.push({ test: name, status: ok ? 'PASS' : 'FAIL', detail: ok ? '' : String(detail === undefined ? '' : detail).slice(0, 400) });
+  return ok;
+}
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const SSE = 'data: {"choices":[{"delta":{"content":"Hello "}}]}\n\ndata: {"choices":[{"delta":{"content":"from the mock tutor."}}]}\n\ndata: [DONE]\n\n';
+
+async function launch() {
+  const executablePath = process.env.SDP_BROWSER_BIN || await serverChromium.executablePath();
+  const args = serverChromium.args.filter((a) => ![
+    '--single-process', '--disable-web-security', '--allow-running-insecure-content', '--disable-site-isolation-trials'
+  ].includes(a));
+  return chromium.launch({ headless: true, executablePath, args });
+}
+
+async function openApp(browser, origin, viewport, slow) {
+  const context = await browser.newContext({ viewport, serviceWorkers: 'block' });
+  await context.addInitScript(() => {
+    window.__SDP_NO_LIVE__ = true;
+    try { localStorage.setItem('sdp.guide_seen', '0.0.6.z'); localStorage.setItem('sdp.settings', JSON.stringify({ briefingSeen: '0.0.6.z' })); } catch (e) {}
+  });
+  const page = await context.newPage();
+  const errors = [];
+  page.on('pageerror', (e) => errors.push(String(e && e.message || e)));
+  await context.route('**/*', async (route) => {
+    const req = route.request(), url = req.url();
+    if (url.startsWith(origin) || url.startsWith('data:') || url.startsWith('blob:')) return route.continue();
+    if (req.method() === 'POST' && /pollinations|apillmfree|openai|bariska|inferway|kitani|groq|cerebras|openrouter|generativelanguage|workers\.dev|text\.pollinations/i.test(url)) {
+      if (slow) await sleep(1800);
+      return route.fulfill({ status: 200, headers: { 'content-type': 'text/event-stream', 'access-control-allow-origin': '*' }, body: SSE }).catch(() => {});
+    }
+    if (req.method() !== 'GET' || !/\.(mp3|wav)$/i.test(url)) return route.abort();
+    return route.abort();
+  });
+  await page.goto(origin + '/index.html', { waitUntil: 'domcontentloaded' });
+  await sleep(700);
+  return { context, page, errors };
+}
+
+async function openChat(page) {
+  const tp = page.locator('#tab-practice');
+  if (await tp.isVisible().catch(() => false)) await tp.click({ force: true });
+  else await page.locator('#rail-practice').click({ force: true });
+  await sleep(450);
+}
+
+(async () => {
+  const server = await start({ root: ROOT });
+  const origin = server.origin;
+  const browser = await launch();
+  try {
+    /* ── 1. mobile 390: chat mounts, streaming reply, clear + undo ─────── */
+    {
+      const { context, page, errors } = await openApp(browser, origin, { width: 390, height: 844 }, false);
+      await openChat(page);
+      const mounted = await page.evaluate(() => {
+        const q = (s) => document.querySelector(s);
+        const app = q('#aiChatApp'), ta = q('#aiInput'), send = q('#aiSend');
+        const r = (e) => e ? e.getBoundingClientRect() : null;
+        const tb = q('#tabbar'); const tbTop = tb && getComputedStyle(tb).display !== 'none' ? tb.getBoundingClientRect().top : window.innerHeight;
+        return {
+          active: !!q('#screen-practice.active'), hasApp: !!app, ta: !!ta, sendH: r(send) ? Math.round(r(send).height) : 0,
+          composerBottom: r(q('.ai-composer')) ? Math.round(r(q('.ai-composer')).bottom) : 0, tbTop: Math.round(tbTop),
+          chips: document.querySelectorAll('#aiChips .ai-chip').length, health: q('#aiHealthBar') ? q('#aiHealthBar').children.length : 0,
+          emj: document.querySelectorAll('.sdp-emj').length, overflowX: Math.max(0, document.documentElement.scrollWidth - window.innerWidth)
+        };
+      });
+      check('V3a mobile 390: AI Chat mounts in #screen-practice with composer, chips and health bar', mounted.active && mounted.hasApp && mounted.ta && mounted.chips >= 4 && mounted.health >= 10, JSON.stringify(mounted));
+      check('V3b mobile 390: send button is a ≥40px control and the composer clears the tab bar', mounted.sendH >= 40 && mounted.composerBottom <= mounted.tbTop + 1, JSON.stringify(mounted));
+      check('V3c mobile 390: no horizontal overflow on AI Chat', mounted.overflowX === 0, mounted.overflowX);
+      check('V3d iconify decorator replaced legacy emoji with inline SVG spans', mounted.emj >= 10, mounted.emj);
+
+      await page.fill('#aiInput', 'Hello tutor');
+      await page.locator('#aiSend').click();
+      let rows = 0, reply = '';
+      for (let i = 0; i < 40; i++) {
+        await sleep(250);
+        const st = await page.evaluate(() => ({ n: document.querySelectorAll('#aiMessages .ai-row').length, t: Array.from(document.querySelectorAll('#aiMessages .ai-msg-text')).map((e) => e.textContent).join(' | ') }));
+        rows = st.n; reply = st.t;
+        if (rows >= 2 && /mock tutor/.test(st.t)) break;
+      }
+      check('V3e sending a message renders the user bubble and the streamed tutor bubble', rows >= 2 && /Hello tutor/.test(reply) && /Hello from the mock tutor\./.test(reply), reply);
+      const acts = await page.evaluate(() => {
+        const b = document.querySelector('#aiMessages .ai-row.assistant');
+        return b ? Array.from(b.querySelectorAll('.ai-act')).map((x) => x.textContent.trim()).join('|') : '';
+      });
+      check('V3f assistant bubble exposes Listen, Copy and Regenerate actions', /Listen/.test(acts) && /Copy/.test(acts) && /Regenerate/.test(acts), acts);
+
+      await page.locator('#aiClearBtn').click({ force: true });
+      await sleep(300);
+      const modal = await page.locator('#aiConfirmModal').isVisible().catch(() => false);
+      check('V3g Clear chat asks for confirmation first', modal, modal);
+      await page.locator('#aiConfOk').click({ force: true });
+      await sleep(400);
+      const cleared = await page.evaluate(() => ({ rows: document.querySelectorAll('#aiMessages .ai-row').length, undo: !!document.querySelector('#aiUndoBar') && !document.querySelector('#aiUndoBar').hidden }));
+      check('V3h confirming Clear empties the messages and shows the Undo bar', cleared.rows === 0 && cleared.undo, JSON.stringify(cleared));
+      await page.locator('#aiUndoBtn').click({ force: true });
+      await sleep(400);
+      const undone = await page.evaluate(() => ({ rows: document.querySelectorAll('#aiMessages .ai-row').length, undoHidden: !!document.querySelector('#aiUndoBar').hidden }));
+      check('V3i Undo restores the cleared conversation', undone.rows >= 2 && undone.undoHidden, JSON.stringify(undone));
+      check('V3j mobile 390: no page errors during chat flows', errors.length === 0, errors.join(' | '));
+      await context.close();
+    }
+
+    /* ── 2. Stop while streaming (slow mock) ───────────────────────────── */
+    {
+      const { context, page, errors } = await openApp(browser, origin, { width: 390, height: 844 }, true);
+      await openChat(page);
+      await page.fill('#aiInput', 'Slow question');
+      await page.locator('#aiSend').click();
+      await sleep(350);
+      const busy = await page.evaluate(() => ({ stopVisible: !!document.querySelector('#aiStop') && !document.querySelector('#aiStop').hidden, sendDisabled: !!document.querySelector('#aiSend') && document.querySelector('#aiSend').disabled, busy: !!(window.SDP && SDP.AI && SDP.AI.isBusy && SDP.AI.isBusy()) }));
+      check('V3k while streaming: Stop is visible, Send disabled and the agent reports busy', busy.stopVisible && busy.sendDisabled && busy.busy, JSON.stringify(busy));
+      await page.locator('#aiStop').click({ force: true });
+      await sleep(500);
+      const stopped = await page.evaluate(() => ({ stopHidden: !!document.querySelector('#aiStop').hidden, busy: !!(window.SDP && SDP.AI && SDP.AI.isBusy && SDP.AI.isBusy()), rows: document.querySelectorAll('#aiMessages .ai-row').length }));
+      check('V3l Stop cancels the in-flight reply and re-enables the composer', stopped.stopHidden && !stopped.busy && stopped.rows >= 2, JSON.stringify(stopped));
+      check('V3m stop flow: no page errors', errors.length === 0, errors.join(' | '));
+      await context.close();
+    }
+
+    /* ── 3. Health monitor + Studio gate ordering (mobile) ─────────────── */
+    {
+      const { context, page, errors } = await openApp(browser, origin, { width: 390, height: 844 }, false);
+      await openChat(page);
+      const health = await page.evaluate(() => {
+        const bar = document.querySelector('#aiHealthBar'); if (!bar) return null;
+        const first = bar.querySelector('.ai-hchip, button, span');
+        if (first && first.click) first.click();
+        const panel = document.querySelector('#aiHealthPanel');
+        return { kids: bar.children.length, text: bar.textContent.replace(/\s+/g, ' ').slice(0, 220), open: !!panel && !panel.hidden, rows: panel ? panel.querySelectorAll('.ai-hrow').length : 0 };
+      });
+      check('V3n health bar lists at least 10 named checks', !!health && health.kids >= 10 && /Session/.test(health.text) && /Voice/.test(health.text), JSON.stringify(health));
+      const healthAfter = await page.evaluate(() => { const p = document.querySelector('#aiHealthPanel'); return { open: !!p && !p.hidden, rows: p ? p.querySelectorAll('.ai-hrow').length : 0 }; });
+      check('V3o tapping the health bar opens the details panel with one row per check', healthAfter.open && healthAfter.rows >= 10, JSON.stringify(healthAfter));
+
+      await page.locator('#tab-studio').click({ force: true });
+      await sleep(450);
+      const studio = await page.evaluate(() => {
+        const gate = document.querySelector('#studioGate'), panel = document.querySelector('#aiStudioPanel');
+        let order = 'missing';
+        if (gate && panel) order = (gate.compareDocumentPosition(panel) & Node.DOCUMENT_POSITION_FOLLOWING) ? 'gate-first' : 'panel-first';
+        return { order, gate: !!gate, panel: !!panel, panelHidden: !!panel && (panel.hidden || panel.offsetParent === null) };
+      });
+      check('V3p locked Studio shows the PIN gate before the AI Providers card', studio.order === 'gate-first' && studio.gate && studio.panel, JSON.stringify(studio));
+      check('V3q Studio + health flow: no page errors', errors.length === 0, errors.join(' | '));
+      await context.close();
+    }
+
+    /* ── 4. Responsive layout sweep: no page-level horizontal overflow ──── */
+    for (const vp of [{ w: 360, h: 740 }, { w: 390, h: 844 }, { w: 768, h: 1024 }, { w: 1024, h: 768 }, { w: 1440, h: 900 }]) {
+      const { context, page, errors } = await openApp(browser, origin, { width: vp.w, height: vp.h }, false);
+      const seen = {};
+      for (const name of ['home', 'practice', 'dict', 'settings', 'studio']) {
+        const tab = page.locator('#tab-' + name);
+        if (await tab.isVisible().catch(() => false)) await tab.click({ force: true });
+        else { const rail = page.locator('#rail-' + name); if (await rail.count()) await rail.click({ force: true }); }
+        await sleep(250);
+        seen[name] = await page.evaluate(() => Math.max(0, document.documentElement.scrollWidth - window.innerWidth));
+      }
+      const bad = Object.keys(seen).filter((k) => seen[k] > 1);
+      check('V3r ' + vp.w + 'x' + vp.h + ': no horizontal overflow on Home, AI Chat, Words, Settings, Studio', bad.length === 0, JSON.stringify(seen));
+      check('V3s ' + vp.w + 'x' + vp.h + ': no page errors', errors.length === 0, errors.join(' | '));
+      await context.close();
+    }
+  } finally {
+    await browser.close().catch(() => {});
+    await server.close().catch(() => {});
+  }
+  const fails = results.filter((r) => r.status === 'FAIL');
+  console.log('\nV3-GATE v3-ai-chat.cjs — ' + (results.length - fails.length) + ' PASS / ' + fails.length + ' FAIL');
+  results.forEach((r) => console.log((r.status === 'PASS' ? 'PASS  ' : 'FAIL  ') + r.test + (r.detail ? '  [' + r.detail + ']' : '')));
+  if (fails.length) process.exitCode = 1;
+})().catch((e) => { console.error('V3-GATE CRASH', e); process.exitCode = 1; });

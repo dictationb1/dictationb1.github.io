@@ -727,3 +727,12 @@ Charlotte (`XB0fDUnXU5powFXDhCwa`, `eleven_flash_v2_5`) replaces Alice. The pack
 `#btnOneClickMasterSetup` reads `🚀 Generate 70 British Professor Voices & Sync All Devices`.
 Every clip carries a synchronous ES5 `sha1Hex` content hash (`hashAlgo: 'sha1'`), so a re-run
 re-buys nothing; `#studioForceRegen` is the only way to force a regeneration.
+
+## v3.0.0 AI Chat and health components (`data/sdp-ai-agent.js`)
+
+- `#aiChatApp` inside `#screen-practice`: `.ai-head` (`.ai-brand`, `.ai-headtext` with `#aiChatTitle`/`.ai-sub`, `#aiEnginePill`, `#aiAdminPill`, `.ai-iconbtn` `#aiSettingsBtn`/`#aiClearBtn`), `#aiSettingsPanel`, `.ai-toolbar` (`#aiLevel`, `#aiTopic`), `.ai-chips` (`#aiChips` `.ai-chip`), `.ai-health#aiHealthBar` + `.ai-hpanel#aiHealthPanel` (`.ai-hview/.ai-hrow/.ai-hname/.ai-hdetail/.ai-hstate`), `#aiUndoBar` + `#aiUndoBtn`, `#aiMessages` (`.ai-row.user/.assistant/.error/.streaming`, `.ai-av`, `.ai-bubble`, `.ai-msg-text`, `.ai-typing`, `.ai-act`, `.ai-editbox`), `.ai-player`, `.ai-composer` → `.ai-inputwrap` (`#aiInput`, `.ai-sendbtn#aiSend`) + `.ai-composer-foot` (`#aiStop`, `#aiRegen`, `.ai-hint`), `#aiAuditWrap`, `#aiPracticeTools` (`#aiPracticeToggle`, `#aiPracticeBody`), `#aiToast`, `#aiNotice`.
+- States: pills use `data-state="ok|warn|bad"`; status text `data-s="saving|saved|invalid|unreachable"`; provider rows `data-provider="<id>"`.
+- `#aiStudioPanel` lives inside `#studioAccordion` after `#studioBody`: `.ai-srow` rows, `.ai-provname`, `.ai-mask` chips, `.ai-badge`/`.ai-badge-soft`, `.ai-prio`, `.ai-key-input`, `.ai-sstatus`, `table.ai-htable#aiProvHealth`, `.ai-scroll` wrappers.
+- Icons: `SDP.Icons.icon(name, size)` renders `<svg class="sdp-icon"><path class="ic-fill"/><path class="ic-stroke"/></svg>`; `.sdp-emj` spans are transparent-fill line icons; `#aiChatApp .ai-iconbtn .ic-fill` etc. are transparent. Focus rings come from the v3 CSS block (`:focus-visible { box-shadow: var(--v3-ring) }`).
+- Copy rules: update instructions are executed via tools and reported as verified before → after diffs; privileged actions re-ask for the Lecturer PIN; destructive actions always confirm first.
+

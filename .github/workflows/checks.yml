@@ -203,6 +203,9 @@ jobs:
       - name: G28 · relay auto-heal + Connection Doctor gate
         run: node tests/v007g-autoheal-relay.cjs
 
+      - name: G37 · AI upgrade v3.0.0 regression gate (AI Chat, health monitor, icons, Studio vault)
+        run: node tests/v3-ai-chat.cjs
+
       # Pins mirror PRESERVED_SHA in tests/check.cjs (the single source of truth).
       - name: Preserved payloads must still match their SHA-256 lock
         run: |

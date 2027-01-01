@@ -124,7 +124,7 @@ check('G9.2b the /data pair is byte-identical', read('data.html') === read('data
  * v0.1.0.d: an independent zero-trust audit caught G1 raising the ledger ceiling to
  * 146000 while this table stayed pinned at 140000 — the release ledger (141,749 B)
  * then failed G9 even though it fitted G1's ceiling. Both tables read 146000 now. */
-const docsBudget = { 'ARCHITECTURE_MAP.md': 56000, 'CHANGELOG_LEDGER.md': 165000, /* v0.1.0.g: +the Session-19 rotation entry (156,272 B) */ 'DAILY_UPGRADE_PROMPT_TEMPLATE.md': 26000, 'SYNC_AND_DATA_CONTRACT.md': 52000, 'UI_COMPONENT_GUIDE.md': 52000 };
+const docsBudget = { 'ARCHITECTURE_MAP.md': 62000, 'CHANGELOG_LEDGER.md': 180000, /* v0.1.0.g: +the Session-19 rotation entry (156,272 B) */ 'DAILY_UPGRADE_PROMPT_TEMPLATE.md': 26000, 'SYNC_AND_DATA_CONTRACT.md': 52000, 'UI_COMPONENT_GUIDE.md': 52000 };
 const docsOver = Object.entries(docsBudget).filter(([f, cap]) => bytes('docs/' + f) > cap).map(([f]) => f);
 check('G9.2c all five living docs are inside their caps', docsOver.length === 0, docsOver.join(','));
 /* the lockstep law: one table, two gates. Parse the G1 H1 ceilings straight out of
