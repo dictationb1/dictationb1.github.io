@@ -177,7 +177,7 @@ var CSS = [
   '#aiChatApp .ai-hchip[data-s="warn"] .ai-hdot{background:var(--ai-warn);opacity:1}',
   '#aiChatApp .ai-hchip[data-s="bad"]{color:var(--ai-bad);border-color:color-mix(in srgb,var(--ai-bad) 45%,transparent)}',
   '#aiChatApp .ai-hchip[data-s="bad"] .ai-hdot{background:var(--ai-bad);opacity:1}',
-  '#aiChatApp .ai-hpanel{border:1px solid var(--ai-line);border-radius:16px;background:var(--ai-soft);padding:10px 12px;display:flex;flex-direction:column;gap:8px}',
+  '#aiChatApp .ai-hpanel{border:1px solid var(--ai-line);border-radius:16px;background:var(--ai-soft);padding:10px 12px;display:flex;flex-direction:column;gap:8px;scroll-margin-top:calc(var(--header-h) + 76px)}',
   '#aiChatApp .ai-hrow{display:flex;gap:8px;align-items:flex-start;font-size:.8rem;line-height:1.4}',
   '#aiChatApp .ai-hrow .ai-hname{font-weight:800;min-width:92px;flex:none}',
   '#aiChatApp .ai-hrow .ai-hdetail{flex:1 1 120px;color:var(--ai-mut);word-break:break-word}',
@@ -231,7 +231,7 @@ var CSS = [
   '#aiChatApp .ai-spacer{flex:1 1 auto}',
   '#aiChatApp .ai-hint{font-size:.74rem;color:var(--ai-mut);margin:0}',
   '#aiChatApp .ai-undobar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 12px;border-radius:12px;background:var(--ai-soft2);border:1px solid var(--ai-line);font-size:.8rem;font-weight:600}',
-  '#aiChatApp .ai-settingspanel{display:flex;flex-direction:column;gap:8px;border:1px solid var(--ai-line);border-radius:16px;padding:12px;background:var(--ai-soft)}',
+  '#aiChatApp .ai-settingspanel{display:flex;flex-direction:column;gap:8px;border:1px solid var(--ai-line);border-radius:16px;padding:12px;background:var(--ai-soft);scroll-margin-top:calc(var(--header-h) + 76px)}',
   '#aiChatApp .ai-details{border:1px solid var(--ai-line);border-radius:14px;background:var(--ai-soft);padding:2px 12px}',
   '#aiChatApp .ai-details>summary{min-height:44px;display:flex;align-items:center;gap:6px;cursor:pointer;font-weight:700;font-size:.84rem;color:var(--ai-ink)}',
   '#aiChatApp .ai-details[open]{padding-bottom:10px}',
@@ -2748,6 +2748,7 @@ var CSS = [
    var open = setPanel.hidden;
    setPanel.hidden = !open;
    setBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+   if (open && setPanel.scrollIntoView) { try { setPanel.scrollIntoView({ block: 'start' }); } catch (e) {} }
   });
   pSave.addEventListener('click', function () {
    var v = trim(pInput.value).replace(/\/+$/, '');
