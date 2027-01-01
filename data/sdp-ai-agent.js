@@ -169,7 +169,7 @@ var CSS = [
   '#aiChatApp .ai-chip:active{transform:scale(.97)}',
   '#aiChatApp .ai-health{display:flex;gap:6px;align-items:center;overflow-x:auto;padding:0 2px 2px;scrollbar-width:none}',
   '#aiChatApp .ai-health::-webkit-scrollbar{display:none}',
-  '#aiChatApp .ai-hchip{display:inline-flex;align-items:center;gap:6px;min-height:30px;padding:0 10px;border-radius:999px;border:1px solid var(--ai-line);background:var(--ai-bg);color:var(--ai-mut);font:inherit;font-size:.73rem;font-weight:700;white-space:nowrap;cursor:pointer;flex:none}',
+  '#aiChatApp .ai-hchip{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 10px;border-radius:999px;border:1px solid var(--ai-line);background:var(--ai-bg);color:var(--ai-mut);font:inherit;font-size:.73rem;font-weight:700;white-space:nowrap;cursor:pointer;flex:none}',
   '#aiChatApp .ai-hdot{width:8px;height:8px;border-radius:50%;background:var(--ai-mut);opacity:.5;flex:none}',
   '#aiChatApp .ai-hchip[data-s="ok"]{color:var(--ai-ok);border-color:color-mix(in srgb,var(--ai-ok) 40%,transparent)}',
   '#aiChatApp .ai-hchip[data-s="ok"] .ai-hdot{background:var(--ai-ok);opacity:1}',
