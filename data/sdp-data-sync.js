@@ -7,7 +7,7 @@
 
   var SDP = global.SDP = global.SDP || {};
   SDP.version = '0.1.0.g';
-  SDP.build = '2026-12-16'; /* v0.1.0.g build stamp (lockstep with data/version.json buildDate) */
+  SDP.build = '2027-01-01'; /* v0.1.0.g build stamp (lockstep with data/version.json buildDate) */
   SDP.ver = 56; /* v0.1.0.g */
   global.SDPCore = SDP;
 
