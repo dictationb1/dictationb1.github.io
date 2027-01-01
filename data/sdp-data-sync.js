@@ -2142,17 +2142,28 @@
           finishBoot(state.ready ? null : new Error('no_words'), state);
           return;
         }
-        var rePulled = 0;
-        function afterFresh(err, data) {
+        /* v0.1.0.g-fix: each fresh leg must land in ITS OWN slot. The old
+           shared callback passed the re-pulled config.json as the session
+           payload, so when config landed last the word list was replaced by
+           config and the cockpit booted with 0 words. */
+        var freshSession = null, freshConfig = null, rePulled = 0;
+        function afterFresh() {
           rePulled -= 1;
-          if (!err && isObj(data)) applyPayloads(results.version, results.config, data);
           if (rePulled > 0) return;
+          var chosenSession = freshSession || results.session;
+          applyPayloads(results.version, freshConfig || results.config, chosenSession);
+          /* The fresh re-pull still contradicts the pointer: keep the words we
+             have, but mark the session leg deferred so the very next update
+             check (and the watcher tick) re-pulls it instead of short-circuiting. */
+          var wantRevB = Number((results.version || {}).syncRev) || 0;
+          var haveRevB = Number((chosenSession || {}).syncRev) || 0;
+          state.deferredSession = !!(contradict && (!chosenSession || (wantRevB > 0 && haveRevB < wantRevB)));
           try { maybeRevalidateVoicePack(); } catch (eRev2) {}
           finishBoot(state.ready ? null : new Error('no_words'), state);
         }
         rePulled = 2;
-        fetchJSON('./data/session.json', afterFresh, { fresh: true });
-        fetchJSON('./data/config.json', afterFresh, { fresh: true });
+        fetchJSON('./data/session.json', function (err, data) { if (!err && isObj(data)) freshSession = data; afterFresh(); }, { fresh: true });
+        fetchJSON('./data/config.json', function (err, data) { if (!err && isObj(data)) freshConfig = data; afterFresh(); }, { fresh: true });
       }
       /* v0.0.6.q PILLAR 1: only the 428-byte version.json pointer is fetched
          fresh (no-store + tick, 2500 ms) — the session/config legs are
@@ -2218,7 +2229,10 @@
         result.session = str(remote.session);
         result.appVersion = str(remote.appVersion || remoteAppVer);
         result.appVersionChanged = appChanged;
-        if (!sessionChanged && !settingsChanged && !newer && !appChanged) {
+        /* A deferred session leg (boot saw a pointer whose payload was still
+           the stale CDN copy) must be re-pulled by the next check even when
+           the pointer itself has not moved — otherwise old words would stay. */
+        if (!sessionChanged && !settingsChanged && !newer && !appChanged && !state.deferredSession) {
           cb(null, { ok: true, error: null, changed: false, updated: false, session: result.session, appVersion: result.appVersion, source: primarySource });
           return;
         }

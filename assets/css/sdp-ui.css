@@ -1460,6 +1460,13 @@ html[lang='si'] .guide-steps p { font-family: var(--font-si); }
 @media (min-width: 1024px) {
   #sdpDataToast, .toast { bottom: 22px; }
 }
+/* v0.1.0.g AI-upgrade audit: long capsule notices (e.g. the refreshed-words
+   toast) used to run off BOTH viewport edges on a 360px phone. Keep the
+   single-line 26px release law, but cap the width inside the screen and
+   end with a real ellipsis so no text is silently sliced. */
+@media (max-width: 719px) {
+  #sdpDataToast, .toast { max-width: calc(100vw - 20px); text-overflow: ellipsis; }
+}
 
 .lit { position: relative; }
 .lit::after {

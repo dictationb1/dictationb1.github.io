@@ -857,3 +857,66 @@ guide.* take to the clone through the Cloned-Voice-safe ladder
 ({stability 0.55, similarity_boost 0.85, use_speaker_boost:true} → 0.80 →
 eleven_multilingual_v2), and `Re-bake All Classroom Clips` regenerates the full
 classroom set in that voice. The briefing George voice stays separate.
+
+## §R-AI-UPGRADE (v0.1.0.g addendum, 2027-01-01)
+
+**Runtime files.** `data/sdp-ai-agent.js` (ES5, loaded last by `index.html`, precached by
+`sw.js` as `./data/sdp-ai-agent.js`, budget 168,000 B in both `tests/check.cjs` and
+`tests/audit-v42.cjs`). It mounts into `#screen-practice`; `#pracMode`/`#pracStage` move
+into `#aiPracticeBody` (hidden) inside a custom disclosure `div#aiPracticeTools` toggled by
+`#aiPracticeToggle` (`aria-expanded`, `aria-controls`). Public surface: `SDP.AI` (`__mounted`, `chat.{sendMessage,
+stop,regenerate,clear}`, `diagnose`, `runTool`, `play`, `isAdminActive`, `clearAdmin`,
+`requireAdmin`, `tools`, `adminTools`, `auditList`, and a `__test` QA namespace).
+No new `<link>`; CSS is injected once by the agent and scoped to `#aiChatApp` /
+`#aiStudioPanel` / `#aiProviderPanel`.
+
+**Engines.** `proxy` (`<proxyBase>/api/chat`, SSE) → `device` (device-vault key, admin
+session only, no proxy set) → `apillmfree` (`free-ai`, keyless) → `pollinations`
+(`openai-fast`, keyless). `runEngine` timeouts, aborts on Stop, and the pill always names
+the engine that actually answered. Structured replies: fenced `sdp-words` JSON and fenced
+`sdp-action` JSON (one allowlisted tool per reply).
+
+**Voice.** `sdp-ai-audio-v1` cache → proxy `POST /api/tts {text, accent:'en-GB'}` (saved on
+success) → British dictionary audio → `speechSynthesis` en-GB. Player controls:
+`#aiPlayerToggle`, `#aiPlayerRepeat`, `#aiPlayerRate`, `#aiPlayerClose`.
+
+**Tools & permissions.** Allowlist: `diagnose_app`, `refresh_data`, `clear_stale_cache`,
+`resync_session`, `repair_word_metadata`, `restore_last_good_session`,
+`regenerate_missing_clips`, `generate_words`, `read_current_session`, `play_word`.
+Confirm-only (safe): `refresh_data`, `clear_stale_cache`, `resync_session`. PIN-gated
+(`ADMIN_TOOLS`): `repair_word_metadata`, `restore_last_good_session`,
+`regenerate_missing_clips`. PIN entry uses a dedicated modal (`#aiPinModal`) that never
+shows the PIN, verifies against `SDP.Sync.Vault.verifyPinVerifier` and never unlocks Studio
+directly. Grant lasts 60 s (`ADMIN_SESSION_MS`) with a visible countdown pill, locks on
+expiry, Studio lock, blur or manual lock, clears the field, throttles wrong attempts
+(`sdp.ai.pinGuard.v1`) and audits every attempt/action (`sdp.ai.audit.v1`, no secrets).
+
+**Local storage keys (no provider keys).** `sdp.ai.settings.v1`, `sdp.ai.chat.v1`,
+`sdp.ai.audit.v1`, `sdp.ai.backup.v1`, `sdp.ai.lastGood.v1`, `sdp.ai.practiceWords.v1`,
+`sdp.ai.pinGuard.v1`, `sdp.ai.vault.v1` (encrypted owner-device vault, experimental), and
+`sdp.ai.adminToken` in `sessionStorage` only.
+
+**Proxy (`proxy/`).** `src/{providers,guard,pool,crypto,app}.mjs`, `worker/{src/index.js,
+wrangler.toml}` (KV binding `AI_VAULT`), `dev-server.mjs`. Routes: `GET /api/models`,
+`POST /api/chat`, `POST /api/tts`, `GET /health`, and admin (`x-admin-token`)
+`GET /api/admin/providers`, `PUT|DELETE /api/admin/providers/:id/keys`,
+`POST /api/admin/providers/:id/test`, `POST /api/admin/providers/:id/models/refresh`,
+`PATCH /api/admin/providers/:id`, `GET /api/admin/audit`. Pool: per-key cooldown, circuit
+breaker, timeout + hedge delay + max parallel, model fallback, streaming fallback, honest
+`x-pool-provider` header; guard: per-device rate limits, body caps, CORS allowlist,
+sanitised output; vault: AES-GCM with `SESSION_ENC_KEY`.
+
+**Deploy.** `npx wrangler kv namespace create AI_VAULT`, paste the id into
+`proxy/worker/wrangler.toml`, `npx wrangler secret put ADMIN_TOKEN`, `npx wrangler secret
+put SESSION_ENC_KEY`, `npx wrangler deploy`; then in Studio → AI Providers paste the
+Worker URL and admin token and add keys (validated live, stored masked in the proxy vault).
+GitHub Pages itself stays static.
+
+**Rollback.** Static app: revert the commit (agent file, `index.html` script tag, `sw.js`
+SHELL entry, CSS toast cap, `sdp-data-sync.js` boot fix) — session data is untouched.
+Proxy: `npx wrangler rollback` or redeploy the previous `proxy/` tree; keys live in KV and
+survive a rollback.
+
+**Gates.** `tools/ai-browser-test.cjs` (real Chromium, 73 checks, outside `tests/` so the
+G9.2e suite byte ceiling is unchanged). Lockstep: `tests/check.cjs` + `tests/audit-v42.cjs`
+budgets/orders, `tests/arena-pre-pr-verify.cjs` G13.
