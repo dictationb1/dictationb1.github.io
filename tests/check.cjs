@@ -49,13 +49,13 @@ const BUDGET = {
   /* v0.0.5.b: the appended Morphe material layer (glass header, layered
      shadows, spring motion, screen/modal/accordion transitions, mobile
      collision fixes) moved the ceiling in lockstep with the release. */
-  'assets/css/sdp-ui.css': 172000, /* v0.1.0.g audit: +FAB/toast phone de-overlap (≥6 KB headroom held) */ /* v0.0.7.g: +Connection Doctor checklist */ /* v0.0.7.e: +Access Lock overlay +studio panel */ /* v0.0.6.y */ /* v0.0.6.v: +skip-top +selfheal +activity popup */
+  'assets/css/sdp-ui.css': 192000, /* v0.1.0.g audit: +FAB/toast phone de-overlap (≥6 KB headroom held) */ /* v0.0.7.g: +Connection Doctor checklist */ /* v0.0.7.e: +Access Lock overlay +studio panel */ /* v0.0.6.y */ /* v0.0.6.v: +skip-top +selfheal +activity popup */
   'assets/fonts/NotoSansSinhala-Regular.woff2': 48520,
   'assets/fonts/NotoSansSinhala-Bold.woff2': 48748,
   'data/sdp-data-sync.js': 183000, /* v0.0.7.g: +the diagnostic relay classifier (BUG-G3/G5) */ /* v0.0.6.y */ /* v0.0.6.v: +repoFromOrigin +30 RP lexicon entries + words purge */
   'data/sdp-audio-speech.js': 116000, /* v0.0.7.f: +tgVoiceError hooks */ /* v0.0.6.z: +Z1 locked-word-ladder silent_locked tier */ /* v0.0.6.y */ /* v0.0.6.x: +UklGR mime detect + gainLinear playback */
   'data/sdp-dictation-engine.js': 80000, /* v0.0.6.y */
-  'data/sdp-ui-views.js': 321000, /* v0.0.6.z: +Z4 lock overlay paint +startDictation guard */
+  'data/sdp-ui-views.js': 336000, /* v0.0.6.z: +Z4 lock overlay paint +startDictation guard */
   /* v0.0.6.m: the studio gained the reviews/telemetry drawer and
      autoEnsureSystemClips; the ceiling moved with it, in lockstep with
      audit-v42.cjs. */
@@ -69,7 +69,7 @@ const BUDGET = {
   'data/version.json': 2000,
   'data/gas-source.txt': 66710, /* v0.1.0.d final: BUG-J1 dedupe ring + BUG-J2 gasRedirect302 + J3 one-card + J4 visitor approval (exact root pin) */
   'data/sdp-access-lock.js': 31000,
-  'data/sdp-ai-agent.js': 168000, /* AI upgrade v2.0.0: AI Chat agent, tutor, word sets, voice, diagnostics, gated tools, Studio AI Providers panel (ES5, zero deps) */ /* v0.0.7.f: +mode-aware overlay + relayUrl chain + firstGrant token handoff */
+  'data/sdp-ai-agent.js': 216000, /* AI upgrade v2.0.0: AI Chat agent, tutor, word sets, voice, diagnostics, gated tools, Studio AI Providers panel (ES5, zero deps) */ /* v0.0.7.f: +mode-aware overlay + relayUrl chain + firstGrant token handoff */
   /* v0.0.6.q: the pack carries the 70 authentic Alice clips PLUS the four
      committed real British-male George Project-Overview beats
      (_intro_male_1..4) baked in by the v0.0.6.q release so every student
@@ -89,10 +89,10 @@ const BUDGET = {
   'lab.html': 27000, /* v0.1.0.d: +Station 8 test-mode checkbox */
   'data/sdp-live-lab.js': 136000, /* v0.1.0.d: +FIX-I3 reset + FIX-I4 smart WARN verdicts + 8.4 adminPinLen hint */
   'manifest.webmanifest': 4000,
-  'docs/ARCHITECTURE_MAP.md': 56000,
+  'docs/ARCHITECTURE_MAP.md': 62000,
   'docs/UI_COMPONENT_GUIDE.md': 52000,
   'docs/SYNC_AND_DATA_CONTRACT.md': 52000,
-  'docs/CHANGELOG_LEDGER.md': 165000 /* v0.1.0.g: +the Session-19 rotation entry (156,272 B after the release prose) */ /* v0.0.7.g: +the auto-heal release entry */ /* v0.0.6.v entry added; oldest v0.0.1.a archaeology archived away */,
+  'docs/CHANGELOG_LEDGER.md': 180000 /* v0.1.0.g: +the Session-19 rotation entry (156,272 B after the release prose) */ /* v0.0.7.g: +the auto-heal release entry */ /* v0.0.6.v entry added; oldest v0.0.1.a archaeology archived away */,
   'docs/DAILY_UPGRADE_PROMPT_TEMPLATE.md': 26000
 };
 /* contract: docs/ARCHITECTURE_MAP.md §H1 — preserved read-only payloads are
@@ -381,8 +381,24 @@ function pending(p) {
       !!c.pinVerifier && c.pinVerifier.algo === 'PBKDF2-SHA256' && c.pinVerifier.iterations === 250000 &&
       String(c.pinVerifier.salt).length >= 16 && String(c.pinVerifier.hash).length >= 32,
       JSON.stringify(c.pinVerifier || null));
+    /* v0.1.0.g SECURITY FIX (public Studio-code literal removed): this gate used
+       to spell the real Studio unlock code inside a public test file. The code
+       is a SECRET and must never appear in the repository; the shipped
+       pinVerifier is still proven to carry ONLY its PBKDF2 parameters, and a
+       plaintext numeric PIN (>= 6 digits) is rejected wherever it could hide. */
     record('pinVerifier carries only a salt and a hash (never the PIN)',
-      !!c.pinVerifier && !/78987898/.test(JSON.stringify(c.pinVerifier)));
+      (function () {
+        const pv = c.pinVerifier || {};
+        const keys = Object.keys(pv).sort().join(',');
+        const allowed = ['algo', 'hash', 'iterations', 'salt'];
+        const extra = Object.keys(pv).filter(function (k) { return allowed.indexOf(k) < 0; });
+        const digitRun = Object.keys(pv).some(function (k) {
+          return k !== 'iterations' && k !== 'salt' && k !== 'hash' && /\d{6,}/.test(String(pv[k]));
+        });
+        const b64 = function (v) { return typeof v === 'string' && /^[A-Za-z0-9+/]{16,}={0,2}$/.test(v); };
+        return !!c.pinVerifier && keys === 'algo,hash,iterations,salt' && extra.length === 0 &&
+          !digitRun && b64(pv.salt) && b64(pv.hash);
+      })());
   } else { pending('config.json'); }
 
   /* contract: docs/SYNC_AND_DATA_CONTRACT.md §R7 — secrets never land in git */

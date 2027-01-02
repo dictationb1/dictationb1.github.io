@@ -6,11 +6,11 @@
     "Thursday"
   ],
   "session": {
-    "no": "19",
-    "day": "Thursday",
-    "date": "2026-12-10",
-    "display": "SESSION 19 · 10/12/2026 ● CCBE GALLE BRANCH",
-    "title": "Shopping: Clothes & Accessories",
+    "no": "22",
+    "day": "Tuesday",
+    "date": "2026-12-22",
+    "display": "SESSION 22 · 22/12/2026 ● CCBE GALLE BRANCH",
+    "title": "Food & Drink",
     "listId": "list_session_8_feelings",
     "classInfo": "TUE/THU/IPET015/Ms.Sumodya",
     "branch": "CCBE Galle Branch",
@@ -418,12 +418,12 @@
     }
   },
   "updatedAt": "2027-01-01T10:48:22.596Z",
-  "updatedAtMs": 1797431321027,
+  "updatedAtMs": 1798800502596,
   "schema": 56,
   "classInfo": "CCBE Galle Branch • TUE/THU/IPET015 • Ms. Sumodya Sewmini (Lecturer in Charge)",
-  "sessionTitle": "Session 19 - Shopping: Clothes & Accessories",
-  "sessionCode": "Session 19",
-  "sessionDate": "2026-12-10",
+  "sessionTitle": "Session 22 - Food & Drink",
+  "sessionCode": "Session 22",
+  "sessionDate": "2026-12-22",
   "pastSessions": [
     {
       "no": "7",
@@ -807,7 +807,7 @@
     "hash": "VlIxxCOF1uxtFMz5C1hPwqoe5gp5Tn/uUetPH2xCKsY="
   },
   "voicePersona": "Alice (ElevenLabs premade British female lecturer)",
-  "wordsRev": 1797431321027,
+  "wordsRev": 1798800502586,
   "accessLock": {
     "on": false,
     "mode": "approval+code",

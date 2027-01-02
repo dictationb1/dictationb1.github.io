@@ -108,7 +108,7 @@ jobs:
       - name: G35c · old-client upgrade (a v0.1.0.d cache must converge)
         run: node tests/v010f-verify.cjs oldclient
 
-      - name: G36 · Session-19 publish gate (rotation, coverage, silent-classroom fallback)
+      - name: G36 · Live-session publish gate (rotation, coverage, silent-classroom fallback)
         run: node tests/v011b-session19-publish.cjs
 
       # Pins mirror the EXACT table in tests/shipped-pins.cjs (the single source
@@ -203,13 +203,16 @@ jobs:
       - name: G28 · relay auto-heal + Connection Doctor gate
         run: node tests/v007g-autoheal-relay.cjs
 
+      - name: G37 · AI upgrade v3.0.0 regression gate (AI Chat, health monitor, icons, Studio vault)
+        run: node tests/v3-ai-chat.cjs
+
       # Pins mirror PRESERVED_SHA in tests/check.cjs (the single source of truth).
       - name: Preserved payloads must still match their SHA-256 lock
         run: |
           node -e '
             const fs=require("fs"),c=require("crypto");
             const want={
-              "data/session.json":"648386c4","data/gas-source.txt":"e1a413c2",
+              "data/session.json":"f3519048","data/gas-source.txt":"e1a413c2",
               "assets/fonts/NotoSansSinhala-Regular.woff2":"23f1503e",
               "assets/fonts/NotoSansSinhala-Bold.woff2":"bf59c148"};
             let bad=0;

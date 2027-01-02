@@ -172,7 +172,7 @@ const wordSetReply = 'Here is a British English B1 set about food and everyday l
   const dismiss = async () => page.evaluate(() => {
     ['guideModal', 'studioGuideModal', 'sdpFeedbackDrawer', 'briefingModal', 'onboardingModal'].forEach((id) => { const g = document.getElementById(id); if (g) { g.hidden = true; g.setAttribute('aria-hidden', 'true'); } });
   });
-  const openSettings = async () => page.evaluate(() => { const p = document.getElementById('aiSettingsPanel'); if (p && p.hidden) document.getElementById('aiSettingsBtn').click(); });
+  const openSettings = async () => page.evaluate(() => { const p = document.getElementById('aiSettingsPanel'); if (p && p.hidden) document.getElementById('aiSettingsBtn').click(); const p2 = document.getElementById('aiSettingsPanel'); if (p2 && p2.scrollIntoView) { try { p2.scrollIntoView({ block: 'start' }); } catch (e) {} } });
   const waitFn = async (fn, arg, timeout) => {
     try { return await page.waitForFunction(fn, arg, { timeout: timeout || 10000 }); }
     catch (e) {
@@ -215,8 +215,8 @@ const wordSetReply = 'Here is a British English B1 set about food and everyday l
 
   /* ══ 2. word-set generation via real tap (streaming SSE, keyless engine) ══ */
   await page.locator('#aiChips .ai-chip', { hasText: '10 B1 words about food' }).tap();
-  await waitFn(() => document.querySelectorAll('#aiMessages .ai-msg.assistant .ai-word').length === 3, null, 12000);
-  const vis = await page.evaluate(() => { const m = document.querySelectorAll('#aiMessages .ai-msg'); const last = m[m.length - 1].getBoundingClientRect(); const c = document.querySelector('#aiChatApp .ai-composer').getBoundingClientRect(); const h = document.getElementById('aiMessages').getBoundingClientRect(); return { msgBottom: Math.round(last.bottom), compTop: Math.round(c.top), hostBottom: Math.round(h.bottom), scrollY: Math.round(window.scrollY), docH: document.documentElement.scrollHeight, trace: SDP.AI.__test.scrollTrace().slice(-3) }; });
+  await waitFn(() => document.querySelectorAll('#aiMessages .ai-row.assistant .ai-word').length === 3, null, 12000);
+  const vis = await page.evaluate(() => { const m = document.querySelectorAll('#aiMessages .ai-row'); const last = m[m.length - 1].getBoundingClientRect(); const c = document.querySelector('#aiChatApp .ai-composer').getBoundingClientRect(); const h = document.getElementById('aiMessages').getBoundingClientRect(); return { msgBottom: Math.round(last.bottom), compTop: Math.round(c.top), hostBottom: Math.round(h.bottom), scrollY: Math.round(window.scrollY), docH: document.documentElement.scrollHeight, trace: SDP.AI.__test.scrollTrace().slice(-3) }; });
   check('B2.6b Latest reply ends above the sticky composer (not hidden behind the input box)', vis.msgBottom <= vis.compTop + 1 && vis.msgBottom > vis.compTop - 120, JSON.stringify(vis));
   await page.waitForTimeout(300);
   const gen = await page.evaluate(() => {
@@ -230,7 +230,7 @@ const wordSetReply = 'Here is a British English B1 set about food and everyday l
       pill: document.getElementById('aiEnginePill').textContent,
       pillState: document.getElementById('aiEnginePill').getAttribute('data-state'),
       saved: (JSON.parse(localStorage.getItem('sdp.ai.chat.v1') || '[]') || []).length,
-      userMsg: (document.querySelector('#aiMessages .ai-msg.user .ai-msg-text') || {}).textContent || '',
+      userMsg: (document.querySelector('#aiMessages .ai-row.user .ai-msg-text') || {}).textContent || '',
       firstWord: first ? first.querySelector('h4').textContent : ''
     };
   });
@@ -239,11 +239,11 @@ const wordSetReply = 'Here is a British English B1 set about food and everyday l
   check('B2.3 Verify links point at Cambridge Dictionary and Madura Online', gen.links.length === 2 && /dictionary\.cambridge\.org\/dictionary\/english\/colour/.test(gen.links[0]) && /maduraonline\.com/.test(gen.links[1]), gen.links.join(','));
   check('B2.4 Engine pill reports the keyless engine honestly', /keyless AI \(apillmfree\)/.test(gen.pill) && gen.pillState === 'ok', gen.pill + '/' + gen.pillState);
   check('B2.5 Conversation saved locally; user prompt stored', gen.saved >= 2 && /Generate 10 British English B1 dictation words about food/.test(gen.userMsg), gen.saved);
-  check('B2.6 Raw sdp-words block is not shown to the learner', await page.evaluate(() => { const t = document.querySelector('#aiMessages .ai-msg.assistant .ai-msg-text').innerText; return !/sdp-words/.test(t) && !/"w":/.test(t) && /Here is a British English B1 set/.test(t) && /verify before class/.test(t); }));
+  check('B2.6 Raw sdp-words block is not shown to the learner', await page.evaluate(() => { const t = document.querySelector('#aiMessages .ai-row.assistant .ai-msg-text').innerText; return !/sdp-words/.test(t) && !/"w":/.test(t) && /Here is a British English B1 set/.test(t) && /verify before class/.test(t); }));
   await page.screenshot({ path: path.join(SHOTS, 'ai_words_390.png'), fullPage: false });
 
   /* copy button */
-  await page.locator('#aiMessages .ai-msg.assistant .ai-msg-actions button', { hasText: /^Copy$/ }).last().tap();
+  await page.locator('#aiMessages .ai-row.assistant .ai-msg-actions button', { hasText: /^Copy$/ }).last().tap();
   await page.waitForTimeout(300);
   check('B2.7 Copy button responds without error', pageErrors.length === 0, pageErrors.join(' | '));
 
@@ -291,15 +291,15 @@ const wordSetReply = 'Here is a British English B1 set about food and everyday l
   /* ══ 4. chat engines: proxy, fallback, stop, regenerate, total failure, clear ══ */
   await page.locator('#aiInput').fill('Hello tutor, who are you?');
   await page.locator('#aiSend').tap();
-  await waitFn(() => /Hello from the proxy\./.test((document.querySelector('#aiMessages .ai-msg.assistant:last-child .ai-msg-text') || {}).textContent || ''), null, 10000);
-  const px = await page.evaluate(() => ({ pill: document.getElementById('aiEnginePill').textContent, last: document.querySelector('#aiMessages .ai-msg.assistant:last-child .ai-msg-text').textContent }));
+  await waitFn(() => /Hello from the proxy\./.test((document.querySelector('#aiMessages .ai-row.assistant:last-child .ai-msg-text') || {}).textContent || ''), null, 10000);
+  const px = await page.evaluate(() => ({ pill: document.getElementById('aiEnginePill').textContent, last: document.querySelector('#aiMessages .ai-row.assistant:last-child .ai-msg-text').textContent }));
   check('B4.1 Proxy engine answers and shows the provider that served it', /Hello from the proxy\./.test(px.last) && /Smart Dictation AI proxy · inferway/.test(px.pill), JSON.stringify(px));
 
   modes.proxy = 'fail';
   await page.locator('#aiInput').fill('Fallback question please');
   await page.locator('#aiSend').tap();
-  await waitFn(() => /Tutor reply: Fallback question/.test((document.querySelector('#aiMessages .ai-msg.assistant:last-child .ai-msg-text') || {}).textContent || ''), null, 10000);
-  const fb = await page.evaluate(() => ({ pill: document.getElementById('aiEnginePill').textContent, last: document.querySelector('#aiMessages .ai-msg.assistant:last-child .ai-msg-text').textContent }));
+  await waitFn(() => /Tutor reply: Fallback question/.test((document.querySelector('#aiMessages .ai-row.assistant:last-child .ai-msg-text') || {}).textContent || ''), null, 10000);
+  const fb = await page.evaluate(() => ({ pill: document.getElementById('aiEnginePill').textContent, last: document.querySelector('#aiMessages .ai-row.assistant:last-child .ai-msg-text').textContent }));
   check('B4.2 Proxy 503 fails over to the free keyless engine', /keyless AI \(apillmfree\)/.test(fb.pill) && /Tutor reply: Fallback question/.test(fb.last), JSON.stringify(fb));
   modes.proxy = 'ok';
 
@@ -315,27 +315,27 @@ const wordSetReply = 'Here is a British English B1 set about food and everyday l
   const stopVisible = await page.locator('#aiStop:visible').count();
   await page.locator('#aiStop').tap();
   await page.waitForTimeout(500);
-  const st = await page.evaluate(() => ({ busy: SDP.AI.state.busy, meta: (document.querySelector('#aiMessages .ai-msg.assistant:last-child .ai-meta') || {}).textContent || '', stopHidden: document.getElementById('aiStop').hidden, lastRole: (document.querySelector('#aiMessages .ai-msg.assistant:last-child') || {}).className }));
+  const st = await page.evaluate(() => ({ busy: SDP.AI.state.busy, meta: (document.querySelector('#aiMessages .ai-row.assistant:last-child .ai-meta') || {}).textContent || '', stopHidden: document.getElementById('aiStop').hidden, lastRole: (document.querySelector('#aiMessages .ai-row.assistant:last-child') || {}).className }));
   check('B4.3 Stop button is visible while generating and cancels the reply', stopVisible === 1 && st.busy === false && /Stopped by you\./.test(st.meta) && st.stopHidden === true, JSON.stringify(st));
   modes.apillmfree = 'ok';
 
   /* regenerate */
   await page.locator('#aiInput').fill('Regenerate please');
   await page.locator('#aiSend').tap();
-  await waitFn(() => /Regenerated answer/.test((document.querySelector('#aiMessages .ai-msg.assistant:last-child .ai-msg-text') || {}).textContent || ''), null, 10000);
-  const beforeRegen = await page.locator('#aiMessages .ai-msg').count();
+  await waitFn(() => /Regenerated answer/.test((document.querySelector('#aiMessages .ai-row.assistant:last-child .ai-msg-text') || {}).textContent || ''), null, 10000);
+  const beforeRegen = await page.locator('#aiMessages .ai-row').count();
   await page.locator('#aiRegen').tap();
-  await waitFn(() => /Regenerated answer/.test((document.querySelector('#aiMessages .ai-msg.assistant:last-child .ai-msg-text') || {}).textContent || ''), null, 10000);
+  await waitFn(() => /Regenerated answer/.test((document.querySelector('#aiMessages .ai-row.assistant:last-child .ai-msg-text') || {}).textContent || ''), null, 10000);
   await page.waitForTimeout(300);
-  const afterRegen = await page.locator('#aiMessages .ai-msg').count();
+  const afterRegen = await page.locator('#aiMessages .ai-row').count();
   check('B4.4 Regenerate replaces the last reply instead of appending', afterRegen === beforeRegen, beforeRegen + ' -> ' + afterRegen);
 
   /* total failure */
   modes.apillmfree = 'fail'; modes.pollinations = 'fail';
   await page.locator('#aiInput').fill('Nobody is home');
   await page.locator('#aiSend').tap();
-  await waitFn(() => !!document.querySelector('#aiMessages .ai-msg.error'), null, 10000);
-  const errTxt = await page.evaluate(() => document.querySelector('#aiMessages .ai-msg.error').textContent);
+  await waitFn(() => !!document.querySelector('#aiMessages .ai-row.error'), null, 10000);
+  const errTxt = await page.evaluate(() => document.querySelector('#aiMessages .ai-row.error').textContent);
   check('B4.5 With every engine down the agent explains honestly and offers offline tools', /could not reach an AI engine/.test(errTxt) && /Study tools below/.test(errTxt) && /proxy URL/.test(errTxt), errTxt.slice(0, 140));
   modes.apillmfree = 'ok'; modes.pollinations = 'ok';
 
@@ -344,7 +344,7 @@ const wordSetReply = 'Here is a British English B1 set about food and everyday l
   await page.waitForSelector('#aiConfirmModal', { timeout: 4000 });
   await page.locator('#aiConfOk').tap();
   await page.waitForTimeout(300);
-  check('B4.6 Clear chat (confirmed) empties the conversation', await page.evaluate(() => document.querySelectorAll('#aiMessages .ai-msg').length === 0 && SDP.AI.state.messages.length === 0));
+  check('B4.6 Clear chat (confirmed) empties the conversation', await page.evaluate(() => document.querySelectorAll('#aiMessages .ai-row').length === 0 && SDP.AI.state.messages.length === 0));
 
   /* ══ 5. diagnostics + safe fixes ══ */
   await page.locator('#aiChips .ai-chip', { hasText: 'Check the app for problems' }).tap();
@@ -358,8 +358,8 @@ const wordSetReply = 'Here is a British English B1 set about food and everyday l
   await page.waitForSelector('#aiConfirmModal', { timeout: 4000 });
   const confTitle = await page.locator('#aiConfTitle').textContent();
   await page.locator('#aiConfOk').tap();
-  await waitFn(() => /Cleared \d+ stale app cache|no stale app caches/i.test((document.querySelector('#aiMessages .ai-msg.assistant:last-child .ai-msg-text') || {}).textContent || ''), null, 8000);
-  const cacheMsg = await page.locator('#aiMessages .ai-msg.assistant:last-child .ai-msg-text').textContent();
+  await waitFn(() => /Cleared \d+ stale app cache|no stale app caches/i.test((document.querySelector('#aiMessages .ai-row.assistant:last-child .ai-msg-text') || {}).textContent || ''), null, 8000);
+  const cacheMsg = await page.locator('#aiMessages .ai-row.assistant:last-child .ai-msg-text').textContent();
   check('B5.3 Clear stale cache asks for confirmation first, then reports what changed', /Clear stale app caches\?/.test(confTitle) && /caches/i.test(cacheMsg) && /kept/.test(cacheMsg), confTitle + ' :: ' + cacheMsg);
   check('B5.4 Audit log recorded the cache-clearing tool run', await page.evaluate(() => SDP.AI.auditList().some((a) => a.action === 'tool_clear_stale_cache' && a.result === 'ok')));
 
@@ -368,8 +368,8 @@ const wordSetReply = 'Here is a British English B1 set about food and everyday l
   await page.locator('#aiMessages .ai-fixrow button', { hasText: 'Resync session' }).tap();
   await page.waitForSelector('#aiConfirmModal', { timeout: 4000 });
   await page.locator('#aiConfOk').tap();
-  await waitFn(() => /offline/i.test((document.querySelector('#aiMessages .ai-msg.assistant:last-child .ai-msg-text') || {}).textContent || ''), null, 8000);
-  const offMsg = await page.locator('#aiMessages .ai-msg.assistant:last-child .ai-msg-text').textContent();
+  await waitFn(() => /offline/i.test((document.querySelector('#aiMessages .ai-row.assistant:last-child .ai-msg-text') || {}).textContent || ''), null, 8000);
+  const offMsg = await page.locator('#aiMessages .ai-row.assistant:last-child .ai-msg-text').textContent();
   check('B5.5 Resync while offline refuses honestly and changes nothing', /You are offline/.test(offMsg) && /unchanged/.test(offMsg), offMsg);
   await ctx.setOffline(false);
 
@@ -388,8 +388,8 @@ const wordSetReply = 'Here is a British English B1 set about food and everyday l
   await page.locator('#aiPinInput').fill('246813');
   await page.locator('#aiPinOk').tap();
   await waitFn(() => SDP.AI.isAdminActive() === true, null, 8000);
-  await waitFn(() => /metadata is already clean|Repaired/.test((document.querySelector('#aiMessages .ai-msg.assistant:last-child .ai-msg-text') || {}).textContent || ''), null, 8000);
-  const adm = await page.evaluate(() => ({ pill: document.getElementById('aiAdminPill').textContent, hidden: document.getElementById('aiAdminPill').hidden, repair: document.querySelector('#aiMessages .ai-msg.assistant:last-child .ai-msg-text').textContent, audit: SDP.AI.auditList().map((a) => a.action) }));
+  await waitFn(() => /metadata is already clean|Repaired/.test((document.querySelector('#aiMessages .ai-row.assistant:last-child .ai-msg-text') || {}).textContent || ''), null, 8000);
+  const adm = await page.evaluate(() => ({ pill: document.getElementById('aiAdminPill').textContent, hidden: document.getElementById('aiAdminPill').hidden, repair: document.querySelector('#aiMessages .ai-row.assistant:last-child .ai-msg-text').textContent, audit: SDP.AI.auditList().map((a) => a.action) }));
   check('B6.3 Correct PIN unlocks a temporary admin session with visible countdown', /Admin session: \d+s/.test(adm.pill) && adm.hidden === false && adm.audit.indexOf('admin_session_started') >= 0, JSON.stringify(adm));
   check('B6.4 Privileged repair runs only after the PIN and is audit-logged', /metadata is already clean|Repaired/.test(adm.repair) && adm.audit.indexOf('tool_repair_word_metadata') >= 0, adm.repair);
   await page.evaluate(() => { SDP.AI.state.admin.until = Date.now() + 400; });
@@ -465,8 +465,8 @@ const wordSetReply = 'Here is a British English B1 set about food and everyday l
   check('B7.9 Auto-save after pause: provider-rejected key shows Invalid (422)', adminState.puts === 1 && /Invalid — the provider rejected this key/.test(await row.locator('.ai-sstatus').textContent()));
   await keyIn.fill('');
   await keyIn.fill('sk-GOODKEY-1234567890');
-  await waitFn(() => { const s = document.querySelector('#aiProvidersList .ai-provrow[data-provider="inferway"] .ai-sstatus'); return s && /Saved ✓ verified in 42 ms/.test(s.textContent); }, null, 6000);
-  check('B7.10 Valid key: pause → Saving… → Saved ✓ with live verification time (no separate save button)', adminState.puts === 2 && /Saved ✓/.test(await row.locator('.ai-sstatus').textContent()));
+  await waitFn(() => { const s = document.querySelector('#aiProvidersList .ai-provrow[data-provider="inferway"] .ai-sstatus'); return s && /Saved and verified in 42 ms/.test(s.textContent); }, null, 6000);
+  check('B7.10 Valid key: pause → Saving… → Saved and verified with live verification time (no separate save button)', adminState.puts === 2 && /Saved and verified in 42 ms/.test(await row.locator('.ai-sstatus').textContent()));
   await waitFn(() => /sk-G…7890/.test((document.querySelector('#aiProvidersList .ai-provrow[data-provider="inferway"]') || {}).textContent || ''), null, 6000);
   const maskedRow = await page.locator('#aiProvidersList .ai-provrow[data-provider="inferway"]').textContent();
   check('B7.11 Saved key is shown masked only and the input is cleared', /sk-G…7890/.test(maskedRow) && (await page.locator('#aiProvidersList .ai-provrow[data-provider="inferway"] .ai-key-input').inputValue()) === '', maskedRow.slice(0, 160));
@@ -494,9 +494,9 @@ const wordSetReply = 'Here is a British English B1 set about food and everyday l
   check('B7.15 Enable/disable toggle is sent to the proxy', adminState.patches.some((p) => p.enabled === false), JSON.stringify(adminState.patches));
 
   await page.waitForTimeout(500);
-  await page.locator('#aiProvidersList .ai-provrow[data-provider="inferway"] button', { hasText: 'Delete key' }).tap();
+  await page.locator('#aiProvidersList .ai-provrow[data-provider="inferway"] button', { hasText: 'Delete vault keys' }).tap();
   await page.waitForSelector('#aiConfirmModal', { timeout: 4000 });
-  check('B7.16 Delete key asks for explicit confirmation naming the provider', /Delete the Inferway key\?/.test(await page.locator('#aiConfTitle').textContent()));
+  check('B7.16 Delete key asks for explicit confirmation naming the provider', /Delete the Inferway keys from the vault\?/.test(await page.locator('#aiConfTitle').textContent()));
   await page.locator('#aiConfOk').tap();
   await page.waitForTimeout(700);
   check('B7.17 Confirmed delete removes the key on the proxy', adminState.deletes === 1 && await page.evaluate(() => SDP.AI.auditList().some((a) => a.action === 'provider_key_deleted')));
@@ -609,8 +609,8 @@ const wordSetReply = 'Here is a British English B1 set about food and everyday l
   await page2.keyboard.type('Keyboard question please');
   const sendEnabled = await page2.evaluate(() => document.getElementById('aiSend').disabled === false);
   await page2.keyboard.press('Enter');
-  await page2.waitForFunction(() => /Tutor reply: Keyboard question/.test((document.querySelector('#aiMessages .ai-msg.assistant:last-child .ai-msg-text') || {}).textContent || ''), null, { timeout: 10000 });
-  const kb = await page2.evaluate(() => ({ cleared: document.getElementById('aiInput').value === '', typed: (document.querySelector('#aiMessages .ai-msg.user:last-of-type .ai-msg-text') || {}).textContent || '' }));
+  await page2.waitForFunction(() => /Tutor reply: Keyboard question/.test((document.querySelector('#aiMessages .ai-row.assistant:last-child .ai-msg-text') || {}).textContent || ''), null, { timeout: 10000 });
+  const kb = await page2.evaluate(() => ({ cleared: document.getElementById('aiInput').value === '', typed: (document.querySelector('#aiMessages .ai-row.user:last-of-type .ai-msg-text') || {}).textContent || '' }));
   check('B9.5 Keyboard on desktop: typing enables Send, Enter sends, composer clears', sendEnabled === true && kb.cleared === true);
   await page2.screenshot({ path: path.join(SHOTS, 'ai_chat_desktop_1280.png') });
   await ctx2.close();

@@ -380,6 +380,11 @@ const g20Live = (async function live() {
         const k = 'words.' + base;
         const backup = SDP.Studio.state.voicePack.clips[k];
         const bareBackup = SDP.Studio.state.voicePack.clips[base];
+        /* baseline: measure the shipped pack BEFORE seeding, so the law is
+           relative to whatever the live release carries (a full 30-clip pack
+           or a freshly rotated zero-clip session). */
+        SDP.Studio.paintReuseCounter();
+        const baseText = host.textContent;
         /* 1. a long, non-WAV b64 entry counts as READY */
         SDP.Studio.state.voicePack.clips[k] = { b64: new Array(2001).join('A'), bytes: 1500, text: live.w };
         SDP.Studio.state.voicePack.clips[base] = SDP.Studio.state.voicePack.clips[k];
@@ -394,15 +399,28 @@ const g20Live = (async function live() {
         if (backup) SDP.Studio.state.voicePack.clips[k] = backup; else delete SDP.Studio.state.voicePack.clips[k];
         if (bareBackup) SDP.Studio.state.voicePack.clips[base] = bareBackup; else delete SDP.Studio.state.voicePack.clips[base];
         SDP.Studio.paintReuseCounter();
-        return { tValid, tZero, missingZero, probe: base };
+        return { baseText, tValid, tZero, missingZero, probe: base };
       });
-      /* v0.1.0.g: a freshly rotated session ships ZERO word clips, so the probe
-         seeds ONE valid clip and proves the zero-byte law on it: that word is
-         Reused (never Missing), and the SAME entry at bytes:0 flips back to
-         Missing. The honest zero-byte law, independent of how many clips the
-         release happens to carry. */
+      /* v0.1.0.g: the probe seeds ONE valid clip and proves the zero-byte law on
+         it: that word is Reused (never Missing), and the SAME entry at bytes:0
+         flips back to Missing. The law is RELATIVE to the shipped baseline
+         (measured before the probe), so it holds both for a full 30-clip pack
+         (Reused 30/Missing 0 -> Reused 29/Missing 1) and for a freshly rotated
+         zero-clip session (Reused 1/Missing 29 -> Reused 0/Missing 30) without
+         hard-coding either count. */
       check('B4L-3/B1L a valid clip counts Ready but the SAME word at bytes:0 flips to MISSING — never Ready',
-        /Reused 1/.test(b1.tValid) && /Missing 29/.test(b1.tValid) && /Missing 30/.test(b1.tZero) && b1.missingZero === '30', JSON.stringify(b1));
+        (function () {
+          const counts = (x) => {
+            const r = /Reused (\d+)/.exec(x || ''), m = /Missing (\d+)/.exec(x || '');
+            return r && m ? { reused: Number(r[1]), missing: Number(m[1]) } : null;
+          };
+          const b0 = counts(b1.baseText), v = counts(b1.tValid), z = counts(b1.tZero);
+          if (!b0 || !v || !z) return false;
+          return b0.reused + b0.missing === 30 && v.reused + v.missing === 30 && z.reused + z.missing === 30 &&
+            v.reused === z.reused + 1 && z.missing === v.missing + 1 &&
+            v.missing <= b0.missing && v.reused >= 1 && z.missing >= 1 &&
+            b1.missingZero === String(z.missing);
+        })(), JSON.stringify(b1));
 
       /* ── B5 live: the interactive guide ── */
       const b5a = await page.evaluate(() => new Promise((resolve) => {

@@ -14,6 +14,26 @@ import { createApp } from './src/app.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
+/* Load local dev secrets from proxy/.dev.vars (git-ignored, KEY=VALUE lines).
+ * Never commit that file; real deployments use `wrangler secret put`. */
+export function loadDevVars(file) {
+  const out = {};
+  try {
+    if (!fs.existsSync(file)) return out;
+    for (const line of fs.readFileSync(file, 'utf8').split(/\r?\n/)) {
+      const t = line.trim();
+      if (!t || t.charAt(0) === '#') continue;
+      const i = t.indexOf('=');
+      if (i < 1) continue;
+      const k = t.slice(0, i).trim();
+      let v = t.slice(i + 1).trim();
+      if ((v.charAt(0) === '"' && v.charAt(v.length - 1) === '"') || (v.charAt(0) === "'" && v.charAt(v.length - 1) === "'")) v = v.slice(1, -1);
+      if (/^[A-Z0-9_]+$/.test(k)) out[k] = v;
+    }
+  } catch (e) {}
+  return out;
+}
+
 export function fileKV(file) {
   fs.mkdirSync(path.dirname(file), { recursive: true });
   return {
@@ -38,7 +58,7 @@ export function fileKV(file) {
 }
 
 export function startDevServer(opts = {}) {
-  const env = Object.assign({
+  const env = Object.assign({}, process.env, loadDevVars(path.join(__dirname, '.dev.vars')), {
     ALLOWED_ORIGINS: 'https://dictationb1.github.io,https://dictationb1.web.app',
     ALLOW_LOCAL_DEV: '1'
   }, opts.env || {});
@@ -77,6 +97,6 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   const port = Number(process.env.PORT || 8787);
   startDevServer({ port, kvFile: process.env.KV_FILE }).then(({ origin }) => {
     console.log('SDP AI dev proxy listening on ' + origin);
-    console.log('vault=' + (process.env.SESSION_ENC_KEY ? 'configured' : 'NOT configured') + ' admin=' + (process.env.ADMIN_TOKEN ? 'configured' : 'NOT configured'));
+    console.log('vault=' + (process.env.SESSION_ENC_KEY ? 'configured' : 'NOT configured') + ' admin=' + (process.env.ADMIN_TOKEN ? 'configured' : 'NOT configured') + ' bariska=' + (process.env.BARISKA_API_KEY ? 'configured' : 'not set'));
   });
 }

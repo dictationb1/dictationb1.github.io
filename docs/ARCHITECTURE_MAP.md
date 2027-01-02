@@ -861,7 +861,7 @@ classroom set in that voice. The briefing George voice stays separate.
 ## §R-AI-UPGRADE (v0.1.0.g addendum, 2027-01-01)
 
 **Runtime files.** `data/sdp-ai-agent.js` (ES5, loaded last by `index.html`, precached by
-`sw.js` as `./data/sdp-ai-agent.js`, budget 168,000 B in both `tests/check.cjs` and
+`sw.js` as `./data/sdp-ai-agent.js`, budget 216,000 B (v3.0.0) in both `tests/check.cjs` and
 `tests/audit-v42.cjs`). It mounts into `#screen-practice`; `#pracMode`/`#pracStage` move
 into `#aiPracticeBody` (hidden) inside a custom disclosure `div#aiPracticeTools` toggled by
 `#aiPracticeToggle` (`aria-expanded`, `aria-controls`). Public surface: `SDP.AI` (`__mounted`, `chat.{sendMessage,
@@ -920,3 +920,12 @@ survive a rollback.
 **Gates.** `tools/ai-browser-test.cjs` (real Chromium, 73 checks, outside `tests/` so the
 G9.2e suite byte ceiling is unchanged). Lockstep: `tests/check.cjs` + `tests/audit-v42.cjs`
 budgets/orders, `tests/arena-pre-pr-verify.cjs` G13.
+
+### v3.0.0 addendum (AI upgrade, 2027-01-02)
+
+- `data/sdp-ai-agent.js` (budget 216,000 B, v3.0.0): Iconify decorator (`EMOJI_ICONS` → `SDP.Icons.icon`), rebuilt chat (`mountChat`, `renderMessages`, `paintMessage`, `openEditor`, undo bar), 12-check health monitor (`healthCollect/healthHeal/healthPaint/healthRun/healthStart`, `SDP.Health`), tools `publish_session`, `update_session_word`, `generate_word_set` added to `ALLOWED_TOOLS` (13) and `ADMIN_TOOLS`, Studio provider UI (`renderStudioPanel`, `loadProviders`, `drawRoutingCard`, `drawProviderHealth`, `buildProviderRow`) mounted inside `#studioAccordion` after `#studioBody`.
+- `data/sdp-ui-views.js` (budget 336,000 B): `ICON_PATHS` = 84 icons; `Views.Icons = { icon, names, count, paint }` unchanged API.
+- `assets/css/sdp-ui.css` (budget 192,000 B): appended v3 design-refresh block (additive; tabbar/rail/backdrop laws untouched).
+- `proxy/src/sanitise.mjs`: `INVISIBLE_RE`, `detectGuard`, `extractCompletionText`, `extractSseText`, `normaliseChatBody`. `proxy/src/providers.mjs` v3: Bariska default, `TASKS`, `ROUTES`, `taskModels`, `envKey`. `proxy/src/pool.mjs`: paced providers, hedge only where allowed, `'wait'` re-queues at the front. `proxy/src/app.mjs` v3.0.0 admin/health/models shapes above.
+- Deployment boundary: GitHub Pages serves static files only; provider keys live in Worker secrets (`BARISKA_API_KEY`, `INFERWAY_API_KEY`, `KITANI_API_KEY`, …) or the AES-GCM KV vault (`AI_VAULT`, `SESSION_ENC_KEY`), reached only with `ADMIN_TOKEN`.
+- **G37 `tests/v3-ai-chat.cjs`** (27 laws, real Chromium): `#screen-practice` mounts `#aiChatApp`; `#aiSend` ≥ 40 px and `#aiMessages` composer clears `#tabbar`; mocked SSE reply renders user + assistant rows with `.ai-act` Listen/Copy/Regenerate; `#aiStop` cancels a slow reply (`SDP.AI.isBusy()`); `#aiClearBtn` → `#aiConfirmModal` → `#aiConfOk` empties and `#aiUndoBtn` restores; `#aiHealthBar` ≥ 10 chips opens `#aiHealthPanel` rows; `#studioGate` precedes `#aiStudioPanel`; zero horizontal overflow at 360/390/768/1024/1440.

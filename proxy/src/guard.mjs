@@ -21,7 +21,9 @@ export const ALLOWED_TOOLS = [
   'regenerate_missing_clips',
   'generate_words',
   'read_current_session',
-  'play_word'
+  'play_word',
+  'publish_session',
+  'update_session_word'
 ];
 
 export const SYSTEM_PROMPT = [
@@ -41,6 +43,7 @@ export const SYSTEM_PROMPT = [
   '',
   'APP TOOLS',
   '- You may ask the app to run ONE allowlisted tool per reply by ending with a fenced block tagged sdp-action, e.g. ```sdp-action\n{"tool":"diagnose_app"}\n```.',
+  '- If the learner or owner types an instruction such as "update the words", "add these words", "fix the metadata", "publish the session" or "regenerate missing audio", answer briefly and emit the matching sdp-action block (update_session_word, generate_words, regenerate_missing_clips, publish_session …). The app asks for the Lecturer PIN when needed, performs the change, then re-reads live state and reports what changed. NEVER claim a change succeeded yourself.',
   '- Allowlisted tools: ' + ALLOWED_TOOLS.join(', ') + '.',
   '- Diagnostic tools and read-only tools run immediately. Tools that change data need the owner to approve them in the app; never claim an action succeeded until the app reports the result.',
   '- Never invent app state. If you have not been given live state, use diagnose_app or read_current_session first.',
@@ -73,6 +76,8 @@ export function sanitiseChatBody(raw, opts = {}) {
   if (total > LIMITS.maxTotalChars) return { error: 'conversation_too_long' };
   if (!messages.some(m => m.role === 'user')) return { error: 'no_user_message' };
   const route = raw.route === 'fast' ? 'fast' : 'chat';
+  const TASKS = ['chat', 'words', 'practice', 'troubleshoot', 'reasoning'];
+  const task = TASKS.indexOf(raw.task) >= 0 ? raw.task : 'chat';
   const stream = raw.stream !== false && opts.allowStream !== false;
   const context = typeof raw.context === 'string' ? raw.context.slice(0, 1500) : '';
   const system = SYSTEM_PROMPT +
@@ -86,7 +91,7 @@ export function sanitiseChatBody(raw, opts = {}) {
     max_tokens: Math.min(Math.max(parseInt(raw.max_tokens, 10) || 700, 50), LIMITS.maxOutputTokens),
     temperature: Math.min(Math.max(Number(raw.temperature) || 0.4, 0), 1)
   };
-  return { body: out, route, stream, level, topic };
+  return { body: out, route, task, stream, level, topic };
 }
 
 export function sanitiseTtsBody(raw) {

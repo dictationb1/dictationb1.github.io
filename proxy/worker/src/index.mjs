@@ -4,6 +4,8 @@
  *   AI_VAULT          KV namespace (encrypted key vault + pool state + audit)
  *   ADMIN_TOKEN       secret — owner admin token (never committed)
  *   SESSION_ENC_KEY   secret — AES-GCM vault passphrase (never committed)
+ *   BARISKA_API_KEY   secret — default/testing provider key (server-side only)
+ *   <PROVIDER>_API_KEY optional owner-entered keys (INFERWAY_API_KEY, KITANI_API_KEY, …)
  * Optional vars: ALLOWED_ORIGINS, RATE_CHAT_RPM, RATE_CHAT_DAY, RATE_TTS_RPM,
  *                RATE_TTS_DAY, DEBUG
  */

@@ -308,7 +308,7 @@
 
   var lang = 'en';
   var theme = 'dark';
-  var SESSION_BYTES = 53873; /* D20: live Session 19 30-word payload; re-derived live below */
+  var SESSION_BYTES = 53854; /* D20: live Session 22 30-word payload; re-derived live below */
   var APP_BYTES = 421000; /* D20: measured shell + six modules on 0.0.5.c */
   function utf8Bytes(text) { try { return new TextEncoder().encode(str(text || '')).length; } catch (e) { return String(text || '').length; } }
   function deriveSessionBytes() {

@@ -297,11 +297,11 @@
   "lists": [
     {
       "id": "list_session_8_feelings",
-      "name": "Session 19 - Shopping: Clothes & Accessories",
+      "name": "Session 22 - Food & Drink",
       "version": "0.1.0.g",
       "published": true,
-      "session": "Session 19",
-      "date": "2026-12-10",
+      "session": "Session 22",
+      "date": "2026-12-22",
       "active": true,
       "words": [
         {
@@ -981,7 +981,7 @@
   "guideLang": "en",
   "voice": "Amy",
   "lockedVoice": "Amy",
-  "updatedAtMs": 1797431321027,
+  "updatedAtMs": 1798800502592,
   "schema": 56,
   "pastSessions": [
     {

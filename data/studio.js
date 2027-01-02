@@ -1338,6 +1338,17 @@ var recoveryCredit = 0;
   base.session.branch = str(meta.branch || base.session.branch || '');
   base.session.classInfo = str(meta.classInfo || base.session.classInfo || '');
   base.session.display = str(meta.display || base.session.display || '');
+  /* v0.1.0.g FIX-P10 (the list label that never moved): the active list kept
+     the FIRST session's name/session/date forever ("Session 19 - Shopping…"
+     inside a Session-22 payload). Stamp the list identity from the same resolved
+     meta the payload header carries, and mirror the header on the payload root. */
+  var listTitle = str(base.session.title);
+  list.name = /^Session\s/i.test(listTitle) ? listTitle : ('Session ' + str(base.session.no) + (listTitle ? ' - ' + listTitle : ''));
+  list.session = 'Session ' + str(base.session.no);
+  list.date = str(base.session.date);
+  base.no = base.session.no; base.title = base.session.title; base.date = base.session.date;
+  base.day = base.session.day; base.branch = base.session.branch; base.classInfo = base.session.classInfo;
+  base.display = base.session.display;
   base.session.wordCount = clean.length;
   base.wordCountMode = wordCountMode(); /* v0.0.7.a A1: preset|custom ships with every publish */
   base.session.wordCountMode = wordCountMode();
@@ -1386,6 +1397,29 @@ var recoveryCredit = 0;
   base.syncRev = Number(syncRev) || publishSyncRev();
   return base;
  }
+ /* v0.1.0.g FIX-P11 (config.json kept the previous session): the Studio publish
+    wrote syncRev/ver to config.json but never the session meta, title, code,
+    date or wordsRev — so every new publish still advertised the OLD session on
+    the students home screen and the wordsRev pin drifted from the one publish
+    clock. Stamp all of it from the session payload on every publish leg. */
+ function stampConfigSession(cfg, sessionPayload, rev) {
+  if (!isObj(cfg)) return cfg;
+  var se = sessionPayload && isObj(sessionPayload.session) ? sessionPayload.session : {};
+  var meta = {}, k;
+  for (k in se) if (Object.prototype.hasOwnProperty.call(se, k) && k !== 'words') meta[k] = se[k];
+  var no = str(meta.no);
+  cfg.session = meta;
+  if (no) {
+   cfg.sessionCode = 'Session ' + no;
+   var ti = str(meta.title);
+   cfg.sessionTitle = /^Session\s/i.test(ti) ? ti : ('Session ' + no + (ti ? ' - ' + ti : ''));
+  }
+  if (str(meta.date)) cfg.sessionDate = str(meta.date);
+  if (str(meta.listId)) cfg.listId = str(meta.listId);
+  cfg.wordsRev = Number(rev) || Number(meta.wordsRev) || Number(cfg.wordsRev) || 0;
+  cfg.updatedAtMs = Date.now();
+  return cfg;
+ }
  function buildPublishPayloads(words, opts) {
   opts = opts || {};
   /* v0.1.0.g FIX-P4: every payload leg of ONE publish proves the SAME clock. */
@@ -1412,6 +1446,7 @@ var recoveryCredit = 0;
   cfgBase.encVault = str(env);
   cfgBase.updatedAt = new Date().toISOString();
   cfgBase.syncRev = Number(version.syncRev);
+  stampConfigSession(cfgBase, session, version.syncRev);
   return {
    session: session,
    version: version,
@@ -2176,13 +2211,15 @@ var recoveryCredit = 0;
    var slotPrior = (i < committed.length && str(committed[i] && committed[i].w).toLowerCase() === w.toLowerCase()) ? committed[i] : null;
    var renamed = !!(committed.length && i < committed.length && str(committed[i] && committed[i].w).toLowerCase() !== w.toLowerCase());
    if (renamed) {
-    /* A replaced spelling: brand-new enrichment state, nothing carried over. */
-    if (isObj(live[i])) {
-     live[i].p = str(live[i].p) && !str(slotPrior && slotPrior.p) ? str(live[i].p) : '';
-     if (!slotPrior || str(live[i].p) === str(slotPrior.p)) live[i].p = '';
-     live[i].pos = ''; live[i].m = ''; live[i].si = ''; live[i].s = '';
-    }
-    deltas.push({ w: w, index: i, prior: null, renamed: true });
+    /* v0.1.0.g FIX-P9 (the corrections wiped by the bulk box): a replaced
+       spelling is a DELTA (so the validator re-checks it) but it is NOT
+       licence to wipe the records own fields. Field inheritance is already
+       prevented where rows are built: parseBulkWords() never copies a field
+       across spellings (D2) and setStudioWords() merges by SPELLING. Mutating
+       live[i] here destroyed the new words own IPA / meaning / Sinhala /
+       example (and, because liveStudioWords() returns ST.words, it destroyed
+       the stored records too). */
+    deltas.push({ w: w, index: i, prior: prior || null, renamed: true });
     continue;
    }
    if (wordIsDelta(live[i], prior)) deltas.push({ w: w, index: i, prior: prior });
@@ -2195,28 +2232,15 @@ var recoveryCredit = 0;
  }
  /* A replaced word must lose the OLD word's stale IPA/meaning so the fast */
  function clearStaleEnrichOnDeltas(deltas) {
-  var i, k, changed = {};
-  /* v0.1.0.g FIX-P8 (the corrections that never reached the publish): a delta
-     used to mean both "this spelling replaced another one" (where the inherited
-     fields really are stale) AND "the lecturer corrected a field of the SAME
-     word" (where they are the lecturer's newest truth). Blanking every delta
-     wiped the correction, the publish gate then reported "missing Sinhala /
-     English meaning" and the one-tap repair refilled the OLD bank value — the
-     exact loop the owner hit. Only a genuinely REPLACED spelling is cleared. */
-  for (i = 0; i < (deltas || []).length; i++) {
-   if (!deltas[i] || !deltas[i].renamed) continue;
-   changed[str(deltas[i].w).toLowerCase()] = true;
-  }
-  for (i = 0; i < (ST.words || []).length; i++) {
-   var w = str(ST.words[i] && ST.words[i].w).toLowerCase();
-   if (!changed[w]) continue;
-   for (k = 0; k < ST.words.length; k++) {
-    var other = str(ST.words[k] && ST.words[k].w).toLowerCase();
-    if (k !== i && other === w) break;
-   }
-   ST.words[i].p = ''; ST.words[i].pos = ''; ST.words[i].m = '';
-   ST.words[i].si = ''; ST.words[i].s = '';
-  }
+  /* v0.1.0.g FIX-P9 (the corrections wiped by the bulk box): inheritance is
+     SPELLING-keyed where rows are built — parseBulkWords() (D2) drops fields
+     whose slot spelling changed, and setStudioWords() merges a complete record
+     by spelling (so an old words fields can never ride on a new spelling). A
+     slot-level renamed delta therefore never means stale fields; clearing them
+     here only destroyed the lecturers own records for the NEW spelling (the
+     bulk-box corrections that never reached publish). Keep the delta ledger
+     honest without mutating ST.words. */
+  if (deltas && deltas.length) ST.wordsDirty = true;
   return true;
  }
  /* The RED unsaved-changes warning state on #lecturerSyncBar / */
@@ -6928,6 +6952,7 @@ function priorIPAFor(w) {
   if (isObj(verifier)) cfg.pinVerifier = verifier;
   cfg.classSettings = classSettingsPayload();
   cfg.updatedAt = new Date().toISOString();
+  stampConfigSession(cfg, session, syncRev);
   /* v0.0.7.f BUG-F1 FIX: every publish stamps the PUBLIC relay URL + lock
      state into data/config.json accessLock so every student phone discovers
      the relay and the lock mode on boot (the /exec URL is public by design
@@ -8059,8 +8084,11 @@ function recoveryOpen(cb) {
       character tail; it now says 0 ElevenLabs calls / 0 credits in plain
       words, so an all-ready generate/publish is unmistakably free. */
    if (!made.length && !calls) {
-    testStatus(' 0 ElevenLabs calls · 0 credits (all clips ready)', 'ok');
-    paintGenProgress(t('studioPackClips') + clipCount() + t('studioClipsUnit') + ' · 0 ElevenLabs calls · 0 credits (all clips ready)');
+    /* v0.1.0.g FIX-P12: the zero-credit finish line still reports the paid
+       characters ("0 chars used") so the 0-credit claim is complete in both
+       the status line and the progress stream. */
+    testStatus(' 0 ElevenLabs calls · 0 credits · 0' + t('studioGenCharsTail') + ' (all clips ready)', 'ok');
+    paintGenProgress(t('studioPackClips') + clipCount() + t('studioClipsUnit') + ' · 0 ElevenLabs calls · 0 credits · 0' + t('studioGenCharsTail') + ' (all clips ready)');
     /* v0.1.0.g (self-learned D3-balance-refresh): the zero-credit finish used
        to return BEFORE the balance refresh below, so an all-ready generate
        left the "chars left" header and the key-pool chip showing whatever
