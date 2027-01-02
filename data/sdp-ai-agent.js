@@ -462,7 +462,20 @@ var CSS = [
   function attempt() {
    return global.fetch(url, { method: 'POST', headers: headers, body: JSON.stringify(payload), signal: signal }).then(function (res) {
     if (!res.ok) {
-     return res.text().then(function (t) { var e = new Error('HTTP ' + res.status); e.status = res.status; e.body = t.slice(0, 200); throw e; });
+     return res.text().then(function (t) {
+      var e = new Error('HTTP ' + res.status); e.status = res.status; e.body = t.slice(0, 400);
+      /* Pollinations free tier answers HTTP 402 with {"error":{"code":"FREE_LIMIT","message":"Free limit reached: 1 reply every 45 seconds per network"}}.
+         Surface that as a clear, actionable rate-limit message instead of "cannot reach". */
+      try {
+       var j = JSON.parse(t);
+       if (j && j.error && j.error.code === 'FREE_LIMIT') {
+        e.code = 'FREE_LIMIT';
+        var mm = String(j.error.message || '').match(/(\d+)\s*seconds/);
+        e.waitSec = mm ? Number(mm[1]) : 45;
+       }
+      } catch (eP) {}
+      throw e;
+     });
     }
     var provider = name === 'proxy' ? (res.headers.get('x-pool-provider') || 'proxy') : name;
     return readModelStream(res, onDelta, signal).then(function (text) { return { text: trim(text), engine: name, provider: provider }; });
@@ -477,6 +490,7 @@ var CSS = [
      are never retried here; user Stop/abort is honoured during the wait. */
   function keylessRetryable(err) {
    if (name !== 'pollinations') return false;
+   if (err && err.code === 'FREE_LIMIT') return false; /* a fixed per-network window: waiting 1.3-2.8 s cannot help */
    var st = err && err.status;
    if (st) return st === 402 || st === 429 || (st >= 500 && st <= 599);
    return !!(err && err.name === 'TypeError');
@@ -561,6 +575,7 @@ var CSS = [
   try { state.abort = new global.AbortController(); } catch (e) { state.abort = null; }
   var order = engineOrderFull(), idx = 0, failure = '';
   var firstDelta = false;
+  state.lastLimit = 0;
 
   function updateBubble() {
    var row = byId('aiMsg-' + assistant.id);
@@ -592,9 +607,10 @@ var CSS = [
     var aborted = (err && (err.name === 'AbortError' || str(err.message).indexOf('abort') >= 0)) || (state.abort && state.abort.signal && state.abort.signal.aborted);
     if (aborted || (state.abort && state.abort.signal && state.abort.signal.aborted)) return { aborted: true };
     failure = (err && err.message) || 'network error';
+    if (err && err.code === 'FREE_LIMIT') state.lastLimit = Number(err.waitSec) || 45;
     state.lastEngineError = failure;
     state.lastEngineErrorAt = Date.now();
-    pushError('AI engine ' + name + ': ' + failure);
+    pushError('AI engine ' + name + ': ' + failure + (err && err.code === 'FREE_LIMIT' ? ' (free-tier rate limit: 1 reply every ' + (Number(err.waitSec) || 45) + ' s per network)' : ''));
     return tick();
    });
   }
@@ -608,7 +624,11 @@ var CSS = [
     audit('ai_reply_stopped', { chars: str(assistant.content).length, result: 'stopped_by_user' });
    } else if (result && result.failed) {
     assistant.role = 'error';
-    assistant.content = 'I could not reach an AI engine just now (' + result.failed + ').\n\nWhat still works offline: the Study tools below (flashcards, quiz, listening) and the British dictionary audio. To enable keyed AI with failover, set a proxy URL in AI settings (see README → AI setup). You can also tap Retry.';
+    if (state.lastLimit) {
+     assistant.content = 'The free keyless AI is rate-limited right now: Pollinations allows 1 reply every ' + state.lastLimit + ' seconds per network on its free tier, and the quick backup engine is unreachable from here. Your message was kept — wait about ' + state.lastLimit + ' seconds, then tap Retry. For higher limits, connect a keyed provider through the proxy in AI settings.';
+    } else {
+     assistant.content = 'I could not reach an AI engine just now (' + result.failed + ').\n\nWhat still works offline: the Study tools below (flashcards, quiz, listening) and the British dictionary audio. To enable keyed AI with failover, set a proxy URL in AI settings (see README → AI setup). You can also tap Retry.';
+    }
    }
    state.abort = null;
    saveChat(); setBusy(false); renderMessages();
