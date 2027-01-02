@@ -2973,6 +2973,35 @@ html[data-theme='dark'] #sdpFeedbackFab { background: #1E1B4B; color: #C7D2FE; b
   #sdpFeedbackFab .fab-ico { font-size: 20px; line-height: 1; }
   #sdpFeedbackFab .fab-badge { position: absolute; top: -2px; right: -2px; }
   body:has(#screen-player.active) #sdpFeedbackFab { display: none; }
+  /* v3 gate-repair FIX-FAB: on a first visit the "Spot an issue? Tell us" badge
+     wrapped letter-by-letter inside the 44 px circle and covered the card
+     action beneath it. On phones the circle itself pulses as the attention
+     cue; the badge text is only rendered where there is room for it. */
+  #sdpFeedbackFab[data-badge='1'] .fab-badge { display: none; }
+  #sdpFeedbackFab[data-badge='1'] { animation: sdpPulse 1.4s ease infinite; }
+}
+/* v3 gate-repair FIX-FAB: tablets (768–1023 px: tab bar, no side rail) get the
+   same compact 44 px circle, so the launcher is never a wide slab across the
+   cards/controls underneath. */
+@media (min-width: 768px) and (max-width: 1023px) {
+  #sdpFeedbackFab {
+    width: 44px; height: 44px; min-width: 44px; padding: 0; gap: 0;
+    justify-content: center; border-radius: 50%; font-size: 0;
+  }
+  #sdpFeedbackFab .fab-label, #sdpFeedbackFab[data-badge='1'] .fab-badge { display: none; }
+  #sdpFeedbackFab .fab-ico { font-size: 20px; line-height: 1; }
+  #sdpFeedbackFab[data-badge='1'] { animation: sdpPulse 1.4s ease infinite; }
+}
+/* v3 gate-repair FIX-FAB: desktop (≥1024 px) docks the launcher in the empty
+   bottom of the left navigation rail instead of floating over the content
+   column (the 1024×768 audit measured it across two Quick-practice cards). */
+@media (min-width: 1024px) {
+  #sdpFeedbackFab {
+    left: 22px; right: auto; bottom: 22px;
+    max-width: calc(var(--rail-w) - 24px); padding: 9px 12px; font-size: 12.5px;
+  }
+  #sdpFeedbackFab[data-badge='1'] .fab-badge { display: none; }
+  #sdpFeedbackFab .fab-label { display: inline; }
 }
 #sdpFeedbackDrawer {
   position: fixed; z-index: 85; right: 12px; bottom: calc(var(--tabbar-h) + 64px + env(safe-area-inset-bottom, 0px));
