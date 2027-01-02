@@ -3028,6 +3028,17 @@ body:has(#screen-studio.active) #sdpFeedbackDrawer { display: none !important; }
   #sdpFeedbackFab { bottom: calc(var(--tabbar-h) + 48px + env(safe-area-inset-bottom, 0px)); }
   #sdpFeedbackDrawer { bottom: calc(var(--tabbar-h) + 100px + env(safe-area-inset-bottom, 0px)); }
 }
+/* v3 gate-repair FIX-FAB2 (post-deploy live audit 2026-01-02, 360x800): at the
+   narrowest phones the compact 44 px launcher still sat over two controls at the
+   initial scroll position - the Dictation tab's "Needs Practice" button (28 % of
+   its area) and the Settings tab's "Word repeats" select (47 %, covering its
+   arrow). At <=380 px it now retires on those two screens exactly as it already
+   does on Player and Studio; feedback stays one tap away on Home, Practice and the
+   AI Chat screens. */
+@media (max-width: 380px) {
+  body:has(#screen-dict.active) #sdpFeedbackFab,
+  body:has(#screen-settings.active) #sdpFeedbackFab { display: none; }
+}
 /* Short screens: compact PIN pad so the Unlock row clears the tab bar
    with at most a fingertip scroll (56px keys stay on taller phones). */
 @media (max-height: 820px) {

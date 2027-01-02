@@ -292,6 +292,12 @@ async function openChat(page) {
         'key pattern found in public source');
       /* The Studio device-vault <select> is built from CLIENT_PROVIDERS, so the three providers are selectable. */
       const selectOrder = Array.from(agentSrc.matchAll(/^  ([a-z_]+): \{ label:/gm)).map((m) => m[1]);
+      const uiCss = fs.readFileSync(path.join(ROOT, 'assets', 'css', 'sdp-ui.css'), 'utf8');
+      check('V3zo narrow phones (max 380 px) retire the floating Feedback launcher on the Dict and Settings screens so it cannot cover their controls, while Player and Studio stay retired',
+        /@media \(max-width: 380px\) \{[\s\S]{0,300}body:has\(#screen-dict\.active\) #sdpFeedbackFab,\s*body:has\(#screen-settings\.active\) #sdpFeedbackFab \{ display: none; \}/.test(uiCss) &&
+        /body:has\(#screen-player\.active\) #sdpFeedbackFab \{ display: none; \}/.test(uiCss) &&
+        /body:has\(#screen-studio\.active\) #sdpFeedbackFab[\s\S]{0,80}display: none !important/.test(uiCss),
+        'css rule missing');
       check('V3zh device-vault provider select order starts with Kitani, Xevo, Inferway (then Groq, Cerebras, OpenRouter, OpenAI, Gemini)',
         selectOrder.slice(0, 8).join(',') === 'kitani,xevo,inferway,groq,cerebras,openrouter,openai,google_gemini', selectOrder.join(','));
       await context.close();
