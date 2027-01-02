@@ -359,8 +359,12 @@ var CSS = [
   for (var i = start; i < state.messages.length; i++) {
    var m = state.messages[i];
    if (m.role !== 'user' && m.role !== 'assistant') continue;
-   var c = str(m.content).replace(/```sdp-(action|words)[\s\S]*?```/g, '[structured block omitted]');
-   if (!trim(c)) continue; /* never send the in-flight empty placeholder to the model */
+   /* Strip structured blocks from the history we send. A visible marker such as
+      "[structured block omitted]" is NOT used: weak free models parrot that marker back
+      as their whole reply (seen live: the next word-generation turn answered exactly
+      "[structured block omitted]"). A turn that only carried a block is dropped. */
+   var c = trim(str(m.content).replace(/```sdp-(action|words)[\s\S]*?```/g, ' '));
+   if (!c) continue; /* also drops the in-flight empty placeholder */
    if (c.length > 3500) c = c.slice(0, 3500) + '…';
    out.push({ role: m.role, content: c });
   }
@@ -744,12 +748,9 @@ var CSS = [
   while ((m = re.exec(text))) {
    cuts.push([m.index, m.index + m[0].length]);
    if (m[1] === 'sdp-words') {
-    try {
-     var obj = JSON.parse(m[2]);
-     var arr = Array.isArray(obj) ? obj : (obj && Array.isArray(obj.words) ? obj.words : null);
-     if (!arr) { res.wordsError = 'Word block was not a JSON array.'; }
-     else res.words = arr;
-    } catch (e) { res.wordsError = 'Word block was not valid JSON.'; }
+    var got = parseWordsBlock(m[2]);
+    if (got.arr) res.words = got.arr;
+    else res.wordsError = got.err;
    } else if (m[1] === 'sdp-action') {
     try {
      var a = JSON.parse(m[2]);
@@ -807,8 +808,97 @@ var CSS = [
   if (mk && text.slice(Math.max(0, start - 4), start).indexOf('```') >= 0) start = text.lastIndexOf('```', start);
   return { start: start, end: end, raw: raw, cut: close < 0 };
  }
+ /* Free keyless models emit "almost JSON": e.g. a stray quote/bracket after a value
+    ("trap":"stress: recipe (not RE-ci-pe)"),") or an unescaped quote inside a value.
+    fixJsonStrings() walks the text as JSON-ish and (a) escapes stray quotes inside a
+    string value, (b) drops stray junk characters between a correct closing quote and
+    the following , } or ]. It never invents content; it only makes the same text parse. */
+ function fixJsonStrings(t) {
+  var out = '', inStr = false, esc = false, isValue = false, prevNonWs = '';
+  for (var i = 0; i < t.length; i++) {
+   var ch = t.charAt(i);
+   if (!inStr) {
+    if (ch === '"') { inStr = true; isValue = (prevNonWs === ':'); }
+    if (!/\s/.test(ch)) prevNonWs = ch;
+    out += ch;
+    continue;
+   }
+   if (esc) { esc = false; out += ch; continue; }
+   if (ch === '\\') { esc = true; out += ch; continue; }
+   if (ch === '"') {
+    var rest = t.slice(i + 1), k = 0, nx;
+    while (k < rest.length && /[ \t\r\n]/.test(rest.charAt(k))) k++;
+    nx = rest.charAt(k);
+    if (!isValue) {
+     if (nx === ':') { inStr = false; out += ch; }
+     else out += '\\"';
+     continue;
+    }
+    /* value string: the closing quote must be followed (after optional stray junk such as " or )) by , } ] or end of text */
+    var j = k;
+    while (j < rest.length && /[)"'\]]/.test(rest.charAt(j))) j++;
+    var after = rest.slice(j), w = 0;
+    while (w < after.length && /[ \t\r\n]/.test(after.charAt(w))) w++;
+    var nx2 = after.charAt(w);
+    var closes = false;
+    if (nx === '' || nx === '}' || nx === ']') closes = true;
+    else if (nx === ',') {
+     var r2 = rest.slice(k + 1), q = 0;
+     while (q < r2.length && /[ \t\r\n]/.test(r2.charAt(q))) q++;
+     var n2 = r2.charAt(q);
+     closes = (n2 === '' || n2 === '"' || n2 === '{' || n2 === '[' || n2 === '}' || n2 === ']');
+    } else if (j > k && (nx2 === ',' || nx2 === '}' || nx2 === ']' || nx2 === '')) {
+     closes = true;
+    }
+    if (closes) {
+     inStr = false; out += ch;
+     if (j > k && nx !== '' && nx !== '}' && nx !== ']' && nx !== ',') i += (j - k); /* drop the stray junk */
+    } else out += '\\"';
+    continue;
+   }
+   out += ch;
+  }
+  return out;
+ }
+ /* A weak model sometimes forgets the closing } of an object in the array:
+    ..."trap":"stress: recipe (not RE-ci-pe)"),\n  {"w":"boil"...  -> insert the missing brace before the next object. */
+ function fixMissingBraces(t) {
+  var out = '', inStr = false, esc = false, depth = 0;
+  for (var i = 0; i < t.length; i++) {
+   var ch = t.charAt(i);
+   if (inStr) {
+    if (esc) esc = false;
+    else if (ch === '\\') esc = true;
+    else if (ch === '"') inStr = false;
+    out += ch; continue;
+   }
+   if (ch === '"') { inStr = true; out += ch; continue; }
+   if (ch === '{') { depth++; out += ch; continue; }
+   if (ch === '}') { if (depth > 0) depth--; out += ch; continue; }
+   if (ch === ',' && depth > 0) {
+    var r = t.slice(i + 1), k = 0;
+    while (k < r.length && /[ \t\r\n]/.test(r.charAt(k))) k++;
+    if (r.charAt(k) === '{') { out += '},'; depth--; continue; }
+   }
+   out += ch;
+  }
+  return out;
+ }
+ function parseWordsBlock(raw) {
+  var obj, arr;
+  try {
+   obj = JSON.parse(raw);
+   arr = Array.isArray(obj) ? obj : (obj && Array.isArray(obj.words) ? obj.words : null);
+   if (arr) return { arr: arr, err: '' };
+   return { arr: null, err: 'Word block was not a JSON array.' };
+  } catch (e) {}
+  var fixed = repairWordsJson(raw);
+  if (fixed && fixed.length) return { arr: fixed, err: '' };
+  return { arr: null, err: 'Word block was not valid JSON.' };
+ }
  function repairWordsJson(raw) {
   var t = raw.replace(/```[a-zA-Z0-9_-]*[ \t]*/g, '').replace(/[\s,]+$/, '');
+  t = fixMissingBraces(fixJsonStrings(t));
   if (t.charAt(t.length - 1) !== ']') {
    var last = t.lastIndexOf('}');
    if (last < 0) return null;
@@ -3115,6 +3205,7 @@ var CSS = [
   adminTools: ADMIN_TOOLS.slice(),
   __test: {
    parseStructured: parseStructured,
+   historyForApi: historyForApi,
    validateWord: validateWord,
    britishIssues: britishIssues,
    maskKey: maskKey,
