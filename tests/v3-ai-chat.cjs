@@ -187,6 +187,13 @@ async function openChat(page) {
         const malformed = ps(liveMalformed);
         /* An unescaped double quote inside a value ("He said "hi", then left.") */
         const innerQuotes = ps('```sdp-words\n[{"w":"menu","p":"/ˈmenjuː/","pos":"n","m":"a list of dishes","si":"මෙනුව","s":"He said "hi", then left.","trap":"spelling: use "quotation" marks"}]\n```');
+        /* Exact defect seen live from the free keyless model on 2027-01-02 (run 6 / dbg-live-b2):
+           a fenced sdp-words array where values use the invalid JSON escape \' and the last object
+           misses its closing } before a stray ]: ..."trap":"written as two words, not \'jetlag\'"]\n] */
+        const liveEscape = "```sdp-words\n[\n  {\"w\":\"itinerary\",\"p\":\"/a\u026a\u02c8t\u026a\u0270.\u0259r.\u0259r.i/\",\"pos\":\"noun\",\"m\":\"a plan of a journey\",\"si\":\"\u0dc3\u0dd0\u0dbd\u0dc3\u0dd4\u0db8\",\"s\":\"We changed our itinerary at the last minute.\",\"trap\":\"often misspelled as \\'itenerary\\'\"},\n  {\"w\":\"jet lag\",\"p\":\"/\u02c8d\u0292et l\u00e6\u0261/\",\"pos\":\"noun phrase\",\"m\":\"tiredness after a long flight\",\"si\":\"\u0db8\u0d82\u0daf\u0dcf\u0dc0\",\"s\":\"It took me two days to recover from jet lag.\",\"trap\":\"written as two words, not \\'jetlag\\'\"]\n]\n```";
+        const escaped = ps(liveEscape);
+        /* Valid JSON escapes (\n, \u00e9, \") must be preserved untouched by the escape sanitiser. */
+        const validEsc = ps("```sdp-words\n[{\"w\":\"caf\u00e9\",\"p\":\"/\u02c8k\u00e6fe\u026a/\",\"pos\":\"n\",\"m\":\"a coffee shop\",\"si\":\"\u0d9a\u0dd9\u0dcf\u0db1\",\"s\":\"Line1\\nLine2 \\\"quoted\\\"\",\"trap\":\"use \u00e9\"}]\n```");
         /* The history sent back to the model must not contain a visible "[structured block omitted]" marker. */
         const st = window.SDP.AI.state;
         const keep = st.messages.slice();
@@ -206,7 +213,9 @@ async function openChat(page) {
           action: [action.actions.length, action.display],
           malformed: [malformed.words.length, malformed.wordsError, malformed.display, malformed.words.map((w) => w.w).join(','), (malformed.words[1] || {}).trap || ''],
           innerQuotes: [innerQuotes.words.length, innerQuotes.wordsError, (innerQuotes.words[0] || {}).s || ''],
-          hist: hist.map((h) => h.role + ':' + h.content.slice(0, 40))
+          hist: hist.map((h) => h.role + ':' + h.content.slice(0, 40)),
+          escaped: [escaped.words.length, escaped.wordsError, escaped.display, escaped.words.map((w) => w.w).join('|'), (escaped.words[0] || {}).trap || '', (escaped.words[1] || {}).trap || ''],
+          validEsc: [validEsc.words.length, validEsc.wordsError, (validEsc.words[0] || {}).s || '', (validEsc.words[0] || {}).w || '']
         };
       });
       check('V3t fenced sdp-words block still parses and is hidden from the display text', !p.missing && p.fenced[0] === 10 && p.fenced[1] === 'Intro\n\nOutro', JSON.stringify(p));
@@ -225,6 +234,12 @@ async function openChat(page) {
       check('V3zd history sent to the model drops block-only turns and never contains the parrot-bait "[structured block omitted]" marker',
         !p.missing && p.hist.length === 2 && /^user:/.test(p.hist[0]) && /^assistant:Here are your words\./.test(p.hist[1]) && !p.hist.some((h) => /omitted|sdp-words|```/.test(h)),
         JSON.stringify(p.hist));
+      check('V3zi live defect (run 6): invalid backslash-apostrophe escapes and a last object missing its } before a stray ] are repaired; apostrophes kept inside trap values',
+        !p.missing && p.escaped[0] === 2 && p.escaped[1] === '' && p.escaped[2] === '' && p.escaped[3] === 'itinerary|jet lag' && p.escaped[4] === "often misspelled as 'itenerary'" && p.escaped[5] === "written as two words, not 'jetlag'",
+        JSON.stringify(p.escaped));
+      check('V3zj valid JSON escapes (newline, unicode, double quote) survive the repair path unchanged',
+        !p.missing && p.validEsc[0] === 1 && p.validEsc[1] === '' && p.validEsc[2] === 'Line1\nLine2 "quoted"' && p.validEsc[3] === 'caf\u00e9',
+        JSON.stringify(p.validEsc));
       check('V3za word-block parser flow: no page errors', errors.length === 0, errors.join(' | '));
       /* ── 3b-2. Device-vault provider catalogue: live-verified keyed providers, no embedded keys ── */
       const agentSrc = fs.readFileSync(path.join(ROOT, 'data', 'sdp-ai-agent.js'), 'utf8');

@@ -824,7 +824,12 @@ var CSS = [
     continue;
    }
    if (esc) { esc = false; out += ch; continue; }
-   if (ch === '\\') { esc = true; out += ch; continue; }
+   if (ch === '\\') {
+    /* only JSON-legal escapes keep their backslash; a weak model often writes \' (invalid JSON): drop the backslash and keep the apostrophe */
+    var nx1 = t.charAt(i + 1);
+    if (nx1 === '"' || nx1 === '\\' || nx1 === '/' || nx1 === 'b' || nx1 === 'f' || nx1 === 'n' || nx1 === 'r' || nx1 === 't' || nx1 === 'u') { esc = true; out += ch; }
+    continue;
+   }
    if (ch === '"') {
     var rest = t.slice(i + 1), k = 0, nx;
     while (k < rest.length && /[ \t\r\n]/.test(rest.charAt(k))) k++;
@@ -863,7 +868,7 @@ var CSS = [
  /* A weak model sometimes forgets the closing } of an object in the array:
     ..."trap":"stress: recipe (not RE-ci-pe)"),\n  {"w":"boil"...  -> insert the missing brace before the next object. */
  function fixMissingBraces(t) {
-  var out = '', inStr = false, esc = false, depth = 0;
+  var out = '', inStr = false, esc = false, stack = [];
   for (var i = 0; i < t.length; i++) {
    var ch = t.charAt(i);
    if (inStr) {
@@ -873,12 +878,19 @@ var CSS = [
     out += ch; continue;
    }
    if (ch === '"') { inStr = true; out += ch; continue; }
-   if (ch === '{') { depth++; out += ch; continue; }
-   if (ch === '}') { if (depth > 0) depth--; out += ch; continue; }
-   if (ch === ',' && depth > 0) {
+   if (ch === '{') { stack.push('o'); out += ch; continue; }
+   if (ch === '[') { stack.push('a'); out += ch; continue; }
+   if (ch === '}') { if (stack.length && stack[stack.length - 1] === 'o') stack.pop(); out += ch; continue; }
+   if (ch === ']') {
+    /* an object left open inside this array (e.g. the last item ends with "]"): close it first */
+    while (stack.length && stack[stack.length - 1] === 'o') { stack.pop(); out += '}'; }
+    if (stack.length && stack[stack.length - 1] === 'a') stack.pop();
+    out += ch; continue;
+   }
+   if (ch === ',' && stack.length && stack[stack.length - 1] === 'o') {
     var r = t.slice(i + 1), k = 0;
     while (k < r.length && /[ \t\r\n]/.test(r.charAt(k))) k++;
-    if (r.charAt(k) === '{') { out += '},'; depth--; continue; }
+    if (r.charAt(k) === '{') { stack.pop(); out += '},'; continue; }
    }
    out += ch;
   }
@@ -899,6 +911,16 @@ var CSS = [
  function repairWordsJson(raw) {
   var t = raw.replace(/```[a-zA-Z0-9_-]*[ \t]*/g, '').replace(/[\s,]+$/, '');
   t = fixMissingBraces(fixJsonStrings(t));
+  /* drop anything after the array's own closing bracket (models sometimes add a stray ] or }) */
+  var dep = 0, inS = false, esc2 = false, cutAt = -1;
+  for (var q = 0; q < t.length; q++) {
+   var cq = t.charAt(q);
+   if (inS) { if (esc2) esc2 = false; else if (cq === '\\') esc2 = true; else if (cq === '"') inS = false; continue; }
+   if (cq === '"') { inS = true; continue; }
+   if (cq === '[' || cq === '{') dep++;
+   else if (cq === ']' || cq === '}') { dep--; if (dep === 0) { cutAt = q; break; } }
+  }
+  if (cutAt > 0) t = t.slice(0, cutAt + 1);
   if (t.charAt(t.length - 1) !== ']') {
    var last = t.lastIndexOf('}');
    if (last < 0) return null;
