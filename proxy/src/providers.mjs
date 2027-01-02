@@ -40,6 +40,16 @@ export const CATALOGUE_VERSION = '3.1.0';
  *            cool the key, so they are NOT tried). It is a reasoning-style model; the
  *            extraBody {"thinking":{"type":"disabled"}} is accepted and cut a word request
  *            from ~8.6 s (375 reasoning tokens) to ~2.9 s (0 reasoning tokens).
+ * Ordering (2027-01-02): the fast keyed providers are tried first — Kitani →
+ * Xevo → Inferway — and Bariska (live-verified, but the local proxy probe
+ * measured 38.9 s for a chat reply and 26.0 s for words, with a separate run
+ * failing over to keyless) follows them as a keyed fallback, then Groq /
+ * Cerebras / OpenRouter / Gemini / OpenAI and the keyless providers. Every
+ * keyed provider is hedge:false: the pool calls ONE provider at a time in
+ * priority order and only moves on when it fails or times out.
+ * The three fast providers have a 15 s cap: 15 s × 3 fits the 45 s request
+ * deadline; observed latencies are 0.8–6 s (Inferway words up to ~13 s).
+ *
  * The three keyed failover providers are hedge:false with a 15 s cap: the pool
  * calls ONE provider at a time in priority order (Kitani → Xevo → Inferway) and
  * only moves on when it fails or times out, so the taskModels choice is honoured
@@ -50,7 +60,7 @@ export const CATALOGUE_VERSION = '3.1.0';
 export const PROVIDERS = [
   {
     id: 'bariska',
-    label: 'Bariska (default)',
+    label: 'Bariska (keyed fallback)',
     baseUrl: 'https://api.bariska.cloud/v1',
     auth: 'bearer',
     capabilities: ['chat'],
@@ -64,7 +74,7 @@ export const PROVIDERS = [
     maxConcurrent: 1,
     hedge: false,
     timeoutMs: 45000,
-    priority: 0
+    priority: 40
   },
   {
     id: 'inferway',
@@ -81,7 +91,7 @@ export const PROVIDERS = [
     maxRpm: 30,
     hedge: false,
     timeoutMs: 15000,
-    priority: 25
+    priority: 30
   },
   {
     id: 'kitani',
@@ -95,7 +105,7 @@ export const PROVIDERS = [
     maxRpm: 20,
     hedge: false,
     timeoutMs: 15000,
-    priority: 15
+    priority: 10
   },
   {
     id: 'xevo',
@@ -122,7 +132,7 @@ export const PROVIDERS = [
     tts: { model: 'playai-tts', voice: 'Fritz-PlayAI', path: '/audio/speech' },
     maxRpm: 30,
     timeoutMs: 20000,
-    priority: 30
+    priority: 50
   },
   {
     id: 'cerebras',
@@ -134,7 +144,7 @@ export const PROVIDERS = [
     models: ['gpt-oss-120b', 'llama-3.3-70b'],
     maxRpm: 30,
     timeoutMs: 20000,
-    priority: 40
+    priority: 60
   },
   {
     id: 'openrouter',
@@ -146,7 +156,7 @@ export const PROVIDERS = [
     models: ['openrouter/auto'],
     maxRpm: 20,
     timeoutMs: 25000,
-    priority: 50
+    priority: 70
   },
   {
     id: 'google_gemini',
@@ -158,7 +168,7 @@ export const PROVIDERS = [
     models: ['gemini-2.5-flash', 'gemini-2.5-flash-lite'],
     maxRpm: 15,
     timeoutMs: 25000,
-    priority: 60
+    priority: 80
   },
   {
     id: 'openai',
@@ -171,7 +181,7 @@ export const PROVIDERS = [
     tts: { model: 'tts-1', voice: 'alloy', path: '/audio/speech' },
     maxRpm: 20,
     timeoutMs: 25000,
-    priority: 70
+    priority: 90
   },
   {
     id: 'elevenlabs',
@@ -219,8 +229,10 @@ export const PROVIDERS = [
 ];
 
 export const ROUTES = {
-  chat: ['bariska', 'kitani', 'xevo', 'inferway', 'groq', 'cerebras', 'openrouter', 'google_gemini', 'openai', 'apillmfree', 'pollinations'],
-  fast: ['bariska', 'groq', 'cerebras', 'kitani', 'xevo', 'inferway', 'apillmfree', 'pollinations'],
+  /* Order = live latency (2027-01-02): fast keyed providers first, then the
+   * slower verified Bariska fallback, then the rest of the verified pool. */
+  chat: ['kitani', 'xevo', 'inferway', 'bariska', 'groq', 'cerebras', 'openrouter', 'google_gemini', 'openai', 'apillmfree', 'pollinations'],
+  fast: ['kitani', 'xevo', 'inferway', 'bariska', 'groq', 'cerebras', 'apillmfree', 'pollinations'],
   tts: ['elevenlabs', 'openai', 'groq'],
   stt: ['groq', 'openai']
 };

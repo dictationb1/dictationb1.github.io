@@ -44,9 +44,11 @@ function chatBody(text, extra) {
   return Object.assign({ messages: [{ role: 'user', content: text || 'Say hello' }], stream: false, level: 'B1' }, extra || {});
 }
 
-test('catalogue: Bariska is the default provider with only live-verified safe models', () => {
+test('catalogue: Bariska is a live-verified keyed fallback with only live-verified safe models', () => {
   assert.equal(CATALOGUE_VERSION, '3.1.0');
-  assert.equal(ROUTES.chat[0], 'bariska');
+  /* Live proxy probe 2027-01-02: Bariska took 38.9 s (chat) / 26.0 s (words) and once
+   * failed over to keyless, while Kitani answered in 0.8 s / 3.6 s. The fast keyed
+   * chain therefore leads the route and Bariska follows as a verified fallback. */
   const bar = PROVIDERS.find(p => p.id === 'bariska');
   assert.ok(bar);
   assert.equal(bar.baseUrl, 'https://api.bariska.cloud/v1');
@@ -60,6 +62,8 @@ test('catalogue: Bariska is the default provider with only live-verified safe mo
   assert.equal(bar.taskModels.chat, 'glm-5.3-flash');
   assert.equal(bar.taskModels.troubleshoot, 'gpt-6-luna');
   assert.equal(bar.taskModels.reasoning, 'deepseek-v4.1-flash');
+  assert.ok(ROUTES.chat.indexOf('bariska') >= 0, 'bariska stays in the chat route as fallback');
+  assert.ok(ROUTES.chat.indexOf('bariska') > ROUTES.chat.indexOf('kitani') && ROUTES.chat.indexOf('bariska') > ROUTES.chat.indexOf('inferway'), 'fast keyed providers come before Bariska');
   assert.deepEqual(Object.keys(envKeys(PROVIDERS, { BARISKA_API_KEY: BARISKA_KEY, ELEVENLABS_API_KEY: 'short' })), ['bariska']);
 });
 
@@ -91,11 +95,11 @@ test('catalogue 3.1.0: Kitani, Xevo and Inferway are ordered keyed failover with
     assert.equal(p.hedge, false, name + ' must not be hedged/raced');
     assert.ok(Number(p.timeoutMs) > 0 && Number(p.timeoutMs) <= 15000, name + ' timeout fits the 45 s deadline');
   }
-  /* Order: Bariska 0, Kitani 15, Xevo 20, Inferway 25, then the rest. */
-  assert.ok(byId('bariska').priority < kit.priority && kit.priority < xevo.priority && xevo.priority < inf.priority, 'priority order');
+  /* Order by live latency: Kitani 10 → Xevo 20 → Inferway 30 → Bariska 40 → Groq 50 … */
+  assert.ok(kit.priority < xevo.priority && xevo.priority < inf.priority && inf.priority < byId('bariska').priority && byId('bariska').priority < byId('groq').priority, 'priority order');
   for (const r of ['chat', 'fast']) {
+    assert.deepEqual(ROUTES[r].slice(0, 4), ['kitani', 'xevo', 'inferway', 'bariska'], 'ROUTES.' + r + ' order');
     for (const id of ['bariska', 'kitani', 'xevo', 'inferway']) assert.ok(ROUTES[r].indexOf(id) >= 0, id + ' in ROUTES.' + r);
-    assert.ok(ROUTES[r].indexOf('bariska') < ROUTES[r].indexOf('kitani') && ROUTES[r].indexOf('kitani') < ROUTES[r].indexOf('inferway'), 'ROUTES.' + r + ' order');
   }
   assert.equal(ROUTES.chat.indexOf('inferway') < ROUTES.chat.indexOf('openrouter'), true);
   /* Keys come from env only; none is embedded in the catalogue source. */

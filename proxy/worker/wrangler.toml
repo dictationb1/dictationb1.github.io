@@ -19,8 +19,8 @@ RATE_TTS_DAY = "60"
 # Secrets are NOT written here. Set them once with:
 #   npx wrangler secret put ADMIN_TOKEN          # owner admin token (Studio → AI Providers)
 #   npx wrangler secret put SESSION_ENC_KEY      # AES-GCM vault passphrase (any long random string)
-#   npx wrangler secret put BARISKA_API_KEY      # default/testing provider key (server-side only)
-# Optional keyed failover providers (catalogue 3.1.0; enter only your own keys, never commit them):
+#   npx wrangler secret put BARISKA_API_KEY      # verified keyed fallback (slow ~26–39 s; server-side only)
+# Optional keyed providers (catalogue 3.1.0; tried in this order before Bariska; enter only your own keys, never commit them):
 #   npx wrangler secret put KITANI_API_KEY        # https://api.kitani.ai/v1   (qwen/qwen4-35b-a3b, qwen/qwen3.8-27b-uncensored)
 #   npx wrangler secret put XEVO_API_KEY          # https://api.xevopay.ru/v1  (gpt-6.1-sol, gpt-6.2-sol, gpt-6.2-astra, gpt-6.3-astra)
 #   npx wrangler secret put INFERWAY_API_KEY      # https://api.inferway.ai/v1 (qwen/qwen4-35b-a3b-uncensored, thinking disabled)
