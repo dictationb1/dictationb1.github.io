@@ -315,8 +315,32 @@ async function tap(page, sel, label, vpTag) {
       return route.continue();
     });
     await p1.goto(origin + '/index.html', { waitUntil: 'domcontentloaded' });
-    await p1.waitForTimeout(1200);
-    const swActive = await p1.evaluate(() => !!(navigator.serviceWorker && navigator.serviceWorker.controller));
+    /* GA.1a (root-cause flake fix): install -> activate -> clients.claim() takes
+       a variable amount of time under load, so a fixed 1200 ms sleep raced the
+       worker on ~1/3 of runs. Wait deterministically and bounded: await
+       navigator.serviceWorker.ready, then poll for the controller. If the
+       first document finished before the worker claimed clients, reload ONCE
+       and poll again. Bounded: <= 2 x 8 s of polling, never an endless wait. */
+    const waitForSwController = async (budgetMs) => {
+      const t0 = Date.now();
+      for (;;) {
+        const has = await p1.evaluate(() => !!(navigator.serviceWorker && navigator.serviceWorker.controller)).catch(() => false);
+        if (has) return true;
+        if (Date.now() - t0 >= budgetMs) return false;
+        await p1.waitForTimeout(200);
+      }
+    };
+    const awaitSwReady = async () => {
+      await p1.evaluate(() => (navigator.serviceWorker && navigator.serviceWorker.ready
+        ? navigator.serviceWorker.ready.then(() => true) : false)).catch(() => false);
+    };
+    await awaitSwReady();
+    let swActive = await waitForSwController(8000);
+    if (!swActive) {
+      await p1.reload({ waitUntil: 'domcontentloaded' }).catch(() => {});
+      await awaitSwReady();
+      swActive = await waitForSwController(8000);
+    }
     check('GA.1a the OLD service worker installs and controls the page', swActive);
     // seed the old shell cache + student data
     await p1.evaluate(() => caches.keys().then(async (ks) => {

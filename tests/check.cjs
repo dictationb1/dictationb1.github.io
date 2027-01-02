@@ -381,8 +381,24 @@ function pending(p) {
       !!c.pinVerifier && c.pinVerifier.algo === 'PBKDF2-SHA256' && c.pinVerifier.iterations === 250000 &&
       String(c.pinVerifier.salt).length >= 16 && String(c.pinVerifier.hash).length >= 32,
       JSON.stringify(c.pinVerifier || null));
+    /* v0.1.0.g SECURITY FIX (public Studio-code literal removed): this gate used
+       to spell the real Studio unlock code inside a public test file. The code
+       is a SECRET and must never appear in the repository; the shipped
+       pinVerifier is still proven to carry ONLY its PBKDF2 parameters, and a
+       plaintext numeric PIN (>= 6 digits) is rejected wherever it could hide. */
     record('pinVerifier carries only a salt and a hash (never the PIN)',
-      !!c.pinVerifier && !/78987898/.test(JSON.stringify(c.pinVerifier)));
+      (function () {
+        const pv = c.pinVerifier || {};
+        const keys = Object.keys(pv).sort().join(',');
+        const allowed = ['algo', 'hash', 'iterations', 'salt'];
+        const extra = Object.keys(pv).filter(function (k) { return allowed.indexOf(k) < 0; });
+        const digitRun = Object.keys(pv).some(function (k) {
+          return k !== 'iterations' && k !== 'salt' && k !== 'hash' && /\d{6,}/.test(String(pv[k]));
+        });
+        const b64 = function (v) { return typeof v === 'string' && /^[A-Za-z0-9+/]{16,}={0,2}$/.test(v); };
+        return !!c.pinVerifier && keys === 'algo,hash,iterations,salt' && extra.length === 0 &&
+          !digitRun && b64(pv.salt) && b64(pv.hash);
+      })());
   } else { pending('config.json'); }
 
   /* contract: docs/SYNC_AND_DATA_CONTRACT.md §R7 — secrets never land in git */

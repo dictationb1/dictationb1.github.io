@@ -1,16 +1,20 @@
 #!/usr/bin/env node
 'use strict';
-/* G36 — tests/v011b-session19-publish.cjs — the v0.1.0.g Session-19 publish gate.
+/* G36 — tests/v011b-session19-publish.cjs — the v0.1.0.g publish gate
+ * (originally authored for the Session-19 rotation; the pins track the LIVE
+ * classroom rotation — Session 22 “Food & Drink”, 22 Dec 2026 — and the test
+ * laws were repaired to assert true completeness laws instead of stale
+ * Session-19 literals).
  *
  * contract: AGENTS.md §L12 (the 0-FAIL wall) + §L3 (lockstep) + §L8 (zero secrets).
  *
  * Every check here is a REPRODUCED owner failure from the 2026-12-10 live
- * session, or a law the shipped payload must satisfy after the Session-19
- * rotation:
- *   A — the shipped Session-19 payload (30 words in the classroom order, UK
- *       IPA, POS, English meaning, Sinhala meaning, example, dictionary audio).
- *   B — the identity/rev lockstep (Session 19 on every surface, ONE publish
- *       clock across session/config/version/pack, settingsRev stable).
+ * session, or a law the shipped payload must satisfy after every rotation:
+ *   A — the shipped live payload (30 words in the classroom order, UK IPA,
+ *       POS, English meaning, Sinhala meaning, example, dictionary audio).
+ *   B — the identity/rev lockstep (live session number on every surface, ONE
+ *       publish clock across session/config/version/pack, settingsRev stable;
+ *       config.json mirrors the session title/code/date/wordsRev).
  *   C — the Studio publish pipeline, driven through the real modules in jsdom:
  *       comma/semicolon definitions never split a row, a per-row correction
  *       survives the bulk box + Auto-Fill, the applied Session Details are what
@@ -31,21 +35,21 @@ function check(name, ok, detail) {
 const read = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8');
 const readJSON = (rel) => JSON.parse(read(rel));
 
-/* The classroom list, in the lecturer's exact order. */
-const CLASSROOM = ['bargain', 'cheap', 'cheque', 'complain', 'credit card', 'exchange',
-  'inexpensive', 'luxury', 'reasonable', 'receipt', 'shop assistant', 'accessories',
-  'bracelet', 'fasten', 'handkerchief', 'jewellery', 'laundry', 'leather', 'material',
-  'old-fashioned', 'perfume', 'plastic', 'scarf', 'size', 'sleeve', 'sweater', 'tights',
-  'trousers', 'umbrella', 'uniform'];
+/* The classroom list, in the lecturer's exact order (Session 22 — Food & Drink). */
+const CLASSROOM = ['ingredients', 'kitchen', 'knife', 'lamb', 'lettuce', 'main course',
+  'meal', 'menu', 'microwave', 'mineral water', 'omelette', 'pasta',
+  'peanut', 'pepper', 'picnic', 'recipe', 'refreshments', 'roast',
+  'sandwich', 'saucepan', 'sausage', 'spicy', 'spinach', 'steak',
+  'takeaway', 'tasty', 'thirsty', 'tuna', 'turkey', 'vegetarian'];
 
-/* The British IPA the classroom sheet pins (silent p / silent t / only jewellery). */
+/* The British IPA pins of the live classroom sheet (ɒ / ɔː / ə / ɪ / eə). */
 const IPA_PINS = {
-  receipt: '/rɪˈsiːt/',
-  fasten: '/ˈfɑː.sən/',
-  cheque: '/tʃek/',
-  handkerchief: '/ˈhæŋ.kə.tʃiːf/',
-  jewellery: '/ˈdʒuː.əl.ri/',
-  'old-fashioned': '/ˌəʊldˈfæʃ.ənd/'
+  omelette: '/ˈɒm.lət/',
+  'mineral water': '/ˈmɪn.ər.əl ˌwɔː.tər/',
+  microwave: '/ˈmaɪ.krə.weɪv/',
+  sausage: '/ˈsɒs.ɪdʒ/',
+  vegetarian: '/ˌvedʒ.ɪˈteə.ri.ən/',
+  refreshments: '/rɪˈfreʃ.mənts/'
 };
 
 const BASE = {
@@ -62,7 +66,7 @@ async function unlockStudio(app) {
 }
 
 (async function main() {
-  /* ══ A — the shipped Session-19 classroom payload ═══════════════════════ */
+  /* ══ A — the shipped live classroom payload (Session 22) ═══════════════ */
   {
     const session = readJSON('data/session.json');
     const words = (session.session && session.session.words) || [];
@@ -86,29 +90,34 @@ async function unlockStudio(app) {
     const byWord = {};
     words.forEach((w) => { byWord[String(w.w).toLowerCase()] = w; });
     const ipaBad = Object.keys(IPA_PINS).filter((k) => !byWord[k] || byWord[k].p !== IPA_PINS[k]);
-    check('A8 the British IPA pins hold (receipt /rɪˈsiːt/, fasten /ˈfɑːsən/, cheque, handkerchief, jewellery, old-fashioned)',
+    check('A8 the British IPA pins hold (omelette /ˈɒm.lət/, mineral water /ˈmɪn.ər.əl ˌwɔː.tər/, microwave, sausage, vegetarian, refreshments)',
       ipaBad.length === 0, ipaBad.map((k) => k + '=' + (byWord[k] && byWord[k].p)).join(', '));
-    check('A9 “jewellery” is the British spelling (no "jewelry" anywhere in the live payload)',
-      read('data/session.json').toLowerCase().indexOf('jewelry') < 0, 'found jewelry');
+    check('A9 British spelling law: no American spelling variant appears in the live payload',
+      !/jewelry|\bcolor\b|\bfavor\b/.test(read('data/session.json').toLowerCase()), 'US spelling found');
     const noAudio = words.filter((w) => !/^https:\/\//.test(String(w.audio || '')) || !/youdao\.com|dictionaryapi\.dev/.test(String(w.audio || '')));
     check('A10 every word carries a real UK dictionary audio stream (the 0-credit fallback tier)',
       noAudio.length === 0, noAudio.map((w) => w.w).join(','));
-    const stale = /health|medicine|aspirin|bandage|paracetamol|symptom/i.test(JSON.stringify(words));
-    check('A11 no Session-18 (health) word survives the rotation', !stale, 'stale health word found');
+    const stale = /health|medicine|aspirin|bandage|paracetamol|symptom|bargain|cheque|handkerchief|jewellery|umbrella|trousers|scarf|perfume/i.test(JSON.stringify(words));
+    check('A11 no earlier-rotation word (Session-18 health / Session-19 shopping) survives the rotation', !stale, 'stale earlier-rotation word found');
 
     /* ══ B — identity + rev lockstep ═══════════════════════════════════════ */
     const ver = readJSON('data/version.json');
     const cfg = readJSON('data/config.json');
     const pack = readJSON('data/elevenlabs-audio.json');
     const se = session.session || {};
-    check('B1 Version/Config/Session all name Session 19', String(ver.session) === '19' && String(cfg.session.no) === '19' && String(se.no) === '19',
+    check('B1 Version/Config/Session all name Session 22', String(ver.session) === '22' && String(cfg.session.no) === '22' && String(se.no) === '22',
       JSON.stringify([ver.session, cfg.session.no, se.no]));
     check('B2 the session date, title and branch are the classroom sheet’s',
-      se.date === '2026-12-10' && /Shopping/i.test(String(se.title)) && /Clothes/i.test(String(se.title)) &&
+      se.date === '2026-12-22' && /Food/i.test(String(se.title)) && /Drink/i.test(String(se.title)) &&
       se.branch === 'CCBE Galle Branch' && se.classInfo === 'TUE/THU/IPET015/Ms.Sumodya',
       JSON.stringify([se.date, se.title, se.branch, se.classInfo]));
-    check('B3 the display line is built from that date (SESSION 19 · 10/12/2026 ● CCBE GALLE BRANCH)',
-      se.display === 'SESSION 19 · 10/12/2026 ● CCBE GALLE BRANCH', se.display);
+    check('B3 the display line is built from that date (SESSION 22 · 22/12/2026 ● CCBE GALLE BRANCH)',
+      se.display === 'SESSION 22 · 22/12/2026 ● CCBE GALLE BRANCH', se.display);
+    check('B3b config.json mirrors the session title/code/date/wordsRev (the Studio publisher stamps them — no Session-19 drift)',
+      cfg.sessionTitle === ('Session ' + se.no + ' - ' + se.title) && cfg.sessionCode === 'Session ' + se.no &&
+      cfg.sessionDate === se.date && Number(cfg.wordsRev) === Number(ver.syncRev) &&
+      cfg.session.display === se.display && cfg.session.title === se.title,
+      JSON.stringify([cfg.sessionTitle, cfg.sessionCode, cfg.sessionDate, cfg.wordsRev]));
     const revs = [Number(ver.syncRev), Number(cfg.syncRev), Number(session.syncRev), Number(pack.syncRev)];
     check('B4 ONE publish clock: version = config = session = voice pack syncRev', revs.every((r) => r > 0 && r === revs[0]), revs.join(','));
     const srevs = [Number(ver.settingsRev), Number(cfg.settingsRev), Number(session.settingsRev), Number(pack.settingsRev)];
@@ -123,8 +132,9 @@ async function unlockStudio(app) {
       JSON.stringify([words.length, se.wordCount, session.wordCount]));
     const lists = session.lists || [];
     const active = lists.filter((l) => l && l.active)[0] || lists[0];
-    check('B8 the active list is titled Session 19 with the same 30 words',
-      !!active && /Session 19/i.test(String(active.name)) && (active.words || []).length === 30,
+    check('B8 the active list is titled Session 22 with the same 30 words',
+      !!active && /Session 22/i.test(String(active.name)) && active.name === ('Session ' + se.no + ' - ' + se.title) &&
+      (active.words || []).length === 30,
       active ? active.name + ' / ' + (active.words || []).length : 'no list');
     check('B9 the top-level words mirror equals the session words',
       JSON.stringify((session.words || []).map((w) => w.w)) === JSON.stringify(words.map((w) => w.w)),
@@ -167,7 +177,10 @@ async function unlockStudio(app) {
     check('C1c a plain comma/semicolon separated paste still splits into 4 words',
       commaOnly.length === 4, commaOnly.map((w) => w.w).join('|'));
 
-    /* C2 — manual per-row + bulk corrections survive the store publish reads. */
+    /* C2 — manual per-row + bulk corrections survive the store publish reads.
+       The fixture uses two spellings that are NOT the committed slot-0/1 words
+       on purpose: that is the exact condition under which detectWordDeltas() used
+       to wipe the new records fields after the bulk box ran. */
     St.setStudioWords(St.parseBulkWords(rows.join('\n')), 'bulk');
     St.setStudioWords(St.parseWords('bargain | /ˈbɑː.ɡən/ | noun. | Something bought for less than its usual price. | ලාභදායී මිලදී ගැනීම | I got it for ten pounds — a real bargain.\ncheap | /tʃiːp/ | adj. | Costing little money. | මිල අඩු | The market sells cheap vegetables.'), 'bulk');
     const live1 = St.currentParsed();
@@ -284,7 +297,8 @@ async function unlockStudio(app) {
     });
     const missing = chain.filter((c) => !scheduled.includes(c));
     check('E1 every chained suite is scheduled in .github/workflows/checks.yml (a green branch may never claim a gate CI does not run)',
-      chain.length === 39 && missing.length === 0, chain.length + ' chained, missing: ' + missing.join(', '));
+      chain.length === 40 && chain.some((c) => /v3-ai-chat\.cjs/.test(c)) && missing.length === 0,
+      chain.length + ' chained, missing: ' + missing.join(', '));
   }
 
   const fails = results.filter((r) => r.status === 'FAIL');

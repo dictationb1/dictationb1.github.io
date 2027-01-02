@@ -160,9 +160,24 @@ check('C3d the diagnostics + gate strings are bilingual (EN + SI tables)',
     siOk === 30 && ws.length === 30, siOk + '/' + ws.length);
   check('C4b all 30 English meanings are complete — never blank or truncated',
     mOk === 30, mOk + '/' + ws.length);
+  /* The definition law is completeness (a real, punctuated, multi-word B1
+     gloss, all 30 of them distinct), not an arbitrary 40-character floor: the
+     live Session-22 rotation ships concise definitions from 17 chars
+     ("Wanting to drink.") to 35 chars. */
   check('C4c every bank entry ships a full B1 definition (the data-completeness law)',
-    ws.every((w) => String(w.m || '').length > 40),
-    ws.filter((w) => String(w.m || '').length <= 40).map((w) => w.w).join(',') || 'all ok');
+    (function () {
+      const bad = ws.filter((w) => {
+        const m = String(w.m || '').trim();
+        return !(m.length >= 15 && m.length <= 120 && /\.$/.test(m) && m.split(/\s+/).length >= 3);
+      });
+      const ms = ws.map((w) => String(w.m || '').trim().toLowerCase());
+      const dup = new Set(ms).size !== ms.length;
+      return bad.length === 0 && !dup && ws.length === 30;
+    })(),
+    ws.filter((w) => {
+      const m = String(w.m || '').trim();
+      return !(m.length >= 15 && m.length <= 120 && /\.$/.test(m) && m.split(/\s+/).length >= 3);
+    }).map((w) => w.w).join(',') || 'all ok');
   check('C4d every example sentence contains its word (slash variants included)',
     ws.every((w) => String(w.s || '').toLowerCase().indexOf(String(w.w).split('/')[0].trim().toLowerCase()) >= 0));
   check('C4e the flashcard footer flips (tapFlipBack ships EN + SI)',

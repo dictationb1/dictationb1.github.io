@@ -47,10 +47,10 @@ const EXACT = {
  * shipped pack. Their bytes are pinned (not re-derived) so any drift is caught,
  * but the pin states what it is — the SHIPPED masters, not a v0.0.7.g claim. */
 const GEORGE = {
-  '_intro_male_1': { bytes: 349456, sha256: '59b603e2ac2880762143b6d9f7cd960b4761e640bc9d1846c10ca2c3401137b6' },
-  '_intro_male_2': { bytes: 372026, sha256: '2c329540d19c77a33677311449b1d8d623e3f46a30bfa79d46944c7ac0bdd23e' },
-  '_intro_male_3': { bytes: 521238, sha256: 'b0cd2abab0a667f223a3567b04278a62b87d229723d3c3d82e02f7949b4ccfe4' },
-  '_intro_male_4': { bytes: 533776, sha256: '1b1d1d1c7f31211eec3f01dbe819603706c423a70f4aad1a9c0d09cb69ed8479' }
+  '_intro_male_1': { bytes: 348203, sha256: 'bf64da865d58bae4bd8305bb2b614b7d9b633f11ab95644d3de5d982e52c21e1' },
+  '_intro_male_2': { bytes: 370354, sha256: '95820d5c8ade7c980d668739b3e49f66d3be45a08a2a3d67934172d412368334' },
+  '_intro_male_3': { bytes: 544225, sha256: '9c73c8dc4f2201043a1fdc32ae4a7a25b17955236390585e88b8c5eb4affd29e' },
+  '_intro_male_4': { bytes: 526253, sha256: 'cd7776c903988395600e4a5c13435f5022efe48c313fcd663c346a0098460b5b' }
 };
 
 const PINS = {

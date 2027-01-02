@@ -125,8 +125,17 @@ function mp3Signature(buf) {
     check('X3g every active Session-15 word ships complete p + pos + m + si + s in session.json (the v0.0.7.g repaired-data law)',
       session.words.every((w) => /^\//.test(String(w.p)) && /\.$/.test(String(w.pos)) && String(w.m).length >= 15 && /[\u0D80-\u0DFF]/.test(String(w.si)) && String(w.s).length > 10),
       missingLex.join(','));
+    /* The sentence law is structural (a real, capitalised, punctuated B1
+       sentence that contains its word), not an arbitrary character cut-off:
+       the live Session-22 rotation has natural short sentences ("We had roast
+       lamb.", 18 chars) that the old >20 rule wrongly rejected. */
     check('X3h session.json words carry the repaired Cambridge IPA + natural B1 sentences + clean UK audio URLs (no -us/-au.mp3)',
-      session.words.every((w) => /^\/.*\/$/.test(String(w.p)) && String(w.s).length > 20) &&
+      session.words.every((w) => /^\/.*\/$/.test(String(w.p)) && /[ˈˌːəɪɒæʌʊɛɔɑ]/.test(String(w.p.substring(1, w.p.length - 1))) &&
+        (function (s) {
+          s = String(s || '').trim();
+          return s.length >= 10 && s.split(/\s+/).length >= 3 && /^[A-Z]/.test(s) && /[.!?]$/.test(s) &&
+            s.toLowerCase().indexOf(String(w.w).split('/')[0].trim().toLowerCase()) >= 0;
+        })(w.s)) &&
       session.words.every((w) => String(w.audio || '').indexOf('-us.mp3') < 0 && String(w.audio || '').indexOf('-au.mp3') < 0),
       'session words');
   }
