@@ -176,7 +176,9 @@ export class Pool {
     const url = cfg.baseUrl + (cfg.chatPath || '/chat/completions');
     const buffered = cfg.bufferStream === true;
     const wantStream = stream && cfg.streaming !== false && !buffered;
-    const payload = Object.assign({}, body, { model: candidate.model, stream: wantStream });
+    /* Provider-specific request options (e.g. Inferway needs thinking disabled) are
+     * applied first so the guarded request body always wins on core fields. */
+    const payload = Object.assign({}, cfg.extraBody || {}, body, { model: candidate.model, stream: wantStream });
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort('timeout'), Math.min(timeoutMs, Number(cfg.timeoutMs) || timeoutMs));
     if (outer && outer.addEventListener) outer.addEventListener('abort', () => { try { controller.abort('loser'); } catch (e) {} }, { once: true });

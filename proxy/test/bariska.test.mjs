@@ -45,7 +45,7 @@ function chatBody(text, extra) {
 }
 
 test('catalogue: Bariska is the default provider with only live-verified safe models', () => {
-  assert.equal(CATALOGUE_VERSION, '3.0.0');
+  assert.equal(CATALOGUE_VERSION, '3.1.0');
   assert.equal(ROUTES.chat[0], 'bariska');
   const bar = PROVIDERS.find(p => p.id === 'bariska');
   assert.ok(bar);
@@ -61,6 +61,46 @@ test('catalogue: Bariska is the default provider with only live-verified safe mo
   assert.equal(bar.taskModels.troubleshoot, 'gpt-6-luna');
   assert.equal(bar.taskModels.reasoning, 'deepseek-v4.1-flash');
   assert.deepEqual(Object.keys(envKeys(PROVIDERS, { BARISKA_API_KEY: BARISKA_KEY, ELEVENLABS_API_KEY: 'short' })), ['bariska']);
+});
+
+test('catalogue 3.1.0: Kitani, Xevo and Inferway are ordered keyed failover with only live-verified models', () => {
+  const byId = (id) => PROVIDERS.find(p => p.id === id);
+  const kit = byId('kitani'), xevo = byId('xevo'), inf = byId('inferway');
+  assert.ok(kit && xevo && inf, 'all three keyed providers are in the catalogue');
+  /* Kitani: live /models 200; paid models 402 and gpt-oss-20b 503, so only the two working models. */
+  assert.equal(kit.baseUrl, 'https://api.kitani.ai/v1');
+  assert.equal(kit.envKey, 'KITANI_API_KEY');
+  assert.deepEqual(kit.models, ['qwen/qwen4-35b-a3b', 'qwen/qwen3.8-27b-uncensored']);
+  for (const m of kit.models) assert.ok(kit.taskModels[m === 'qwen/qwen4-35b-a3b' ? 'chat' : 'troubleshoot'], 'taskModels maps to a catalogued model: ' + m);
+  for (const task of ['chat', 'words', 'practice', 'troubleshoot', 'reasoning']) assert.ok(kit.models.includes(kit.taskModels[task]), 'kitani taskModels.' + task);
+  assert.equal(kit.models.includes('openai/gpt-oss-20b'), false, '503 model must not be tried');
+  /* Xevo: live base https://api.xevopay.ru/v1, 4 reasoning models. */
+  assert.equal(xevo.baseUrl, 'https://api.xevopay.ru/v1');
+  assert.equal(xevo.envKey, 'XEVO_API_KEY');
+  assert.deepEqual(xevo.models, ['gpt-6.1-sol', 'gpt-6.2-sol', 'gpt-6.2-astra', 'gpt-6.3-astra']);
+  for (const task of ['chat', 'words', 'practice', 'troubleshoot', 'reasoning']) assert.ok(xevo.models.includes(xevo.taskModels[task]), 'xevo taskModels.' + task);
+  assert.equal(xevo.extraBody, undefined, 'Xevo rejects {"thinking":...} with 400, so no extraBody');
+  /* Inferway: only the free-tier model; thinking disabled via extraBody. */
+  assert.equal(inf.baseUrl, 'https://api.inferway.ai/v1');
+  assert.equal(inf.envKey, 'INFERWAY_API_KEY');
+  assert.deepEqual(inf.models, ['qwen/qwen4-35b-a3b-uncensored']);
+  assert.equal(inf.extraBody && inf.extraBody.thinking && inf.extraBody.thinking.type, 'disabled');
+  for (const task of ['chat', 'words', 'practice', 'troubleshoot', 'reasoning']) assert.equal(inf.taskModels[task], 'qwen/qwen4-35b-a3b-uncensored');
+  /* Keyed failover is strictly sequential (hedge:false, <=15 s each) so the task model is honoured and no request races three keys. */
+  for (const [name, p] of [['kitani', kit], ['xevo', xevo], ['inferway', inf]]) {
+    assert.equal(p.hedge, false, name + ' must not be hedged/raced');
+    assert.ok(Number(p.timeoutMs) > 0 && Number(p.timeoutMs) <= 15000, name + ' timeout fits the 45 s deadline');
+  }
+  /* Order: Bariska 0, Kitani 15, Xevo 20, Inferway 25, then the rest. */
+  assert.ok(byId('bariska').priority < kit.priority && kit.priority < xevo.priority && xevo.priority < inf.priority, 'priority order');
+  for (const r of ['chat', 'fast']) {
+    for (const id of ['bariska', 'kitani', 'xevo', 'inferway']) assert.ok(ROUTES[r].indexOf(id) >= 0, id + ' in ROUTES.' + r);
+    assert.ok(ROUTES[r].indexOf('bariska') < ROUTES[r].indexOf('kitani') && ROUTES[r].indexOf('kitani') < ROUTES[r].indexOf('inferway'), 'ROUTES.' + r + ' order');
+  }
+  assert.equal(ROUTES.chat.indexOf('inferway') < ROUTES.chat.indexOf('openrouter'), true);
+  /* Keys come from env only; none is embedded in the catalogue source. */
+  const keys = envKeys(PROVIDERS, { KITANI_API_KEY: 'test-kitani-key-0001', XEVO_API_KEY: 'test-xevo-key-0002', INFERWAY_API_KEY: 'test-inferway-key-0003' });
+  assert.deepEqual(Object.keys(keys).sort(), ['inferway', 'kitani', 'xevo']);
 });
 
 test('sanitiser: invisible watermark chars are stripped and guard banners detected', () => {

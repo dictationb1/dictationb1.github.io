@@ -7,6 +7,7 @@
  * 360 / 390 / 768 / 1024 / 1440. No real provider is ever called: every
  * external request is answered locally with a mock SSE stream or aborted. */
 const path = require('node:path');
+const fs = require('node:fs');
 const { chromium } = require('playwright-core');
 const serverChromium = require('@sparticuz/chromium');
 require('./chromium-env.cjs').ensureChromiumLibs();
@@ -41,7 +42,7 @@ async function openApp(browser, origin, viewport, slow) {
   await context.route('**/*', async (route) => {
     const req = route.request(), url = req.url();
     if (url.startsWith(origin) || url.startsWith('data:') || url.startsWith('blob:')) return route.continue();
-    if (req.method() === 'POST' && /pollinations|apillmfree|openai|bariska|inferway|kitani|groq|cerebras|openrouter|generativelanguage|workers\.dev|text\.pollinations/i.test(url)) {
+    if (req.method() === 'POST' && /pollinations|apillmfree|openai|bariska|inferway|kitani|groq|cerebras|openrouter|generativelanguage|xevopay|workers\.dev|text\.pollinations/i.test(url)) {
       if (slow) await sleep(1800);
       return route.fulfill({ status: 200, headers: { 'content-type': 'text/event-stream', 'access-control-allow-origin': '*' }, body: SSE }).catch(() => {});
     }
@@ -197,6 +198,30 @@ async function openChat(page) {
       check('V3y an unreadable sdp-words block reports an error instead of rendering raw JSON as cards', !p.missing && p.garbage[0] === 0 && /valid JSON/.test(p.garbage[1]), JSON.stringify(p.garbage));
       check('V3z fenced sdp-action allowlisted tool block still parses and is hidden', !p.missing && p.action[0] === 1 && p.action[1] === 'x', JSON.stringify(p.action));
       check('V3za word-block parser flow: no page errors', errors.length === 0, errors.join(' | '));
+      /* ── 3b-2. Device-vault provider catalogue: live-verified keyed providers, no embedded keys ── */
+      const agentSrc = fs.readFileSync(path.join(ROOT, 'data', 'sdp-ai-agent.js'), 'utf8');
+      const cpBlock = (/var CLIENT_PROVIDERS = \{([\s\S]*?)\n \};/.exec(agentSrc) || ['', ''])[1];
+      const entry = (id) => { const m = new RegExp(id + ": \\{([^\\n]+)").exec(cpBlock); if (!m) return null; const b = /base: '([^']+)'/.exec(m[1]), md = /model: '([^']+)'/.exec(m[1]); return { base: b && b[1], model: md && md[1], rest: m[1] }; };
+      const eKit = entry('kitani'), eXe = entry('xevo'), eInf = entry('inferway');
+      check('V3ze device vault offers Kitani, Xevo and Inferway with their live-verified base URLs and models',
+        !!(eKit && eXe && eInf) && eKit.base === 'https://api.kitani.ai/v1' && eKit.model === 'qwen/qwen4-35b-a3b' &&
+        eXe.base === 'https://api.xevopay.ru/v1' && eXe.model === 'gpt-6.1-sol' &&
+        eInf.base === 'https://api.inferway.ai/v1' && eInf.model === 'qwen/qwen4-35b-a3b-uncensored' && /extra:\s*\{\s*thinking:\s*\{\s*type:\s*'disabled'\s*\}\s*\}/.test(eInf.rest),
+        JSON.stringify({ eKit, eXe, eInf }));
+      check('V3zf device-vault failover order prefers Kitani → Xevo → Inferway and provider extra options are merged into the request body',
+        /var CLIENT_ORDER = \['kitani', 'xevo', 'inferway',/.test(agentSrc) &&
+        /for \(i = 0; i < CLIENT_ORDER\.length; i\+\+\)/.test(agentSrc) &&
+        /var payload = \{ model: prov\.model, messages: msgs, stream: true, max_tokens: 700, temperature: 0\.4 \}, ex = prov\.extra/.test(agentSrc) &&
+        /payload\[pk\] = ex\[pk\]/.test(agentSrc) && /JSON\.stringify\(payload\)/.test(agentSrc),
+        'order/merge wiring');
+      check('V3zg no live provider key material is embedded in the public app script or the proxy catalogue',
+        !/sk_kitani_[A-Za-z0-9_\-]{8,}/.test(agentSrc) && !/inferway_live_[A-Za-z0-9_\-]{8,}/.test(agentSrc) && !/sk-xevo-[A-Za-z0-9_\-]{6,}/.test(agentSrc) &&
+        !/sk_kitani_[A-Za-z0-9_\-]{8,}|inferway_live_[A-Za-z0-9_\-]{8,}|sk-xevo-[A-Za-z0-9_\-]{6,}/.test(fs.readFileSync(path.join(ROOT, 'proxy', 'src', 'providers.mjs'), 'utf8')),
+        'key pattern found in public source');
+      /* The Studio device-vault <select> is built from CLIENT_PROVIDERS, so the three providers are selectable. */
+      const selectOrder = Array.from(agentSrc.matchAll(/^  ([a-z_]+): \{ label:/gm)).map((m) => m[1]);
+      check('V3zh device-vault provider select order starts with Kitani, Xevo, Inferway (then Groq, Cerebras, OpenRouter, OpenAI, Gemini)',
+        selectOrder.slice(0, 8).join(',') === 'kitani,xevo,inferway,groq,cerebras,openrouter,openai,google_gemini', selectOrder.join(','));
       await context.close();
     }
 
