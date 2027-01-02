@@ -180,6 +180,22 @@ async function openChat(page) {
         const prose = ps('Hello! Just a normal answer.');
         const garbage = ps('sdp-words [ not json at all');
         const action = ps('x\n```sdp-action\n{"tool":"diagnose_app"}\n```');
+        /* Exact defect seen live from the free keyless model on 2027-01-02 (run 5):
+           a fenced sdp-words array where an object is missing its closing } and has a stray
+           quote after the value: ..."trap":"stress: recipe (not RE-ci-pe)"),\n  {"w":"boil"... */
+        const liveMalformed = '```sdp-words\n[\n  {"w":"ingredients","p":"/ɪnˈɡriːdiənts/","pos":"n","m":"food items needed for cooking","si":"අමුද්‍රව්‍ය","s":"Please check the ingredients first.","trap":"spelling: ingredients (not \'ingrediants\')"},\n  {"w":"recipe","p":"/ˈres.əpi/","pos":"n","m":"instructions for preparing a dish","si":"වට්ටෝරුව","s":"My grandmother\'s recipe makes the best cake.","trap":"stress: recipe (not RE-ci-pe)"),\n  {"w":"boil","p":"/bɔɪl/","pos":"v","m":"heat liquid until bubbles form","si":"තම්බන්න","s":"Boil the water before adding the pasta.","trap":"pronunciation: boil (not \'boil\')"}\n]\n```';
+        const malformed = ps(liveMalformed);
+        /* An unescaped double quote inside a value ("He said "hi", then left.") */
+        const innerQuotes = ps('```sdp-words\n[{"w":"menu","p":"/ˈmenjuː/","pos":"n","m":"a list of dishes","si":"මෙනුව","s":"He said "hi", then left.","trap":"spelling: use "quotation" marks"}]\n```');
+        /* The history sent back to the model must not contain a visible "[structured block omitted]" marker. */
+        const st = window.SDP.AI.state;
+        const keep = st.messages.slice();
+        st.messages.length = 0;
+        st.messages.push({ id: 'h1', role: 'user', content: 'Generate 10 B1 words about food.' });
+        st.messages.push({ id: 'h2', role: 'assistant', content: '```sdp-words\n' + J + '\n```', engine: 'pollinations' });
+        st.messages.push({ id: 'h3', role: 'assistant', content: 'Here are your words.\n```sdp-words\n' + J + '\n```\nTap a card to listen.' });
+        const hist = window.SDP.AI.__test.historyForApi();
+        st.messages.length = 0; for (const k of keep) st.messages.push(k);
         return {
           fenced: [fenced.words.length, fenced.display],
           bare: [bare.words.length, bare.display],
@@ -187,7 +203,10 @@ async function openChat(page) {
           cut: [cut.words.length, cut.display],
           prose: [prose.words.length, prose.display, prose.wordsError],
           garbage: [garbage.words.length, garbage.wordsError],
-          action: [action.actions.length, action.display]
+          action: [action.actions.length, action.display],
+          malformed: [malformed.words.length, malformed.wordsError, malformed.display, malformed.words.map((w) => w.w).join(','), (malformed.words[1] || {}).trap || ''],
+          innerQuotes: [innerQuotes.words.length, innerQuotes.wordsError, (innerQuotes.words[0] || {}).s || ''],
+          hist: hist.map((h) => h.role + ':' + h.content.slice(0, 40))
         };
       });
       check('V3t fenced sdp-words block still parses and is hidden from the display text', !p.missing && p.fenced[0] === 10 && p.fenced[1] === 'Intro\n\nOutro', JSON.stringify(p));
@@ -197,6 +216,15 @@ async function openChat(page) {
       check('V3x plain prose is untouched and produces no words or error', !p.missing && p.prose[0] === 0 && p.prose[1] === 'Hello! Just a normal answer.' && p.prose[2] === '', JSON.stringify(p.prose));
       check('V3y an unreadable sdp-words block reports an error instead of rendering raw JSON as cards', !p.missing && p.garbage[0] === 0 && /valid JSON/.test(p.garbage[1]), JSON.stringify(p.garbage));
       check('V3z fenced sdp-action allowlisted tool block still parses and is hidden', !p.missing && p.action[0] === 1 && p.action[1] === 'x', JSON.stringify(p.action));
+      check('V3zb a fenced sdp-words array with a missing } and a stray quote (the exact live defect) is repaired into 3 word cards with no error',
+        !p.missing && p.malformed[0] === 3 && p.malformed[1] === '' && p.malformed[2] === '' && p.malformed[3] === 'ingredients,recipe,boil',
+        JSON.stringify(p.malformed));
+      check('V3zc unescaped double quotes inside a word value are escaped, not dropped or truncated',
+        !p.missing && p.innerQuotes[0] === 1 && p.innerQuotes[1] === '' && /He said "hi", then left\./.test(p.innerQuotes[2]),
+        JSON.stringify(p.innerQuotes));
+      check('V3zd history sent to the model drops block-only turns and never contains the parrot-bait "[structured block omitted]" marker',
+        !p.missing && p.hist.length === 2 && /^user:/.test(p.hist[0]) && /^assistant:Here are your words\./.test(p.hist[1]) && !p.hist.some((h) => /omitted|sdp-words|```/.test(h)),
+        JSON.stringify(p.hist));
       check('V3za word-block parser flow: no page errors', errors.length === 0, errors.join(' | '));
       /* ── 3b-2. Device-vault provider catalogue: live-verified keyed providers, no embedded keys ── */
       const agentSrc = fs.readFileSync(path.join(ROOT, 'data', 'sdp-ai-agent.js'), 'utf8');
