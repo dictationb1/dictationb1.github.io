@@ -194,6 +194,18 @@ async function openChat(page) {
         const escaped = ps(liveEscape);
         /* Valid JSON escapes (\n, \u00e9, \") must be preserved untouched by the escape sanitiser. */
         const validEsc = ps("```sdp-words\n[{\"w\":\"caf\u00e9\",\"p\":\"/\u02c8k\u00e6fe\u026a/\",\"pos\":\"n\",\"m\":\"a coffee shop\",\"si\":\"\u0d9a\u0dd9\u0dcf\u0db1\",\"s\":\"Line1\\nLine2 \\\"quoted\\\"\",\"trap\":\"use \u00e9\"}]\n```");
+        /* Hardening classes: objects separated by newlines with no commas; a trailing comma before ]; a raw line break inside a value. */
+        const wA = '{"w":"alpha","p":"/ˈælfə/","pos":"n","m":"first letter","si":"අ","s":"Alpha is first.","trap":"spell: a-l-p-h-a"}';
+        const wB = '{"w":"beta","p":"/ˈbiːtə/","pos":"n","m":"second letter","si":"බ","s":"Beta comes next.","trap":""}';
+        const noCommas = ps('```sdp-words\n[' + wA + '\n' + wB + ']\n```');
+        const trailComma = ps('```sdp-words\n[' + wA + ',]\n```');
+        const rawNewline = ps('```sdp-words\n[{"w":"gamma","p":"/ɡ/","pos":"n","m":"third\nletter","si":"x","s":"line1\nline2","trap":""}]\n```');
+        /* Live defect (run 7): a fenced block whose value misses its closing quote, followed by a second block cut off by the token limit with no closing fence. */
+        const wDelta = '{"w":"delta","p":"/ˈdeltə/","pos":"n","m":"fourth letter","si":"ඩ","s":"Delta is fourth.","trap":""}';
+        const brokenObj = '{"w":"alpha","p":"/ˈælfə/","pos":"n","m":"first letter","si":"අ","s":"Alpha is first.","trap":"not (a) first)},';
+        const multiBlock = ps('```sdp-words\n[\n  ' + brokenObj + '\n  ' + wB + '\n]\n```\n\n```sdp-words\n[\n  {"w":"gamma","p":"/ɡ/","pos":"n","m":"truncated');
+        /* Fence tag and array on the same line: ```sdp-words [ {...} ] */
+        const sameLine = ps('Intro\n```sdp-words [ ' + wB + ', ' + wDelta + ' ]\n```\nOutro');
         /* The history sent back to the model must not contain a visible "[structured block omitted]" marker. */
         const st = window.SDP.AI.state;
         const keep = st.messages.slice();
@@ -215,7 +227,12 @@ async function openChat(page) {
           innerQuotes: [innerQuotes.words.length, innerQuotes.wordsError, (innerQuotes.words[0] || {}).s || ''],
           hist: hist.map((h) => h.role + ':' + h.content.slice(0, 40)),
           escaped: [escaped.words.length, escaped.wordsError, escaped.display, escaped.words.map((w) => w.w).join('|'), (escaped.words[0] || {}).trap || '', (escaped.words[1] || {}).trap || ''],
-          validEsc: [validEsc.words.length, validEsc.wordsError, (validEsc.words[0] || {}).s || '', (validEsc.words[0] || {}).w || '']
+          validEsc: [validEsc.words.length, validEsc.wordsError, (validEsc.words[0] || {}).s || '', (validEsc.words[0] || {}).w || ''],
+          noCommas: [noCommas.words.length, noCommas.wordsError, noCommas.words.map((w) => w.w).join('|')],
+          trailComma: [trailComma.words.length, trailComma.wordsError, trailComma.words.map((w) => w.w).join('|')],
+          rawNewline: [rawNewline.words.length, rawNewline.wordsError, (rawNewline.words[0] || {}).s || ''],
+          multiBlock: [multiBlock.words.length, multiBlock.wordsError, multiBlock.display, multiBlock.words.map((w) => w.w).join('|')],
+          sameLine: [sameLine.words.length, sameLine.wordsError, sameLine.display, sameLine.words.map((w) => w.w).join('|')]
         };
       });
       check('V3t fenced sdp-words block still parses and is hidden from the display text', !p.missing && p.fenced[0] === 10 && p.fenced[1] === 'Intro\n\nOutro', JSON.stringify(p));
@@ -240,6 +257,18 @@ async function openChat(page) {
       check('V3zj valid JSON escapes (newline, unicode, double quote) survive the repair path unchanged',
         !p.missing && p.validEsc[0] === 1 && p.validEsc[1] === '' && p.validEsc[2] === 'Line1\nLine2 "quoted"' && p.validEsc[3] === 'caf\u00e9',
         JSON.stringify(p.validEsc));
+      check('V3zk objects separated only by newlines (missing commas) are joined and parsed into both word cards',
+        !p.missing && p.noCommas[0] === 2 && p.noCommas[1] === '' && p.noCommas[2] === 'alpha|beta',
+        JSON.stringify(p.noCommas));
+      check('V3zl a trailing comma before ] is dropped and a raw line break inside a value is kept as a newline',
+        !p.missing && p.trailComma[0] === 1 && p.trailComma[1] === '' && p.trailComma[2] === 'alpha' && p.rawNewline[0] === 1 && p.rawNewline[1] === '' && p.rawNewline[2] === 'line1\nline2',
+        JSON.stringify([p.trailComma, p.rawNewline]));
+      check('V3zm a missing closing quote in the first fenced block plus a trailing unclosed truncated block still yields the first block\'s word cards with both blocks hidden',
+        !p.missing && p.multiBlock[0] >= 1 && p.multiBlock[1] === '' && p.multiBlock[2] === '' && p.multiBlock[3] === 'alpha',
+        JSON.stringify(p.multiBlock));
+      check('V3zn a fence tag on the same line as its array (```sdp-words [ ...) is parsed into both word cards and hidden from display',
+        !p.missing && p.sameLine[0] === 2 && p.sameLine[1] === '' && p.sameLine[2] === 'Intro\n\nOutro' && p.sameLine[3] === 'beta|delta',
+        JSON.stringify(p.sameLine));
       check('V3za word-block parser flow: no page errors', errors.length === 0, errors.join(' | '));
       /* ── 3b-2. Device-vault provider catalogue: live-verified keyed providers, no embedded keys ── */
       const agentSrc = fs.readFileSync(path.join(ROOT, 'data', 'sdp-ai-agent.js'), 'utf8');
