@@ -163,6 +163,95 @@ async function openChat(page) {
       await context.close();
     }
 
+    /* ── 3b. Word-block parsing: fenced, bare-label, truncated, garbage ─── */
+    {
+      const { context, page, errors } = await openApp(browser, origin, { width: 390, height: 844 }, false);
+      await openChat(page);
+      const p = await page.evaluate(() => {
+        const ps = window.SDP && SDP.AI && SDP.AI.__test && SDP.AI.__test.parseStructured;
+        if (!ps) return { missing: true };
+        const W = Array.from({ length: 10 }, (_, i) => ({ w: 'word' + i, p: '/wɜːd/', pos: 'n', m: 'meaning', si: 'අර්ථය', s: 'A word' + i + ' in a sentence.' }));
+        const J = JSON.stringify(W);
+        const fenced = ps('Intro\n```sdp-words\n' + J + '\n```\nOutro');
+        const bare = ps('Here are 10 B1 food words: sdp-words ' + J);
+        const bareFenceOpen = ps('Here you go:\n```sdp-words\n' + J.slice(0, 200));
+        const cut = ps('So: sdp-words ' + J.slice(0, J.length - 40));
+        const prose = ps('Hello! Just a normal answer.');
+        const garbage = ps('sdp-words [ not json at all');
+        const action = ps('x\n```sdp-action\n{"tool":"diagnose_app"}\n```');
+        return {
+          fenced: [fenced.words.length, fenced.display],
+          bare: [bare.words.length, bare.display],
+          bareFenceOpen: [bareFenceOpen.words.length, bareFenceOpen.display],
+          cut: [cut.words.length, cut.display],
+          prose: [prose.words.length, prose.display, prose.wordsError],
+          garbage: [garbage.words.length, garbage.wordsError],
+          action: [action.actions.length, action.display]
+        };
+      });
+      check('V3t fenced sdp-words block still parses and is hidden from the display text', !p.missing && p.fenced[0] === 10 && p.fenced[1] === 'Intro\n\nOutro', JSON.stringify(p));
+      check('V3u bare "sdp-words [ ... ]" reply (no fences) is salvaged into 10 words and hidden from display', !p.missing && p.bare[0] === 10 && !/sdp-words|"w"/.test(p.bare[1]), JSON.stringify(p.bare));
+      check('V3v a reply cut off mid-array still yields the complete words (truncation repair)', !p.missing && p.cut[0] >= 8 && p.cut[0] <= 10 && !/sdp-words/.test(p.cut[1]), JSON.stringify(p.cut));
+      check('V3w an unfenced fence opener + truncated array yields the complete words', !p.missing && p.bareFenceOpen[0] >= 1 && !/sdp-words|```/.test(p.bareFenceOpen[1]), JSON.stringify(p.bareFenceOpen));
+      check('V3x plain prose is untouched and produces no words or error', !p.missing && p.prose[0] === 0 && p.prose[1] === 'Hello! Just a normal answer.' && p.prose[2] === '', JSON.stringify(p.prose));
+      check('V3y an unreadable sdp-words block reports an error instead of rendering raw JSON as cards', !p.missing && p.garbage[0] === 0 && /valid JSON/.test(p.garbage[1]), JSON.stringify(p.garbage));
+      check('V3z fenced sdp-action allowlisted tool block still parses and is hidden', !p.missing && p.action[0] === 1 && p.action[1] === 'x', JSON.stringify(p.action));
+      check('V3za word-block parser flow: no page errors', errors.length === 0, errors.join(' | '));
+      await context.close();
+    }
+
+    /* ── 3c. UI: an unfenced keyless reply renders word cards, not raw JSON ─ */
+    {
+      const context = await browser.newContext({ viewport: { width: 390, height: 844 }, serviceWorkers: 'block' });
+      await context.addInitScript(() => {
+        window.__SDP_NO_LIVE__ = true;
+        try { localStorage.setItem('sdp.guide_seen', '0.0.6.z'); localStorage.setItem('sdp.settings', JSON.stringify({ briefingSeen: '0.0.6.z' })); } catch (e) {}
+      });
+      const page = await context.newPage();
+      const errs2 = [];
+      page.on('pageerror', (e) => errs2.push(String(e && e.message || e)));
+      const mockWords = [
+        { w: 'ingredients', p: '/ɪnˈɡriː.di.ənts/', pos: 'n', m: 'food items used in cooking', si: 'අමුද්‍රව්‍ය', s: 'Please check the ingredients before you start cooking.' },
+        { w: 'kitchen', p: '/ˈkɪtʃ.ɪn/', pos: 'n', m: 'room where food is prepared', si: 'මුළුතැන්ගෙය', s: 'She is washing up in the kitchen.' },
+        { w: 'menu', p: '/ˈmen.juː/', pos: 'n', m: 'list of dishes in a restaurant', si: 'කෑම ලැයිස්තුව', s: 'The waiter handed us the menu.' }
+      ];
+      const bareReply = 'Here are 3 B1 food words: sdp-words ' + JSON.stringify(mockWords);
+      await context.route('**/*', async (route) => {
+        const req = route.request(), url = req.url();
+        if (url.startsWith(origin) || url.startsWith('data:') || url.startsWith('blob:')) return route.continue();
+        if (req.method() === 'POST' && /apillmfree/i.test(url)) return route.fulfill({ status: 503, headers: { 'content-type': 'application/json', 'access-control-allow-origin': '*' }, body: '{"error":"down"}' }).catch(() => {});
+        if (req.method() === 'POST' && /pollinations/i.test(url)) return route.fulfill({ status: 200, headers: { 'content-type': 'application/json', 'access-control-allow-origin': '*' }, body: JSON.stringify({ choices: [{ message: { role: 'assistant', content: bareReply } }] }) }).catch(() => {});
+        if (req.method() !== 'GET' || !/\.(mp3|wav)$/i.test(url)) return route.abort();
+        return route.abort();
+      });
+      await page.goto(origin + '/index.html', { waitUntil: 'domcontentloaded' });
+      await sleep(700);
+      await openChat(page);
+      const chip = page.locator('#aiChips .ai-chip', { hasText: '10 B1 words about food' }).first();
+      await chip.click({ force: true });
+      let st = null;
+      for (let i = 0; i < 40; i++) {
+        await sleep(250);
+        st = await page.evaluate(() => {
+          const rows = document.querySelectorAll('#aiMessages .ai-row');
+          const last = rows[rows.length - 1];
+          return {
+            rows: rows.length,
+            cards: last ? last.querySelectorAll('.ai-word').length : 0,
+            ipa: last ? Array.from(last.querySelectorAll('.ai-ipa')).map((e) => e.textContent) : [],
+            si: last ? last.querySelectorAll('.ai-si').length : 0,
+            ex: last ? last.querySelectorAll('.ai-ex').length : 0,
+            text: last ? last.textContent : ''
+          };
+        });
+        if (st.cards >= 3) break;
+      }
+      check('V3zb unfenced keyless reply renders 3 word cards (IPA in slashes + Sinhala + example)', st && st.cards === 3 && st.si === 3 && st.ex === 3 && st.ipa.every((x) => /^\/.*\/ ·/.test(x)), JSON.stringify(st).slice(0, 500));
+      check('V3zc raw sdp-words JSON is not shown in the rendered tutor bubble', st && !/sdp-words|"w":/.test(st.text), st ? st.text.slice(0, 300) : 'no state');
+      check('V3zd unfenced word-card flow: no page errors', errs2.length === 0, errs2.join(' | '));
+      await context.close();
+    }
+
     /* ── 4. Responsive layout sweep: no page-level horizontal overflow ──── */
     for (const vp of [{ w: 360, h: 740 }, { w: 390, h: 844 }, { w: 768, h: 1024 }, { w: 1024, h: 768 }, { w: 1440, h: 900 }]) {
       const { context, page, errors } = await openApp(browser, origin, { width: vp.w, height: vp.h }, false);
