@@ -744,14 +744,12 @@ var CSS = [
  function parseStructured(content) {
   var text = str(content);
   var res = { display: text, words: [], wordsError: '', actions: [], invalidAction: '' };
-  var re = /```(sdp-words|sdp-action)[ \t]*\r?\n([\s\S]*?)```/g, m, cuts = [];
+  /* A fenced block may start on the same line as its tag ("```sdp-words [ {") when the free model ignores the newline. */
+  var re = /```(sdp-words|sdp-action)(?:[ \t]*\r?\n|[ \t]*(?=[\[{]))([\s\S]*?)```/g, m, cuts = [], blocks = [];
   while ((m = re.exec(text))) {
    cuts.push([m.index, m.index + m[0].length]);
-   if (m[1] === 'sdp-words') {
-    var got = parseWordsBlock(m[2]);
-    if (got.arr) res.words = got.arr;
-    else res.wordsError = got.err;
-   } else if (m[1] === 'sdp-action') {
+   if (m[1] === 'sdp-words') blocks.push(m[2]);
+   else if (m[1] === 'sdp-action') {
     try {
      var a = JSON.parse(m[2]);
      if (a && typeof a.tool === 'string' && ALLOWED_TOOLS.indexOf(a.tool) >= 0) res.actions.push(a);
@@ -759,12 +757,31 @@ var CSS = [
     } catch (e2) { res.invalidAction = 'The assistant action block could not be read and was ignored.'; }
    }
   }
+  /* A reply cut off by the token limit can end in a second, unclosed ```sdp-words block: take the text to the end as a block so it is hidden too. */
+  var tailFrom = cuts.length ? cuts[cuts.length - 1][1] : 0;
+  var tre = /```sdp-words(?:[ \t]*\r?\n|[ \t]*(?=[\[{]))/g;
+  tre.lastIndex = tailFrom;
+  var tm = tre.exec(text);
+  if (tm) {
+   cuts.push([tm.index, text.length]);
+   blocks.push(text.slice(tm.index + tm[0].length));
+  }
+  if (blocks.length) {
+   /* Several blocks in one reply: the first one that parses wins; an unreadable first block reports the error. */
+   var firstErr = '';
+   for (var bi = 0; bi < blocks.length; bi++) {
+    var got = parseWordsBlock(blocks[bi]);
+    if (got.arr) { res.words = got.arr; res.wordsError = ''; break; }
+    if (!firstErr) firstErr = got.err;
+   }
+   if (!res.words.length && firstErr) res.wordsError = firstErr;
+  }
   if (cuts.length) {
    var disp = '', pos = 0;
-   for (var i = 0; i < cuts.length; i++) { disp += str(content).slice(pos, cuts[i][0]); pos = cuts[i][1]; }
-   disp += str(content).slice(pos);
+   for (var i = 0; i < cuts.length; i++) { disp += text.slice(pos, cuts[i][0]); pos = cuts[i][1]; }
+   disp += text.slice(pos);
    res.display = trim(disp.replace(/\n{3,}/g, '\n\n'));
-  } else {
+  } else if (!res.words.length) {
    var lw = looseWordsArray(text);
    if (lw) {
     var fixed = repairWordsJson(lw.raw);
@@ -823,13 +840,23 @@ var CSS = [
     out += ch;
     continue;
    }
-   if (esc) { esc = false; out += ch; continue; }
+   if (esc) {
+    esc = false;
+    /* a backslash followed by a raw line break is not a JSON escape: treat it as a newline escape */
+    if (ch === '\n') { out += 'n'; continue; }
+    if (ch === '\r') { if (t.charAt(i + 1) === '\n') i++; out += 'n'; continue; }
+    out += ch; continue;
+   }
    if (ch === '\\') {
     /* only JSON-legal escapes keep their backslash; a weak model often writes \' (invalid JSON): drop the backslash and keep the apostrophe */
     var nx1 = t.charAt(i + 1);
     if (nx1 === '"' || nx1 === '\\' || nx1 === '/' || nx1 === 'b' || nx1 === 'f' || nx1 === 'n' || nx1 === 'r' || nx1 === 't' || nx1 === 'u') { esc = true; out += ch; }
     continue;
    }
+   /* raw control characters are never legal inside a JSON string: escape them so the value keeps its line break/tab */
+   if (ch === '\n') { out += '\\n'; continue; }
+   if (ch === '\r') { if (t.charAt(i + 1) === '\n') continue; out += '\\n'; continue; }
+   if (ch === '\t') { out += '\\t'; continue; }
    if (ch === '"') {
     var rest = t.slice(i + 1), k = 0, nx;
     while (k < rest.length && /[ \t\r\n]/.test(rest.charAt(k))) k++;
@@ -868,34 +895,53 @@ var CSS = [
  /* A weak model sometimes forgets the closing } of an object in the array:
     ..."trap":"stress: recipe (not RE-ci-pe)"),\n  {"w":"boil"...  -> insert the missing brace before the next object. */
  function fixMissingBraces(t) {
-  var out = '', inStr = false, esc = false, stack = [];
+  /* Repairs the structural slips a weak model makes in a JSON array of objects:
+     - an object left open before the next one ("...,\"trap\":\"x\" {") -> close it and add the comma;
+     - an object left open before the array's "]" -> close it first;
+     - a missing comma between two complete objects ("}{" or "} {") -> add it;
+     - a trailing comma before "]" or "}" -> drop it.
+     A bracket stack ({ and [) plus a "just finished a value in an object" flag decide. Valid JSON passes through unchanged. */
+  var out = '', inStr = false, esc = false, stack = [], needComma = false;
   for (var i = 0; i < t.length; i++) {
    var ch = t.charAt(i);
    if (inStr) {
-    if (esc) esc = false;
-    else if (ch === '\\') esc = true;
-    else if (ch === '"') inStr = false;
+    if (esc) { esc = false; out += ch; continue; }
+    if (ch === '\\') { esc = true; out += ch; continue; }
+    if (ch === '"') { inStr = false; if (stack.length && stack[stack.length - 1] === 'o') needComma = true; out += ch; continue; }
     out += ch; continue;
    }
    if (ch === '"') { inStr = true; out += ch; continue; }
-   if (ch === '{') { stack.push('o'); out += ch; continue; }
-   if (ch === '[') { stack.push('a'); out += ch; continue; }
-   if (ch === '}') { if (stack.length && stack[stack.length - 1] === 'o') stack.pop(); out += ch; continue; }
+   if (ch === '{') {
+    if (stack.length && stack[stack.length - 1] === 'o' && needComma) { stack.pop(); out += '},{'; stack.push('o'); needComma = false; continue; }
+    if (stack.length && stack[stack.length - 1] === 'a' && needComma) { out += ',{'; stack.push('o'); needComma = false; continue; }
+    stack.push('o'); needComma = false; out += ch; continue;
+   }
+   if (ch === '[') { stack.push('a'); needComma = false; out += ch; continue; }
+   if (ch === '}') { if (stack.length && stack[stack.length - 1] === 'o') stack.pop(); out += ch; needComma = true; continue; }
    if (ch === ']') {
-    /* an object left open inside this array (e.g. the last item ends with "]"): close it first */
+    /* an object left open inside this array (e.g. the last item ends with "]") is closed first */
     while (stack.length && stack[stack.length - 1] === 'o') { stack.pop(); out += '}'; }
     if (stack.length && stack[stack.length - 1] === 'a') stack.pop();
-    out += ch; continue;
+    out += ch; needComma = true; continue;
    }
-   if (ch === ',' && stack.length && stack[stack.length - 1] === 'o') {
+   if (ch === ',') {
     var r = t.slice(i + 1), k = 0;
     while (k < r.length && /[ \t\r\n]/.test(r.charAt(k))) k++;
-    if (r.charAt(k) === '{') { stack.pop(); out += '},'; continue; }
+    var nxt = r.charAt(k);
+    if (nxt === ']' || nxt === '}') continue; /* trailing comma before a closing bracket */
+    if (stack.length && stack[stack.length - 1] === 'o' && nxt === '{') { stack.pop(); out += '},'; needComma = false; continue; }
+    needComma = false; out += ch; continue;
    }
+   if (ch === ':') { needComma = false; out += ch; continue; }
+   if (ch === ' ' || ch === '\t' || ch === '\r' || ch === '\n') { out += ch; continue; }
+   /* bare literal (number / true / false / null) used as a value */
    out += ch;
+   if (stack.length && stack[stack.length - 1] === 'o') needComma = true;
+   continue;
   }
   return out;
  }
+
  function parseWordsBlock(raw) {
   var obj, arr;
   try {
