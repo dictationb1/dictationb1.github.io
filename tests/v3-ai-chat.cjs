@@ -7,6 +7,7 @@
  * 360 / 390 / 768 / 1024 / 1440. No real provider is ever called: every
  * external request is answered locally with a mock SSE stream or aborted. */
 const path = require('node:path');
+const fs = require('node:fs');
 const { chromium } = require('playwright-core');
 const serverChromium = require('@sparticuz/chromium');
 require('./chromium-env.cjs').ensureChromiumLibs();
@@ -41,7 +42,7 @@ async function openApp(browser, origin, viewport, slow) {
   await context.route('**/*', async (route) => {
     const req = route.request(), url = req.url();
     if (url.startsWith(origin) || url.startsWith('data:') || url.startsWith('blob:')) return route.continue();
-    if (req.method() === 'POST' && /pollinations|apillmfree|openai|bariska|inferway|kitani|groq|cerebras|openrouter|generativelanguage|workers\.dev|text\.pollinations/i.test(url)) {
+    if (req.method() === 'POST' && /pollinations|apillmfree|openai|bariska|inferway|kitani|groq|cerebras|openrouter|generativelanguage|xevopay|workers\.dev|text\.pollinations/i.test(url)) {
       if (slow) await sleep(1800);
       return route.fulfill({ status: 200, headers: { 'content-type': 'text/event-stream', 'access-control-allow-origin': '*' }, body: SSE }).catch(() => {});
     }
@@ -160,6 +161,119 @@ async function openChat(page) {
       });
       check('V3p locked Studio shows the PIN gate before the AI Providers card', studio.order === 'gate-first' && studio.gate && studio.panel, JSON.stringify(studio));
       check('V3q Studio + health flow: no page errors', errors.length === 0, errors.join(' | '));
+      await context.close();
+    }
+
+    /* ── 3b. Word-block parsing: fenced, bare-label, truncated, garbage ─── */
+    {
+      const { context, page, errors } = await openApp(browser, origin, { width: 390, height: 844 }, false);
+      await openChat(page);
+      const p = await page.evaluate(() => {
+        const ps = window.SDP && SDP.AI && SDP.AI.__test && SDP.AI.__test.parseStructured;
+        if (!ps) return { missing: true };
+        const W = Array.from({ length: 10 }, (_, i) => ({ w: 'word' + i, p: '/wɜːd/', pos: 'n', m: 'meaning', si: 'අර්ථය', s: 'A word' + i + ' in a sentence.' }));
+        const J = JSON.stringify(W);
+        const fenced = ps('Intro\n```sdp-words\n' + J + '\n```\nOutro');
+        const bare = ps('Here are 10 B1 food words: sdp-words ' + J);
+        const bareFenceOpen = ps('Here you go:\n```sdp-words\n' + J.slice(0, 200));
+        const cut = ps('So: sdp-words ' + J.slice(0, J.length - 40));
+        const prose = ps('Hello! Just a normal answer.');
+        const garbage = ps('sdp-words [ not json at all');
+        const action = ps('x\n```sdp-action\n{"tool":"diagnose_app"}\n```');
+        return {
+          fenced: [fenced.words.length, fenced.display],
+          bare: [bare.words.length, bare.display],
+          bareFenceOpen: [bareFenceOpen.words.length, bareFenceOpen.display],
+          cut: [cut.words.length, cut.display],
+          prose: [prose.words.length, prose.display, prose.wordsError],
+          garbage: [garbage.words.length, garbage.wordsError],
+          action: [action.actions.length, action.display]
+        };
+      });
+      check('V3t fenced sdp-words block still parses and is hidden from the display text', !p.missing && p.fenced[0] === 10 && p.fenced[1] === 'Intro\n\nOutro', JSON.stringify(p));
+      check('V3u bare "sdp-words [ ... ]" reply (no fences) is salvaged into 10 words and hidden from display', !p.missing && p.bare[0] === 10 && !/sdp-words|"w"/.test(p.bare[1]), JSON.stringify(p.bare));
+      check('V3v a reply cut off mid-array still yields the complete words (truncation repair)', !p.missing && p.cut[0] >= 8 && p.cut[0] <= 10 && !/sdp-words/.test(p.cut[1]), JSON.stringify(p.cut));
+      check('V3w an unfenced fence opener + truncated array yields the complete words', !p.missing && p.bareFenceOpen[0] >= 1 && !/sdp-words|```/.test(p.bareFenceOpen[1]), JSON.stringify(p.bareFenceOpen));
+      check('V3x plain prose is untouched and produces no words or error', !p.missing && p.prose[0] === 0 && p.prose[1] === 'Hello! Just a normal answer.' && p.prose[2] === '', JSON.stringify(p.prose));
+      check('V3y an unreadable sdp-words block reports an error instead of rendering raw JSON as cards', !p.missing && p.garbage[0] === 0 && /valid JSON/.test(p.garbage[1]), JSON.stringify(p.garbage));
+      check('V3z fenced sdp-action allowlisted tool block still parses and is hidden', !p.missing && p.action[0] === 1 && p.action[1] === 'x', JSON.stringify(p.action));
+      check('V3za word-block parser flow: no page errors', errors.length === 0, errors.join(' | '));
+      /* ── 3b-2. Device-vault provider catalogue: live-verified keyed providers, no embedded keys ── */
+      const agentSrc = fs.readFileSync(path.join(ROOT, 'data', 'sdp-ai-agent.js'), 'utf8');
+      const cpBlock = (/var CLIENT_PROVIDERS = \{([\s\S]*?)\n \};/.exec(agentSrc) || ['', ''])[1];
+      const entry = (id) => { const m = new RegExp(id + ": \\{([^\\n]+)").exec(cpBlock); if (!m) return null; const b = /base: '([^']+)'/.exec(m[1]), md = /model: '([^']+)'/.exec(m[1]); return { base: b && b[1], model: md && md[1], rest: m[1] }; };
+      const eKit = entry('kitani'), eXe = entry('xevo'), eInf = entry('inferway');
+      check('V3ze device vault offers Kitani, Xevo and Inferway with their live-verified base URLs and models',
+        !!(eKit && eXe && eInf) && eKit.base === 'https://api.kitani.ai/v1' && eKit.model === 'qwen/qwen4-35b-a3b' &&
+        eXe.base === 'https://api.xevopay.ru/v1' && eXe.model === 'gpt-6.1-sol' &&
+        eInf.base === 'https://api.inferway.ai/v1' && eInf.model === 'qwen/qwen4-35b-a3b-uncensored' && /extra:\s*\{\s*thinking:\s*\{\s*type:\s*'disabled'\s*\}\s*\}/.test(eInf.rest),
+        JSON.stringify({ eKit, eXe, eInf }));
+      check('V3zf device-vault failover order prefers Kitani → Xevo → Inferway and provider extra options are merged into the request body',
+        /var CLIENT_ORDER = \['kitani', 'xevo', 'inferway',/.test(agentSrc) &&
+        /for \(i = 0; i < CLIENT_ORDER\.length; i\+\+\)/.test(agentSrc) &&
+        /var payload = \{ model: prov\.model, messages: msgs, stream: true, max_tokens: 700, temperature: 0\.4 \}, ex = prov\.extra/.test(agentSrc) &&
+        /payload\[pk\] = ex\[pk\]/.test(agentSrc) && /JSON\.stringify\(payload\)/.test(agentSrc),
+        'order/merge wiring');
+      check('V3zg no live provider key material is embedded in the public app script or the proxy catalogue',
+        !/sk_kitani_[A-Za-z0-9_\-]{8,}/.test(agentSrc) && !/inferway_live_[A-Za-z0-9_\-]{8,}/.test(agentSrc) && !/sk-xevo-[A-Za-z0-9_\-]{6,}/.test(agentSrc) &&
+        !/sk_kitani_[A-Za-z0-9_\-]{8,}|inferway_live_[A-Za-z0-9_\-]{8,}|sk-xevo-[A-Za-z0-9_\-]{6,}/.test(fs.readFileSync(path.join(ROOT, 'proxy', 'src', 'providers.mjs'), 'utf8')),
+        'key pattern found in public source');
+      /* The Studio device-vault <select> is built from CLIENT_PROVIDERS, so the three providers are selectable. */
+      const selectOrder = Array.from(agentSrc.matchAll(/^  ([a-z_]+): \{ label:/gm)).map((m) => m[1]);
+      check('V3zh device-vault provider select order starts with Kitani, Xevo, Inferway (then Groq, Cerebras, OpenRouter, OpenAI, Gemini)',
+        selectOrder.slice(0, 8).join(',') === 'kitani,xevo,inferway,groq,cerebras,openrouter,openai,google_gemini', selectOrder.join(','));
+      await context.close();
+    }
+
+    /* ── 3c. UI: an unfenced keyless reply renders word cards, not raw JSON ─ */
+    {
+      const context = await browser.newContext({ viewport: { width: 390, height: 844 }, serviceWorkers: 'block' });
+      await context.addInitScript(() => {
+        window.__SDP_NO_LIVE__ = true;
+        try { localStorage.setItem('sdp.guide_seen', '0.0.6.z'); localStorage.setItem('sdp.settings', JSON.stringify({ briefingSeen: '0.0.6.z' })); } catch (e) {}
+      });
+      const page = await context.newPage();
+      const errs2 = [];
+      page.on('pageerror', (e) => errs2.push(String(e && e.message || e)));
+      const mockWords = [
+        { w: 'ingredients', p: '/ɪnˈɡriː.di.ənts/', pos: 'n', m: 'food items used in cooking', si: 'අමුද්‍රව්‍ය', s: 'Please check the ingredients before you start cooking.' },
+        { w: 'kitchen', p: '/ˈkɪtʃ.ɪn/', pos: 'n', m: 'room where food is prepared', si: 'මුළුතැන්ගෙය', s: 'She is washing up in the kitchen.' },
+        { w: 'menu', p: '/ˈmen.juː/', pos: 'n', m: 'list of dishes in a restaurant', si: 'කෑම ලැයිස්තුව', s: 'The waiter handed us the menu.' }
+      ];
+      const bareReply = 'Here are 3 B1 food words: sdp-words ' + JSON.stringify(mockWords);
+      await context.route('**/*', async (route) => {
+        const req = route.request(), url = req.url();
+        if (url.startsWith(origin) || url.startsWith('data:') || url.startsWith('blob:')) return route.continue();
+        if (req.method() === 'POST' && /apillmfree/i.test(url)) return route.fulfill({ status: 503, headers: { 'content-type': 'application/json', 'access-control-allow-origin': '*' }, body: '{"error":"down"}' }).catch(() => {});
+        if (req.method() === 'POST' && /pollinations/i.test(url)) return route.fulfill({ status: 200, headers: { 'content-type': 'application/json', 'access-control-allow-origin': '*' }, body: JSON.stringify({ choices: [{ message: { role: 'assistant', content: bareReply } }] }) }).catch(() => {});
+        if (req.method() !== 'GET' || !/\.(mp3|wav)$/i.test(url)) return route.abort();
+        return route.abort();
+      });
+      await page.goto(origin + '/index.html', { waitUntil: 'domcontentloaded' });
+      await sleep(700);
+      await openChat(page);
+      const chip = page.locator('#aiChips .ai-chip', { hasText: '10 B1 words about food' }).first();
+      await chip.click({ force: true });
+      let st = null;
+      for (let i = 0; i < 40; i++) {
+        await sleep(250);
+        st = await page.evaluate(() => {
+          const rows = document.querySelectorAll('#aiMessages .ai-row');
+          const last = rows[rows.length - 1];
+          return {
+            rows: rows.length,
+            cards: last ? last.querySelectorAll('.ai-word').length : 0,
+            ipa: last ? Array.from(last.querySelectorAll('.ai-ipa')).map((e) => e.textContent) : [],
+            si: last ? last.querySelectorAll('.ai-si').length : 0,
+            ex: last ? last.querySelectorAll('.ai-ex').length : 0,
+            text: last ? last.textContent : ''
+          };
+        });
+        if (st.cards >= 3) break;
+      }
+      check('V3zb unfenced keyless reply renders 3 word cards (IPA in slashes + Sinhala + example)', st && st.cards === 3 && st.si === 3 && st.ex === 3 && st.ipa.every((x) => /^\/.*\/ ·/.test(x)), JSON.stringify(st).slice(0, 500));
+      check('V3zc raw sdp-words JSON is not shown in the rendered tutor bubble', st && !/sdp-words|"w":/.test(st.text), st ? st.text.slice(0, 300) : 'no state');
+      check('V3zd unfenced word-card flow: no page errors', errs2.length === 0, errs2.join(' | '));
       await context.close();
     }
 

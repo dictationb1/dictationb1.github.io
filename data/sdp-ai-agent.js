@@ -332,7 +332,7 @@ var CSS = [
   'Use British English spelling, vocabulary and pronunciation unless asked otherwise. Answer in simple English by default; reply in Sinhala if the user writes Sinhala or asks for it.',
   'Give Cambridge Dictionary UK IPA. Never invent IPA you are unsure of; say so.',
   'Only call a Sinhala gloss a "Madura entry" if you are certain Madura Online has that entry; otherwise label it "Cambridge-sense-compatible Sinhala gloss (not confirmed on Madura)". Never invent a Madura citation.',
-  'For dictation word sets, return ONE fenced block tagged sdp-words containing a JSON array. Each item: {"w":word,"p":UK IPA,"pos":part of speech,"m":short English meaning,"si":Sinhala meaning,"s":example sentence containing the word,"trap":optional spelling/pronunciation trap}. Use British spelling. Default 10 words, maximum 30.',
+  'For dictation word sets, return ONE fenced block tagged sdp-words containing a JSON array (on its own lines: three backticks, sdp-words, newline, the JSON array, newline, three backticks — never bare text; keep the JSON compact). Each item: {"w":word,"p":UK IPA,"pos":part of speech,"m":short English meaning,"si":Sinhala meaning,"s":example sentence containing the word,"trap":optional spelling/pronunciation trap}. Use British spelling. Default 10 words, maximum 30.',
   'You may request ONE allowlisted app tool per reply by ending with a fenced block tagged sdp-action, e.g. ```sdp-action' + '\n' + '{"tool":"diagnose_app"}' + '\n' + '```. Allowlisted tools: ' + ALLOWED_TOOLS.join(', ') + '.',
   'Never invent app state: ask for diagnose_app or read_current_session first.',
   'When the user gives an update instruction (for example “fix the IPA of word 4”, “change the Sinhala meaning of butter”, “publish the session”, “add 10 B2 words about travel and publish”), request the matching allowlisted tool in the sdp-action block instead of only describing it: ' +
@@ -456,7 +456,7 @@ var CSS = [
     payload = { model: 'free-ai', messages: msgs, stream: true, max_tokens: 700, temperature: 0.4 };
    } else {
     url = 'https://text.pollinations.ai/openai';
-    payload = { model: 'openai-fast', messages: msgs, stream: false, max_tokens: 700, temperature: 0.4 };
+    payload = { model: 'openai-fast', messages: msgs, stream: false, max_tokens: 1400, temperature: 0.4 };
    }
   }
   function attempt() {
@@ -738,9 +738,10 @@ var CSS = [
  }
 
  function parseStructured(content) {
-  var res = { display: str(content), words: [], wordsError: '', actions: [], invalidAction: '' };
+  var text = str(content);
+  var res = { display: text, words: [], wordsError: '', actions: [], invalidAction: '' };
   var re = /```(sdp-words|sdp-action)[ \t]*\r?\n([\s\S]*?)```/g, m, cuts = [];
-  while ((m = re.exec(str(content)))) {
+  while ((m = re.exec(text))) {
    cuts.push([m.index, m.index + m[0].length]);
    if (m[1] === 'sdp-words') {
     try {
@@ -762,8 +763,65 @@ var CSS = [
    for (var i = 0; i < cuts.length; i++) { disp += str(content).slice(pos, cuts[i][0]); pos = cuts[i][1]; }
    disp += str(content).slice(pos);
    res.display = trim(disp.replace(/\n{3,}/g, '\n\n'));
+  } else {
+   var lw = looseWordsArray(text);
+   if (lw) {
+    var fixed = repairWordsJson(lw.raw);
+    if (fixed) {
+     res.words = fixed;
+     res.display = trim((text.slice(0, lw.start) + ' ' + text.slice(lw.end)).replace(/[ \t]+\n/g, '\n').replace(/\n{3,}/g, '\n\n'));
+    } else {
+     res.wordsError = 'Word block was not valid JSON.';
+    }
+   }
   }
   return res;
+ }
+
+ /* Free keyless models sometimes ignore the fenced-block instruction and answer
+    "Here are 10 B1 food words ...: sdp-words [ {\"w\":...}, ... ]" (bare label,
+    no ``` fences), or get cut off mid-array by the token budget. Salvage that
+    shape so learners still get word cards instead of a wall of raw JSON. The
+    fenced path above always wins; this only runs when it found nothing. Returns
+    {start,end,raw} for the array text, or null. */
+ function looseWordsArray(text) {
+  var mk = /sdp-words[`*_ \t]*:?[ \t]*(?:\r?\n[ \t]*)?(?:```[a-zA-Z0-9_-]*[ \t]*(?:\r?\n)?[ \t]*)?\[/i.exec(text);
+  var arrStart;
+  if (mk) arrStart = mk.index + mk[0].length - 1;
+  else {
+   var any = /\[[ \t]*\r?\n?[ \t]*\{[ \t]*"w"[ \t]*:/.exec(text);
+   if (!any || !/"p"[ \t]*:/.test(text) || !/"si"[ \t]*:/.test(text)) return null;
+   arrStart = any.index;
+  }
+  var inStr = false, esc = false, depth = 0, close = -1;
+  for (var i = arrStart; i < text.length; i++) {
+   var ch = text.charAt(i);
+   if (inStr) { if (esc) esc = false; else if (ch === '\\') esc = true; else if (ch === '"') inStr = false; continue; }
+   if (ch === '"') { inStr = true; continue; }
+   if (ch === '[') depth++;
+   else if (ch === ']') { depth--; if (depth === 0) { close = i; break; } }
+  }
+  var raw = close >= 0 ? text.slice(arrStart, close + 1) : text.slice(arrStart);
+  var end = close >= 0 ? close + 1 : text.length;
+  var start = mk ? mk.index : arrStart;
+  if (mk && text.slice(Math.max(0, start - 4), start).indexOf('```') >= 0) start = text.lastIndexOf('```', start);
+  return { start: start, end: end, raw: raw, cut: close < 0 };
+ }
+ function repairWordsJson(raw) {
+  var t = raw.replace(/```[a-zA-Z0-9_-]*[ \t]*/g, '').replace(/[\s,]+$/, '');
+  if (t.charAt(t.length - 1) !== ']') {
+   var last = t.lastIndexOf('}');
+   if (last < 0) return null;
+   t = t.slice(0, last + 1) + ']';
+  }
+  try {
+   var obj = JSON.parse(t);
+   var arr = Array.isArray(obj) ? obj : (obj && Array.isArray(obj.words) ? obj.words : null);
+   if (!arr) return null;
+   var ok = [];
+   for (var i = 0; i < arr.length; i++) if (arr[i] && typeof arr[i] === 'object' && trim(arr[i].w)) ok.push(arr[i]);
+   return ok.length ? ok : null;
+  } catch (e) { return null; }
  }
 
  function appendRichText(host, text) {
@@ -2124,14 +2182,17 @@ var CSS = [
  /* ── optional device-only vault (experimental, clearly labelled) ──────── */
  var K_ADMINTOKEN = 'sdp.ai.adminToken';
  var CLIENT_PROVIDERS = {
-  inferway: { label: 'Inferway', base: 'https://api.inferway.ai/v1', model: 'deepseek/deepseek-v4.1-flash-1214' },
   kitani: { label: 'Kitani', base: 'https://api.kitani.ai/v1', model: 'qwen/qwen4-35b-a3b' },
+  xevo: { label: 'Xevo', base: 'https://api.xevopay.ru/v1', model: 'gpt-6.1-sol' },
+  inferway: { label: 'Inferway', base: 'https://api.inferway.ai/v1', model: 'qwen/qwen4-35b-a3b-uncensored', extra: { thinking: { type: 'disabled' } } },
   groq: { label: 'Groq', base: 'https://api.groq.com/openai/v1', model: 'llama-3.3-70b-versatile' },
   cerebras: { label: 'Cerebras', base: 'https://api.cerebras.ai/v1', model: 'gpt-oss-120b' },
   openrouter: { label: 'OpenRouter', base: 'https://openrouter.ai/api/v1', model: 'openrouter/auto' },
   openai: { label: 'OpenAI', base: 'https://api.openai.com/v1', model: 'gpt-4.1-mini' },
   google_gemini: { label: 'Google Gemini', base: 'https://generativelanguage.googleapis.com/v1beta/openai', model: 'gemini-2.5-flash' }
  };
+ /* Failover order for the device vault: the live-verified keyed providers first. */
+ var CLIENT_ORDER = ['kitani', 'xevo', 'inferway', 'groq', 'cerebras', 'openrouter', 'openai', 'google_gemini'];
  function maskKey(k) {
   var s = str(k);
   if (s.length < 10) return '••••••';
@@ -2196,19 +2257,24 @@ var CSS = [
  /* Use a device-vault key for chat ONLY while an admin session holds the PIN in memory. */
  function runDeviceVault(onDelta) {
   if (!state.vaultPin) return global.Promise.reject(new Error('no_vault_pin'));
-  var ids = deviceVaultIds();
+  var ids = deviceVaultIds(), id = '', i;
   if (!ids.length) return global.Promise.reject(new Error('no_vault_entry'));
-  var id = ids[0];
-  for (var i = 0; i < ids.length; i++) if (CLIENT_PROVIDERS[ids[i]]) { id = ids[i]; break; }
+  /* Prefer the documented failover order (Kitani → Xevo → Inferway → …), else any stored id. */
+  for (i = 0; i < CLIENT_ORDER.length; i++) {
+   if (ids.indexOf(CLIENT_ORDER[i]) >= 0 && CLIENT_PROVIDERS[CLIENT_ORDER[i]]) { id = CLIENT_ORDER[i]; break; }
+  }
+  if (!id) for (i = 0; i < ids.length; i++) if (CLIENT_PROVIDERS[ids[i]]) { id = ids[i]; break; }
   var prov = CLIENT_PROVIDERS[id];
   if (!prov) return global.Promise.reject(new Error('unknown_provider'));
   var signal = state.abort ? state.abort.signal : undefined;
   return deviceVaultGet(id, state.vaultPin).then(function (key) {
    var msgs = [{ role: 'system', content: CLIENT_SYSTEM + '\n' + sessionContext() }].concat(historyForApi());
+   var payload = { model: prov.model, messages: msgs, stream: true, max_tokens: 700, temperature: 0.4 }, ex = prov.extra, pk;
+   if (ex) for (pk in ex) if (Object.prototype.hasOwnProperty.call(ex, pk)) payload[pk] = ex[pk];
    return global.fetch(prov.base + '/chat/completions', {
     method: 'POST', signal: signal,
     headers: { 'content-type': 'application/json', 'authorization': 'Bearer ' + key },
-    body: JSON.stringify({ model: prov.model, messages: msgs, stream: true, max_tokens: 700, temperature: 0.4 })
+    body: JSON.stringify(payload)
    });
   }).then(function (res) {
    if (!res.ok) { var e = new Error('HTTP ' + res.status); e.status = res.status; throw e; }
@@ -2321,7 +2387,7 @@ var CSS = [
   /* Device-only vault (experimental) */
   var det = el('details', { className: 'ai-details', id: 'aiDeviceVault' });
   det.appendChild(el('summary', {}, 'Device-only vault (experimental — weaker than the proxy)'));
-  det.appendChild(el('p', { className: 'ai-note', text: 'Limitation, stated honestly: a key saved here is encrypted with your Lecturer PIN (PBKDF2 + AES-GCM) and stays on this device only. It is never written to localStorage in plain text, logs, or the repo — but this browser must decrypt it to call the provider while an admin session is open, so it cannot match the proxy vault. For production use the proxy. Keys are not usable for chat after the 60-second admin session ends.' }));
+  det.appendChild(el('p', { className: 'ai-note', text: 'Limitation, stated honestly: a key saved here is encrypted with your Lecturer PIN (PBKDF2 + AES-GCM) and stays on this device only. It is never written to localStorage in plain text, logs, or the repo — but this browser must decrypt it to call the provider while an admin session is open, so it cannot match the proxy vault. For production use the proxy. Keys are not usable for chat after the 30-second admin session auto-lock ends.' }));
   var vlist = el('div', { id: 'aiVaultList' });
   det.appendChild(vlist);
   var vsel = el('select', { id: 'aiVaultProvider', 'aria-label': 'Provider for device vault', style: 'min-height:44px;border-radius:10px;border:1px solid var(--ai-line);background:var(--ai-bg);color:var(--ai-ink);padding:0 8px' });

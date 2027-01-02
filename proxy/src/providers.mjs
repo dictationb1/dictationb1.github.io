@@ -12,7 +12,7 @@
  * API and stored encrypted in the server-side vault (Cloudflare KV).
  */
 
-export const CATALOGUE_VERSION = '3.0.0';
+export const CATALOGUE_VERSION = '3.1.0';
 
 /* Verified live on 2027-01-01 (evidence: evidence2/research/PROVIDER_RESEARCH.md):
  *   WORKS   glm-5.3-flash (fast), gpt-6-luna (fast), deepseek-v4.1-flash (slow, ~30 s)
@@ -23,12 +23,44 @@ export const CATALOGUE_VERSION = '3.0.0';
  * The unsafe/broken models are deliberately NOT in the catalogue. Bariska replies
  * are sanitised (invisible watermark chars stripped) and guard banners are treated
  * as failures — see src/sanitise.mjs. Bariska is paced (1 concurrent, 5 s spacing,
- * no hedging) because rapid parallel probing trips its per-IP guard. */
+ * no hedging) because rapid parallel probing trips its per-IP guard.
+ *
+ * Keyed failover providers re-checked live on 2027-01-02
+ * (evidence2/research/keyed-providers-live.json + keyed-proxy-live.json in the
+ * evidence bundle):
+ *   Kitani   https://api.kitani.ai/v1 — /models 200; qwen/qwen4-35b-a3b (fast, stream,
+ *            tool calling, word JSON) and qwen/qwen3.8-27b-uncensored work; paid models
+ *            return 402 (would cool the key) and openai/gpt-oss-20b returns 503 → dropped.
+ *   Xevo     https://api.xevopay.ru/v1 — /models 200; gpt-6.1-sol / gpt-6.2-sol /
+ *            gpt-6.2-astra / gpt-6.3-astra all answer, stream, tool-call and return word
+ *            JSON. Rejects {"thinking":...} with 400 → no extraBody; reasoning_effort is
+ *            accepted but slow, so the default request body is left untouched.
+ *   Inferway https://api.inferway.ai/v1 — /models 200; only qwen/qwen4-35b-a3b-uncensored
+ *            is on the free tier (every other model → 402 insufficient_quota, which would
+ *            cool the key, so they are NOT tried). It is a reasoning-style model; the
+ *            extraBody {"thinking":{"type":"disabled"}} is accepted and cut a word request
+ *            from ~8.6 s (375 reasoning tokens) to ~2.9 s (0 reasoning tokens).
+ * Ordering (2027-01-02): the fast keyed providers are tried first — Kitani →
+ * Xevo → Inferway — and Bariska (live-verified, but the local proxy probe
+ * measured 38.9 s for a chat reply and 26.0 s for words, with a separate run
+ * failing over to keyless) follows them as a keyed fallback, then Groq /
+ * Cerebras / OpenRouter / Gemini / OpenAI and the keyless providers. Every
+ * keyed provider is hedge:false: the pool calls ONE provider at a time in
+ * priority order and only moves on when it fails or times out.
+ * The three fast providers have a 15 s cap: 15 s × 3 fits the 45 s request
+ * deadline; observed latencies are 0.8–6 s (Inferway words up to ~13 s).
+ *
+ * The three keyed failover providers are hedge:false with a 15 s cap: the pool
+ * calls ONE provider at a time in priority order (Kitani → Xevo → Inferway) and
+ * only moves on when it fails or times out, so the taskModels choice is honoured
+ * and a single request never spends tokens on three keys at once. 15 s × 3 fits
+ * the 45 s request deadline; observed latencies are 0.9–5.9 s.
+ * No key value is stored in this file. */
 
 export const PROVIDERS = [
   {
     id: 'bariska',
-    label: 'Bariska (default)',
+    label: 'Bariska (keyed fallback)',
     baseUrl: 'https://api.bariska.cloud/v1',
     auth: 'bearer',
     capabilities: ['chat'],
@@ -42,7 +74,7 @@ export const PROVIDERS = [
     maxConcurrent: 1,
     hedge: false,
     timeoutMs: 45000,
-    priority: 0
+    priority: 40
   },
   {
     id: 'inferway',
@@ -51,10 +83,15 @@ export const PROVIDERS = [
     baseUrl: 'https://api.inferway.ai/v1',
     auth: 'bearer',
     capabilities: ['chat', 'stream'],
-    models: ['deepseek/deepseek-v4.1-flash-1214', 'anthropic/claude-haiku-5.5'],
+    /* Only the free-tier model is listed: every other Inferway model returned 402
+     * insufficient_quota, and a 402 puts the key on a 1 h cooldown. */
+    models: ['qwen/qwen4-35b-a3b-uncensored'],
+    taskModels: { chat: 'qwen/qwen4-35b-a3b-uncensored', words: 'qwen/qwen4-35b-a3b-uncensored', practice: 'qwen/qwen4-35b-a3b-uncensored', troubleshoot: 'qwen/qwen4-35b-a3b-uncensored', reasoning: 'qwen/qwen4-35b-a3b-uncensored' },
+    extraBody: { thinking: { type: 'disabled' } },
     maxRpm: 30,
-    timeoutMs: 25000,
-    priority: 10
+    hedge: false,
+    timeoutMs: 15000,
+    priority: 30
   },
   {
     id: 'kitani',
@@ -63,9 +100,25 @@ export const PROVIDERS = [
     baseUrl: 'https://api.kitani.ai/v1',
     auth: 'bearer',
     capabilities: ['chat', 'stream'],
-    models: ['qwen/qwen4-35b-a3b', 'openai/gpt-oss-20b'],
+    models: ['qwen/qwen4-35b-a3b', 'qwen/qwen3.8-27b-uncensored'],
+    taskModels: { chat: 'qwen/qwen4-35b-a3b', words: 'qwen/qwen4-35b-a3b', practice: 'qwen/qwen4-35b-a3b', troubleshoot: 'qwen/qwen3.8-27b-uncensored', reasoning: 'qwen/qwen3.8-27b-uncensored' },
     maxRpm: 20,
-    timeoutMs: 25000,
+    hedge: false,
+    timeoutMs: 15000,
+    priority: 10
+  },
+  {
+    id: 'xevo',
+    envKey: 'XEVO_API_KEY',
+    label: 'Xevo',
+    baseUrl: 'https://api.xevopay.ru/v1',
+    auth: 'bearer',
+    capabilities: ['chat', 'stream'],
+    models: ['gpt-6.1-sol', 'gpt-6.2-sol', 'gpt-6.2-astra', 'gpt-6.3-astra'],
+    taskModels: { chat: 'gpt-6.1-sol', words: 'gpt-6.2-sol', practice: 'gpt-6.1-sol', troubleshoot: 'gpt-6.2-astra', reasoning: 'gpt-6.3-astra' },
+    maxRpm: 30,
+    hedge: false,
+    timeoutMs: 15000,
     priority: 20
   },
   {
@@ -79,7 +132,7 @@ export const PROVIDERS = [
     tts: { model: 'playai-tts', voice: 'Fritz-PlayAI', path: '/audio/speech' },
     maxRpm: 30,
     timeoutMs: 20000,
-    priority: 30
+    priority: 50
   },
   {
     id: 'cerebras',
@@ -91,7 +144,7 @@ export const PROVIDERS = [
     models: ['gpt-oss-120b', 'llama-3.3-70b'],
     maxRpm: 30,
     timeoutMs: 20000,
-    priority: 40
+    priority: 60
   },
   {
     id: 'openrouter',
@@ -103,7 +156,7 @@ export const PROVIDERS = [
     models: ['openrouter/auto'],
     maxRpm: 20,
     timeoutMs: 25000,
-    priority: 50
+    priority: 70
   },
   {
     id: 'google_gemini',
@@ -115,7 +168,7 @@ export const PROVIDERS = [
     models: ['gemini-2.5-flash', 'gemini-2.5-flash-lite'],
     maxRpm: 15,
     timeoutMs: 25000,
-    priority: 60
+    priority: 80
   },
   {
     id: 'openai',
@@ -128,7 +181,7 @@ export const PROVIDERS = [
     tts: { model: 'tts-1', voice: 'alloy', path: '/audio/speech' },
     maxRpm: 20,
     timeoutMs: 25000,
-    priority: 70
+    priority: 90
   },
   {
     id: 'elevenlabs',
@@ -176,8 +229,10 @@ export const PROVIDERS = [
 ];
 
 export const ROUTES = {
-  chat: ['bariska', 'inferway', 'kitani', 'groq', 'cerebras', 'openrouter', 'google_gemini', 'openai', 'apillmfree', 'pollinations'],
-  fast: ['bariska', 'groq', 'cerebras', 'kitani', 'inferway', 'apillmfree', 'pollinations'],
+  /* Order = live latency (2027-01-02): fast keyed providers first, then the
+   * slower verified Bariska fallback, then the rest of the verified pool. */
+  chat: ['kitani', 'xevo', 'inferway', 'bariska', 'groq', 'cerebras', 'openrouter', 'google_gemini', 'openai', 'apillmfree', 'pollinations'],
+  fast: ['kitani', 'xevo', 'inferway', 'bariska', 'groq', 'cerebras', 'apillmfree', 'pollinations'],
   tts: ['elevenlabs', 'openai', 'groq'],
   stt: ['groq', 'openai']
 };

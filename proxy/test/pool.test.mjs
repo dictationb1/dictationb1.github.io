@@ -178,3 +178,71 @@ test('model fallback: a 404 on one model retires only that model and the next mo
   assert.ok(pool.state.deadModels['pm|m1'] > Date.now(), 'only m1 is retired');
   assert.equal(pool.state.deadModels['pm|m2'], undefined, 'm2 stays usable');
 });
+
+test('extraBody: provider request options (Inferway thinking disabled) are merged before the guarded body, which still wins', async () => {
+  const sent = [];
+  const fetchImpl = async (url, init) => { sent.push({ url, payload: JSON.parse(init.body) }); return okChat(); };
+  const providersEx = [
+    { id: 'inf', label: 'INF', baseUrl: 'https://inf.test/v1', auth: 'bearer', capabilities: ['chat', 'stream'], models: ['free-model'],
+      taskModels: { words: 'free-model' }, extraBody: { thinking: { type: 'disabled' }, temperature: 0.9, model: 'should-be-overridden', stream: true } },
+    { id: 'xevo', label: 'XEVO', baseUrl: 'https://xevo.test/v1', auth: 'bearer', capabilities: ['chat', 'stream'], models: ['gpt-6.1-sol'] }
+  ];
+  const pool = new Pool({ providers: providersEx, routes: { chat: ['inf', 'xevo'] }, keys: { inf: [{ fp: 'fpi', value: 'ki' }], xevo: [{ fp: 'fpx', value: 'kx' }] },
+    fetchImpl, timeouts: { hedgeDelayMs: 99999, totalMs: 5000, maxParallel: 1 } });
+  const r = await pool.chat(body(), { route: 'chat', task: 'words' });
+  assert.equal(r.providerId, 'inf');
+  assert.equal(sent.length, 1);
+  const p = sent[0].payload;
+  assert.deepEqual(p.thinking, { type: 'disabled' }, 'provider extraBody is sent upstream');
+  assert.equal(p.model, 'free-model', 'candidate model overrides any extraBody model');
+  assert.equal(p.stream, false, 'guarded stream flag wins over extraBody');
+  assert.equal(p.temperature, 0.3, 'guarded body fields win over extraBody');
+  assert.equal(p.max_tokens, 100);
+  assert.deepEqual(p.messages, [{ role: 'user', content: 'hi' }]);
+  /* A provider without extraBody sends no thinking key at all (Xevo rejects it with 400). */
+  const pool2 = new Pool({ providers: providersEx, routes: { chat: ['xevo'] }, keys: { xevo: [{ fp: 'fpx', value: 'kx' }] }, fetchImpl: async (url, init) => { sent.push({ url, payload: JSON.parse(init.body) }); return okChat(); },
+    timeouts: { hedgeDelayMs: 99999, totalMs: 5000, maxParallel: 1 } });
+  await pool2.chat(body(), { route: 'chat' });
+  assert.equal('thinking' in sent[1].payload, false, 'no thinking key for providers without extraBody');
+});
+
+test('strict failover for non-hedged keyed providers: Kitani answers alone; Xevo/Inferway are only called if Kitani fails, and the taskModels choice is honoured', async () => {
+  const calls = [];
+  let kitaniOk = false;
+  const fetchImpl = async (url, init) => {
+    const p = JSON.parse(init.body);
+    calls.push(url + '|' + p.model);
+    if (url.includes('kitani.test')) return kitaniOk ? okChat() : new Response('rate limited', { status: 429, headers: { 'retry-after': '30' } });
+    return okChat();
+  };
+  const keyed = [
+    { id: 'kitani', label: 'K', baseUrl: 'https://kitani.test/v1', auth: 'bearer', capabilities: ['chat', 'stream'], hedge: false, timeoutMs: 300,
+      models: ['qwen/qwen4-35b-a3b', 'qwen/qwen3.8-27b-uncensored'], taskModels: { chat: 'qwen/qwen4-35b-a3b', words: 'qwen/qwen4-35b-a3b', troubleshoot: 'qwen/qwen3.8-27b-uncensored' }, priority: 15 },
+    { id: 'xevo', label: 'X', baseUrl: 'https://xevo.test/v1', auth: 'bearer', capabilities: ['chat', 'stream'], hedge: false, timeoutMs: 300,
+      models: ['gpt-6.1-sol', 'gpt-6.2-sol', 'gpt-6.2-astra', 'gpt-6.3-astra'], taskModels: { chat: 'gpt-6.1-sol', words: 'gpt-6.2-sol', troubleshoot: 'gpt-6.2-astra', reasoning: 'gpt-6.3-astra' }, priority: 20 }
+  ];
+  const keys2 = { kitani: [{ fp: 'fpk', value: 'kk' }], xevo: [{ fp: 'fpx', value: 'kx' }] };
+  const mkPool = () => new Pool({ providers: keyed, routes: { chat: ['kitani', 'xevo'] }, keys: keys2, fetchImpl,
+    timeouts: { hedgeDelayMs: 20, totalMs: 5000, maxParallel: 3 } });
+  const pool = mkPool();
+  /* happy path: Kitani answers; Xevo is never called and the 2nd Kitani model is not hedged either */
+  kitaniOk = true;
+  const r1 = await pool.chat(body(), { route: 'chat', task: 'chat' });
+  assert.equal(r1.providerId, 'kitani');
+  assert.equal(r1.model, 'qwen/qwen4-35b-a3b', 'chat uses the task model');
+  assert.deepEqual(calls, ['https://kitani.test/v1/chat/completions|qwen/qwen4-35b-a3b'], 'only one provider/model called');
+  /* task mapping: troubleshoot prefers the second Kitani model, still without touching Xevo */
+  calls.length = 0;
+  const r2 = await pool.chat(body(), { route: 'chat', task: 'troubleshoot' });
+  assert.equal(r2.providerId, 'kitani');
+  assert.equal(r2.model, 'qwen/qwen3.8-27b-uncensored');
+  assert.deepEqual(calls, ['https://kitani.test/v1/chat/completions|qwen/qwen3.8-27b-uncensored']);
+  /* failure path: Kitani 429 -> only then Xevo is tried, with the task-mapped model */
+  calls.length = 0; kitaniOk = false;
+  const pool2 = mkPool();
+  const r3 = await pool2.chat(body(), { route: 'chat', task: 'words' });
+  assert.equal(r3.providerId, 'xevo');
+  assert.equal(r3.model, 'gpt-6.2-sol', 'words task maps to gpt-6.2-sol');
+  assert.deepEqual(calls, ['https://kitani.test/v1/chat/completions|qwen/qwen4-35b-a3b', 'https://xevo.test/v1/chat/completions|gpt-6.2-sol']);
+  assert.equal(pool2.state.keys.fpk.cooldownUntil > Date.now(), true, '429 cools the Kitani key for the retry window');
+});
