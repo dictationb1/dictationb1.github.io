@@ -459,13 +459,37 @@ var CSS = [
     payload = { model: 'openai-fast', messages: msgs, stream: false, max_tokens: 700, temperature: 0.4 };
    }
   }
-  return global.fetch(url, { method: 'POST', headers: headers, body: JSON.stringify(payload), signal: signal }).then(function (res) {
-   if (!res.ok) {
-    return res.text().then(function (t) { var e = new Error('HTTP ' + res.status); e.status = res.status; e.body = t.slice(0, 200); throw e; });
-   }
-   var provider = name === 'proxy' ? (res.headers.get('x-pool-provider') || 'proxy') : name;
-   return readModelStream(res, onDelta, signal).then(function (text) { return { text: trim(text), engine: name, provider: provider }; });
-  });
+  function attempt() {
+   return global.fetch(url, { method: 'POST', headers: headers, body: JSON.stringify(payload), signal: signal }).then(function (res) {
+    if (!res.ok) {
+     return res.text().then(function (t) { var e = new Error('HTTP ' + res.status); e.status = res.status; e.body = t.slice(0, 200); throw e; });
+    }
+    var provider = name === 'proxy' ? (res.headers.get('x-pool-provider') || 'proxy') : name;
+    return readModelStream(res, onDelta, signal).then(function (text) { return { text: trim(text), engine: name, provider: provider }; });
+   });
+  }
+  /* The free keyless engine (Pollinations) throttles anonymous callers with
+     HTTP 402/429 or a brief 5xx now and then. Live audit 2027-01-02: a rapid
+     send/stop/regenerate burst got HTTP 402 on one call and plain "OK" on the
+     next attempt 20 s later. Retry that one engine a bounded number of times
+     with a short backoff (1.3 s, then 2.8 s) so a throttle does not surface as
+     "no engine". Keyed proxy calls keep their own server-side pool failover and
+     are never retried here; user Stop/abort is honoured during the wait. */
+  function keylessRetryable(err) {
+   if (name !== 'pollinations') return false;
+   var st = err && err.status;
+   if (st) return st === 402 || st === 429 || (st >= 500 && st <= 599);
+   return !!(err && err.name === 'TypeError');
+  }
+  function tryAttempt(n) {
+   return attempt().catch(function (err) {
+    if (n < 2 && keylessRetryable(err) && !(signal && signal.aborted)) {
+     return new global.Promise(function (resolve) { global.setTimeout(resolve, n === 0 ? 1300 : 2800); }).then(function () { return tryAttempt(n + 1); });
+    }
+    throw err;
+   });
+  }
+  return tryAttempt(0);
  }
 
  function engineOrder() {
